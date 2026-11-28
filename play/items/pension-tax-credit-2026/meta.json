@@ -12,7 +12,7 @@
     "tags": ["연말정산", "연금저축", "IRP", "세액공제"]
   },
   "en": {
-    "title": "Pension Savings Tax Credit Calculator 2026",
+    "title": "Pension Tax Credit Calculator 2026",
     "desc": "Enter your Korean pension savings and IRP payments to see your tax credit, remaining limit, and the extra refund a top-up before Dec 31 would bring.",
     "howto": "Pick your salary bracket and enter this year's pension savings and IRP payments in units of 10,000 won. Drag the slider to set a December top-up and see the extra refund. Adding your expected tax from the Hometax preview makes the result more accurate.",
     "about": "This is an estimate based on Korea's 2026 tax-year rules: 6M won for pension savings, 9M won combined with IRP, and a 16.5% or 13.2% credit rate including local income tax. Your actual refund depends on your other deductions and your final tax, so check Hometax. Your numbers never leave this device.",
