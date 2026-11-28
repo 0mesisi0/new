@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-29-frozen-pipe-drip",
+  "site": "play",
+  "slug": "frozen-pipe-drip",
+  "status": "queued",
+  "stage": "design",
+  "attempts": 1,
+  "maxAttempts": 3,
+  "owner": "claude",
+  "pr": null,
+  "artifacts": {
+    "research": "01-research.md",
+    "idea": "02-idea.md"
+  },
+  "history": [
+    {
+      "at": "2026-11-28T18:42:52.077Z",
+      "stage": "idea",
+      "status": "running",
+      "by": "claude-opus"
+    },
+    {
+      "at": "2026-11-28T18:45:08.478Z",
+      "stage": "idea",
+      "status": "approved",
+      "by": "claude-opus"
+    }
+  ],
+  "focus": "a timer, counter or tracker people would open daily (kind tool)"
+}
