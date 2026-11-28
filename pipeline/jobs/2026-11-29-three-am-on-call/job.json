@@ -1,0 +1,30 @@
+{
+  "id": "2026-11-29-three-am-on-call",
+  "site": "play",
+  "slug": "three-am-on-call",
+  "status": "queued",
+  "stage": "design",
+  "attempts": 1,
+  "maxAttempts": 3,
+  "owner": "claude",
+  "pr": null,
+  "artifacts": {
+    "research": "01-research.md",
+    "idea": "02-idea.md"
+  },
+  "history": [
+    {
+      "at": "2026-11-28T18:31:00.493Z",
+      "stage": "idea",
+      "status": "running",
+      "by": "claude-opus"
+    },
+    {
+      "at": "2026-11-28T18:33:27.284Z",
+      "stage": "idea",
+      "status": "approved",
+      "by": "claude-opus"
+    }
+  ],
+  "focus": "a one-thumb arcade or reaction mini game (kind game)"
+}
