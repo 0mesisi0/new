@@ -1,0 +1,21 @@
+{
+  "slug": "ice-fishing",
+  "date": "2026-11-26",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "tags": ["얼음낚시", "겨울게임"],
+    "title": "얼음낚시 60초",
+    "desc": "꽁꽁 언 강 위 얼음 구멍에 낚싯줄을 내려요. 찌가 '쑥' 들어갈 때 낚아채고, 줄이 끊어지지 않게 감아 올리세요. 60초 동안 몇 점?",
+    "howto": "물속을 위아래로 끌어 미끼 깊이를 맞추세요(방향키 ↑↓도 돼요). 입질(톡톡)에는 가만히 기다렸다가 '!'가 뜨면 탭(스페이스)하세요. 걸리면 꾹 누르고 있으면 감기고, 장력 막대가 빨개지면 손을 떼세요.",
+    "about": "깊은 곳일수록 크고 힘센 물고기가 살아요. 아주 가끔 황금 빙어가 지나가요. 잡은 물고기는 모두 사진만 찍고 놓아줬어요."
+  },
+  "en": {
+    "tags": ["ice-fishing", "winter-game"],
+    "title": "60-Second Ice Fishing",
+    "desc": "Drop a line through a hole in the frozen river, strike when the float dips, and reel in without snapping the line. How many points in 60 seconds?",
+    "howto": "Drag up and down in the water to set your bait depth (or use ↑/↓). Stay still through the little nibbles, then tap (Space) when \"!\" appears. Once a fish is hooked, hold to reel and let go when the tension bar turns red.",
+    "about": "Deeper water holds bigger, stronger fish, and once in a while a golden smelt swims by. Every fish is photographed and released."
+  }
+}
