@@ -1,0 +1,21 @@
+{
+  "slug": "heater-electric-bill",
+  "date": "2026-11-26",
+  "category": "tools",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "전기장판 전기세 계산기",
+    "desc": "전기장판·온수매트·온풍기를 하루 몇 시간 켜면 이번 달 전기요금이 얼마나 늘까요? 누진 구간까지 반영해 추가 요금과 하루 비용을 바로 보여 줘요.",
+    "howto": "기기를 고르고 하루 사용 시간과 한 달 사용 일수를 정하세요. 평소 월 사용량(kWh)을 넣으면 누진 구간을 반영한 추가 요금이 바로 계산돼요. 아래에서 다른 기기와 비교할 수도 있어요.",
+    "about": "주택용 저압 요금표를 바탕으로 한 추정치예요. 실제 청구액은 계약 종류, 검침일, 기기의 실제 소비전력에 따라 달라요. 정확한 금액은 고지서나 한국전력 안내를 확인하세요. 입력값은 이 기기 밖으로 나가지 않아요.",
+    "tags": ["전기세", "전기장판", "난방비"]
+  },
+  "en": {
+    "title": "Heater Electric Bill Calculator",
+    "desc": "How much will your electric blanket, heater or fan heater add to this month's bill? See the extra cost per month, day and hour, including Korea's tiered rates.",
+    "howto": "Pick an appliance and set the hours per day and days per month. Enter your usual monthly usage in kWh so the tiered rates are applied. The extra cost updates instantly, and the list below compares other appliances used for the same hours.",
+    "about": "This is an estimate based on Korea's residential low-voltage tariff. Real bills depend on your contract, meter-reading date and the appliance's actual draw, so check your bill or KEPCO for exact figures. Your inputs never leave this device.",
+    "tags": ["electric-bill", "heater", "winter"]
+  }
+}
