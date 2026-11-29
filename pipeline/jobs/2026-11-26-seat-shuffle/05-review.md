@@ -1,0 +1,18 @@
+# Review 2026-11-26-seat-shuffle
+
+## Blocking
+
+1. **Restored results lose conflicts from “Avoid last neighbors.”** The initial shuffle checks both explicit keep-apart pairs and previous neighbors. On reload, the restored result uses only the current keep-apart pairs, so a previous-neighbor conflict disappears and subsequent swaps ignore it. Save the rules used for each result and restore them with the chart. [Shuffle rules](C:/work/haruhanpan/play/items/seat-shuffle/index.html:846) · [Result restoration](C:/work/haruhanpan/play/items/seat-shuffle/index.html:1373)
+2. **Shuffle again can silently do nothing after reload.** Shuffle a roster, choose Edit, clear the names, then reload. The saved chart reopens with Shuffle again enabled, but clicking it returns immediately because the current roster is empty. If the roster was replaced, the same button shuffles the replacement roster while the old chart is displayed. Keep the restored chart and its actions tied to the same setup, or reopen Setup when the saved inputs differ. [Shuffle guard](C:/work/haruhanpan/play/items/seat-shuffle/index.html:921) · [Result restoration](C:/work/haruhanpan/play/items/seat-shuffle/index.html:1373)
+3. **Some seat buttons overlap or fall below the specified touch target.** For a 10-column classroom, the preview geometry produces seat widths of about 28 px at a 320 px viewport and 32 px at 390 px, with the latter just under the 32 px minimum. At a 450 px viewport, four round tables with eight seats each produce overlapping buttons, so part of one seat’s tap area can select its neighbor. Base the round-table column breakpoint on seat clearance and reconcile the classroom’s 320 px fit requirement with the touch-target minimum in the spec. [Chart geometry](C:/work/haruhanpan/play/items/seat-shuffle/index.html:605)
+4. **The browser’s select controls lose letter-key navigation.** With a keep-apart dropdown focused, pressing `S` to jump to a name such as Squirrel can start the shuffle. Pressing `M` to jump to Meerkat can toggle sound. Let focused selects handle unmodified letter keys. [Keyboard handler](C:/work/haruhanpan/play/items/seat-shuffle/index.html:1301)
+5. **Conflict highlights are hard to distinguish after the toast disappears.** The orange outline has about 2.1:1 contrast against the seat card, and affected seats have no accessible conflict label. Use a higher-contrast outline and expose the conflict state on each affected seat in both languages. [Conflict styles](C:/work/haruhanpan/play/items/seat-shuffle/index.html:134) · [Seat labels](C:/work/haruhanpan/play/items/seat-shuffle/index.html:672)
+
+## Improvements
+
+1. Give the two keep-apart dropdowns distinct localized accessible names. Both currently announce the same label. Also give blocked seats a localized “Blocked” label so their state is clear without interpreting the × symbol. [Pair controls](C:/work/haruhanpan/play/items/seat-shuffle/index.html:240) · [Seat labels](C:/work/haruhanpan/play/items/seat-shuffle/index.html:672)
+2. Add browser regression coverage for both languages, 320 px and 390 px layouts, dense round tables, and reduced-motion keyboard and touch flows. All 75 repository tests passed, and the shuffle self-test completed 200 rounds with zero failures. The metadata and all 62 translation keys matched across languages. Source inspection found no network calls, dialogs, `eval`, or `innerHTML` use. Layout dimensions came from running the geometry code. Live browser interaction and reduced-motion rendering could not be verified in this session.
+
+## Verdict
+
+CHANGES
