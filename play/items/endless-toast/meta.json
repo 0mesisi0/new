@@ -1,0 +1,27 @@
+{
+  "slug": "endless-toast",
+  "date": "2026-11-26",
+  "category": "weird",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "끝없는 송년회 건배사",
+    "desc": "송년회 건배사가 끝없이 나와요. 위쪽은 바로 쓰는 실전용이고, 내려갈수록 사물과 우주에게까지 건배하는 엉뚱한 건배사가 기다려요.",
+    "howto": "아래로 스크롤하면 건배사가 끝없이 나와요. 카드를 누르면 크게 띄워서 읽을 수 있는 발표 모드가 켜져요. ⭐로 저장하고 📋로 복사하세요. 발표 모드에서는 Space/→로 다음, ←로 이전, Esc로 닫아요.",
+    "about": "오늘 날짜가 같으면 누구에게나 같은 순서로 나와요. 그래서 \"오늘 #142번 봤어?\"처럼 번호로 공유할 수 있어요. 잔은 물이든 음료수든 무엇이든 괜찮아요. 저장한 건배사는 이 기기에만 남아요.",
+    "tags": [
+      "건배사",
+      "송년회"
+    ]
+  },
+  "en": {
+    "title": "Endless Year-End Toasts",
+    "desc": "An endless feed of year-end party toasts. The top ones are ready to use; scroll deeper and you'll be toasting tangerines, printers and the Milky Way.",
+    "howto": "Scroll down for endless toasts. Tap a card for big-text presenter mode you can read aloud. ⭐ saves a toast and 📋 copies it. In presenter mode, Space/→ goes to the next toast, ← goes back and Esc closes.",
+    "about": "Everyone sees the same feed on the same day, so you can share by number (\"did you see #142 today?\"). Any cup works: water, juice, tea. Saved toasts stay on this device only.",
+    "tags": [
+      "toast",
+      "year-end party"
+    ]
+  }
+}

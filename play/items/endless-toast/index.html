@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    font: 16px/1.4 system-ui, sans-serif;
+    --ink: #2a2230; --paper: #fffaf2; --red: #e0453d; --gold: #ffd166; --depth: #ffb547;
+    --rail: min(calc(100% - 24px), 92vw, 460px);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; overflow: hidden; }
+  html[lang="ko"] { word-break: keep-all; }
+  body {
+    width: 100vw; height: 100vh; height: 100dvh; display: flex; flex-direction: column; position: relative;
+    isolation: isolate; background: var(--depth); color: var(--ink); transition: background-color .36s;
+  }
+  h1, h2, p { margin: 0; }
+  button {
+    cursor: pointer; color: inherit; min-width: 44px; min-height: 44px; font: inherit;
+    touch-action: manipulation;
+  }
+  button:disabled { opacity: .48; cursor: default; }
+  :is(button, #feed, #presenter):focus-visible {
+    outline: 2px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 4px var(--paper);
+  }
+  :is(.open-card, #feed, #presenter):focus-visible {
+    outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--paper);
+  }
+  .mast, .foot { background: var(--paper); color: var(--ink); }
+  .mast { flex: none; border-bottom: 1px solid #2a223033; }
+  .mast-inner { width: var(--rail); margin: auto; padding: 14px 0 10px; }
+  h1 { font-size: clamp(23px, 6.7vw, 34px); line-height: 1.1; font-weight: 880; letter-spacing: -.05em; }
+  .sub { margin-top: 4px; font-size: 14px; font-weight: 650; }
+  .best { margin-top: 3px; font-size: 12px; }
+  .toolbar { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .chip, .icon, .nav, .to-top {
+    border: 1px solid #2a223039; border-radius: 12px; background: var(--paper);
+    color: var(--ink); font-weight: 750; padding: 0 9px;
+  }
+  .chip { background: #ffffff59; }
+  .meter { padding: 6px 10px; border-radius: 99px; font-size: 13px; margin-right: auto; }
+  .meter, .best, .number { font-variant-numeric: tabular-nums; }
+  .sound { display: grid; place-items: center; }
+  .sound svg { width: 21px; height: 21px; }
+  .feed { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scrollbar-width: thin; touch-action: pan-y; }
+  .stream { width: var(--rail); padding-block: 14px 16px; margin: auto; }
+  .entry { padding-bottom: 14px; }
+  .card {
+    position: relative; overflow: hidden; overflow-wrap: anywhere; border: 1px solid #301b2540; border-radius: 18px;
+    background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 #34213c24;
+  }
+  .open-card { display: block; width: 100%; border: 0; background: none; text-align: start; padding: 15px 17px 17px; }
+  .card-head { display: flex; align-items: center; min-height: 32px; margin-bottom: 9px; }
+  .number { border-radius: 5px; padding: 3px 8px; background: #f2e4d4; color: #63362c; font-size: 13px; font-weight: 800; }
+  .is-cosmic .number { background: #e6def3; color: #33244f; }
+  .card-actions { position: absolute; top: 7px; right: 9px; display: flex; gap: 4px; }
+  .card-actions .icon { background: transparent; color: inherit; border-color: transparent; }
+  .icon:hover, .nav:hover:enabled, .to-top:hover, .icon[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #a76242a0; }
+  .icon[aria-pressed="true"]:not(.sound) { background: #ffd16660; }
+  .intro, .lead, .response, .note, .acro, .acro span, .cue, .big-call, .big-response { display: block; }
+  .intro, .note { color: #665965; }
+  .intro { font-size: 14px; margin-bottom: 3px; }
+  .lead { font-size: 20px; font-weight: 780; line-height: 1.24; }
+  .response { font-size: 24px; font-weight: 850; line-height: 1.22; letter-spacing: -.035em; color: var(--red); margin-top: 4px; }
+  .note { font-size: 13px; margin-top: 10px; }
+  .acro { font-size: 14px; margin-bottom: 8px; }
+  .is-cosmic .response { width: fit-content; padding: 4px 8px; border-radius: 7px; background: #222c53; color: var(--gold); }
+  .divider, .milestone {
+    padding: 15px 13px; border: 1px solid #ffd166b0; border-radius: 18px; background: #34244a;
+    color: var(--paper); text-align: center; overflow-wrap: anywhere; font-weight: 760;
+  }
+  .divider { margin-bottom: 14px; border-style: dashed; background: #492f5b; }
+  .reveal { animation: reveal 280ms ease-out both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
+  .foot { text-align: center; font-size: 12px; padding: 5px 12px; font-weight: 650; border-top: 1px solid #2a223033; }
+  .to-top { position: absolute; z-index: 2; bottom: 34px; right: max(12px, calc((100vw - 460px) / 2 + 12px)); box-shadow: 0 4px 12px #2a22304d; }
+  .stars { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .8s; }
+  .cosmic .stars { opacity: 1; }
+  .stars i { position: absolute; border-radius: 50%; background: #fff6cf; animation: twinkle var(--period) ease-in-out var(--delay) infinite alternate; }
+  body.paused .stars i, body:not(.cosmic) .stars i { animation-play-state: paused; }
+  @keyframes twinkle { from { opacity: .27; } to { opacity: .94; } }
+
+  .overlay { position: absolute; inset: 0; z-index: 3; }
+  .presenter { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--present-bg); color: var(--ink); touch-action: none; }
+  .presenter[data-tier="3"], .presenter[data-tier="4"] { color: var(--paper); }
+  .present-head, .present-nav { display: flex; align-items: center; gap: 6px; width: min(calc(100% - 24px), 700px); margin: auto; }
+  .present-head { padding-top: 8px; }
+  .present-head .number { margin-right: auto; }
+  .present-body { overflow: auto; display: grid; align-content: safe center; justify-items: center; text-align: center; padding: 7px 12px; }
+  .present-text { width: min(100%, 920px); overflow-wrap: anywhere; }
+  .present-text .intro, .present-text .note { color: inherit; }
+  .present-text .note { margin-top: 7px; }
+  .present-text .acro { margin-bottom: 3px; }
+  .cue { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  .big-call, .big-response { line-height: 1; font-weight: 900; letter-spacing: -.055em; }
+  .big-call { font-size: clamp(28px, 8vw, 56px); }
+  .big-response { font-size: clamp(36px, 11vw, 80px); color: #8d2331; }
+  [data-tier="3"] .big-response { color: #fff0ba; }
+  [data-tier="4"] .big-response { color: var(--gold); }
+  .present-nav { justify-content: center; align-items: end; padding-bottom: 9px; }
+  .nav { padding-inline: clamp(6px, 2vw, 16px); white-space: nowrap; font-size: 13px; }
+  .cheers-group { display: grid; justify-items: center; }
+  .cheers { background: var(--gold); font-size: 15px; }
+  .cheers svg { width: 17px; height: 17px; vertical-align: -.21em; }
+  .mugs { display: block; height: clamp(36px, 10vh, 70px); width: 128px; margin-bottom: 2px; overflow: visible; }
+  .mug { transform-box: fill-box; transform-origin: center; }
+  .left { --dx: 9px; --tilt: 15deg; }
+  .right { --dx: -9px; --tilt: -15deg; }
+  .clinking .mug { animation: clink 420ms ease-in-out; }
+  .clinking .present-text { animation: shake 320ms ease-out 100ms; }
+  @keyframes clink { 40% { transform: translateX(var(--dx)) rotate(var(--tilt)); } }
+  @keyframes shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+  .confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .saved-layer { display: grid; align-items: end; background: #21172e9c; }
+  .sheet {
+    width: min(100%, 530px); max-height: 88%; min-height: 130px; margin-inline: auto; display: flex; flex-direction: column;
+    padding: 10px 12px 14px; border-radius: 22px 22px 0 0; background: var(--paper); color: var(--ink);
+    box-shadow: 0 -8px 35px #20172436; animation: reveal 190ms ease-out;
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
+  .sheet-head h2 { font-size: 19px; }
+  .pins { overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  .pin { display: flex; align-items: center; gap: 4px; padding: 5px 0; border-top: 1px solid #2a223028; }
+  .pin-open { flex: 1; min-width: 0; padding: 5px 8px; text-align: start; background: none; border: 0; border-radius: 6px; overflow-wrap: anywhere; font-weight: 750; }
+  .pin-open span { display: block; font-size: 12px; color: #665965; }
+  .empty { padding: 14px 6px 19px; font-size: 14px; color: #665965; }
+  .notice {
+    position: absolute; z-index: 5; left: 50%; bottom: 72px; transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 24px); padding: 10px 14px; border-radius: 12px;
+    background: var(--ink); color: var(--paper); text-align: center; pointer-events: none;
+  }
+  .notice:empty { opacity: 0; }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .big-call { font-size: clamp(28px, 7vh, 56px); }
+    .big-response { font-size: clamp(36px, 10vh, 80px); }
+    .mast-inner { padding-block: 6px; }
+  }
+  @media (max-height: 460px) and (min-width: 720px) {
+    .presenter { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+    .present-head { grid-column: 1 / -1; }
+    .present-nav { grid-column: 2; grid-row: 2; align-self: end; margin-bottom: 0; width: auto; padding-right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<header class="mast" id="mast">
+  <div class="mast-inner">
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <p class="best" id="best"></p>
+    <div class="toolbar">
+      <span class="chip meter" id="meter"></span>
+      <button type="button" id="open-saved" class="chip" aria-haspopup="dialog"></button>
+      <button type="button" id="sound" class="chip sound"></button>
+    </div>
+  </div>
+</header>
+<main class="feed" id="feed" tabindex="-1">
+  <div class="stream" id="stream"><div id="spacer" aria-hidden="true"></div></div>
+</main>
+<footer class="foot" id="foot"></footer>
+<button type="button" id="to-top" class="to-top" hidden></button>
+<section class="presenter overlay" id="presenter" role="dialog" aria-modal="true" tabindex="-1" hidden>
+  <div class="present-head">
+    <span class="number" id="present-number"></span>
+    <button type="button" class="icon" id="present-save"></button>
+    <button type="button" class="icon" id="present-copy">📋</button>
+    <button type="button" class="icon" id="present-close">✕</button>
+  </div>
+  <div class="present-body" id="present-body"><div class="present-text" id="present-text"></div></div>
+  <div class="present-nav">
+    <button type="button" class="nav" id="previous"></button>
+    <div class="cheers-group">
+      <svg class="mugs" viewBox="0 0 136 69" aria-hidden="true">
+        <g class="mug left" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+          <path d="M27 29H16a8 8 0 0 0-8 8v4a8 8 0 0 0 8 8h11" fill="none"/>
+          <rect x="23" y="20" width="41" height="38" rx="9" fill="#fff0cb"/>
+          <path d="M31 32h25m-25 7h15" stroke="#e0453d" stroke-linecap="round"/>
+        </g>
+        <g class="mug right" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+          <path d="M109 29h11a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8h-11" fill="none"/>
+          <rect x="72" y="20" width="41" height="38" rx="9" fill="#ffd166"/>
+          <path d="M92 29v14m-7-7h14" stroke="#9b3b34" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <button type="button" class="nav cheers" id="cheers"></button>
+    </div>
+    <button type="button" class="nav" id="next"></button>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</section>
+<div class="saved-layer overlay" id="saved-layer" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+    <div class="sheet-head">
+      <h2 id="saved-title"></h2>
+      <button type="button" class="icon" id="saved-close">✕</button>
+    </div>
+    <div class="pins" id="pins"></div>
+  </section>
+</div>
+<div class="notice" id="notice" role="status"></div>
+<script>
+"use strict";
+const authoredIntro = {
+  ko: "올해를 마무리하며 잔을 들어 주세요.",
+  en: "Raise your cup to close out the year."
+};
+const authored = [
+  ["올해도","수고했다!","한 해 버틴 우리 모두에게","This year","We made it!","For everyone who held on"],
+  ["내년엔","더 웃자!","웃음은 늘리고 한숨은 줄이고","Next year","More laughs!","More laughs, fewer sighs"],
+  ["우리 팀","최고다!","짧고 크게, 모두 함께","Our team","The best!","Short, loud, all together"],
+  ["건강이","최고!","모든 다짐의 1번","Health","Comes first!","Resolution number one"],
+  ["칼퇴","만세!","내년엔 제시간에 퇴근하길","On-time exit","Hooray!","May we all leave on time"],
+  ["함께라서","고맙다!","옆 사람을 한 번 보고 외치기","Together","Thank you!","Look at your neighbor, then shout"],
+  ["새해엔","꽃길만!","꽃길만 걷자는 뜻","New year","Smooth roads!","Only smooth roads ahead"],
+  ["다 같이","잘되자!","누구 하나 빠짐없이","All of us","Let's thrive!","Nobody left behind"],
+  ["오늘은","걱정 끝!","걱정은 내일 다시","Tonight","No worries!","Worries can wait till tomorrow"],
+  ["2027","잘해보자!","새해를 미리 응원하기","2027","Bring it on!","Cheering the new year early"],
+  ["정미년엔","순하게 쭉!","2027은 양의 해, 순하고 꾸준하게","Year of the Sheep","Soft and steady!","2027 is the sheep year"],
+  ["마무리","깔끔하게!","올해의 끝을 깔끔하게","Wrap it up","Nice and clean!","End the year tidy"],
+  ["수고","많았다!","가장 짧은 감사 인사","Good work","Everyone!","The shortest thank-you"],
+  ["웃으면","복이 와요!","웃는 얼굴로 외치기","Smile","Luck arrives!","Shout it with a smile"],
+  ["고마워","고마워!","고: 고생 많았고 / 마: 마음 모아 / 워: 워라밸 챙기자","THX","THX!","T: Tough year / H: Happy crew / X: eXcellent next year"],
+  ["행복해","행복해!","행: 행운 가득 / 복: 복도 가득 / 해: 해마다 오늘처럼","JOY","JOY!","J: Just / O: One more / Y: Year like this"]
+];
+const pools = [
+  {
+    "pairs": [
+      [
+        "야근은",
+        "내년으로!",
+        "Overtime",
+        "See you never!"
+      ],
+      [
+        "월요일도",
+        "봐주자!",
+        "Mondays",
+        "We forgive you!"
+      ],
+      [
+        "회의는",
+        "짧게!",
+        "Meetings",
+        "Keep 'em short!"
+      ],
+      [
+        "단톡방",
+        "평화!",
+        "Group chat",
+        "Peace!"
+      ],
+      [
+        "점심은",
+        "맛있게!",
+        "Lunch",
+        "Always tasty!"
+      ],
+      [
+        "결재는",
+        "한 번에!",
+        "Approvals",
+        "First try!"
+      ],
+      [
+        "붕어빵은",
+        "팥 가득!",
+        "Fish-shaped buns",
+        "Full of bean!"
+      ],
+      [
+        "귤은",
+        "한 박스!",
+        "Tangerines",
+        "By the box!"
+      ],
+      [
+        "주말은",
+        "길게!",
+        "Weekends",
+        "Longer!"
+      ],
+      [
+        "알람은",
+        "한 번만!",
+        "Alarms",
+        "Just once!"
+      ],
+      [
+        "택배는",
+        "빨리!",
+        "Packages",
+        "Arrive fast!"
+      ],
+      [
+        "잔소리",
+        "퇴근!",
+        "Nagging",
+        "Clocked out!"
+      ]
+    ],
+    "intros": [
+      [
+        "잔을 살짝 들고",
+        "Raise your cup a little"
+      ],
+      [
+        "옆 사람과 눈을 맞추고",
+        "Catch your neighbor's eye"
+      ],
+      [
+        "일어설 필요는 없어요",
+        "No need to stand up"
+      ],
+      [
+        "목소리는 크게, 잔은 천천히",
+        "Loud voice, slow cup"
+      ],
+      [
+        "박수 세 번 치고",
+        "Clap three times first"
+      ],
+      [
+        "생일이 가장 가까운 사람이 선창해요",
+        "Whoever's birthday is next leads"
+      ]
+    ],
+    "notes": [
+      [
+        "효과: 단톡방 알림 30% 감소 (체감)",
+        "Effect: 30% fewer chat pings (felt)"
+      ],
+      [
+        "부작용: 다들 웃음",
+        "Side effect: everyone laughs"
+      ],
+      [
+        "난이도: ★☆☆",
+        "Difficulty: ★☆☆"
+      ],
+      [
+        "추천 상황: 1차 시작할 때",
+        "Best for: the opening toast"
+      ],
+      [
+        "회사 사람에게도 안전함",
+        "Safe for coworkers"
+      ],
+      [
+        "두 번 외치면 효과 두 배 (아님)",
+        "Shout twice for double effect (not really)"
+      ]
+    ]
+  },
+  {
+    "pairs": [
+      [
+        "붕어빵 꼬리",
+        "바삭하게!",
+        "Bun tails",
+        "Crispy forever!"
+      ],
+      [
+        "핫팩의",
+        "마지막 온기!",
+        "Hand warmer",
+        "Last bit of heat!"
+      ],
+      [
+        "귤 껍질",
+        "한 번에!",
+        "Tangerine peel",
+        "In one piece!"
+      ],
+      [
+        "양말 짝",
+        "찾자!",
+        "Lost socks",
+        "Come home!"
+      ],
+      [
+        "프린터",
+        "걸리지 마!",
+        "Printer",
+        "Don't jam!"
+      ],
+      [
+        "배터리",
+        "100퍼!",
+        "Battery",
+        "A hundred percent!"
+      ],
+      [
+        "엘리베이터",
+        "바로 와라!",
+        "Elevator",
+        "Come right now!"
+      ],
+      [
+        "냉장고 반찬",
+        "아직 살아 있다!",
+        "Leftovers",
+        "Still alive!"
+      ],
+      [
+        "비둘기도",
+        "행복하자!",
+        "Pigeons",
+        "Be happy too!"
+      ],
+      [
+        "눈사람",
+        "녹지 마!",
+        "Snowman",
+        "Don't melt!"
+      ],
+      [
+        "우산",
+        "잃어버리지 말자!",
+        "Umbrellas",
+        "Stay with us!"
+      ],
+      [
+        "와이파이",
+        "꽉 차라!",
+        "Wi-Fi",
+        "Full bars!"
+      ]
+    ],
+    "intros": [
+      [
+        "잔 대신 귤을 들어도 돼요",
+        "A tangerine works instead of a cup"
+      ],
+      [
+        "냉장고 쪽으로 돌아서서",
+        "Turn toward the fridge"
+      ],
+      [
+        "아무도 이유를 묻지 않아요",
+        "Nobody asks why"
+      ],
+      [
+        "새끼손가락을 살짝 펴고",
+        "Lift your pinky slightly"
+      ],
+      [
+        "엄숙하게, 아주 엄숙하게",
+        "Solemnly. Very solemnly."
+      ],
+      [
+        "창밖의 눈을 바라보며",
+        "Gazing at the snow outside"
+      ]
+    ],
+    "notes": [
+      [
+        "진지하게 할수록 더 웃겨요",
+        "Funnier the more serious you are"
+      ],
+      [
+        "사물에게 건배하는 건 합법입니다",
+        "Toasting objects is perfectly legal"
+      ],
+      [
+        "난이도: ★★☆",
+        "Difficulty: ★★☆"
+      ],
+      [
+        "해당 사물은 감동받았습니다",
+        "The object has been deeply moved"
+      ],
+      [
+        "2차에서 쓰면 반응 최고",
+        "Best saved for the second round"
+      ],
+      [
+        "아무도 안 따라 하면 혼자 두 번",
+        "If no one joins in, do it twice alone"
+      ]
+    ]
+  },
+  {
+    "pairs": [
+      [
+        "은하수도",
+        "퇴근하자!",
+        "Milky Way",
+        "Clock out!"
+      ],
+      [
+        "블랙홀에",
+        "야근 넣자!",
+        "Black hole",
+        "Eat the overtime!"
+      ],
+      [
+        "명왕성도",
+        "우리 편!",
+        "Pluto",
+        "On our side!"
+      ],
+      [
+        "빅뱅부터",
+        "지금까지!",
+        "Since the Big Bang",
+        "Still here!"
+      ],
+      [
+        "혜성처럼",
+        "칼퇴!",
+        "Like a comet",
+        "Out the door!"
+      ],
+      [
+        "심해 오징어",
+        "힘내!",
+        "Deep-sea squid",
+        "Hang in there!"
+      ],
+      [
+        "공룡도",
+        "못 본 연말!",
+        "Dinosaurs",
+        "Never saw this party!"
+      ],
+      [
+        "시간아",
+        "천천히!",
+        "Time",
+        "Slow down!"
+      ],
+      [
+        "1억 년 뒤에도",
+        "친구 하자!",
+        "In 100 million years",
+        "Still friends!"
+      ],
+      [
+        "모든 원자",
+        "수고했다!",
+        "Every atom",
+        "Good job!"
+      ]
+    ],
+    "intros": [
+      [
+        "무중력 상태로 잔을 들고",
+        "Raise your cup in zero gravity"
+      ],
+      [
+        "빛의 속도로 박수 한 번",
+        "One clap at light speed"
+      ],
+      [
+        "지구 반대편까지 들리게",
+        "Loud enough for the far side of Earth"
+      ],
+      [
+        "망원경 보듯 눈을 가늘게 뜨고",
+        "Squint like you're at a telescope"
+      ],
+      [
+        "별 하나에 한 마디씩",
+        "One word per star"
+      ]
+    ],
+    "notes": [
+      [
+        "이 건배사는 빛보다 늦게 도착할 수 있어요",
+        "This toast may arrive slower than light"
+      ],
+      [
+        "난이도: ★★★",
+        "Difficulty: ★★★"
+      ],
+      [
+        "우주 어딘가에서 누군가 받아 줬어요",
+        "Someone, somewhere in space, replied"
+      ],
+      [
+        "실제 송년회 사용 시 책임지지 않아요",
+        "Use at a real party at your own risk"
+      ],
+      [
+        "여기까지 온 당신, 진짜 끝까지 가는 타입",
+        "You made it this far. You're a finisher."
+      ]
+    ]
+  }
+];
+const milestones = {
+  "50": [
+    "🎉 50번째! 이 정도면 송년회 사회자 자격 충분",
+    "🎉 #50! You're qualified to host the party"
+  ],
+  "100": [
+    "💯 100개 돌파. 건배사 백과사전이 되셨습니다",
+    "💯 100 toasts. You are now a toast encyclopedia"
+  ],
+  "300": [
+    "🌌 300. 지구의 건배사는 이미 다 봤어요",
+    "🌌 300. You've seen every toast on Earth"
+  ],
+  "500": [
+    "🛸 500. 외계인도 당신의 건배를 듣고 있어요",
+    "🛸 500. Aliens are listening to your toasts"
+  ],
+  "1000": [
+    "♾️ 1000. 사실 끝은 없어요. 이제 진짜 건배하러 가세요",
+    "♾️ 1000. There is no end. Go make a real toast now"
+  ]
+};
+const dividers = {
+  "2": [
+    "— 여기서부터 유쾌 구역 —",
+    "— Entering the Playful Zone —"
+  ],
+  "3": [
+    "— 여기서부터 엉뚱 구역 —",
+    "— Entering the Odd Zone —"
+  ],
+  "4": [
+    "— 대기권 돌파: 우주 구역 —",
+    "— Leaving the atmosphere: Cosmic Zone —"
+  ]
+};
+const strings = {
+  "ko": {
+    "appTitle": "끝없는 송년회 건배사",
+    "sub": "내려갈수록 이상해져요",
+    "depth": "#{n}번째 · 깊이: {tier}",
+    "tiers": [
+      "실전",
+      "유쾌",
+      "엉뚱",
+      "우주"
+    ],
+    "lineLead": "제가 \"{call}\" 하면",
+    "lineResp": "\"{response}\"로 받아 주세요!",
+    "toTop": "맨 위로",
+    "cheers": "건배!",
+    "prev": "이전",
+    "next": "다음",
+    "close": "닫기",
+    "save": "저장",
+    "saved": "저장했어요",
+    "unsave": "저장 취소했어요",
+    "savedTitle": "저장한 건배사 ({k}/20)",
+    "savedEmpty": "아직 없어요. 마음에 드는 건배사에 ⭐를 눌러 보세요",
+    "savedFull": "20개까지 저장돼요. 하나 지우고 다시 눌러 주세요",
+    "copied": "복사했어요",
+    "copyFail": "복사하지 못했어요",
+    "soundOn": "소리 켜기",
+    "soundOff": "소리 끄기",
+    "best": "최고 깊이 #{max}",
+    "foot": "잔은 물이든 음료수든 무엇이든 OK",
+    "delete": "삭제",
+    "copy": "복사",
+    "presenter": "발표 모드",
+    "cues": [
+      "제가",
+      "하면"
+    ],
+    "shareHead": "🎉 오늘의 건배사 #{n}",
+    "shareCall": "선창: {call}",
+    "shareResponse": "후창: {response}",
+    "shareEnd": "— 하루한판 끝없는 건배사 play.mesisi.net"
+  },
+  "en": {
+    "appTitle": "Endless Year-End Toasts",
+    "sub": "It gets weirder the deeper you go",
+    "depth": "#{n} · Depth: {tier}",
+    "tiers": [
+      "Practical",
+      "Playful",
+      "Odd",
+      "Cosmic"
+    ],
+    "lineLead": "When I say \"{call}\",",
+    "lineResp": "you say \"{response}\"!",
+    "toTop": "Back to top",
+    "cheers": "Cheers!",
+    "prev": "Previous",
+    "next": "Next",
+    "close": "Close",
+    "save": "Save",
+    "saved": "Saved",
+    "unsave": "Removed",
+    "savedTitle": "Saved toasts ({k}/20)",
+    "savedEmpty": "Nothing yet. Tap ⭐ on a toast you like",
+    "savedFull": "You can save up to 20. Remove one and try again",
+    "copied": "Copied",
+    "copyFail": "Could not copy",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "best": "Deepest: #{max}",
+    "foot": "Any cup works: water, juice, tea",
+    "delete": "Delete",
+    "copy": "Copy",
+    "presenter": "Presenter mode",
+    "cues": [
+      "When I say",
+      "you say"
+    ],
+    "shareHead": "🎉 Toast #{n} of the day",
+    "shareCall": "Lead: {call}",
+    "shareResponse": "Everyone: {response}",
+    "shareEnd": "— Daily Toybox Endless Toasts play.mesisi.net"
+  }
+};
+const language = new URLSearchParams(location.search).get("lang") || navigator.language;
+const lang = /^ko\b/i.test(language) ? "ko" : "en";
+const column = lang === "ko" ? 0 : 1;
+const t = strings[lang];
+const format = (key, data) => t[key].replace(/\{(\w+)\}/g, (_, field) => data[field]);
+const demo = ["#demo", "#demo-deep"].includes(location.hash);
+const now = new Date();
+const date = demo ? "2026-12-01" : [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+  .map((part, i) => String(part).padStart(i === 0 ? 4 : 2, "0")).join("-");
+const tierStarts = [1, 17, 61, 151];
+const colors = [[255,181,71], [255,122,107], [123,75,214], [18,26,58]];
+const tierOf = n => n >= 151 ? 4 : n >= 61 ? 3 : n >= 17 ? 2 : 1;
+
+function fnv1a(text) {
+  let hash = 2166136261;
+  for (const character of text) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  return hash >>> 0;
+}
+
+function mulberry32(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createDay(day) {
+  const seed = fnv1a(day);
+  const shuffle = mulberry32(seed);
+  const first = authored.slice();
+  for (let i = first.length - 1; i > 0; i--) {
+    const other = Math.floor(shuffle() * (i + 1));
+    [first[i], first[other]] = [first[other], first[i]];
+  }
+  const cards = [null];
+  const recent = [];
+  let ordinal = 0;
+
+  return n => {
+    while (cards.length <= n) {
+      const index = cards.length;
+      if (milestones[index]) {
+        cards.push(null);
+        continue;
+      }
+      // The seed uses the toast ordinal, excluding milestones (visible #51 uses ordinal 50).
+      ordinal++;
+      const tier = tierOf(index);
+      const card = { date: day, n: index, tier };
+      if (tier === 1) {
+        const row = first[index - 1];
+        for (const [col, key] of ["ko", "en"].entries()) {
+          const [call, response, note] = row.slice(col * 3, col * 3 + 3);
+          const acro = note.includes(" / ") ? note.split(" / ") : null;
+          const intro = authoredIntro[key];
+          card[key] = acro ? { intro, call, response, note: "", acro } : { intro, call, response, note };
+        }
+      } else {
+        const pool = pools[tier - 2];
+        const random = mulberry32(seed ^ Math.imul(ordinal, 2654435761));
+        const draw = array => Math.floor(random() * array.length);
+        let pair = pool.pairs[draw(pool.pairs)];
+        for (let retries = 0; retries < 10 && recent.includes(pair[0]); retries++) pair = pool.pairs[draw(pool.pairs)];
+        if (recent.includes(pair[0])) pair = pool.pairs.find(candidate => !recent.includes(candidate[0]));
+        const intro = pool.intros[draw(pool.intros)];
+        const note = pool.notes[draw(pool.notes)];
+        card.ko = { intro: intro[0], call: pair[0], response: pair[1], note: note[0] };
+        card.en = { intro: intro[1], call: pair[2], response: pair[3], note: note[1] };
+      }
+      recent.push(card.ko.call);
+      if (recent.length > 5) recent.shift();
+      cards.push(card);
+    }
+    return cards[n];
+  };
+}
+
+function read(key) {
+  try { return localStorage.getItem("etst:" + key); } catch { return null; }
+}
+function write(key, value) {
+  try { localStorage.setItem("etst:" + key, value); } catch {}
+}
+function loadPins() {
+  try {
+    const entries = JSON.parse(read("pins"));
+    if (!Array.isArray(entries)) return [];
+    return entries.filter(card => card && /^\d{4}-\d{2}-\d{2}$/.test(card.date)
+      && Number.isSafeInteger(card.n) && card.n > 0 && !milestones[card.n] && card.tier === tierOf(card.n)
+      && ["ko", "en"].every(key => {
+        const text = card[key];
+        return text && ["intro", "call", "response", "note"].every(field => typeof text[field] === "string")
+          && (text.acro === undefined || (Array.isArray(text.acro) && text.acro.length === 3
+            && text.acro.every(line => typeof line === "string")));
+      })).slice(0, 20).map(card => {
+        if (card.tier === 1) {
+          for (const key of ["ko", "en"]) card[key].intro ||= authoredIntro[key];
+        }
+        return card;
+      });
+  } catch { return []; }
+}
+
+const $ = id => document.getElementById(id);
+const feed = $("feed");
+const stream = $("stream");
+const spacer = $("spacer");
+const presenter = $("presenter");
+const savedLayer = $("saved-layer");
+const mast = $("mast");
+const foot = $("foot");
+const toTop = $("to-top");
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const todayCard = createDay(date);
+const pins = loadPins();
+let soundEnabled = read("sound") === "1";
+let deepest = demo ? 1 : Math.max(1, Number.parseInt(read("max"), 10) || 1);
+let currentDepth = 1;
+let rendered = 0;
+let firstMounted = 1;
+let spacerHeight = 0;
+const entryHeights = [0];
+let obscuredWidth = 0;
+let depthOffset = 0;
+let frame = 0;
+let noticeTimer;
+let presented = null;
+let presenterDay = todayCard;
+let presenterReturn;
+let presenterReturnIndex = 0;
+let savedReturn;
+let audio;
+
+const mugIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="15" rx="3"/><path d="M16 7h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3"/></svg>';
+const speakerIcon = muted => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>${muted ? '<path d="m16 10 5 5m0-5-5 5"/>' : '<path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>'}</svg>`;
+const escape = value => String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+const acrostic = text => text.acro ? `<span class="acro">${text.acro.map(line => `<span>${escape(line)}</span>`).join("")}</span>` : "";
+const line = (kind, text) => text ? `<span class="${kind}">${escape(text)}</span>` : "";
+const pinIndex = card => pins.findIndex(pin => pin.date === card.date && pin.n === card.n);
+const iconButton = (action, text, label) =>
+  `<button type="button" class="icon" data-action="${action}" title="${escape(label)}" aria-label="${escape(label)}">${text}</button>`;
+
+document.documentElement.lang = lang;
+document.title = t.appTitle;
+$("title").textContent = t.appTitle;
+$("subtitle").textContent = t.sub;
+foot.textContent = t.foot;
+toTop.textContent = t.toTop;
+$("previous").textContent = "← " + t.prev;
+$("next").textContent = t.next + " →";
+$("cheers").innerHTML = mugIcon + " " + t.cheers;
+presenter.setAttribute("aria-label", t.presenter);
+for (const [id, label] of [["present-close", t.close], ["saved-close", t.close], ["present-copy", t.copy]]) {
+  $(id).setAttribute("aria-label", label);
+  $(id).title = label;
+}
+
+function notice(message) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent = message;
+  noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 2000);
+}
+
+function paintSave(button, card) {
+  const saved = pinIndex(card) !== -1;
+  button.textContent = saved ? "⭐" : "☆";
+  button.setAttribute("aria-pressed", String(saved));
+  button.setAttribute("aria-label", t.save);
+  button.title = t.save;
+}
+
+function paintSavedCount() {
+  const button = $("open-saved");
+  button.textContent = `⭐ ${pins.length}`;
+  button.setAttribute("aria-label", format("savedTitle", { k: pins.length }));
+}
+
+function togglePin(card) {
+  const at = pinIndex(card);
+  if (at >= 0) {
+    pins.splice(at, 1);
+    notice(t.unsave);
+  } else if (pins.length === 20) {
+    notice(t.savedFull);
+    return;
+  } else {
+    pins.unshift(card);
+    notice(t.saved);
+  }
+  write("pins", JSON.stringify(pins));
+  paintSavedCount();
+  if (card.date === date) {
+    const button = stream.querySelector(`[data-n="${card.n}"] [data-action="save"]`);
+    if (button) paintSave(button, card);
+  }
+  if (presented) paintSave($("present-save"), presented);
+  if (!savedLayer.hidden) paintPins();
+}
+
+async function copyCard(card) {
+  const text = card[lang];
+  const value = [format("shareHead", card), text.intro, ...(text.acro || []),
+    format("shareCall", text), format("shareResponse", text), t.shareEnd].join("\n");
+  let success = false;
+  try {
+    await navigator.clipboard.writeText(value);
+    success = true;
+  } catch {
+    const active = document.activeElement;
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.style.cssText = "position:fixed;left:0;top:0;opacity:0;pointer-events:none";
+    textarea.readOnly = true;
+    document.body.append(textarea);
+    try {
+      textarea.select();
+      success = document.execCommand("copy");
+    } catch {} finally {
+      textarea.remove();
+      active?.focus({ preventScroll: true });
+    }
+  }
+  notice(success ? t.copied : t.copyFail);
+}
+
+function paintSound() {
+  const button = $("sound");
+  const label = soundEnabled ? t.soundOff : t.soundOn;
+  button.innerHTML = speakerIcon(!soundEnabled);
+  button.setAttribute("aria-label", label);
+  button.setAttribute("aria-pressed", String(soundEnabled));
+  button.title = label;
+}
+
+function unlockAudio() {
+  if (!soundEnabled) return;
+  try {
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+  } catch {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  write("sound", soundEnabled ? "1" : "0");
+  paintSound();
+  unlockAudio();
+}
+
+function playSound(isClink) {
+  if (!soundEnabled || audio?.state !== "running" || document.hidden) return;
+  const start = audio.currentTime;
+  const duration = isClink ? .18 : .2;
+  const envelope = audio.createGain();
+  envelope.gain.setValueAtTime(isClink ? .08 : .05, start);
+  envelope.gain.exponentialRampToValueAtTime(.0001, start + duration);
+  envelope.connect(audio.destination);
+  for (const frequency of isClink ? [1320, 1980] : [440]) {
+    const oscillator = audio.createOscillator();
+    oscillator.frequency.setValueAtTime(frequency, start);
+    if (!isClink) oscillator.frequency.linearRampToValueAtTime(660, start + duration);
+    oscillator.connect(envelope);
+    oscillator.start(start);
+    oscillator.stop(start + duration);
+    oscillator.onended = () => oscillator.disconnect();
+  }
+  setTimeout(() => envelope.disconnect(), (duration + .05) * 1000);
+}
+document.addEventListener("pointerdown", unlockAudio, { passive: true });
+
+const starRandom = mulberry32(42);
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement("i");
+  const size = i % 11 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
+  star.style.cssText = `left:${starRandom() * 100}%;top:${starRandom() * 100}%;width:${size}px;height:${size}px;--period:${2 + starRandom() * 4}s;--delay:${-starRandom() * 6}s`;
+  $("stars").append(star);
+}
+
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    if (!motion.matches) entry.target.classList.add("reveal");
+    observer.unobserve(entry.target);
+  }
+}, { root: feed });
+
+function buildEntry(n, reveal = true) {
+  const node = document.createElement("div");
+  node.className = "entry";
+  node.dataset.n = n;
+  if (milestones[n]) {
+    node.innerHTML = `<p class="milestone">${escape(milestones[n][column])}</p>`;
+  } else {
+    const card = todayCard(n);
+    const text = card[lang];
+    const transition = tierStarts[card.tier - 1] === n && dividers[card.tier];
+    node.innerHTML = `${transition ? `<p class="divider">${escape(transition[column])}</p>` : ""}
+      <article class="card${card.tier === 4 ? " is-cosmic" : ""}">
+        <button type="button" class="open-card" data-action="open">
+          <span class="card-head"><span class="number">#${n}</span></span>
+          ${line("intro", text.intro)}${acrostic(text)}
+          ${line("lead", format("lineLead", text))}${line("response", format("lineResp", text))}
+          ${line("note", text.note)}
+        </button>
+        <div class="card-actions">${iconButton("save", "", t.save)}${iconButton("copy", "📋", t.copy)}</div>
+      </article>`;
+    paintSave(node.querySelector('[data-action="save"]'), card);
+  }
+  if (reveal) for (const part of node.children) observer.observe(part);
+  return node;
+}
+
+function appendBatch() {
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < 20; i++) fragment.append(buildEntry(++rendered));
+  stream.append(fragment);
+}
+
+function restoreBefore(n) {
+  if (n >= firstMounted) return;
+  const fragment = document.createDocumentFragment();
+  for (let i = n; i < firstMounted; i++) {
+    fragment.append(buildEntry(i, false));
+    spacerHeight -= entryHeights[i];
+  }
+  firstMounted = n;
+  spacer.style.height = Math.max(0, spacerHeight) + "px";
+  spacer.after(fragment);
+}
+
+function firstVisible() {
+  const top = feed.getBoundingClientRect().top + 1;
+  let low = 1;
+  let high = stream.children.length - 1;
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2);
+    if (stream.children[mid].getBoundingClientRect().bottom <= top) low = mid + 1;
+    else high = mid;
+  }
+  return Number(stream.children[low].dataset.n);
+}
+
+function setDepth(n) {
+  const tier = tierOf(n);
+  if (tier !== tierOf(currentDepth)) playSound(false);
+  currentDepth = n;
+  $("meter").textContent = format("depth", { n, tier: t.tiers[tier - 1] });
+  toTop.hidden = n <= 20;
+  if (n > deepest) {
+    deepest = n;
+    if (!demo) write("max", n);
+  }
+  $("best").textContent = format("best", { max: deepest });
+  const start = tierStarts[tier - 1];
+  const progress = tier === 4 ? 0 : (n - start) / (tierStarts[tier] - start);
+  const rgb = colors[tier - 1].map((channel, i) => Math.round(channel + ((colors[tier] || colors[3])[i] - channel) * progress));
+  document.body.style.setProperty("--depth", `rgb(${rgb.join(",")})`);
+  document.body.classList.toggle("cosmic", tier === 4);
+}
+
+function updateFeed() {
+  frame = 0;
+  if (document.hidden) return;
+  const width = stream.getBoundingClientRect().width;
+  if (obscuredWidth && width !== obscuredWidth) {
+    const anchor = stream.querySelector(`[data-n="${currentDepth}"]`);
+    restoreBefore(1);
+    if (anchor) feed.scrollTop += anchor.getBoundingClientRect().top - feed.getBoundingClientRect().top - depthOffset;
+  }
+  obscuredWidth = width;
+  const top = feed.getBoundingClientRect().top;
+  while (firstMounted > 1 && spacer.getBoundingClientRect().bottom > top - 200) {
+    restoreBefore(Math.max(1, firstMounted - 20));
+  }
+  while (feed.scrollHeight - feed.clientHeight - feed.scrollTop <= 600) appendBatch();
+  const n = firstVisible();
+  setDepth(n);
+  depthOffset = stream.children[n - firstMounted + 1].getBoundingClientRect().top - top;
+  if (n <= 400 && firstMounted === 1) return;
+  const discarded = [];
+  for (const entry of stream.children) {
+    if (entry === spacer) continue;
+    const bounds = entry.getBoundingClientRect();
+    if (bounds.bottom >= top - 200) break;
+    entryHeights[firstMounted++] = bounds.height;
+    spacerHeight += bounds.height;
+    discarded.push(entry);
+  }
+  if (!discarded.length) return;
+  const scrollTop = feed.scrollTop;
+  spacer.style.height = spacerHeight + "px";
+  for (const entry of discarded) {
+    if (entry.contains(document.activeElement)) feed.focus({ preventScroll: true });
+    for (const part of entry.children) observer.unobserve(part);
+    entry.remove();
+  }
+  feed.scrollTop = scrollTop;
+}
+
+function scheduleFeed() {
+  if (!frame && !document.hidden) frame = requestAnimationFrame(updateFeed);
+}
+
+function jumpTo(n) {
+  while (rendered < n) appendBatch();
+  restoreBefore(n);
+  const entry = stream.querySelector(`[data-n="${n}"]`);
+  const target = feed.scrollTop + entry.getBoundingClientRect().top - feed.getBoundingClientRect().top;
+  while (feed.scrollHeight - feed.clientHeight < target) appendBatch();
+  feed.scrollTop = target;
+  scheduleFeed();
+}
+
+feed.addEventListener("scroll", scheduleFeed, { passive: true });
+window.addEventListener("resize", scheduleFeed);
+stream.addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const card = todayCard(Number(button.closest(".entry").dataset.n));
+  if (button.dataset.action === "open") openPresenter(card, button);
+  else {
+    event.stopPropagation();
+    if (button.dataset.action === "save") togglePin(card);
+    else copyCard(card);
+  }
+});
+
+toTop.addEventListener("click", () => {
+  restoreBefore(1);
+  feed.scrollTo({ top: 0, behavior: motion.matches || currentDepth > 400 ? "instant" : "smooth" });
+  feed.focus({ preventScroll: true });
+});
+function paintPins() {
+  $("saved-title").textContent = format("savedTitle", { k: pins.length });
+  const list = $("pins");
+  if (!pins.length) {
+    list.innerHTML = `<p class="empty">${escape(t.savedEmpty)}</p>`;
+    return;
+  }
+  list.innerHTML = pins.map((card, i) => {
+    const text = card[lang];
+    return `<div class="pin" data-pin="${i}">
+      <button type="button" class="pin-open" data-action="open"><span>#${card.n} · ${escape(card.date)}</span>${escape(text.call)} → ${escape(text.response)}</button>
+      ${iconButton("copy", "📋", t.copy)}${iconButton("delete", "🗑", t.delete)}
+    </div>`;
+  }).join("");
+}
+
+function setFeedInert(inert) {
+  for (const element of [mast, feed, foot, toTop]) element.inert = inert;
+}
+
+function openSaved() {
+  savedReturn = document.activeElement;
+  paintPins();
+  setFeedInert(true);
+  savedLayer.hidden = false;
+  $("saved-close").focus();
+}
+
+function closeSaved(restoreFocus = true) {
+  savedLayer.hidden = true;
+  setFeedInert(false);
+  if (restoreFocus) savedReturn?.focus({ preventScroll: true });
+}
+
+$("open-saved").addEventListener("click", openSaved);
+$("saved-close").addEventListener("click", () => closeSaved());
+savedLayer.addEventListener("click", event => {
+  if (event.target === savedLayer) closeSaved();
+});
+$("pins").addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  const at = Number(button.closest(".pin").dataset.pin);
+  const card = pins[at];
+  if (button.dataset.action === "open") {
+    closeSaved(false);
+    openPresenter(card, $("open-saved"));
+  } else if (button.dataset.action === "copy") {
+    copyCard(card);
+  } else {
+    togglePin(card);
+    const buttons = $("pins").querySelectorAll('[data-action="delete"]');
+    (buttons[Math.min(at, buttons.length - 1)] || $("saved-close")).focus({ preventScroll: true });
+  }
+});
+
+function paintPresenter(card) {
+  presented = card;
+  const text = card[lang];
+  presenter.dataset.tier = card.tier;
+  presenter.style.setProperty("--present-bg", `rgb(${colors[card.tier - 1].join(",")})`);
+  $("present-number").textContent = "#" + card.n;
+  $("present-text").innerHTML = `${line("intro", text.intro)}${acrostic(text)}
+    ${line("cue", t.cues[0])}${line("big-call", text.call)}
+    ${line("cue", t.cues[1])}${line("big-response", text.response)}
+    ${line("note", text.note)}`;
+  $("present-body").scrollTop = 0;
+  if (card.n === 1 && document.activeElement === $("previous")) $("next").focus();
+  $("previous").disabled = card.n === 1;
+  paintSave($("present-save"), card);
+}
+
+function openPresenter(card, returnTo) {
+  presenterReturn = returnTo;
+  presenterReturnIndex = returnTo?.classList.contains("open-card") ? card.n : 0;
+  presenterDay = card.date === date ? todayCard : createDay(card.date);
+  paintPresenter(card);
+  setFeedInert(true);
+  presenter.hidden = false;
+  presenter.focus({ preventScroll: true });
+}
+
+function closePresenter() {
+  stopConfetti();
+  presenter.classList.remove("clinking");
+  presenter.hidden = true;
+  setFeedInert(false);
+  if (presenterReturnIndex && presented.n !== presenterReturnIndex) {
+    jumpTo(presented.n);
+    presenterReturn = stream.querySelector(`[data-n="${presented.n}"] .open-card`);
+  }
+  presented = null;
+  presenterReturn?.focus({ preventScroll: true });
+}
+
+function step(direction) {
+  let n = presented.n + direction;
+  if (n < 1) return;
+  while (milestones[n]) n += direction;
+  if (presented.date === date) while (rendered < n) appendBatch();
+  paintPresenter(presenterDay(n));
+}
+
+$("present-close").addEventListener("click", closePresenter);
+$("previous").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+$("present-save").addEventListener("click", () => togglePin(presented));
+$("present-copy").addEventListener("click", () => copyCard(presented));
+$("sound").addEventListener("click", toggleSound);
+
+let swipe;
+presenter.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
+  swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  presenter.setPointerCapture(event.pointerId);
+});
+presenter.addEventListener("pointerup", event => {
+  if (swipe?.id !== event.pointerId) return;
+  const x = event.clientX - swipe.x;
+  const y = event.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(x) >= 50 && Math.abs(x) > Math.abs(y)) step(x < 0 ? 1 : -1);
+});
+presenter.addEventListener("lostpointercapture", () => { swipe = null; });
+
+const canvas = $("confetti");
+const ctx = canvas.getContext("2d");
+const confettiColors = ["#ffd166", "#e0453d", "#fffaf2", "#58d8c0", "#7b4bd6", "#ff79a0"];
+let particles = [];
+let burstFrame = 0;
+let burstDelay = 0;
+let lastTime = 0;
+
+function clearCanvas() {
+  ctx?.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function stopConfetti() {
+  clearTimeout(burstDelay);
+  cancelAnimationFrame(burstFrame);
+  burstFrame = 0;
+  particles = [];
+  clearCanvas();
+}
+
+function drawConfetti(time) {
+  burstFrame = 0;
+  if (document.hidden || !particles.length) return;
+  const dt = lastTime ? Math.min((time - lastTime) / 1000, .034) : 0;
+  lastTime = time;
+  clearCanvas();
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles) {
+    p.life -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 520 * dt;
+    p.angle += p.spin * dt;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 3));
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -2, p.size, 4);
+    ctx.restore();
+  }
+  if (particles.length) burstFrame = requestAnimationFrame(drawConfetti);
+}
+
+function burst() {
+  if (!ctx || document.hidden || presenter.hidden || motion.matches) return;
+  const area = presenter.getBoundingClientRect();
+  const mugs = presenter.querySelector(".mugs").getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(area.width * dpr);
+  canvas.height = Math.round(area.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  particles = Array.from({ length: 30 }, (_, i) => ({
+    x: mugs.left + mugs.width / 2 - area.left, y: mugs.top + mugs.height * .42 - area.top,
+    vx: (Math.random() - .5) * 460, vy: -100 - Math.random() * 300, life: .55 + Math.random() * .45,
+    angle: Math.random() * Math.PI, spin: (Math.random() - .5) * 18, size: 4 + Math.random() * 5,
+    color: confettiColors[i % confettiColors.length]
+  }));
+  lastTime = 0;
+  burstFrame = requestAnimationFrame(drawConfetti);
+}
+
+function cheers() {
+  playSound(true);
+  if (motion.matches) return;
+  stopConfetti();
+  presenter.classList.remove("clinking");
+  void presenter.offsetWidth;
+  presenter.classList.add("clinking");
+  burstDelay = setTimeout(burst, 155);
+}
+$("cheers").addEventListener("click", cheers);
+motion.addEventListener("change", () => {
+  if (motion.matches) stopConfetti();
+});
+
+document.addEventListener("visibilitychange", () => {
+  document.body.classList.toggle("paused", document.hidden);
+  if (document.hidden) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    cancelAnimationFrame(burstFrame);
+    burstFrame = 0;
+  } else {
+    scheduleFeed();
+    if (particles.length) {
+      lastTime = 0;
+      burstFrame = requestAnimationFrame(drawConfetti);
+    }
+  }
+});
+
+function trapTab(event, container) {
+  const buttons = [...container.querySelectorAll("button:not(:disabled)")];
+  const first = buttons[0];
+  const last = buttons.at(-1);
+  if (event.shiftKey && (document.activeElement === first || document.activeElement === container)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.target.matches("textarea")) return;
+  unlockAudio();
+  const key = event.key.toLowerCase();
+  const focusedButton = event.target.closest("button");
+  if (key === "tab") {
+    if (presented) trapTab(event, presenter);
+    else if (!savedLayer.hidden) trapTab(event, savedLayer);
+    return;
+  }
+  let action;
+  if (presented) {
+    if ((key === " " || key === "enter") && focusedButton) return;
+    action = {
+      " ": () => step(1), enter: () => step(1), arrowright: () => step(1), arrowleft: () => step(-1),
+      c: () => copyCard(presented), f: () => togglePin(presented), b: cheers, "0": cheers, escape: closePresenter
+    }[key];
+  } else if (!savedLayer.hidden) {
+    if (key === "escape") action = () => closeSaved();
+  } else {
+    if (key === "enter" && focusedButton?.matches(":focus-visible")) return;
+    action = {
+      arrowup: () => { feed.scrollTop -= 78; }, arrowdown: () => { feed.scrollTop += 78; },
+      pageup: () => { feed.scrollTop -= feed.clientHeight - 28; },
+      pagedown: () => { feed.scrollTop += feed.clientHeight - 28; },
+      enter: () => {
+        let n = firstVisible();
+        if (milestones[n]) n++;
+        const button = stream.querySelector(`[data-n="${n}"] .open-card`);
+        openPresenter(todayCard(n), button);
+      }, s: openSaved, m: toggleSound
+    }[key];
+  }
+  if (!action) return;
+  event.preventDefault();
+  if (event.repeat && ["f", "b", "0", "m", "c", "s"].includes(key)) return;
+  action();
+});
+
+paintSound();
+paintSavedCount();
+appendBatch();
+setDepth(1);
+if (location.hash === "#demo-deep") {
+  jumpTo(160);
+  updateFeed();
+}
+scheduleFeed();
+</script>
+</body>
+</html>
