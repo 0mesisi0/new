@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #2a2733;
+    background: #1b2540;
+    --paper: #fffaf3;
+    --ink: #2a2733;
+    --muted: #706879;
+    --accent: #ff7a3d;
+    --line: #eee2d8;
+    --mono: ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; overflow: hidden; }
+  button, input { font: inherit; }
+  button { min-height: 44px; cursor: pointer; color: inherit; }
+  button:disabled { cursor: default; opacity: .5; }
+  :focus-visible { outline: 2px solid #a53d24; outline-offset: -3px; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .shell {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    width: min(100%, 932px);
+    height: 100vh;
+    height: 100dvh;
+    margin: auto;
+    padding: clamp(10px, 3.5vh, 36px) clamp(10px, 4vw, 16px) 12px;
+    touch-action: none;
+  }
+  header { display: grid; gap: 9px; color: var(--paper); }
+  h1 { margin: 0; font-size: clamp(19px, 4.9vw, 35px); font-weight: 790; letter-spacing: -.045em; line-height: 1.15; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid #fff4df57; border-radius: 12px; background: #211b32aa; }
+  .mode { padding: 0 7px; border: 0; background: none; color: var(--paper); border-radius: 8px; font-size: 13px; font-weight: 730; white-space: nowrap; }
+  .mode[aria-pressed="true"] { background: #ffdfaf; color: #3f2631; }
+  .mode:focus-visible { outline-color: #ff9865; }
+  .mode[aria-pressed="true"]:focus-visible { outline-color: #a53d24; }
+
+  .columns { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; min-height: 0; touch-action: auto; }
+  .hero, .ranking { min-width: 0; border-radius: 15px; background: var(--paper); box-shadow: 0 10px 28px #251b3440; }
+  .hero { overflow: hidden; touch-action: none; }
+  .vista {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    min-height: 65px;
+    padding: 8px 96px 10px 14px;
+    color: var(--paper);
+    background: #392b48;
+  }
+  #vista { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  #lead { margin: 0; font-size: clamp(13px, 3.7vw, 16px); line-height: 1.25; letter-spacing: -.022em; }
+  #lead-result { display: block; margin-top: 3px; color: #ffe0ae; font: 760 clamp(14px, 4vw, 18px)/1.15 system-ui, sans-serif; }
+  #lead-time { font-family: var(--mono); white-space: nowrap; }
+  .details { padding: 9px 12px 8px; }
+  .reading { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+  .time-block { min-width: 0; }
+  .previous-reading { position: absolute; left: 0; pointer-events: none; }
+  .time-block h2 { margin: 0; font-size: 18px; line-height: 1.2; font-weight: 780; letter-spacing: -.035em; }
+  .time-block time { display: block; margin: 2px 0; font: 720 48px/.98 var(--mono); letter-spacing: -.075em; }
+  .date-line { color: var(--muted); font-size: 11px; line-height: 1.3; }
+  .date-line span { white-space: nowrap; }
+  .date-line span + span::before { content: " · "; }
+  .direction { display: grid; justify-items: center; gap: 2px; flex: 0 0 104px; margin: 0; color: #4b3945; text-align: center; }
+  .direction svg { display: block; width: 56px; height: 56px; }
+  #needle { transform-origin: 28px 28px; transition: transform 300ms ease; }
+  #face { font-size: 11px; line-height: 1.2; font-weight: 700; }
+  #local-note, #no-event { margin: 4px 0; color: var(--muted); font-size: 12px; }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; border-top: 1px solid var(--line); padding-top: 3px; }
+  #timer { min-width: 0; color: #593c42; font: 700 16px/1.16 var(--mono); }
+  #copy-accent { display: flex; align-items: center; justify-content: center; gap: 5px; flex: none; padding: 0 9px; border: 1px solid #f3c8ad; border-radius: 8px; background: #ffead8; font-size: 12px; font-weight: 760; }
+  #copy-accent svg { width: 15px; height: 15px; }
+  #next-year { border: 0; padding: 0; background: transparent; color: #96351f; text-align: left; font-size: 13px; font-weight: 750; text-decoration: underline; }
+
+  .ranking {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid #fffaf37d;
+  }
+  .list-head {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 66px 58px;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 11px 0 7px;
+    background: #f0e0d2;
+    color: #624d55;
+    font-size: 11px;
+    font-weight: 750;
+  }
+  .list-head span:nth-last-child(-n + 2) { text-align: right; }
+  .list-head span:first-child { text-align: center; }
+  .scroll-panel { overflow: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: #c7a998 transparent; }
+  .scroll-panel.dragging { cursor: grabbing; user-select: none; }
+  .row {
+    display: grid;
+    width: 100%;
+    height: 52px;
+    grid-template-columns: 32px minmax(0, 1fr) 59px 49px;
+    gap: 4px;
+    align-items: center;
+    padding: 0 8px 0 3px;
+    border: 0;
+    border-left: 4px solid transparent;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    text-align: left;
+  }
+  .row[aria-current="true"] { border-left-color: var(--accent); background: #ffe9d7; }
+  @media (hover: hover) { .row:hover:not([aria-current="true"]) { background: #fff0e4; } }
+  .rank { display: grid; place-items: center; justify-self: center; width: 25px; height: 25px; color: var(--muted); font: 700 12px/1 var(--mono); }
+  .gold { background: #ffdea1; color: #57361a; border-radius: 50%; font-size: 14px; }
+  .location { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; row-gap: 0; min-width: 0; line-height: 1.15; }
+  .name { color: var(--ink); font-size: 13px; font-weight: 760; }
+  .region { color: var(--muted); font-size: 11px; }
+  .elevation { color: #764016; font-size: 10px; white-space: nowrap; }
+  .row-time { text-align: right; font: 760 15px/1 var(--mono); letter-spacing: -.025em; }
+  .gap { color: var(--muted); font-size: 11px; text-align: right; white-space: nowrap; }
+  #custom-toggle .chevron { grid-column: 4; text-align: right; font-size: 18px; padding-right: 5px; }
+  #custom-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 11px; background: #fff6ed; }
+  #custom-form label { display: grid; gap: 3px; font-size: 11px; font-weight: 700; }
+  #custom-form input { min-width: 0; width: 100%; min-height: 44px; border: 1px solid #a77a68; border-radius: 6px; background: var(--paper); color: var(--ink); padding: 0 7px; font: 15px var(--mono); }
+  #calculate { grid-column: 1 / -1; border: 0; border-radius: 7px; background: #ffdfc4; font-weight: 750; }
+  #input-error { grid-column: 1 / -1; margin: 0; color: #92351f; font-size: 12px; }
+  footer {
+    justify-self: start;
+    max-width: 680px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #281f35e8;
+    color: #fff5e6;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  #toast {
+    position: fixed;
+    z-index: 2;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    margin: 0;
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  @media (max-width: 390px) {
+    .location { display: grid; }
+    .name { font-size: 12px; }
+    .row { grid-template-columns: 25px minmax(0, 1fr) 45px 45px; }
+    .list-head { grid-template-columns: 25px minmax(0, 1fr) 50px 45px; }
+  }
+  @media (max-height: 530px) {
+    .shell { gap: 7px; padding-top: 8px; padding-bottom: 7px; }
+    header { gap: 5px; }
+    .columns { gap: 7px; }
+    .vista { min-height: 51px; }
+    .details { padding-top: 6px; padding-bottom: 4px; }
+    .actions { margin-top: 3px; }
+  }
+  @media (min-width: 700px) {
+    .shell { gap: 17px; padding-top: clamp(18px, 7vh, 74px); grid-template-rows: auto minmax(0, 500px) auto; }
+    header { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+    .columns { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); grid-template-rows: minmax(0, 1fr); gap: 16px; }
+    .hero { align-self: start; }
+    .vista { min-height: clamp(90px, 22vh, 172px); padding: 15px 88px 16px 20px; align-content: end; }
+    #lead { font-size: 17px; }
+    #lead-result { margin-top: 5px; font-size: clamp(19px, 2.25vw, 23px); }
+    .details { padding: 20px 18px 12px; }
+    .actions { margin-top: 15px; padding-top: 8px; }
+    .list-head { min-height: 38px; }
+    .row { grid-template-columns: 32px minmax(0, 1fr) 66px 58px; padding-right: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #needle { transition: none; }
+    .previous-reading { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="shell">
+  <header>
+    <h1 id="title"></h1>
+    <div class="modes" role="group">
+      <button class="mode" id="rise" type="button"></button>
+      <button class="mode" id="set" type="button"></button>
+    </div>
+  </header>
+
+  <div class="columns">
+    <section class="hero" aria-labelledby="spot">
+      <div class="vista">
+        <canvas id="vista" aria-hidden="true"></canvas>
+        <h2 id="lead"><span id="lead-label"></span><span id="lead-result"><span id="lead-spot"></span> <span id="lead-time"></span></span></h2>
+      </div>
+      <div class="details">
+        <div class="reading">
+          <div class="time-block" aria-live="polite" aria-atomic="true">
+            <h2 id="spot"></h2>
+            <time id="time"></time>
+            <div class="date-line"><span id="date"></span><span id="kst"></span></div>
+          </div>
+          <figure class="direction">
+            <svg viewBox="0 0 56 56" aria-hidden="true">
+              <circle cx="28" cy="28" r="26" fill="#fff2e5" stroke="#e8c6b2"/>
+              <path d="M28 6v5m0 34v5M6 28h5m34 0h5M13 13l3 3m24 24 3 3m0-30-3 3M16 40l-3 3" fill="none" stroke="#a7796f" stroke-linecap="round"/>
+              <g id="needle">
+                <path d="M28 12l7 18-7-3-7 3z" fill="#b74527"/>
+                <path d="M28 44l-7-14 7-3 7 3z" fill="#b99c98"/>
+              </g>
+              <circle cx="28" cy="28" r="2" fill="#fffaf3"/>
+            </svg>
+            <figcaption id="face"></figcaption>
+          </figure>
+        </div>
+        <p id="local-note" hidden></p>
+        <p id="no-event" hidden></p>
+        <div class="actions">
+          <span id="timer" role="timer"></span>
+          <button id="next-year" type="button" hidden></button>
+          <button id="copy-accent" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="6" width="9" height="11" rx="1.5"/><path d="M12 4V3H4v10h1"/></svg>
+            <span id="copy-label"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ranking" aria-labelledby="places-label">
+      <div class="list-head"><span id="rank-label"></span><span id="places-label"></span><span id="event-label"></span><span id="gap-label"></span></div>
+      <div class="scroll-panel">
+        <div id="rows"></div>
+        <button class="row" id="custom-toggle" type="button" data-id="custom" aria-expanded="false" aria-controls="custom-form">
+          <span class="rank" aria-hidden="true">＋</span><span class="name" id="custom-label"></span><span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <form id="custom-form" novalidate hidden>
+          <label><span id="lat-label"></span><input id="lat" type="text" autocomplete="off" spellcheck="false"></label>
+          <label><span id="lon-label"></span><input id="lon" type="text" autocomplete="off" spellcheck="false"></label>
+          <label><span id="height-label"></span><input id="height" type="text" inputmode="decimal" autocomplete="off"></label>
+          <button id="calculate" type="submit"></button>
+          <p id="input-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+  </div>
+  <footer id="note"></footer>
+</main>
+<p id="toast" role="status" hidden></p>
+<script>
+'use strict';
+const strings = {
+  ko: {
+    appTitle: '2027 새해 첫 해돋이 시간',
+    modeRise: '🌅 해돋이 1/1', modeSet: '🌇 해넘이 12/31',
+    firstRise: '가장 먼저 뜨는 곳', lastSet: '가장 늦게 지는 곳',
+    riseAt: '해돋이', setAt: '해넘이',
+    face: '{dir} 방향 ({deg}°)을 보세요',
+    countdown: 'D-{d} · {hh}:{mm}:{ss} 남음',
+    nowRise: '지금 해가 떠요! 🌅', nowSet: '지금 해가 져요 🌇',
+    passed: '올해는 지났어요 · {Y}년 기준 보기',
+    gap: '+{n}분', elev: '⛰ 고도 보정', custom: '직접 입력',
+    lat: '위도', lon: '경도', height: '고도(m)', calc: '계산',
+    badInput: '위도 −66~66, 경도 −180~180, 고도 0~9000 사이로 넣어 주세요',
+    noEvent: '이 위치에선 그날 해가 뜨거나 지지 않아요',
+    copy: '복사', copied: '복사했어요', copyFail: '복사하지 못했어요',
+    shareRise: '🌅 {Y}년 첫 해돋이 {spot} {time} ({dir} 방향) · play.mesisi.net',
+    shareSet: '🌇 {Y0}년 마지막 해넘이 {spot} {time} ({dir} 방향) · play.mesisi.net',
+    shareCustomRise: '🌅 {Y}년 첫 해돋이 {spot} {date} {time} KST ({dir} 방향) · play.mesisi.net',
+    shareCustomSet: '🌇 {Y0}년 마지막 해넘이 {spot} {date} {time} KST ({dir} 방향) · play.mesisi.net',
+    note: '계산값이라 공식 발표와 1~2분 다를 수 있어요. 산·구름에 따라 실제로는 더 늦게 보일 수 있어요.',
+    kst: '한국 시간(KST)', weekday: '일 월 화 수 목 금 토',
+    directions: '북 북북동 북동 동북동 동 동남동 남동 남남동 남 남남서 남서 서남서 서 서북서 북서 북북서',
+    localNote: '현지 시간 아님', rankLabel: '순위', placesLabel: '명소', gapLabel: '차이'
+  },
+  en: {
+    appTitle: 'First Sunrise 2027',
+    modeRise: '🌅 Sunrise 1 Jan', modeSet: '🌇 Sunset 31 Dec',
+    firstRise: 'First to see the sun', lastSet: 'Last to see the sun',
+    riseAt: 'Sunrise', setAt: 'Sunset',
+    face: 'Face {dir} ({deg}°)',
+    countdown: 'D-{d} · {hh}:{mm}:{ss} to go',
+    nowRise: 'The sun is rising now! 🌅', nowSet: 'The sun is setting now 🌇',
+    passed: 'Already passed · Show {Y}',
+    gap: '+{n} min', elev: '⛰ Elevation-adjusted', custom: 'Custom location',
+    lat: 'Latitude', lon: 'Longitude', height: 'Elevation (m)', calc: 'Calculate',
+    badInput: 'Enter latitude −66 to 66, longitude −180 to 180 and elevation 0 to 9000',
+    noEvent: 'The sun does not rise or set here that day',
+    copy: 'Copy', copied: 'Copied', copyFail: 'Could not copy',
+    shareRise: '🌅 First sunrise of {Y} at {spot}: {time} KST, facing {dir} · play.mesisi.net',
+    shareSet: '🌇 Last sunset of {Y0} at {spot}: {time} KST, facing {dir} · play.mesisi.net',
+    shareCustomRise: '🌅 First sunrise of {Y} at {spot}: {date} {time} KST, facing {dir} · play.mesisi.net',
+    shareCustomSet: '🌇 Last sunset of {Y0} at {spot}: {date} {time} KST, facing {dir} · play.mesisi.net',
+    note: 'Calculated values may differ from official times by 1–2 min. Hills and clouds can delay what you actually see.',
+    kst: 'Korea time (KST)', weekday: 'Sun Mon Tue Wed Thu Fri Sat',
+    directions: 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW',
+    localNote: 'not local time', rankLabel: 'Rank', placesLabel: 'Spot', gapLabel: 'Gap'
+  }
+};
+
+const spots = [
+  ['dokdo', '독도', 'Dokdo', '경북 울릉군', 'Ulleung, Gyeongbuk', 37.2414, 131.8647, 0],
+  ['ulleung', '울릉도', 'Ulleungdo', '경북 울릉군', 'Ulleung, Gyeongbuk', 37.4840, 130.9050, 0],
+  ['ganjeolgot', '간절곶', 'Ganjeolgot Cape', '울산 울주군', 'Ulju, Ulsan', 35.3590, 129.3600, 0],
+  ['homigot', '호미곶', 'Homigot Cape', '경북 포항', 'Pohang, Gyeongbuk', 36.0770, 129.5680, 0],
+  ['haeundae', '해운대', 'Haeundae Beach', '부산', 'Busan', 35.1587, 129.1604, 0],
+  ['jeongdongjin', '정동진', 'Jeongdongjin', '강원 강릉', 'Gangneung, Gangwon', 37.6910, 129.0340, 0],
+  ['sokcho', '속초해변', 'Sokcho Beach', '강원 속초', 'Sokcho, Gangwon', 38.1900, 128.6000, 0],
+  ['seongsan', '성산일출봉', 'Seongsan Ilchulbong', '제주 서귀포', 'Seogwipo, Jeju', 33.4580, 126.9420, 180],
+  ['hyangiram', '향일암', 'Hyangiram Hermitage', '전남 여수', 'Yeosu, Jeonnam', 34.5910, 127.8030, 100],
+  ['jirisan', '지리산 천왕봉', 'Jirisan Cheonwangbong', '경남 산청', 'Sancheong, Gyeongnam', 35.3369, 127.7307, 1915],
+  ['hallasan', '한라산 정상', 'Hallasan Summit', '제주', 'Jeju', 33.3617, 126.5292, 1947],
+  ['seoul', '서울 남산', 'Namsan, Seoul', '서울', 'Seoul', 37.5512, 126.9882, 0],
+  ['incheon', '인천', 'Incheon', '인천', 'Incheon', 37.4563, 126.7052, 0],
+  ['daejeon', '대전', 'Daejeon', '대전', 'Daejeon', 36.3504, 127.3845, 0],
+  ['daegu', '대구', 'Daegu', '대구', 'Daegu', 35.8714, 128.6014, 0],
+  ['gwangju', '광주', 'Gwangju', '광주', 'Gwangju', 35.1595, 126.8526, 0],
+  ['byeonsan', '변산 솔섬', 'Byeonsan Sol Island', '전북 부안', 'Buan, Jeonbuk', 35.5850, 126.4850, 0]
+].map(([id, ko, en, regionKo, regionEn, lat, lon, h]) => ({
+  id, name: { ko, en }, region: { ko: regionKo, en: regionEn }, lat, lon, h
+}));
+
+const param = new URLSearchParams(location.search);
+const requestedLanguage = param.get('lang');
+const lang = ['ko', 'en'].includes(requestedLanguage) ? requestedLanguage :
+  (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+const t = strings[lang];
+const weekday = t.weekday.split(' ');
+const directions = t.directions.split(' ');
+const text = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+const byId = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+const minute = 60_000;
+const day = 1440 * minute;
+const kstOffset = 540 * minute;
+const rad = Math.PI / 180;
+const clamp = (x) => Math.max(-1, Math.min(1, x));
+const demo = location.hash === '#demo' || param.get('thumb') === '1';
+const now = () => demo ? Date.UTC(2026, 11, 20, 11) : Date.now();
+
+function targetYear(timestamp) {
+  const kst = new Date(timestamp + kstOffset);
+  const onNewYearMorning = kst.getUTCMonth() === 0 && kst.getUTCDate() === 1 && kst.getUTCHours() < 12;
+  return Math.max(2027, kst.getUTCFullYear() + (onNewYearMorning ? 0 : 1));
+}
+
+function eventDate(year, mode) {
+  return mode === 'rise' ? Date.UTC(year, 0, 1) : Date.UTC(year - 1, 11, 31);
+}
+
+function solarEvent(date, spot, mode) {
+  const dayIndex = (date - Date.UTC(new Date(date).getUTCFullYear(), 0, 1)) / day;
+  const latitude = spot.lat * rad;
+  const zenith = (90.833 + 0.0293 * Math.sqrt(spot.h)) * rad;
+  let utcMinutes = (mode === 'rise' ? 360 : 1080) - 4 * spot.lon;
+  let declination;
+  for (let pass = 0; pass < 3; pass++) {
+    const gamma = 2 * Math.PI / 365 * (dayIndex + (utcMinutes / 60 - 12) / 24);
+    const cos = Math.cos(gamma);
+    const sin = Math.sin(gamma);
+    const cos2 = Math.cos(2 * gamma);
+    const sin2 = Math.sin(2 * gamma);
+    const equation = 229.18 * (0.000075 + 0.001868 * cos - 0.032077 * sin - 0.014615 * cos2 - 0.040849 * sin2);
+    declination = 0.006918 - 0.399912 * cos + 0.070257 * sin - 0.006758 * cos2 +
+      0.000907 * sin2 - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+    const hourCosine = Math.cos(zenith) / (Math.cos(latitude) * Math.cos(declination)) -
+      Math.tan(latitude) * Math.tan(declination);
+    if (Math.abs(hourCosine) > 1) return null;
+    const hourAngle = Math.acos(clamp(hourCosine)) / rad;
+    utcMinutes = 720 - 4 * (spot.lon + (mode === 'rise' ? hourAngle : -hourAngle)) - equation;
+  }
+  const azimuthCosine = (Math.sin(declination) - Math.sin(latitude) * Math.cos(zenith)) /
+    (Math.cos(latitude) * Math.sin(zenith));
+  const angle = Math.acos(clamp(azimuthCosine)) / rad;
+  return {
+    timestamp: date + utcMinutes * minute,
+    rounded: Math.round(utcMinutes + 540),
+    azimuth: mode === 'rise' ? angle : 360 - angle
+  };
+}
+
+function clockTime(minutes) {
+  const time = (minutes % 1440 + 1440) % 1440;
+  return pad(Math.floor(time / 60)) + ':' + pad(time % 60);
+}
+
+function checkReferences() {
+  const references = [['seoul', 'rise', 467], ['dokdo', 'rise', 446], ['ganjeolgot', 'rise', 451], ['seoul', 'set', 1043]];
+  const passed = references.map(([id, mode, expected]) => {
+    const result = solarEvent(eventDate(2027, mode), spots.find((spot) => spot.id === id), mode);
+    const valid = Boolean(result && Math.abs(result.rounded - expected) <= 2);
+    console.assert(valid, id, mode, result && clockTime(result.rounded), clockTime(expected));
+    return valid;
+  });
+  if (passed.every(Boolean)) console.log('ok');
+}
+
+function read(key) {
+  if (demo) return null;
+  try { return localStorage.getItem('nys:' + key); } catch { return null; }
+}
+
+function store(key, value) {
+  if (demo) return;
+  try { localStorage.setItem('nys:' + key, value); } catch {}
+}
+
+function validCustom(value) {
+  return value && Number.isFinite(value.lat) && Math.abs(value.lat) <= 66 &&
+    Number.isFinite(value.lon) && Math.abs(value.lon) <= 180 &&
+    Number.isFinite(value.h) && value.h >= 0 && value.h <= 9000;
+}
+
+function loadCustom() {
+  try {
+    const saved = JSON.parse(read('custom'));
+    return validCustom(saved) ? saved : null;
+  } catch { return null; }
+}
+
+const panel = document.querySelector('.scroll-panel');
+const reading = document.querySelector('.reading');
+const timeBlock = document.querySelector('.time-block');
+const direction = document.querySelector('.direction');
+const rowContainer = byId('rows');
+const customToggle = byId('custom-toggle');
+const customForm = byId('custom-form');
+const timer = byId('timer');
+const nextYear = byId('next-year');
+const copyButton = byId('copy-accent');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+let mode = read('mode') === 'set' ? 'set' : 'rise';
+let selectedId = demo ? 'ganjeolgot' : read('spot');
+let year = targetYear(now());
+let custom = loadCustom();
+let date;
+let ranking;
+let selected;
+let focusedIndex = -1;
+let rows = [];
+let needleRotation = null;
+let toastDelay;
+
+function updateCountdown() {
+  if (document.hidden) return;
+  const result = selected.result;
+  const remaining = result ? result.timestamp - now() : 0;
+  const passed = Boolean(result && remaining <= -600_000);
+  nextYear.hidden = !passed;
+  timer.hidden = !result || passed;
+  if (!result) return;
+  if (passed) {
+    nextYear.textContent = text(t.passed, { Y: mode === 'rise' ? year + 1 : year });
+  } else if (remaining <= 0) {
+    timer.textContent = mode === 'rise' ? t.nowRise : t.nowSet;
+  } else {
+    const seconds = Math.ceil(remaining / 1000);
+    timer.textContent = text(t.countdown, {
+      d: Math.floor(seconds / 86400), hh: pad(Math.floor(seconds / 3600) % 24),
+      mm: pad(Math.floor(seconds / 60) % 60), ss: pad(seconds % 60)
+    });
+  }
+}
+
+function updateSelection(id, animate = true) {
+  const crossFade = animate && !reducedMotion.matches;
+  if (crossFade) {
+    reading.querySelector('.previous-reading')?.remove();
+    const previous = timeBlock.cloneNode(true);
+    previous.classList.add('previous-reading');
+    previous.setAttribute('aria-hidden', 'true');
+    previous.removeAttribute('aria-live');
+    previous.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+    previous.style.top = timeBlock.offsetTop + 'px';
+    previous.style.width = timeBlock.offsetWidth + 'px';
+    reading.append(previous);
+    previous.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease' })
+      .addEventListener('finish', () => previous.remove());
+    timeBlock.getAnimations().forEach((animation) => animation.cancel());
+  }
+  selected = id === 'custom' && custom ?
+    { id, name: { [lang]: t.custom }, result: solarEvent(date, custom, mode) } :
+    ranking.find((spot) => spot.id === id) || ranking[0];
+  selectedId = selected.id;
+  rows.forEach((row) => row.setAttribute('aria-current', String(row.dataset.id === selectedId)));
+
+  const result = selected.result;
+  const displayDate = new Date(date + (result ? Math.floor(result.rounded / 1440) * day : 0));
+  byId('spot').textContent = selected.name[lang];
+  byId('time').textContent = result ? clockTime(result.rounded) : '—';
+  if (result) {
+    byId('time').dateTime = new Date(result.timestamp).toISOString();
+  } else {
+    byId('time').removeAttribute('datetime');
+  }
+  byId('date').textContent = [displayDate.getUTCFullYear(), pad(displayDate.getUTCMonth() + 1),
+    pad(displayDate.getUTCDate())].join('.') + ' (' + weekday[displayDate.getUTCDay()] + ')';
+  byId('local-note').hidden = selectedId !== 'custom' || Math.abs(custom.lon - 127.5) <= 15;
+  byId('no-event').hidden = Boolean(result);
+  copyButton.disabled = !result;
+  direction.hidden = !result;
+  if (result) {
+    const degrees = Math.round(result.azimuth) % 360;
+    const dir = directions[Math.round(result.azimuth / 22.5) % 16];
+    byId('face').textContent = text(t.face, { dir, deg: degrees });
+    if (!animate || needleRotation === null) {
+      needleRotation = result.azimuth;
+    } else {
+      needleRotation += ((result.azimuth - needleRotation) % 360 + 540) % 360 - 180;
+    }
+    byId('needle').style.transform = 'rotate(' + needleRotation + 'deg)';
+  }
+  if (crossFade) timeBlock.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
+  updateCountdown();
+}
+
+function render(animate = true) {
+  date = eventDate(year, mode);
+  const rising = mode === 'rise';
+  ranking = spots.filter((spot) => !rising || spot.id !== 'byeonsan')
+    .map((spot) => ({ ...spot, result: solarEvent(date, spot, mode) }))
+    .sort((a, b) => (rising ? 1 : -1) * (a.result.rounded - b.result.rounded));
+
+  byId('rise').setAttribute('aria-pressed', String(rising));
+  byId('set').setAttribute('aria-pressed', String(!rising));
+  byId('event-label').textContent = rising ? t.riseAt : t.setAt;
+  byId('lead-label').textContent = (rising ? t.firstRise : t.lastSet) + ':';
+  byId('lead-spot').textContent = ranking[0].name[lang];
+  byId('lead-time').textContent = clockTime(ranking[0].result.rounded);
+
+  rows = ranking.map((spot, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'row';
+    button.dataset.id = spot.id;
+    const rank = document.createElement('span');
+    rank.className = index === 0 ? 'rank gold' : 'rank';
+    rank.textContent = index === 0 ? '🥇' : index + 1;
+    if (index === 0) rank.setAttribute('aria-label', '1');
+
+    const location = document.createElement('span');
+    location.className = 'location';
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = spot.name[lang];
+    const region = document.createElement('span');
+    region.className = 'region';
+    region.textContent = spot.region[lang];
+    location.append(name, region);
+    if (spot.h > 0) {
+      const elevation = document.createElement('span');
+      elevation.className = 'elevation';
+      elevation.textContent = t.elev;
+      location.append(elevation);
+    }
+
+    const time = document.createElement('span');
+    time.className = 'row-time';
+    time.textContent = clockTime(spot.result.rounded);
+    const gap = document.createElement('span');
+    gap.className = 'gap';
+    gap.textContent = text(t.gap, { n: Math.abs(spot.result.rounded - ranking[0].result.rounded) });
+    button.append(rank, location, time, gap);
+    return button;
+  });
+  rowContainer.replaceChildren(...rows);
+  rows.push(customToggle);
+  updateSelection(selectedId, animate);
+  focusedIndex = rows.findIndex((row) => row.dataset.id === selectedId);
+  paint();
+}
+
+function setMode(nextMode) {
+  if (mode === nextMode) return;
+  const restoreRowFocus = rows.includes(document.activeElement);
+  mode = nextMode;
+  render();
+  store('mode', mode);
+  store('spot', selectedId);
+  if (restoreRowFocus && focusedIndex !== -1) rows[focusedIndex].focus();
+}
+
+function showToast(message) {
+  const toast = byId('toast');
+  clearTimeout(toastDelay);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastDelay = setTimeout(() => { toast.hidden = true; }, 1800);
+}
+
+async function copyResult() {
+  const spot = selected;
+  if (!spot.result) return;
+  const template = spot.id === 'custom'
+    ? (mode === 'rise' ? t.shareCustomRise : t.shareCustomSet)
+    : (mode === 'rise' ? t.shareRise : t.shareSet);
+  const message = text(template, {
+    Y: year, Y0: year - 1, spot: spot.name[lang],
+    date: byId('date').textContent, time: clockTime(spot.result.rounded),
+    dir: directions[Math.round(spot.result.azimuth / 22.5) % 16]
+  });
+  try {
+    await navigator.clipboard.writeText(message);
+    showToast(t.copied);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+    const active = document.activeElement;
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    active.focus({ preventScroll: true });
+    showToast(copied ? t.copied : t.copyFail);
+  }
+}
+
+function decimal(input, emptyValue = NaN) {
+  const value = input.trim().replace(',', '.');
+  if (!value) return emptyValue;
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value) ? Number(value) : NaN;
+}
+
+document.documentElement.lang = lang;
+document.title = t.appTitle;
+const staticLabels = {
+  title: 'appTitle', rise: 'modeRise', set: 'modeSet', kst: 'kst', 'copy-label': 'copy',
+  'rank-label': 'rankLabel', 'places-label': 'placesLabel', 'gap-label': 'gapLabel',
+  'custom-label': 'custom', 'lat-label': 'lat', 'lon-label': 'lon', 'height-label': 'height',
+  calculate: 'calc', 'no-event': 'noEvent', 'local-note': 'localNote', note: 'note'
+};
+for (const [id, key] of Object.entries(staticLabels)) byId(id).textContent = t[key];
+
+function fillCustom() {
+  byId('lat').value = custom.lat;
+  byId('lon').value = custom.lon;
+  byId('height').value = custom.h;
+}
+if (custom) fillCustom();
+
+byId('rise').addEventListener('click', () => setMode('rise'));
+byId('set').addEventListener('click', () => setMode('set'));
+rowContainer.addEventListener('click', (event) => {
+  const row = event.target.closest('.row');
+  if (!row) return;
+  updateSelection(row.dataset.id);
+  store('spot', selectedId);
+});
+panel.addEventListener('focusin', (event) => {
+  const index = rows.indexOf(event.target);
+  if (index !== -1) focusedIndex = index;
+});
+customToggle.addEventListener('click', () => {
+  customForm.hidden = !customForm.hidden;
+  customToggle.setAttribute('aria-expanded', String(!customForm.hidden));
+  customToggle.querySelector('.chevron').textContent = customForm.hidden ? '⌄' : '⌃';
+  if (!customForm.hidden) byId('lat').focus();
+});
+customForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = {
+    lat: decimal(byId('lat').value), lon: decimal(byId('lon').value), h: decimal(byId('height').value, 0)
+  };
+  const error = byId('input-error');
+  const valid = validCustom(data);
+  error.textContent = valid ? '' : t.badInput;
+  error.hidden = valid;
+  if (!valid) return;
+  custom = data;
+  store('custom', JSON.stringify(custom));
+  store('spot', 'custom');
+  updateSelection('custom');
+});
+nextYear.addEventListener('click', () => {
+  year++;
+  render();
+  byId(mode).focus({ preventScroll: true });
+});
+copyButton.addEventListener('click', copyResult);
+
+document.addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, [contenteditable]')) return;
+  const key = event.key.toLowerCase();
+  if (key === 'arrowup' || key === 'arrowdown') {
+    event.preventDefault();
+    const step = key === 'arrowup' ? -1 : 1;
+    const index = focusedIndex < 0 ? 0 : Math.max(0, Math.min(rows.length - 1, focusedIndex + step));
+    rows[index].focus();
+  } else if (key === 'arrowleft' || key === 'arrowright' ||
+    (key === 's' && event.target.matches('.mode:focus'))) {
+    event.preventDefault();
+    if (!event.repeat) setMode(mode === 'rise' ? 'set' : 'rise');
+  } else if (key === 'c' && event.target === copyButton && copyButton.matches(':focus')) {
+    event.preventDefault();
+    if (!event.repeat) copyResult();
+  } else if (key === 'enter' && event.target === document.body && focusedIndex !== -1) {
+    event.preventDefault();
+    rows[focusedIndex].click();
+  }
+});
+
+let drag = null;
+let suppressClick = false;
+panel.addEventListener('pointerdown', (event) => {
+  suppressClick = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('input')) return;
+  drag = { id: event.pointerId, start: event.clientY, scroll: panel.scrollTop };
+});
+panel.addEventListener('pointermove', (event) => {
+  if (!drag || event.pointerId !== drag.id) return;
+  const distance = event.clientY - drag.start;
+  if (!suppressClick && Math.abs(distance) < 6) return;
+  if (!suppressClick) {
+    panel.setPointerCapture(drag.id);
+    panel.classList.add('dragging');
+    suppressClick = true;
+  }
+  event.preventDefault();
+  panel.scrollTop = drag.scroll - distance;
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) {
+  panel.addEventListener(type, (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (type === 'pointerleave' && panel.hasPointerCapture(drag.id)) return;
+    drag = null;
+    panel.classList.remove('dragging');
+  });
+}
+panel.addEventListener('click', (event) => {
+  if (suppressClick && event.detail !== 0) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  suppressClick = false;
+}, true);
+
+const skyCanvas = byId('sky');
+const vistaCanvas = byId('vista');
+const skyContext = skyCanvas.getContext('2d');
+const vistaContext = vistaCanvas.getContext('2d');
+let frameId = 0;
+let lastFrame = null;
+let elapsed = 0;
+let skySize;
+let vistaSize;
+
+function sizeCanvas(canvas, context) {
+  const { width, height } = canvas.getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { width, height };
+}
+
+function skyGradient(context, height) {
+  const gradient = context.createLinearGradient(0, 0, 0, height);
+  const palette = mode === 'rise' ? ['#1b2540', '#e8735a', '#ffd38a'] : ['#2a1f3d', '#d9604c', '#f7b267'];
+  gradient.addColorStop(0, palette[0]);
+  gradient.addColorStop(.76, palette[1]);
+  gradient.addColorStop(1, palette[2]);
+  return gradient;
+}
+
+function sea(context, width, horizon, height, near) {
+  const gradient = context.createLinearGradient(0, horizon, 0, height);
+  gradient.addColorStop(0, near ? '#c06b67' : '#795365');
+  gradient.addColorStop(1, near ? '#443652' : '#252944');
+  context.fillStyle = gradient;
+  context.fillRect(0, horizon, width, height - horizon);
+  context.fillStyle = '#ffe8bd83';
+  context.fillRect(0, horizon, width, 1);
+}
+
+function sun(context, x, y, radius) {
+  const glow = context.createRadialGradient(x, y, radius * .5, x, y, radius * 2.45);
+  glow.addColorStop(0, '#ffdf9f9c');
+  glow.addColorStop(1, '#ffb17100');
+  context.fillStyle = glow;
+  context.fillRect(x - radius * 2.5, y - radius * 2.5, radius * 5, radius * 5);
+  const disk = context.createLinearGradient(x, y - radius, x, y + radius);
+  disk.addColorStop(0, '#fff3ce');
+  disk.addColorStop(1, '#ffc579');
+  context.fillStyle = disk;
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fill();
+}
+
+function island(context, width, horizon, points, color) {
+  context.fillStyle = color;
+  context.beginPath();
+  context.moveTo(points[0][0] * width, horizon);
+  for (const [x, y] of points) context.lineTo(x * width, horizon + y);
+  context.closePath();
+  context.fill();
+}
+
+function paint() {
+  if (!skySize || !vistaSize) return;
+  const { width, height } = skySize;
+  const horizon = height * .78;
+  skyContext.fillStyle = skyGradient(skyContext, horizon);
+  skyContext.fillRect(0, 0, width, horizon);
+  if (width >= 1200) {
+    sun(skyContext, width * .91, horizon - 30, Math.min(50, width * .028));
+  }
+  sea(skyContext, width, horizon, height, false);
+  skyContext.fillStyle = '#ffffff4d';
+  for (let i = 0; i < 30; i++) {
+    const x = ((i * 17 + 19) % 101) / 101 * width;
+    const y = horizon + (i + 1) / 31 * (height - horizon);
+    const drift = reducedMotion.matches ? 0 : Math.sin(elapsed / 950 + i) * (3 + i / 7);
+    skyContext.fillRect(x + drift, y, 7 + i % 8 * 4 + i / 3, 1);
+  }
+
+  const w = vistaSize.width;
+  const h = vistaSize.height;
+  const coast = h * .78;
+  const x = w * .81;
+  const radius = Math.min(43, h * .29);
+  const progress = reducedMotion.matches ? 1 : Math.min(1, elapsed / 800);
+  const rise = 40 * (1 - (1 - progress) ** 3);
+  const gradient = skyGradient(vistaContext, coast);
+  vistaContext.fillStyle = gradient;
+  vistaContext.fillRect(0, 0, w, coast);
+  vistaContext.fillStyle = '#ffe9bf37';
+  vistaContext.fillRect(w * .56, coast * .28, w * .23, 1);
+  vistaContext.fillRect(w * .69, coast * .48, w * .25, 1);
+  vistaContext.fillRect(w * .89, coast * .63, w * .11, 1);
+
+  vistaContext.save();
+  vistaContext.beginPath();
+  vistaContext.rect(0, 0, w, coast);
+  vistaContext.clip();
+  sun(vistaContext, x, coast + 40 - rise - radius * .55, radius);
+  vistaContext.restore();
+  sea(vistaContext, w, coast, h, true);
+  vistaContext.fillStyle = '#ffd8a284';
+  for (let i = 0; i < 4; i++) {
+    const length = radius * (.45 + i * .22);
+    vistaContext.fillRect(x - length / 2 + (i % 2 ? 2 : -3), coast + 2 + i * (h - coast) / 4, length, 1);
+  }
+  island(vistaContext, w, coast, [[.63, 1], [.67, -3], [.69, -8], [.705, -9], [.72, -3], [.755, 1]], '#624153');
+  island(vistaContext, w, coast, [[.88, 3], [.91, -3], [.924, -10], [.948, -15], [.97, -10], [1, -12], [1, 6]], '#3b314d');
+
+  const shade = vistaContext.createLinearGradient(0, 0, w * .8, 0);
+  shade.addColorStop(0, '#251c32ed');
+  shade.addColorStop(.55, '#251c32a0');
+  shade.addColorStop(1, '#251c3200');
+  vistaContext.fillStyle = shade;
+  vistaContext.fillRect(0, 0, w, h);
+}
+
+function resize() {
+  skySize = sizeCanvas(skyCanvas, skyContext);
+  vistaSize = sizeCanvas(vistaCanvas, vistaContext);
+  paint();
+}
+
+function frame(time) {
+  if (lastFrame !== null) elapsed += Math.min(50, time - lastFrame);
+  lastFrame = time;
+  paint();
+  frameId = requestAnimationFrame(frame);
+}
+
+function syncAnimation() {
+  cancelAnimationFrame(frameId);
+  lastFrame = null;
+  if (document.hidden) return;
+  updateCountdown();
+  if (reducedMotion.matches) paint();
+  else frameId = requestAnimationFrame(frame);
+}
+
+render(false);
+resize();
+const viewportObserver = new ResizeObserver(resize);
+viewportObserver.observe(vistaCanvas.parentElement);
+window.addEventListener('resize', resize);
+document.addEventListener('visibilitychange', syncAnimation);
+reducedMotion.addEventListener('change', syncAnimation);
+syncAnimation();
+setInterval(updateCountdown, 1000);
+if (location.hash === '#test') checkReferences();
+</script>
+</body>
+</html>
+
