@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title></title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f6fb;
+      --white: #fff;
+      --ink: #1f2633;
+      --gray: #7b8494;
+      --muted: #535e71;
+      --border: #dfe5f0;
+      --control-border: #7b8494;
+      --green: #1fa774;
+      --gold: #e7a320;
+      --threshold: #c9cfda;
+      --blue: #2f6fec;
+      --navy: #142649;
+      font: 15px/1.45 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; }
+    button, select, input[type="range"] { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .column { width: 100%; max-width: 520px; padding-inline: 16px; margin-inline: auto; }
+    header { background: var(--navy); color: var(--white); border-bottom: 3px solid #729cf2; }
+    .masthead { padding-block: 13px 12px; }
+    .heading { display: flex; align-items: center; gap: 12px; }
+    h1 { font-size: clamp(1.2rem, 4.8vw, 1.6rem); line-height: 1.2; letter-spacing: -.035em; }
+    .card-icon {
+      flex: 0 0 38px;
+      height: 27px;
+      position: relative;
+      border: 1px solid #a3bffc;
+      border-radius: 6px;
+      background: #345891;
+      transform: rotate(-8deg);
+    }
+    .card-icon::before { content: ""; position: absolute; inset: 5px 0 auto; height: 5px; background: #a3bffc; }
+    .card-icon::after { content: ""; position: absolute; left: 5px; bottom: 5px; width: 9px; height: 3px; border-radius: 2px; background: #dce8ff; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+    .chip { border-radius: 6px; padding: 3px 8px; background: #263c62; color: #edf3ff; font-weight: 650; font-size: .8rem; }
+    #dday { background: #dce8ff; color: #203d71; }
+    main { overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
+    .panels { display: grid; gap: 10px; padding-block: 12px 16px; }
+    .panel { min-width: 0; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    h2 { font-size: 1rem; letter-spacing: -.015em; }
+    label, .metric-label { font-weight: 680; }
+    .field { display: grid; gap: 4px; align-content: start; min-width: 0; }
+    .salary-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 40%); align-items: center; gap: 8px; }
+    input[type="text"], select {
+      width: 100%;
+      min-height: 44px;
+      min-width: 0;
+      border: 1px solid var(--control-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #f7f9fd;
+      padding: 6px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="text"] { text-align: right; font-size: 16px; font-weight: 650; }
+    input::placeholder { color: #626d82; font-weight: 500; }
+    .hint, .error { font-size: .83rem; }
+    .hint { color: var(--muted); }
+    .error { color: #a22538; }
+    .salary .hint, .salary .error, #thresholdLine { margin-top: 5px; }
+    #spendingHint { margin-top: 5px; }
+    #thresholdLine { color: #2053a9; font-size: .9rem; font-weight: 730; }
+    .spending-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 8px; }
+    .spending-grid label { font-size: .84rem; }
+    .spending-grid .field { align-content: end; }
+    .wide { grid-column: 1 / -1; }
+    .spending-grid .wide.field { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; }
+    .spending-grid .wide .error { grid-column: 1 / -1; }
+    .results { background: #f7fcfa; border-color: #cce7dd; }
+    .track-scale { position: relative; padding-top: 25px; margin: 2px 2px 12px; }
+    .track {
+      position: relative;
+      height: 20px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: #e6eeed;
+      isolation: isolate;
+    }
+    .threshold-zone, .track-fill { height: 100%; position: absolute; inset: 0 auto 0 0; width: 0; transition: width 300ms; }
+    .threshold-zone { background: #dce1ea; }
+    #grayFill { background: var(--threshold); }
+    #greenFill, #goldFill, .threshold-zone { transition: width 300ms, left 300ms; }
+    #greenFill { background: var(--green); }
+    #goldFill { background: var(--gold); }
+    .marker { position: absolute; bottom: 0; height: 20px; width: 0; }
+    #thresholdMark::after { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 2px; background: var(--ink); }
+    .marker-label { position: absolute; bottom: 23px; font-size: .8rem; font-weight: 750; color: var(--muted); white-space: nowrap; }
+    #thresholdMark .marker-label { left: var(--marker-offset, 0px); transform: translateX(var(--marker-align, -50%)); }
+    .flag { left: 1px; transform: translateX(-50%); font-size: 1rem; line-height: 1.2; }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .metric-label { display: block; color: var(--muted); font-size: .8rem; }
+    .amount { display: block; font-size: 28px; font-weight: 780; line-height: 1.2; letter-spacing: -.05em; overflow-wrap: anywhere; }
+    .amount, #plannedAmount, #thresholdLine, .limits, .tile p { font-variant-numeric: tabular-nums; }
+    .saving-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #dceae5; padding-top: 9px; }
+    .tax-field { display: flex; align-items: center; gap: 6px; font-size: .8rem; }
+    .tax-field select { width: auto; background: var(--white); }
+    .results .hint { margin-top: 5px; }
+    #status { margin-top: 10px; padding: 8px 10px; background: #e7f4ee; border-radius: 7px; color: #244f44; font-size: .87rem; }
+    .limits { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 8px; font-size: .78rem; color: var(--muted); }
+    .december { position: relative; }
+    .planned { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; }
+    #plannedAmount { color: #2053a9; font-weight: 750; }
+    input[type="range"] { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--blue); touch-action: pan-y; }
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tile { min-width: 0; background: #f6f8fc; border: 1px solid var(--border); border-radius: 8px; padding: 9px; }
+    .tile h3 { font-size: .87rem; }
+    .tile p { margin-top: 4px; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+    .tile.winner { border-color: var(--blue); background: #edf3ff; animation: pop 200ms ease-out; }
+    .ribbon { display: inline-block; margin-top: 5px; border-radius: 4px; padding: 1px 5px; color: #214e9e; background: #dce8ff; font-weight: 750; font-size: .74rem; }
+    .tile.equal .ribbon { color: var(--muted); background: #e7ebf3; }
+    @keyframes pop { 50% { transform: scale(1.04); } }
+    footer { position: relative; background: var(--white); border-top: 1px solid var(--border); }
+    .footer-inner { padding-block: 8px; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    button { min-height: 44px; border-radius: 7px; border: 1px solid var(--border); background: var(--white); color: var(--ink); padding: 5px 8px; font-size: .86rem; font-weight: 730; }
+    button:hover { background: #edf2ff; }
+    .primary { background: #245ed2; color: var(--white); border-color: #245ed2; }
+    .primary:hover { background: #1a4fbb; }
+    #resetRow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 7px; font-size: .86rem; font-weight: 680; }
+    #resetRow button { min-width: 48px; }
+    .footnote { margin-top: 4px; text-align: center; font-size: .75rem; color: var(--muted); }
+    #notice { position: absolute; bottom: 100%; left: 50%; max-width: calc(100% - 32px); transform: translateX(-50%); padding: 6px 10px; border-radius: 7px; background: var(--navy); color: var(--white); font-size: .82rem; white-space: nowrap; pointer-events: none; }
+    #notice:empty { padding: 0; }
+    @media (max-width: 359px) { .tiles { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .threshold-zone, .track-fill, #greenFill, #goldFill { transition: none; }
+      .tile.winner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="column masthead">
+      <div class="heading">
+        <span class="card-icon" aria-hidden="true"></span>
+        <h1 data-text="appTitle"></h1>
+      </div>
+      <div class="chips">
+        <span class="chip" id="dday"></span>
+        <span class="chip" data-text="yearBadge"></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="column panels">
+      <section class="panel salary" aria-labelledby="salaryLabel">
+        <div class="salary-row">
+          <h2><label for="salary" id="salaryLabel" data-text="salary"></label></h2>
+          <input id="salary" type="text" inputmode="numeric" autocomplete="off" aria-describedby="salaryHint salaryError">
+        </div>
+        <p class="hint" id="salaryHint" data-text="salaryHint"></p>
+        <p class="error" id="salaryError" aria-live="polite" hidden></p>
+        <p id="thresholdLine" hidden></p>
+      </section>
+      <section class="panel" aria-labelledby="spentTitle">
+        <h2 id="spentTitle" data-text="spentTitle"></h2>
+        <p class="hint" id="spendingHint" data-text="spendingHint"></p>
+        <div class="spending-grid" id="spending">
+          <p class="hint wide" id="cultureOff" data-text="cultureOff" hidden></p>
+        </div>
+      </section>
+      <section class="panel results" aria-label="" id="results">
+        <div class="track-scale" aria-hidden="true">
+          <div class="track">
+            <div class="threshold-zone" id="thresholdZone"></div>
+            <div class="track-fill" id="grayFill"></div>
+            <div class="track-fill" id="greenFill"></div>
+            <div class="track-fill" id="goldFill"></div>
+          </div>
+          <div class="marker" id="thresholdMark" hidden><span class="marker-label" data-text="trackThreshold"></span></div>
+          <div class="marker" id="limitMark" hidden><span class="marker-label flag">🚩</span></div>
+        </div>
+        <div class="metrics">
+          <div><span class="metric-label" data-text="toThreshold"></span><strong class="amount" id="toThreshold"></strong></div>
+          <div><span class="metric-label" data-text="deduction"></span><strong class="amount" id="deduction"></strong></div>
+          <div class="wide saving-row">
+            <div><span class="metric-label" data-text="saving"></span><strong class="amount" id="saving"></strong></div>
+            <div class="tax-field">
+              <label for="rate" data-text="taxRate"></label>
+              <select id="rate" aria-describedby="taxRateHint"></select>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="taxRateHint" data-text="taxRateHint"></p>
+        <p id="status" role="status"></p>
+        <div class="limits" id="limits" hidden>
+          <span id="basicRoom"></span><span id="extraRoom"></span>
+        </div>
+      </section>
+      <section class="panel december" aria-labelledby="decTitle">
+        <div class="planned">
+          <h2><label for="planned" id="decTitle" data-text="decTitle"></label></h2>
+          <span id="plannedAmount" aria-hidden="true"></span>
+        </div>
+        <input id="planned" type="range">
+        <div class="tiles">
+          <div class="tile" id="creditTile">
+            <h3 data-text="decIfCredit"></h3>
+            <p></p><span class="ribbon" hidden></span>
+          </div>
+          <div class="tile" id="checkTile">
+            <h3 data-text="decIfCheck"></h3>
+            <p></p><span class="ribbon" hidden></span>
+          </div>
+        </div>
+        <p class="sr-only" id="decAnnouncement" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="column footer-inner">
+      <div class="buttons" id="actions">
+        <button class="primary" id="copy" type="button" aria-keyshortcuts="C" data-text="copy"></button>
+        <button id="reset" type="button" aria-keyshortcuts="R" data-text="reset"></button>
+      </div>
+      <div id="resetRow" hidden>
+        <p data-text="resetConfirm"></p>
+        <button id="clear" type="button" data-text="clear"></button>
+        <button id="cancel" type="button" data-text="cancel"></button>
+      </div>
+      <p class="footnote" data-text="footNote"></p>
+      <p id="notice" role="status"></p>
+    </div>
+  </footer>
+  <script>
+    "use strict";
+
+    const RULES = {
+      year: 2026,
+      wonPerUnit: 10000,
+      threshold: 25,
+      cultureSalaryMax: 7000,
+      rate: {credit: 15, check: 30, culture: 30, market: 40, transit: 40},
+      order: ["credit", "check", "culture", "market", "transit"],
+      extraCategories: ["culture", "market", "transit"],
+      basicLimit: {lower: 300, higher: 250},
+      extraLimit: {lower: 300, higher: 200},
+      maxInput: 100000,
+      plannedMax: 500,
+      plannedStep: 10,
+      plannedPage: 100,
+      taxRates: [66, 165, 264, 385],
+      defaultTaxRate: 165
+    };
+
+    const STRINGS = {
+      ko: {
+        appTitle: "신용카드 소득공제 계산기 2026",
+        dday: "올해 지출 마감 D-{n}",
+        ddayToday: "오늘이 올해 마지막 날이에요",
+        ddayOver: "2026년 지출 기준 계산이에요",
+        yearBadge: "2026년 지출 기준",
+        salary: "총급여 (만원)",
+        salaryPh: "예: 4500",
+        salaryHint: "연봉에서 비과세 수당(식대 등)을 뺀 금액이에요",
+        thresholdLine: "문턱: ₩{T}",
+        spentTitle: "올해 지금까지 쓴 금액 (만원)",
+        spendingHint: "공제 대상 지출만 한 항목에 한 번씩 입력하세요. 따로 입력한 전통시장·대중교통·문화비는 신용카드와 체크카드·현금영수증 합계에서 빼 주세요.",
+        credit: "신용카드",
+        check: "체크카드·현금영수증",
+        market: "전통시장",
+        transit: "대중교통",
+        culture: "도서·공연·영화·체육시설",
+        cultureOff: "총급여 7천만 원 초과는 문화비 공제가 없어요. 결제한 카드 칸에 더해 주세요.",
+        trackThreshold: "문턱 25%",
+        trackLimit: "기본 한도",
+        results: "계산 결과",
+        toThreshold: "문턱까지 남은 금액",
+        deduction: "예상 소득공제",
+        saving: "예상 절세액",
+        taxRate: "세율",
+        taxRateHint: "과세표준 구간 세율이에요. 모르면 16.5%로 두세요",
+        noSalary: "총급여를 넣으면 계산이 시작돼요",
+        below: "아직 문턱 전이에요. ₩{x}을 더 써야 공제가 시작돼요. 문턱까지는 어떤 수단이든 똑같아요.",
+        eligible: "공제 구간이에요. 공제율은 신용카드 {credit}%, 체크카드·현금영수증 {check}%예요. 예정 지출의 예상 공제 차이는 아래에서 확인하세요.",
+        limit: "기본 한도를 채웠어요. 전통시장·대중교통 사용분은 추가 한도가 남아 있어요.",
+        limitWithCulture: "기본 한도를 채웠어요. 공제 대상 전통시장·대중교통·문화·체육 지출은 추가 한도가 남아 있어요.",
+        full: "공제 한도를 모두 채웠어요. 더 써도 공제는 늘지 않아요.",
+        basicRoom: "남은 기본 한도 ₩{x}",
+        extraRoom: "남은 추가 한도 ₩{x}",
+        decTitle: "12월 31일까지 더 쓸 예정 금액",
+        decIfCredit: "신용카드로 내면",
+        decIfCheck: "체크카드로 내면",
+        decPlus: "공제 +₩{a} · 절세 +₩{b}",
+        decSummary: "추가 공제액은 신용카드 {credit}, 체크카드 {check}예요. {outcome}",
+        decCreditBetter: "신용카드가 더 유리해요.",
+        decCheckBetter: "체크카드가 더 유리해요.",
+        better: "더 유리",
+        same: "차이 없음",
+        moveSlider: "슬라이더를 움직여 보세요",
+        copy: "결과 복사",
+        copied: "복사했어요",
+        copyFail: "복사하지 못했어요",
+        reset: "입력 지우기",
+        resetConfirm: "정말 지울까요?",
+        clear: "지우기",
+        cancel: "취소",
+        cleared: "입력을 지웠어요",
+        footNote: "참고용 추정치예요 · 홈택스에서 확인하세요",
+        tooBig: "숫자가 너무 커요 (최대 {max})",
+        shareText: "💳 2026 카드 소득공제 체크 / 문턱 ₩{T} / 예상 공제 ₩{d} / 예상 절세 ₩{s} ({rate}) / 참고용 추정치 · play.mesisi.net"
+      },
+      en: {
+        appTitle: "Card Spending Deduction Calculator 2026",
+        dday: "{n} days left this year",
+        ddayToday: "Last day of the year",
+        ddayOver: "Calculated for 2026 spending",
+        yearBadge: "2026 spending rules",
+        salary: "Gross salary (10k won)",
+        salaryPh: "e.g. 4500",
+        salaryHint: "Annual pay minus tax-free allowances such as meals",
+        thresholdLine: "Threshold: ₩{T}",
+        spentTitle: "Spent so far this year (10k won)",
+        spendingHint: "Enter only eligible purchases, each in one category. Exclude any market, transit, or culture spending entered separately from the credit card and debit card & cash receipt totals.",
+        credit: "Credit card",
+        check: "Debit card & cash receipts",
+        market: "Traditional markets",
+        transit: "Public transit",
+        culture: "Books, shows, movies & gyms",
+        cultureOff: "Over 70M won salary there is no culture deduction. Add it to the card you paid with.",
+        trackThreshold: "25% threshold",
+        trackLimit: "Basic limit",
+        results: "Calculation results",
+        toThreshold: "Left to threshold",
+        deduction: "Estimated deduction",
+        saving: "Estimated tax saved",
+        taxRate: "Tax rate",
+        taxRateHint: "Your marginal bracket. If unsure, keep 16.5%.",
+        noSalary: "Enter your salary to start",
+        below: "Below the threshold. ₩{x} more spending before any deduction starts. Up to the threshold, every payment type counts the same.",
+        eligible: "You’re in the deduction range. The deduction rates are {credit}% for credit and {check}% for debit and cash receipts. Compare the estimates for planned spending below.",
+        limit: "Basic limit reached. Traditional markets and public transit still have extra room.",
+        limitWithCulture: "Basic limit reached. Eligible market, transit, culture, and sports spending can still count toward the extra limit.",
+        full: "All limits reached. More spending will not raise your deduction.",
+        basicRoom: "Basic limit remaining ₩{x}",
+        extraRoom: "Extra limit remaining ₩{x}",
+        decTitle: "Expected spending until Dec 31",
+        decIfCredit: "If paid by credit",
+        decIfCheck: "If paid by debit",
+        decPlus: "Deduction +₩{a} · Saved +₩{b}",
+        decSummary: "Extra deduction: credit {credit}, debit {check}. {outcome}",
+        decCreditBetter: "Credit gives a larger deduction.",
+        decCheckBetter: "Debit gives a larger deduction.",
+        better: "Better",
+        same: "No difference",
+        moveSlider: "Move the slider",
+        copy: "Copy result",
+        copied: "Copied",
+        copyFail: "Could not copy",
+        reset: "Clear inputs",
+        resetConfirm: "Clear everything?",
+        clear: "Clear",
+        cancel: "Cancel",
+        cleared: "Inputs cleared",
+        footNote: "Estimate only · Check Hometax",
+        tooBig: "Number too large (max {max})",
+        shareText: "💳 2026 card deduction check / Threshold ₩{T} / Deduction ₩{d} / Saved ₩{s} ({rate}) / Estimate only · play.mesisi.net"
+      }
+    };
+
+    function calculate(salary, spending) {
+      const band = salary <= RULES.cultureSalaryMax ? "lower" : "higher";
+      const basicLimit = RULES.basicLimit[band] * RULES.wonPerUnit;
+      const extraLimit = RULES.extraLimit[band] * RULES.wonPerUnit;
+      // Convert integer inputs in 만원 to integer won to retain fractional 만원.
+      const threshold = salary * RULES.wonPerUnit * RULES.threshold / 100;
+      let toThreshold = threshold;
+      let total = 0;
+      let gross = 0;
+      let extraBase = 0;
+      let limitSpend = threshold;
+      let basicLeft = basicLimit;
+
+      for (const category of RULES.order) {
+        if (category === "culture" && band === "higher") continue;
+        const amount = (spending[category] || 0) * RULES.wonPerUnit;
+        const absorbed = Math.min(amount, toThreshold);
+        toThreshold -= absorbed;
+        total += amount;
+        const eligible = amount - absorbed;
+        const rate = RULES.rate[category];
+        const deduction = eligible * rate / 100;
+        gross += deduction;
+        if (RULES.extraCategories.includes(category)) extraBase += deduction;
+        limitSpend += Math.min(eligible, Math.ceil(basicLeft * 100 / rate));
+        basicLeft -= Math.min(basicLeft, deduction);
+      }
+
+      // Beyond the entered spending, the flag projects the remaining basic limit at the credit-card rate.
+      limitSpend += Math.ceil(basicLeft * 100 / RULES.rate.credit);
+      const basic = Math.min(gross, basicLimit);
+      const extra = Math.min(gross - basic, extraLimit, extraBase);
+      const status = !salary ? "noSalary" : toThreshold ? "below" : basicLeft ? "eligible" : extra < extraLimit ? "limit" : "full";
+      return {threshold, total, toThreshold, deduction: basic + extra, basicLeft, extraLeft: extraLimit - extra, limitSpend, status};
+    }
+
+    function savings(deduction, rate) {
+      return Math.floor(deduction * rate / 1000);
+    }
+
+    function compare(salary, spending, amount, current = calculate(salary, spending)) {
+      const extraDeduction = (type) => calculate(salary, {...spending, [type]: (spending[type] || 0) + amount}).deduction - current.deduction;
+      return {credit: extraDeduction("credit"), check: extraDeduction("check")};
+    }
+
+function selfTest() {
+  function check(name, actual, expected) {
+    const pass = JSON.stringify(actual) === JSON.stringify(expected);
+    console[pass ? "log" : "error"](`[selfTest] ${pass ? "PASS" : "FAIL"} ${name}`, ...(pass ? [] : [{ actual, expected }]));
+  }
+  const sample = calculate(4000, {credit: 1500, check: 500});
+  check("threshold, deduction and savings", [sample.threshold, sample.deduction, savings(sample.deduction, 165)], [10000000, 2250000, 371250]);
+  const below = calculate(4000, {credit: 800});
+  check("below threshold", [below.deduction, below.toThreshold], [0, 2000000]);
+  const capped = calculate(8000, {credit: 2000, check: 3000});
+  check("basic cap over 7,000", [capped.deduction, capped.status], [2500000, "limit"]);
+  check("December at threshold", compare(4000, {credit: 1000}, 100), {credit: 150000, check: 300000});
+  check("December crosses threshold", compare(4000, {credit: 950}, 100), {credit: 75000, check: 150000});
+  check("exactly at threshold", calculate(4000, {credit: 1000}).status, "eligible");
+  check("fractional threshold without rounding", calculate(4001, {}).threshold, 10002500);
+  check("culture cutoff inclusive", [calculate(7000, {culture: 2000}).deduction, calculate(7001, {culture: 2000}).deduction], [750000, 0]);
+  check("both limits reached", calculate(4000, {market: 3000}).status, "full");
+  check("equal December scenarios below threshold", compare(4000, {credit: 800}, 100), {credit: 0, check: 0});
+}
+
+    const $ = (id) => document.getElementById(id);
+    const visibleCategories = ["credit", "check", "market", "transit", "culture"];
+    const amountFields = ["salary", ...visibleCategories];
+    const fieldOrder = [...amountFields, "rate", "planned", "copy"];
+    const language = new URLSearchParams(location.search).get("lang") || navigator.language;
+    const lang = /^ko(?:-|$)/i.test(language) ? "ko" : "en";
+    const words = STRINGS[lang];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const format = new Intl.NumberFormat(lang, {maximumFractionDigits: 0}).format;
+    const won = (value) => "₩" + format(Math.floor(value));
+    const rateLabel = (rate) => rate / 10 + "%";
+    const t = (key, values = {}) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    const demo = location.hash === "#demo";
+    const demoInputs = {salary: 4500, credit: 1400, check: 600, market: 30, transit: 60, culture: 20, planned: 100, rate: RULES.defaultTaxRate};
+    const initialInputs = () => ({salary: "", credit: "", check: "", market: "", transit: "", culture: "", planned: 0, rate: RULES.defaultTaxRate});
+    const boundAmount = (text) => Math.min(RULES.maxInput, Number(text));
+    const digitsOnly = (text) => String(text ?? "").replace(/[^0-9]/g, "");
+    const boundPlanned = (value) => Math.max(0, Math.min(RULES.plannedMax, value));
+    let inputs = initialInputs();
+
+    try {
+      if (!demo) {
+        const saved = JSON.parse(localStorage.getItem("cdc:inputs")) || {};
+        for (const key of amountFields) {
+          const digits = digitsOnly(saved[key]);
+          inputs[key] = digits ? boundAmount(digits) : "";
+        }
+        const planned = Number(saved.planned);
+        if (Number.isFinite(planned)) {
+          inputs.planned = boundPlanned(Math.round(planned / RULES.plannedStep) * RULES.plannedStep);
+        }
+        if (RULES.taxRates.includes(saved.rate)) inputs.rate = saved.rate;
+      }
+    } catch {}
+    try {
+      const visits = Number(localStorage.getItem("cdc:visits")) || 0;
+      localStorage.setItem("cdc:visits", String(visits + 1));
+    } catch {}
+    if (demo) inputs = {...demoInputs};
+
+    for (const key of visibleCategories) {
+      const field = document.createElement("div");
+      field.className = key === "culture" ? "field wide" : "field";
+      field.id = key + "Field";
+      field.innerHTML = `<label for="${key}" data-text="${key}"></label>
+        <input id="${key}" type="text" inputmode="numeric" autocomplete="off" aria-describedby="spendingHint ${key}Error">
+        <p class="error" id="${key}Error" aria-live="polite" hidden></p>`;
+      $("cultureOff").before(field);
+    }
+    document.documentElement.lang = lang;
+    document.title = words.appTitle;
+    for (const node of document.querySelectorAll("[data-text]")) node.textContent = words[node.dataset.text];
+    $("salary").placeholder = words.salaryPh;
+    $("results").setAttribute("aria-label", words.results);
+    $("limitMark").title = words.trackLimit;
+    for (const rate of RULES.taxRates) $("rate").add(new Option(rateLabel(rate), rate));
+    Object.assign($("planned"), {min: 0, max: RULES.plannedMax, step: RULES.plannedStep});
+
+    function updateDeadline() {
+      const now = new Date();
+      // Compare local calendar dates as UTC midnights to avoid daylight-saving shifts.
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const deadline = Date.UTC(RULES.year, 11, 31);
+      const n = (deadline - today) / 86400000;
+      $("dday").textContent = n > 0 ? t("dday", {n}) : n === 0 ? words.ddayToday : words.ddayOver;
+    }
+    updateDeadline();
+    setInterval(() => { if (!document.hidden) updateDeadline(); }, 60000);
+
+    const animations = new Map();
+    let frame = 0;
+    let dirty = true;
+
+    function requestFrame() {
+      if (!frame && !document.hidden) frame = requestAnimationFrame(draw);
+    }
+
+    function animate(node, target, print, now) {
+      const previous = animations.get(node);
+      if (previous && target.every((value, i) => value === previous.target[i])) return;
+      const start = previous?.current || target.map(() => 0);
+      animations.set(node, {start, current: start, target, print, time: now});
+    }
+
+    function plain(node, text) {
+      animations.delete(node);
+      if (node.textContent !== text) node.textContent = text;
+    }
+
+    function draw(now) {
+      frame = 0;
+      if (dirty) {
+        dirty = false;
+        render(now);
+      }
+      let moving = false;
+      for (const [node, animation] of animations) {
+        const progress = reducedMotion.matches ? 1 : Math.min(1, (now - animation.time) / 250);
+        const {start, target, print} = animation;
+        animation.current = target.map((value, i) => start[i] + (value - start[i]) * progress);
+        const text = print(...animation.current);
+        if (node.textContent !== text) node.textContent = text;
+        moving ||= progress < 1;
+      }
+      if (moving) requestFrame();
+    }
+
+    function drawTrack(result, valid) {
+      const {total, threshold, limitSpend} = result;
+      const scale = Math.max(total * 1.15, limitSpend * 1.1);
+      const percent = (value) => (valid ? value / scale * 100 : 0);
+      const thresholdPercent = percent(threshold);
+      const flagPercent = percent(limitSpend);
+      const setSegment = (id, start, width) => {
+        $(id).style.left = percent(start) + "%";
+        $(id).style.width = percent(width) + "%";
+      };
+
+      setSegment("thresholdZone", 0, threshold);
+      setSegment("grayFill", 0, Math.min(total, threshold));
+      setSegment("greenFill", threshold, Math.max(0, Math.min(total, limitSpend) - threshold));
+      setSegment("goldFill", limitSpend, Math.max(0, total - limitSpend));
+      $("thresholdMark").hidden = $("limitMark").hidden = !valid;
+      $("thresholdMark").style.left = thresholdPercent + "%";
+      $("limitMark").style.left = flagPercent + "%";
+      const labelWidth = lang === "ko" ? 64 : 95;
+      const trackWidth = $("thresholdZone").parentElement.clientWidth;
+      const markerX = trackWidth * thresholdPercent / 100;
+      const flagX = trackWidth * flagPercent / 100;
+      let labelLeft = Math.max(0, Math.min(markerX - labelWidth / 2, trackWidth - labelWidth));
+      if (labelLeft < flagX + 13 && labelLeft + labelWidth > flagX - 13) {
+        labelLeft = flagX + 13 + labelWidth <= trackWidth ? flagX + 13 : Math.max(0, flagX - 13 - labelWidth);
+      }
+      $("thresholdMark").style.setProperty("--marker-offset", labelLeft - markerX + "px");
+      $("thresholdMark").style.setProperty("--marker-align", "0%");
+    }
+
+    function render(now) {
+      const valid = inputs.salary > 0;
+      const result = calculate(inputs.salary, inputs);
+      const showCulture = inputs.salary <= RULES.cultureSalaryMax;
+      $("cultureField").hidden = !showCulture;
+      $("cultureOff").hidden = showCulture;
+      $("thresholdLine").hidden = !valid;
+      $("limits").hidden = !valid;
+      if (valid) {
+        $("thresholdLine").textContent = t("thresholdLine", {T: format(result.threshold)});
+        $("basicRoom").textContent = t("basicRoom", {x: format(result.basicLeft)});
+        $("extraRoom").textContent = t("extraRoom", {x: format(result.extraLeft)});
+      }
+
+      drawTrack(result, valid);
+      for (const [id, value] of Object.entries({
+        toThreshold: result.toThreshold,
+        deduction: result.deduction,
+        saving: savings(result.deduction, inputs.rate)
+      })) {
+        if (valid) animate($(id), [value], won, now);
+        else plain($(id), "—");
+      }
+
+      const statusKey = result.status === "limit" && showCulture ? "limitWithCulture" : result.status;
+      const status = t(statusKey, {x: format(result.toThreshold), ...RULES.rate});
+      if ($("status").textContent !== status) $("status").textContent = status;
+      const planned = won(inputs.planned * RULES.wonPerUnit);
+      $("plannedAmount").textContent = planned;
+      $("planned").setAttribute("aria-valuetext", planned);
+      const active = valid && inputs.planned > 0;
+      const comparison = active ? compare(inputs.salary, inputs, inputs.planned, result) : null;
+      for (const type of ["credit", "check"]) {
+        const tile = $(type + "Tile");
+        const amount = tile.querySelector("p");
+        const ribbon = tile.querySelector(".ribbon");
+        const alternate = type === "credit" ? "check" : "credit";
+        const better = active && comparison[type] > comparison[alternate];
+        const equal = active && comparison[type] === comparison[alternate];
+        tile.classList.toggle("winner", better);
+        tile.classList.toggle("equal", equal);
+        ribbon.hidden = !better && !equal;
+        ribbon.textContent = better ? words.better : equal ? words.same : "";
+        if (active) {
+          const deduction = comparison[type];
+          animate(amount, [deduction, savings(deduction, inputs.rate)], (a, b) =>
+            t("decPlus", {a: format(Math.floor(a)), b: format(Math.floor(b))}), now);
+        } else {
+          plain(amount, inputs.planned ? words.noSalary : words.moveSlider);
+        }
+      }
+    }
+
+    function syncFields() {
+      for (const key of amountFields) {
+        $(key).value = inputs[key] === "" ? "" : format(inputs[key]);
+        $(key + "Error").hidden = true;
+      }
+      $("rate").value = inputs.rate;
+      $("planned").value = inputs.planned;
+    }
+
+    function scheduleRender() {
+      dirty = true;
+      requestFrame();
+    }
+
+    function recordInput() {
+      if (!demo) {
+        try { localStorage.setItem("cdc:inputs", JSON.stringify(inputs)); } catch {}
+      }
+      scheduleRender();
+    }
+
+    for (const key of amountFields) {
+      const field = $(key);
+      const error = $(key + "Error");
+      field.addEventListener("input", () => {
+        const digits = digitsOnly(field.value);
+        const tooBig = Number(digits) > RULES.maxInput;
+        const position = digitsOnly(field.value.slice(0, field.selectionStart)).length;
+        inputs[key] = digits ? boundAmount(digits) : "";
+        const next = tooBig ? String(RULES.maxInput) : digits;
+        if (field.value !== next) {
+          field.value = next;
+          field.setSelectionRange(position, position);
+        }
+        error.textContent = tooBig ? t("tooBig", {max: format(RULES.maxInput)}) : "";
+        error.hidden = !tooBig;
+        recordInput();
+      });
+      field.addEventListener("blur", () => { field.value = inputs[key] === "" ? "" : format(inputs[key]); });
+    }
+
+    for (const key of ["planned", "rate"]) {
+      $(key).addEventListener("input", () => {
+        inputs[key] = Number($(key).value);
+        recordInput();
+      });
+    }
+
+    let noticeTimer;
+    let resetTimer;
+    let comparisonTimer;
+
+    function announceComparison() {
+      clearTimeout(comparisonTimer);
+      comparisonTimer = setTimeout(() => {
+        let message = words.moveSlider;
+        if (inputs.planned > 0) {
+          message = words.noSalary;
+          if (inputs.salary > 0) {
+            const {credit, check} = compare(inputs.salary, inputs, inputs.planned);
+            const outcome = credit === check ? words.same : credit > check ? words.decCreditBetter : words.decCheckBetter;
+            message = t("decSummary", {credit: won(credit), check: won(check), outcome});
+          }
+        }
+        $("decAnnouncement").textContent = message;
+      }, 300);
+    }
+
+    $("planned").addEventListener("input", announceComparison);
+
+    function tell(key) {
+      clearTimeout(noticeTimer);
+      $("notice").textContent = words[key];
+      noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 2500);
+    }
+
+    async function copyResult() {
+      if (!(inputs.salary > 0)) {
+        tell("noSalary");
+        return;
+      }
+      const result = calculate(inputs.salary, inputs);
+      const text = t("shareText", {
+        T: format(result.threshold), d: format(result.deduction),
+        s: format(savings(result.deduction, inputs.rate)), rate: rateLabel(inputs.rate)
+      });
+      try {
+        await navigator.clipboard.writeText(text);
+        tell("copied");
+      } catch {
+        const previous = document.activeElement;
+        const selection = document.createElement("textarea");
+        selection.value = text;
+        selection.readOnly = true;
+        selection.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+        document.body.append(selection);
+        let copied = false;
+        try {
+          selection.select();
+          copied = document.execCommand("copy");
+        } catch {} finally {
+          selection.remove();
+          previous?.focus({preventScroll: true});
+        }
+        tell(copied ? "copied" : "copyFail");
+      }
+    }
+
+    function closeReset() {
+      clearTimeout(resetTimer);
+      const restoreFocus = $("resetRow").contains(document.activeElement);
+      $("resetRow").hidden = true;
+      $("actions").hidden = false;
+      if (restoreFocus) $("reset").focus({preventScroll: true});
+    }
+
+    function openReset() {
+      if (!$("resetRow").hidden) return;
+      $("actions").hidden = true;
+      $("resetRow").hidden = false;
+      $("clear").focus({preventScroll: true});
+      resetTimer = setTimeout(closeReset, 5000);
+    }
+
+    $("copy").addEventListener("click", copyResult);
+    $("reset").addEventListener("click", openReset);
+    $("cancel").addEventListener("click", closeReset);
+    $("clear").addEventListener("click", () => {
+      inputs = initialInputs();
+      clearTimeout(comparisonTimer);
+      $("decAnnouncement").textContent = "";
+      if (!demo) {
+        try { localStorage.removeItem("cdc:inputs"); } catch {}
+      }
+      syncFields();
+      closeReset();
+      scheduleRender();
+      $("salary").focus();
+      tell("cleared");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      const field = event.target;
+      if (field.id === "planned" && ["PageUp", "PageDown"].includes(event.key)) {
+        event.preventDefault();
+        const delta = event.key === "PageUp" ? RULES.plannedPage : -RULES.plannedPage;
+        field.value = inputs.planned = boundPlanned(inputs.planned + delta);
+        recordInput();
+        announceComparison();
+      }
+      if (event.key === "Escape" && !$("resetRow").hidden) {
+        event.preventDefault();
+        closeReset();
+      }
+      if (field.matches("input, select, textarea, [contenteditable]")) {
+        if (event.key === "Enter" && fieldOrder.includes(field.id)) {
+          event.preventDefault();
+          const next = fieldOrder.slice(fieldOrder.indexOf(field.id) + 1).find((key) => $(key).getClientRects().length);
+          if (next) $(next).focus();
+        }
+        return;
+      }
+      if (event.repeat) return;
+      const key = event.key.toLowerCase();
+      if (field === document.activeElement && (
+        (field.id === "copy" && key === "c") || (field.id === "reset" && key === "r")
+      )) {
+        event.preventDefault();
+        field.click();
+      }
+    });
+
+    window.addEventListener("resize", scheduleRender);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else {
+        updateDeadline();
+        requestFrame();
+      }
+    });
+    reducedMotion.addEventListener("change", requestFrame);
+
+    syncFields();
+    draw(performance.now());
+    if (/(?:^|[&#])test(?:[&#]|$)/.test(location.hash)) selfTest();
+  </script>
+</body>
+</html>

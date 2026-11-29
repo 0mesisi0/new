@@ -1,0 +1,21 @@
+{
+  "slug": "first-sunrise-2027",
+  "date": "2026-11-26",
+  "category": "info",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "2027 새해 첫 해돋이 시간 · 해넘이 시간",
+    "desc": "2027년 1월 1일 해돋이와 2026년 12월 31일 해넘이 시간을 전국 명소별로 한눈에. 가장 먼저 해가 뜨는 곳, 해가 뜨는 방향, 남은 시간까지 알려 줘요.",
+    "howto": "위쪽에서 '해돋이'와 '해넘이'를 고르고 명소를 누르면 시각, 방향, 남은 시간이 나와요. 위도·경도를 직접 넣어도 돼요. 방향키로 목록을 이동하고 Enter로 고르세요.",
+    "about": "시간은 천문 공식으로 이 기기에서 직접 계산한 값이라 공식 발표와 1~2분 차이가 날 수 있어요. 산이나 구름 때문에 실제로는 더 늦게 보일 수 있습니다. 정확한 시각은 한국천문연구원 발표를 확인하세요. 2027년은 정미년, 양의 해예요.",
+    "tags": ["해돋이 시간", "새해 일출", "해넘이"]
+  },
+  "en": {
+    "title": "First Sunrise 2027 · Sunrise Times",
+    "desc": "Find sunrise times for 1 January 2027 and sunset times for 31 December 2026 across Korea, with viewing directions and countdowns.",
+    "howto": "Choose Sunrise or Sunset at the top, then tap a spot to see the time, the direction and a countdown. You can also enter a latitude and longitude. Arrow keys move through the list and Enter selects.",
+    "about": "Times are calculated on this device with standard astronomical formulas, so they may differ from official figures by a minute or two. Hills and clouds can make the sun appear later. Check the Korea Astronomy and Space Science Institute for official times. 2027 is the year of the sheep.",
+    "tags": ["sunrise", "new-year", "sunset"]
+  }
+}

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>전기장판 전기세 계산기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 15px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      --cream: #fff8ef;
+      --ink: #2a2420;
+      --muted: #70645b;
+      --accent: #ff9a3c;
+      --accent-dark: #a7480b;
+      --warning: #e0453d;
+      --line: #e9dacc;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 0%, #32436466, transparent 65%),
+        linear-gradient(145deg, #141a2a, #1f2a44);
+      color: var(--ink);
+    }
+    main {
+      max-width: 480px;
+      height: 100%;
+      margin-inline: auto;
+      padding: 0 12px 18px;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #7b7989 transparent;
+      touch-action: pan-y;
+      scroll-padding-block: 180px 12px;
+    }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 20px; line-height: 1.2; }
+    h2 { font-size: 16px; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid #a7480b; outline-offset: 2px; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 1px 9px;
+      color: var(--cream);
+    }
+    .masthead button {
+      min-width: 44px;
+      min-height: 44px;
+      padding-inline: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #f5ceb0;
+      white-space: nowrap;
+    }
+    .masthead button:focus-visible { outline-color: var(--accent); }
+    .sheet {
+      background: var(--cream);
+      border-radius: 19px;
+      box-shadow: 0 12px 34px #10152250;
+    }
+    .result {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      isolation: isolate;
+      overflow: hidden;
+      container-type: inline-size;
+      padding: 13px 16px;
+      border-radius: 18px 18px 0 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+      box-shadow: 0 5px 12px #33200e0d;
+    }
+    .result::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 -30px 35%;
+      background: repeating-radial-gradient(ellipse at 100% -35%,
+        #fdad5630 0 2px, transparent 9px 20px);
+      mask-image: linear-gradient(125deg, transparent 12%, #000 65%, transparent);
+      pointer-events: none;
+    }
+    .result-label { font-weight: 750; }
+    .amount {
+      display: block;
+      margin: 1px 0 8px;
+      color: var(--accent-dark);
+      font: 800 clamp(26px, 11.5cqi, 36px)/1.1 ui-monospace, Consolas, monospace;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .estimate { margin-right: 6px; color: #774012; font: 700 13px system-ui, sans-serif; letter-spacing: 0; }
+    .stats { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; color: var(--muted); font-size: 13px; }
+    .stats > span { white-space: nowrap; }
+    .stats strong { color: var(--ink); }
+    .pastries, #zero { margin-top: 7px; font-size: 12px; color: #774012; }
+    .pastries small { font-size: inherit; color: var(--muted); }
+    .section { padding: 13px 16px; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .tier-labels { position: relative; height: 20px; font-size: 11px; font-weight: 750; color: var(--muted); }
+    .tier-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .tier-ranges { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-bottom: 6px; font-size: 11px; font-weight: 750; color: var(--muted); }
+    .tier-ranges span { white-space: nowrap; }
+    .track {
+      position: relative;
+      height: 13px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(135deg, #eaddcf 0 2px, #f0e7dc 2px 6px);
+    }
+    .track-fill { display: flex; height: 100%; overflow: hidden; border-radius: inherit; }
+    #base-segment { background: #c9c2b8; }
+    #added-segment { background: var(--accent); }
+    .tick { position: absolute; top: -3px; bottom: -3px; border-left: 1px dashed #6a5747; }
+    #winter-tick { border-left-color: var(--warning); transform: translateX(-1px); }
+    .axis { display: flex; justify-content: space-between; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 3px 13px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: #c9c2b8; }
+    .legend span + span::before { background: var(--accent); }
+    .badge {
+      display: inline-block;
+      margin: 8px 4px 0 0;
+      padding: 3px 8px;
+      border: 1px solid #e0453d55;
+      border-radius: 6px;
+      background: #ffe9e4;
+      color: #a12b24;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    @keyframes pop { 50% { transform: scale(1.15); } }
+    #tier-up:not([hidden]) { animation: pop 200ms ease-out; }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip, .step, .comparison, .action {
+      border: 1px solid var(--line);
+      background: #fffdf8;
+      border-radius: 10px;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 5px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    [aria-pressed="true"] { border-color: var(--accent-dark); background: #ffebd5; }
+    .field + .field { margin-top: 10px; }
+    .field label { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 750; }
+    .controls {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px 60px;
+      gap: 5px;
+      align-items: center;
+    }
+    .controls.base { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+    .step { width: 44px; min-height: 44px; font-size: 19px; font-weight: 650; }
+    .value {
+      min-width: 0;
+      width: 100%;
+      height: 44px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf8;
+      text-align: center;
+      font-weight: 750;
+    }
+    input[type=range] {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      touch-action: pan-y;
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--accent) var(--fill), #e8dacc var(--fill));
+    }
+    input[type=range]::-moz-range-track {
+      height: 6px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--accent) var(--fill), #e8dacc var(--fill));
+    }
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      margin-top: -6px;
+      border: 2px solid #a54c15;
+      border-radius: 50%;
+      background: #fff8ef;
+    }
+    input[type=range]::-moz-range-thumb {
+      height: 15px;
+      width: 15px;
+      border: 2px solid #a54c15;
+      border-radius: 50%;
+      background: #fff8ef;
+    }
+    .hint { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .comparisons { display: grid; gap: 5px; margin-top: 8px; }
+    .comparison {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(34px, 20%) auto;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 5px 7px;
+      text-align: left;
+      font-size: 12px;
+    }
+    .device-name { display: flex; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+    .mini-track { height: 5px; overflow: hidden; border-radius: 5px; background: #eadccd; }
+    .mini-track span { display: block; height: 100%; border-radius: inherit; background: #c56c2e; }
+    .cost { min-width: 8ch; text-align: right; white-space: nowrap; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .action { width: 100%; min-height: 48px; font-weight: 750; }
+    #copy { background: var(--accent); border-color: #ec8730; }
+    footer { color: var(--muted); font-size: 11px; }
+    footer p + p { margin-top: 3px; }
+    .toast {
+      position: fixed;
+      z-index: 3;
+      bottom: 12px;
+      left: 50%;
+      max-width: calc(100% - 24px);
+      transform: translateX(-50%);
+      padding: 8px 15px;
+      border-radius: 9px;
+      background: #2a2420;
+      color: var(--cream);
+      text-align: center;
+      pointer-events: none;
+    }
+    .toast:empty { padding: 0; }
+    @media (max-width: 360px) {
+      .stats > span:last-child { flex-basis: 100%; }
+      .section, .result { padding-inline: 12px; }
+      .chip { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #tier-up:not([hidden]) { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1 data-text="appTitle"></h1>
+      <button type="button" data-reset data-text="reset"></button>
+    </header>
+    <div class="sheet">
+      <section class="result" aria-labelledby="result-label">
+        <h2 class="result-label" id="result-label" data-text="extraLabel"></h2>
+        <div class="amount" role="img"><span class="estimate" data-text="estimate"></span><span id="amount"></span></div>
+        <div class="stats">
+          <span><span data-text="perDay"></span> <strong id="per-day"></strong></span>
+          <span><span data-text="perHour"></span> <strong id="per-hour"></strong></span>
+          <span><strong id="added"></strong></span>
+        </div>
+        <p class="pastries" id="pastries" hidden><span id="pastry-count"></span> <small data-text="fishBreadNote"></small></p>
+        <p id="zero" data-text="zeroHours" hidden></p>
+      </section>
+      <section class="section" id="usage-tiers" aria-label="">
+        <div class="tier-labels" aria-hidden="true"></div>
+        <div class="tier-ranges" hidden></div>
+        <div class="track" aria-hidden="true">
+          <div class="track-fill"><span id="base-segment"></span><span id="added-segment"></span></div>
+          <span class="tick"></span><span class="tick"></span><span class="tick" id="winter-tick" hidden></span>
+        </div>
+        <div class="axis" aria-hidden="true"><span>0</span><span id="axis-max"></span></div>
+        <div class="legend"><span data-text="baseLegend"></span><span data-text="addedKwh"></span></div>
+        <strong class="badge" id="tier-up" hidden></strong>
+        <strong class="badge" id="winter" data-text="superUser" hidden></strong>
+      </section>
+      <section class="section" aria-labelledby="chips-heading">
+        <h2 id="chips-heading" data-text="chipsHead"></h2>
+        <div class="chips"></div>
+      </section>
+      <section class="section" id="fields"></section>
+      <section class="section" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" data-text="compareHead"></h2>
+        <div class="comparisons"></div>
+      </section>
+      <div class="section actions">
+        <button class="action" id="copy" type="button" data-text="copy"></button>
+        <button class="action" type="button" data-reset data-text="reset"></button>
+      </div>
+      <footer class="section">
+        <p data-text="foot"></p>
+        <p id="as-of"></p>
+      </footer>
+    </div>
+  </main>
+  <div class="toast" role="status"></div>
+  <script>
+    'use strict';
+
+    const STRINGS = {
+      ko: {
+        appTitle: '전기장판 전기세 계산기',
+        extraLabel: '이번 달 추가 요금',
+        estimate: '약',
+        perDay: '하루',
+        perHour: '1시간',
+        addedKwh: '추가 사용량',
+        fishBread: '하루 붕어빵 약 {n}마리 값',
+        fishBreadNote: '1마리 500원 가정',
+        tier: '{n}단계',
+        tierUp: '{a}단계 → {b}단계 진입!',
+        superUser: '겨울 슈퍼유저 요금 구간',
+        sameTier: '누진 구간 그대로',
+        tierLine: '누진 {a}단계 → {b}단계',
+        tierBar: '누진 구간. 현재 {tier}',
+        baseLegend: '평소 사용량',
+        chipsHead: '어떤 기기를 쓰나요?',
+        watts: '소비전력 (W)',
+        duty: '실제 가동률 (%)',
+        hours: '하루 사용 시간',
+        days: '한 달 사용 일수',
+        base: '평소 월 사용량 (kWh)',
+        dutyHelp: '온도 조절기가 켜졌다 꺼졌다 해서 정격 전력보다 덜 써요',
+        baseHelp: "고지서의 '사용량'을 보세요. 모르면 그대로 두세요",
+        hoursUnit: '시간',
+        daysUnit: '일',
+        compareHead: '같은 시간 쓰면?',
+        perMonth: '/월',
+        copy: '결과 복사',
+        reset: '초기화',
+        copied: '복사했어요',
+        copyFail: '복사하지 못했어요',
+        resetDone: '기본값으로 돌렸어요',
+        zeroHours: '사용 시간이 0이면 추가 요금도 0원이에요',
+        foot: '주택용 저압 기타계절(9~6월) 요금 기준 추정치예요. 실제 청구액은 다를 수 있어요.',
+        asOf: '요금 기준: {asOf}',
+        decrease: '{label} 줄이기',
+        increase: '{label} 늘리기',
+        share: '🔥 {appliance}을(를) 하루 {h}시간, 한 달 {d}일 쓰면 / 이번 달 전기요금 약 +₩{extra} (하루 ₩{perDay}) / {tierLine} / play.mesisi.net',
+        appliances: ['전기요 (1인)', '전기장판 (2인)', '온수매트', '소형 전기히터', '오일 라디에이터', '온풍기', '직접 입력']
+      },
+      en: {
+        appTitle: 'Heater Electric Bill Calculator',
+        extraLabel: "Extra on this month's bill",
+        estimate: 'about',
+        perDay: 'Per day',
+        perHour: 'Per hour',
+        addedKwh: 'Added usage',
+        fishBread: 'About {n} fish-shaped pastries a day',
+        fishBreadNote: 'Assuming ₩500 each',
+        tier: 'Tier {n}',
+        tierUp: 'Tier {a} → {b}!',
+        superUser: 'Winter super-user rate',
+        sameTier: 'Same tier',
+        tierLine: 'Tier {a} → {b}',
+        tierBar: 'Usage tiers. Current tier: {tier}',
+        baseLegend: 'Usual usage',
+        chipsHead: 'Which appliance?',
+        watts: 'Power (W)',
+        duty: 'Duty cycle (%)',
+        hours: 'Hours per day',
+        days: 'Days per month',
+        base: 'Usual monthly usage (kWh)',
+        dutyHelp: 'Thermostats cycle on and off, so real draw is below the rating',
+        baseHelp: "Check 'usage' on your bill. Not sure? Leave it.",
+        hoursUnit: 'h',
+        daysUnit: 'days',
+        compareHead: 'Same hours, other appliances',
+        perMonth: '/mo',
+        copy: 'Copy result',
+        reset: 'Reset',
+        copied: 'Copied',
+        copyFail: 'Could not copy',
+        resetDone: 'Back to defaults',
+        zeroHours: 'Zero hours means zero extra cost',
+        foot: 'Estimate based on the non-summer (September–June) residential low-voltage tariff. Your real bill may differ.',
+        asOf: 'Rates as of: {asOf}',
+        decrease: 'Decrease {label}',
+        increase: 'Increase {label}',
+        share: "🔥 {appliance}, {h} h/day for {d} days / about +₩{extra} on this month's bill (₩{perDay}/day) / {tierLine} / play.mesisi.net",
+        appliances: ['Electric blanket (single)', 'Electric mat (double)', 'Hot-water mat', 'Small electric heater', 'Oil-filled radiator', 'Fan heater', 'Custom']
+      }
+    };
+
+    // Residential rates and winter surcharge: KEPCO Basic Supply Terms, Appendix 1 (June 2026 tariff).
+    // Climate charge: Appendix 7. Fuel adjustment: KEPCO notice 2759 (October–December 2026).
+    // VAT Act art. 30 and Electricity Business Act Enforcement Decree art. 36 set the tax and fund rates.
+    const TARIFF = {
+      asOf: '2026-11',
+      tiers: [
+        { upTo: 200, base: 910, rate: 120.0 },
+        { upTo: 400, base: 1600, rate: 214.6 },
+        { upTo: Infinity, base: 7300, rate: 307.3 }
+      ],
+      superUser: { months: [12, 1, 2], above: 1000, rate: 736.2 },
+      climate: 9.0,
+      fuelAdj: 5.0,
+      vat: 0.10,
+      fund: 0.027
+    };
+    const appliances = [
+      { id: 'eblanket1', emoji: '🛏️', watts: 100, duty: 50 },
+      { id: 'emat2', emoji: '🟧', watts: 200, duty: 50 },
+      { id: 'watermat', emoji: '💧', watts: 300, duty: 50 },
+      { id: 'smallheater', emoji: '🔥', watts: 800, duty: 100 },
+      { id: 'oilrad', emoji: '🧱', watts: 1500, duty: 60 },
+      { id: 'fanheater', emoji: '🌬️', watts: 2000, duty: 70 },
+      { id: 'custom', emoji: '✏️' }
+    ];
+    const defaults = { preset: 'emat2', watts: 200, duty: 50, hours: 8, days: 30, base: 250 };
+    const fields = {
+      watts: { min: 1, max: 5000, step: 10, stepBase: 0, unit: 'W' },
+      duty: { min: 10, max: 100, step: 5, unit: '%', help: 'dutyHelp' },
+      hours: { min: 0, max: 24, step: 0.5, unitKey: 'hoursUnit' },
+      days: { min: 1, max: 31, step: 1, unitKey: 'daysUnit' },
+      base: { min: 0, max: 2000, step: 10, unit: 'kWh', help: 'baseHelp' }
+    };
+    const query = new URLSearchParams(location.search);
+    const requestedLang = query.get('lang');
+    const lang = ['ko', 'en'].includes(requestedLang) ? requestedLang :
+      ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+    const t = STRINGS[lang];
+    const isDemo = location.hash === '#demo';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const $ = (selector) => document.querySelector(selector);
+    const format = (number, decimals = 0) => number.toLocaleString('ko-KR', {
+      minimumFractionDigits: decimals, maximumFractionDigits: decimals
+    });
+    const won = (number) => '₩' + format(number);
+    const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const percent = (value, max) => (100 * value / max) + '%';
+
+    function winterRate(month) {
+      return TARIFF.superUser.months.includes(month);
+    }
+
+    function tier(kwh) {
+      return TARIFF.tiers.findIndex(({ upTo }) => Math.round(kwh) <= upTo) + 1;
+    }
+
+    function bill(kwh, month = new Date().getMonth() + 1) {
+      kwh = Math.round(kwh);
+      const { tiers, superUser, climate, fuelAdj, vat, fund } = TARIFF;
+      const superKwh = winterRate(month) ? Math.max(0, kwh - superUser.above) : 0;
+      const regularKwh = kwh - superKwh;
+      // Whole tenths of a won keep the subtotal floor exact at tariff boundaries.
+      let energyTenths = superKwh * Math.round(superUser.rate * 10);
+      let start = 0;
+      for (const { upTo, rate } of tiers) {
+        energyTenths += Math.max(0, Math.min(regularKwh, upTo) - start) * Math.round(rate * 10);
+        start = upTo;
+      }
+      const subtotal = Math.floor(tiers[tier(kwh) - 1].base + energyTenths / 10 + kwh * (climate + fuelAdj));
+      const vatAmt = Math.round(subtotal * vat);
+      const fundAmt = Math.floor(subtotal * fund / 10) * 10;
+      return Math.floor((subtotal + vatAmt + fundAmt) / 10) * 10;
+    }
+
+    function demo() {
+      function check(ok, message) {
+        if (!ok) throw new Error(message);
+      }
+      check(bill(0) === 1020, 'Unexpected zero-usage bill');
+      for (const month of [11, 12, 1, 2]) {
+        for (let kwh = 1; kwh <= 1500; kwh++) {
+          check(bill(kwh, month) >= bill(kwh - 1, month), 'Bill fell as usage increased');
+        }
+      }
+      check(bill(201) - bill(200) > bill(200) - bill(199), 'Missing tier jump');
+      check(bill(1000, 12) === bill(1000, 11) && bill(1001, 12) > bill(1001, 11), 'Incorrect winter threshold');
+    }
+
+    function estimate({ watts, duty, hours, days, base }, month) {
+      const added = watts * duty / 100 * hours * days / 1000;
+      const total = base + added;
+      const extra = bill(total, month) - bill(base, month);
+      const perDay = extra / days;
+      return { added, total, extra, perDay, perHour: hours > 0 ? perDay / hours : 0, a: tier(base), b: tier(total) };
+    }
+
+    function validValue(key, raw, fallback = defaults[key]) {
+      const { min, max, step, stepBase = min } = fields[key];
+      const digits = String(raw ?? '').replace(/[０-９]/g, (digit) =>
+        String(digit.charCodeAt(0) - 0xff10)).replace(/[,，]/g, '').trim();
+      const number = Number(digits);
+      if (!digits || !Number.isFinite(number)) return fallback;
+      return clamp(stepBase + Math.round((number - stepBase) / step) * step, min, max);
+    }
+
+    function load(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || {}; }
+      catch { return {}; }
+    }
+
+    const saved = isDemo ? {} : load('heb:state');
+    const savedCustom = isDemo ? {} : load('heb:custom');
+    const savedPreset = appliances.find(({ id }) => id === saved.preset);
+    let custom = {
+      watts: validValue('watts', savedCustom.watts),
+      duty: validValue('duty', savedCustom.duty)
+    };
+    let state = { ...defaults };
+    if (savedPreset) {
+      state.preset = savedPreset.id;
+      const applianceDefaults = savedPreset.id === 'custom' ? custom : savedPreset;
+      for (const key of Object.keys(fields)) {
+        state[key] = validValue(key, saved[key], applianceDefaults[key] ?? defaults[key]);
+      }
+      if (state.preset === 'custom') custom = { watts: state.watts, duty: state.duty };
+    }
+    if (isDemo) state = { ...defaults, preset: 'fanheater', watts: 2000, duty: 70, hours: 6, base: 300 };
+
+    let saveTimer;
+    function saveSoon() {
+      if (isDemo) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem('heb:state', JSON.stringify(state));
+          localStorage.setItem('heb:custom', JSON.stringify(custom));
+        } catch {}
+      }, 300);
+    }
+
+    document.documentElement.lang = lang;
+    document.title = t.appTitle;
+    document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = t[el.dataset.text]; });
+    $('#as-of').textContent = fill(t.asOf, { asOf: TARIFF.asOf });
+    function fieldMarkup(key, field) {
+      const { min, max, step, stepBase = min, help } = field;
+      const described = help ? `aria-describedby="${key}-help"` : '';
+      // The watt slider's zero position represents 1 W so native 10 W steps reach 5000 W.
+      const range = key === 'base' ? '' : `<input id="${key}-range" type="range" min="${stepBase}" max="${max}" step="${step}" aria-labelledby="${key}-label" ${described}>`;
+      const value = `<input id="${key}" class="value" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-labelledby="${key}-label" ${described}>`;
+      return `<div class="field">
+        <label id="${key}-label" for="${key}">${t[key]}</label>
+        <div class="controls ${key === 'base' ? 'base' : ''}">
+          <button type="button" class="step" data-step="-1" aria-label="${fill(t.decrease, { label: t[key] })}">−</button>
+          ${range || value}
+          <button type="button" class="step" data-step="1" aria-label="${fill(t.increase, { label: t[key] })}">+</button>
+          ${range ? value : ''}
+        </div>
+        ${help ? `<p class="hint" id="${key}-help">${t[help]}</p>` : ''}
+      </div>`;
+    }
+
+    $('#fields').innerHTML = Object.entries(fields).map(([key, field]) => fieldMarkup(key, field)).join('');
+    for (const [index, appliance] of appliances.entries()) {
+      appliance.name = t.appliances[index];
+      const name = `<span aria-hidden="true">${appliance.emoji}</span><span>${appliance.name}</span>`;
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.type = 'button';
+      chip.innerHTML = name;
+      chip.addEventListener('click', () => select(appliance));
+      $('.chips').append(chip);
+      appliance.chip = chip;
+      if (appliance.id === 'custom') continue;
+
+      const row = document.createElement('button');
+      row.className = 'comparison';
+      row.type = 'button';
+      row.innerHTML = `<span class="device-name">${name}</span><span class="mini-track" aria-hidden="true"><span></span></span><strong class="cost"></strong>`;
+      row.addEventListener('click', () => select(appliance));
+      $('.comparisons').append(row);
+      appliance.row = row;
+    }
+
+    function syncField(key, keepText = false) {
+      if (!keepText) document.getElementById(key).value = state[key];
+      const range = document.getElementById(key + '-range');
+      if (!range) return;
+      range.value = key === 'watts' && state[key] === 1 ? 0 : state[key];
+      const unit = fields[key].unit || t[fields[key].unitKey];
+      range.setAttribute('aria-valuetext', `${state[key]} ${unit}`);
+      range.style.setProperty('--fill', percent(range.valueAsNumber - Number(range.min), Number(range.max) - Number(range.min)));
+    }
+
+    function select(appliance) {
+      const { watts, duty } = appliance.id === 'custom' ? custom : appliance;
+      state = { ...state, preset: appliance.id, watts, duty };
+      syncField('watts');
+      syncField('duty');
+      render();
+      saveSoon();
+    }
+
+    for (const [key, field] of Object.entries(fields)) {
+      const input = document.getElementById(key);
+      const range = document.getElementById(key + '-range');
+      function edit(raw, keepText) {
+        const appliance = appliances.find(({ id }) => id === state.preset);
+        const fallback = appliance[key] ?? defaults[key];
+        const value = validValue(key, raw, fallback);
+        const changed = value !== state[key];
+        state[key] = value;
+        syncField(key, keepText);
+        if (!changed) return;
+        if (key === 'watts' || key === 'duty') {
+          state.preset = 'custom';
+          custom = { watts: state.watts, duty: state.duty };
+        }
+        render();
+        saveSoon();
+      }
+      input.addEventListener('input', () => edit(input.value, true));
+      input.addEventListener('blur', () => { input.value = state[key]; });
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') { event.preventDefault(); input.blur(); }
+      });
+      range?.addEventListener('input', () => edit(range.value));
+      for (const button of input.closest('.field').querySelectorAll('[data-step]')) {
+        button.addEventListener('click', () => {
+          const position = range?.valueAsNumber ?? state[key];
+          edit(position + Number(button.dataset.step) * field.step);
+        });
+      }
+      syncField(key);
+    }
+
+    const meter = $('.track');
+    const tierLabels = $('.tier-labels');
+    const tierRanges = $('.tier-ranges');
+    const [first, second] = TARIFF.tiers.map(({ upTo }) => upTo);
+    const ranges = [`0–${first}`, `${first + 1}–${second}`, `${second + 1}+`];
+    for (const [index, range] of ranges.entries()) {
+      const label = document.createElement('span');
+      label.textContent = fill(t.tier, { n: index + 1 });
+      tierLabels.append(label);
+      const legend = document.createElement('span');
+      legend.textContent = `${label.textContent} · ${range} kWh`;
+      tierRanges.append(legend);
+    }
+    let chartMax;
+
+    function positionTierLabels() {
+      const boundaries = [0, first, second, chartMax];
+      const width = meter.getBoundingClientRect().width;
+      tierLabels.hidden = false;
+      const fits = Array.from(tierLabels.children).every((label, index) => {
+        const start = boundaries[index];
+        const end = boundaries[index + 1];
+        label.style.left = percent((start + end) / 2, chartMax);
+        return label.offsetWidth + 4 <= width * (end - start) / chartMax;
+      });
+      tierLabels.hidden = !fits;
+      tierRanges.hidden = fits;
+    }
+    new ResizeObserver(positionTierLabels).observe(meter);
+
+    function drawTiers(result, month) {
+      const max = chartMax = Math.max(500, result.total * 1.1);
+      $('#usage-tiers').setAttribute('aria-label', fill(t.tierBar, { tier: fill(t.tier, { n: result.b }) }));
+      $('#base-segment').style.width = percent(state.base, max);
+      $('#added-segment').style.width = percent(result.added, max);
+      $('#axis-max').textContent = format(max) + ' kWh';
+      const [tick1, tick2, winterTick] = meter.querySelectorAll('.tick');
+      tick1.style.left = percent(first, max);
+      tick2.style.left = percent(second, max);
+      positionTierLabels();
+      const tierUp = $('#tier-up');
+      tierUp.hidden = result.b <= result.a;
+      tierUp.textContent = tierUp.hidden ? '' : fill(t.tierUp, result);
+      winterTick.hidden = !winterRate(month) || result.total <= 900;
+      winterTick.style.left = percent(Math.min(TARIFF.superUser.above, max), max);
+      $('#winter').hidden = !winterRate(month) || result.total <= TARIFF.superUser.above;
+    }
+
+    let displayed = 0;
+    let target;
+    let frame;
+    function showAmount(extra, animate) {
+      if (target === extra && animate) return;
+      target = extra;
+      cancelAnimationFrame(frame);
+      const amount = $('#amount');
+      $('.amount').setAttribute('aria-label', `${t.estimate} +${won(extra)}`);
+      function write(value) {
+        displayed = value;
+        amount.textContent = '+' + won(value);
+      }
+      if (!animate || reducedMotion.matches || document.hidden) {
+        write(extra);
+        return;
+      }
+      const start = performance.now();
+      const previous = displayed;
+      function count(now) {
+        const progress = clamp((now - start) / 250, 0, 1);
+        write(previous + (extra - previous) * (1 - (1 - progress) ** 3));
+        if (progress < 1) frame = requestAnimationFrame(count);
+      }
+      frame = requestAnimationFrame(count);
+    }
+
+    function render(animate = true) {
+      const month = new Date().getMonth() + 1;
+      const result = estimate(state, month);
+      showAmount(result.extra, animate);
+      $('#per-day').textContent = won(result.perDay);
+      $('#per-hour').textContent = won(result.perHour);
+      $('#added').textContent = '+' + format(result.added, 1) + ' kWh';
+      $('#added').setAttribute('aria-label', t.addedKwh + ' ' + $('#added').textContent);
+      const pastries = Math.floor(result.perDay / 500);
+      $('#pastries').hidden = pastries < 1;
+      $('#pastry-count').textContent = fill(t.fishBread, { n: format(pastries) });
+      $('#zero').hidden = state.hours !== 0;
+      drawTiers(result, month);
+
+      for (const appliance of appliances) {
+        const selected = appliance.id === state.preset;
+        appliance.chip.setAttribute('aria-pressed', selected);
+        appliance.row?.setAttribute('aria-pressed', selected);
+      }
+      const comparison = appliances.filter(({ row }) => row).map((appliance) => ({
+        row: appliance.row,
+        extra: estimate({ ...state, watts: appliance.watts, duty: appliance.duty }, month).extra
+      })).sort((a, b) => a.extra - b.extra);
+      const highest = comparison.at(-1).extra || 1;
+      for (const [index, { row, extra }] of comparison.entries()) {
+        row.querySelector('.mini-track span').style.width = percent(extra, highest);
+        row.querySelector('.cost').textContent = won(extra) + t.perMonth;
+        const current = $('.comparisons').children[index];
+        if (current !== row) current.before(row);
+      }
+    }
+
+    let toastTimer;
+    function toast(message) {
+      clearTimeout(toastTimer);
+      $('.toast').textContent = message;
+      toastTimer = setTimeout(() => { $('.toast').textContent = ''; }, 1800);
+    }
+
+    async function copy() {
+      const result = estimate(state, new Date().getMonth() + 1);
+      const text = fill(t.share, {
+        appliance: appliances.find(({ id }) => id === state.preset).name,
+        h: format(state.hours, state.hours % 1 ? 1 : 0),
+        d: format(state.days),
+        extra: format(result.extra),
+        perDay: format(result.perDay),
+        tierLine: result.b > result.a ? fill(t.tierLine, result) : t.sameTier
+      });
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        const previous = document.activeElement;
+        const box = document.createElement('textarea');
+        box.value = text;
+        box.readOnly = true;
+        box.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+        document.body.append(box);
+        box.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        box.remove();
+        previous?.focus({ preventScroll: true });
+      }
+      toast(copied ? t.copied : t.copyFail);
+    }
+
+    function reset() {
+      clearTimeout(saveTimer);
+      if (!isDemo) {
+        try {
+          localStorage.removeItem('heb:state');
+          localStorage.removeItem('heb:custom');
+        } catch {}
+      }
+      custom = { watts: defaults.watts, duty: defaults.duty };
+      state = { ...defaults };
+      Object.keys(fields).forEach((key) => syncField(key));
+      render();
+      toast(t.resetDone);
+    }
+
+    $('#copy').addEventListener('click', copy);
+    document.querySelectorAll('[data-reset]').forEach((button) => button.addEventListener('click', reset));
+    document.addEventListener('keydown', (event) => {
+      if (event.key.toLowerCase() === 'c' && !event.repeat && !event.ctrlKey && !event.metaKey &&
+          !event.altKey && !event.target.closest('input, textarea, [contenteditable]')) {
+        event.preventDefault();
+        copy();
+      }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) showAmount(target, false); });
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) showAmount(target, false); });
+    if (query.has('selftest')) demo();
+    render(false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "slug": "card-deduction-calculator-2026",
+  "date": "2026-11-26",
+  "category": "tools",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "신용카드 소득공제 계산기 2026",
+    "desc": "총급여와 올해 카드 사용액을 넣으면 25% 문턱까지 남은 금액, 지금 받을 소득공제, 남은 한도를 보여 줘요. 12월 31일까지 남은 지출을 신용카드로 할지 체크카드로 할지 바로 비교합니다.",
+    "howto": "총급여를 만 원 단위로 넣고, 올해 공제 대상 지출만 한 항목에 한 번씩 입력하세요. 따로 입력한 전통시장·대중교통·문화비는 신용카드와 체크카드·현금영수증 합계에서 빼 주세요. 카드사 앱의 '연말정산 예상 사용액'을 보면 쉬워요. 아래 슬라이더로 12월 31일까지 더 쓸 금액을 정하면 신용카드로 냈을 때와 체크카드로 냈을 때의 공제 차이가 바로 보여요.",
+    "about": "2026년 지출분(2027년 1월 연말정산) 기준으로 계산한 참고용 추정치예요. 지출을 늘리라는 뜻이 아니라, 어차피 쓸 돈을 어떤 수단으로 낼지 비교하는 도구예요. 실제 공제액은 국세청 간소화 자료와 다른 공제에 따라 달라지니 홈택스에서 꼭 확인하세요. 입력한 금액은 이 기기 밖으로 나가지 않아요. 2026년부터 적용되는 자녀·손자녀 등 부양가족 수에 따른 기본 한도 확대는 반영하지 않아요.",
+    "tags": ["연말정산", "신용카드 소득공제", "체크카드", "13월의 월급"]
+  },
+  "en": {
+    "title": "Card Spending Deduction Calculator 2026",
+    "desc": "Enter salary and card spending to see what's left to reach the 25% threshold, your deduction and remaining limit. Compare credit and debit through Dec 31.",
+    "howto": "Enter your gross salary in units of 10,000 won, then enter each eligible purchase in one category. Exclude any market, transit, or culture spending entered separately from the credit card and debit card & cash receipt totals. Your card app's year-end estimate helps. Use the slider to set how much more you expect to spend by Dec 31 and compare paying it by credit card or by debit card.",
+    "about": "This estimate uses Korea's rules for 2026 spending, settled in January 2027. It does not tell you to spend more. It only compares how to pay for spending you would make anyway. Your real deduction depends on National Tax Service data and your other deductions, so check Hometax. Your numbers never leave this device. The estimate excludes the higher basic limits for eligible dependent children or grandchildren that apply from 2026.",
+    "tags": ["year-end-tax", "card-deduction", "korea-tax"]
+  }
+}
