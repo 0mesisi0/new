@@ -14,8 +14,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 3.3% 프리랜서 세금과 종합소득세 / Freelancer 3.3% withholding and income tax filing
 - [x] 건강보험 피부양자 조건 / Who can be a health insurance dependent
 - [x] 출산휴가와 배우자 출산휴가 / Maternity and paternity leave in Korea
-- [ ] 전세보증보험 가입 조건 / Jeonse deposit insurance explained
-- [ ] 확정일자와 전입신고 / Fixed date and move-in report for tenants
+- [x] 확정일자와 전입신고 / Fixed date and move-in report for tenants
 - [ ] 부당해고 구제신청 / Unfair dismissal remedies in Korea
 - [ ] 직장 내 괴롭힘 신고 / Workplace harassment law in Korea
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs
@@ -27,3 +26,4 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [ ] 임금체불 신고 방법 / What to do about unpaid wages in Korea (검증 실패 2026-11-27: 처벌 수위·반의사불벌 개정, 대지급금 한도가 출처마다 다름. 법령 원문 확인 후 재시도)
 - [ ] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (검증 실패 2026-11-29: 자격 비자·협정국 범위, 청구 기한 5년/10년, 출국 후 청구 가능 여부가 출처마다 다름. 공단 원문 확인 후 재시도)
 - [ ] 육아휴직 급여 계산 / Parental leave pay in Korea (검증 실패 2026-11-30: 월 상한액 구간(250/200/160만 원), 사후지급금 폐지, 1년 6개월 사용기간 시행 시점이 출처마다 다름. 고용24 원문 확인 후 재시도)
+- [ ] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (검증 실패 2026-12-01: 보증 가능 비율(주택가격 90% vs 공시가격 126%)과 보증료율이 출처마다 다름. HUG 상품안내 원문 확인 후 재시도)
