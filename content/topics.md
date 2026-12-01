@@ -15,7 +15,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 건강보험 피부양자 조건 / Who can be a health insurance dependent
 - [x] 출산휴가와 배우자 출산휴가 / Maternity and paternity leave in Korea
 - [x] 확정일자와 전입신고 / Fixed date and move-in report for tenants
-- [ ] 부당해고 구제신청 / Unfair dismissal remedies in Korea
+- [x] 부당해고 구제신청 / Unfair dismissal remedies in Korea
 - [ ] 직장 내 괴롭힘 신고 / Workplace harassment law in Korea
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs
 - [ ] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea
