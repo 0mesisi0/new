@@ -19,7 +19,17 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 직장 내 괴롭힘 신고 / Workplace harassment law in Korea
 - [x] 외국인 근로자 단일세율 19% / The 19% flat tax option for foreign employees
 - [x] 아르바이트 근로기준법 / Part-time job rights in Korea
-- [ ] 5인 미만 사업장 적용 제외 규정 / What labor law does not cover at small workplaces
+- [x] 5인 미만 사업장 적용 제외 규정 / What labor law does not cover at small workplaces
+- [ ] 휴게시간 규정 (4시간 30분, 8시간 1시간) / Break time rules in Korea
+- [ ] 통상임금이란? 포함되는 수당과 판단 기준 / What counts as ordinary wage in Korea
+- [ ] 포괄임금제 유효한 경우와 무효인 경우 / All-inclusive wage contracts
+- [ ] 해고예고수당 계산 방법 / Dismissal notice pay and how to calculate it
+- [ ] 최저임금 위반 시 차액 청구와 신고 / Claiming pay below minimum wage
+- [ ] 퇴직연금 DB·DC·IRP 차이 / Defined benefit, defined contribution and IRP explained
+- [ ] 병가와 질병휴직, 유급·무급 구분 / Sick leave in Korea
+- [ ] 가족돌봄휴가·휴직 / Family care leave in Korea
+- [ ] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
+- [ ] 공휴일·대체공휴일 민간기업 적용 / Public holidays and substitute holidays for private employees
 - [ ] 임금체불 신고 방법 / What to do about unpaid wages in Korea (검증 실패 2026-11-27: 처벌 수위·반의사불벌 개정, 대지급금 한도가 출처마다 다름. 법령 원문 확인 후 재시도)
 - [ ] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (검증 실패 2026-11-29: 자격 비자·협정국 범위, 청구 기한 5년/10년, 출국 후 청구 가능 여부가 출처마다 다름. 공단 원문 확인 후 재시도)
 - [ ] 육아휴직 급여 계산 / Parental leave pay in Korea (검증 실패 2026-11-30: 월 상한액 구간(250/200/160만 원), 사후지급금 폐지, 1년 6개월 사용기간 시행 시점이 출처마다 다름. 고용24 원문 확인 후 재시도)
