@@ -1,0 +1,17 @@
+{
+  "slug": "ice-slide-puzzle",
+  "date": "2026-12-01",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "얼음 미끄럼 퍼즐",
+    "desc": "펭귄을 얼음 위로 미끄러뜨려 물고기 구멍에 도착하세요. 바위와 눈 화살표, 금 간 얼음, 순간이동 굴을 이용해 24개 퍼즐을 풀어요.",
+    "howto": "화면을 밀거나 방향키를 눌러 이동해요. 장애물에 닿기 전까지 미끄러져요. 기준 이동 횟수 안에 도착하면 별 세 개를 받아요."
+  },
+  "en": {
+    "title": "Ice Slide Puzzle",
+    "desc": "Glide a penguin to the fishing hole in 24 puzzles. Find your way around rocks, snow brakes, cracking ice and teleport tunnels.",
+    "howto": "Swipe the board or press an arrow key to slide. Reach the fishing hole in par moves or fewer to earn three stars."
+  }
+}
