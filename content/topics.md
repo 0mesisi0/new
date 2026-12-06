@@ -20,7 +20,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 외국인 근로자 단일세율 19% / The 19% flat tax option for foreign employees
 - [x] 아르바이트 근로기준법 / Part-time job rights in Korea
 - [x] 5인 미만 사업장 적용 제외 규정 / What labor law does not cover at small workplaces
-- [ ] 휴게시간 규정 (4시간 30분, 8시간 1시간) / Break time rules in Korea
+- [x] 휴게시간 규정 (4시간 30분, 8시간 1시간) / Break time rules in Korea
 - [ ] 통상임금이란? 포함되는 수당과 판단 기준 / What counts as ordinary wage in Korea
 - [ ] 포괄임금제 유효한 경우와 무효인 경우 / All-inclusive wage contracts
 - [ ] 해고예고수당 계산 방법 / Dismissal notice pay and how to calculate it
