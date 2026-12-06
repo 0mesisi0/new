@@ -1,0 +1,17 @@
+{
+  "slug": "snowball-roll-3d",
+  "date": "2026-12-01",
+  "category": "cool",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "눈덩이 굴리기 3D",
+    "desc": "눈 덮인 산비탈을 달리며 눈덩이를 키워요. 바위를 피하고 점프대를 타면서 얼마나 멀리 굴릴 수 있는지 도전하세요.",
+    "howto": "좌우로 드래그하거나 방향키 또는 A·D로 조종하세요. 눈을 모아 커지면 나무를 쓰러뜨릴 수 있어요. 굴린 거리와 최대 크기로 점수를 매겨요."
+  },
+  "en": {
+    "title": "Snowball Roll 3D",
+    "desc": "Roll down an endless snowy mountainside. Scoop up snow, dodge rocks, and launch off ramps as your snowball grows.",
+    "howto": "Drag left or right, or use the arrow keys or A and D. A big snowball can smash trees. Your distance and largest size determine your score."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "lantern-glider",
+  "date": "2026-12-01",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "랜턴 글라이더",
+    "desc": "밤 축제가 열린 계곡 위로 종이등을 띄워요. 따뜻한 상승기류를 타고, 찬바람과 나뭇가지를 피해 반짝이는 불씨를 모으세요.",
+    "howto": "화면이나 스페이스바를 누르고 있으면 올라가고, 놓으면 내려가요. 금빛 바람을 타고 불씨를 연속으로 모아 보세요. 불꽃 세 개를 잃으면 비행이 끝나요."
+  },
+  "en": {
+    "title": "Lantern Glider",
+    "desc": "Float a paper lantern over a night festival. Ride warm updrafts, steer around cold gusts and bare branches, and gather glowing sparks.",
+    "howto": "Hold the screen or Space to rise. Release to sink. Catch sparks in quick succession for bonus points. Your flight ends when all three flames go out."
+  }
+}
