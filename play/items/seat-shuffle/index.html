@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #2b2d33;
+  background: #f4efe6;
+  --paper: #fffdf8;
+  --ink: #2b2d33;
+  --muted: #666a72;
+  --chalk: #e8efe9;
+  --board: #2f4a3f;
+  --line: #d9cdb8;
+  --wood: #e9d8b8;
+  --green: #3a7d5c;
+  --orange: #f29e4c;
+  --blocked: #d6d2ca;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { height: 100dvh; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, select { touch-action: manipulation; }
+button {
+  cursor: pointer; min-height: 44px; min-width: 44px; border: 1px solid var(--line);
+  border-radius: 10px; padding: 6px 12px; font-weight: 700; background: var(--paper);
+}
+button:hover:not(:disabled) { border-color: var(--green); }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid #1d6347; outline-offset: 2px; }
+#app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+header {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  column-gap: 12px; padding: 13px clamp(12px, 3vw, 36px);
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.brand {
+  width: 42px; height: 42px; display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 3px; padding: 8px; background: var(--board); border-radius: 12px;
+}
+.brand i { border: 1px solid #bad3be; border-bottom-width: 2px; border-radius: 3px; }
+.brand i:first-child { background: #bad3be; }
+h1, h2, p { margin: 0; }
+h1 { color: var(--board); font-size: clamp(19px, 3.5vw, 32px); letter-spacing: -.045em; line-height: 1.08; }
+.subtitle { margin-top: 4px; font-size: clamp(11px, 1.7vw, 14px); color: var(--muted); }
+.head-tools { display: flex; align-items: center; gap: 8px; }
+.count {
+  display: block; padding: 6px 9px; border-radius: 7px; background: #e8efe9;
+  color: var(--board); font-size: 12px; font-weight: 800; white-space: nowrap;
+  font-variant-numeric: tabular-nums; text-align: center;
+}
+#sound { padding-inline: 8px; }
+.icon { width: 19px; height: 19px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.7; }
+#setup, #result { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#setup { touch-action: pan-y; }
+.setup-grid {
+  display: grid; padding: 12px clamp(10px, 2vw, 24px) 20px; gap: 12px;
+  max-width: 1440px; margin-inline: auto;
+}
+section.panel, .preview {
+  min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px;
+}
+h2 { color: var(--board); font-size: 17px; letter-spacing: -.025em; margin-bottom: 8px; }
+.names-area { display: grid; gap: 7px; }
+textarea, select, input[type=number] { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+textarea { display: block; width: 100%; height: 76px; padding: 10px; resize: vertical; }
+textarea::placeholder { color: var(--muted); font-size: 13px; }
+.line, .seg { display: flex; gap: 5px; }
+.line { flex-wrap: wrap; }
+.seg { padding: 3px; border-radius: 12px; background: #eee8db; }
+.seg button { flex: 1; min-width: 0; background: transparent; border-color: transparent; padding-inline: 5px; }
+.seg button[aria-pressed=true] { color: var(--board); background: var(--paper); border-color: var(--line); box-shadow: 0 1px 2px #44371812; }
+.note { font-size: 12px; color: var(--muted); }
+.warning { color: #87501e; }
+#name-cards { display: flex; flex-wrap: wrap; gap: 4px; max-height: 57px; overflow: auto; }
+.name-card { background: #e8efe9; color: var(--board); border: 1px solid #d5dfd4; border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 750; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block: 9px; }
+.stepper { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 3px; }
+.stepper button { padding: 0; font-size: 18px; }
+.stepper input { width: 100%; min-height: 44px; text-align: center; padding: 0; appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { appearance: none; }
+.field-label { display: block; margin-bottom: 4px; font-weight: 750; font-size: 13px; }
+.preview { padding: 8px; }
+.preview .seg { margin-bottom: 8px; }
+#pin-panel { margin-top: 8px; padding: 10px; border-radius: 10px; background: #eee8db; }
+#pin-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 6px; max-height: 185px; overflow: auto; }
+#pin-chips button { overflow-wrap: anywhere; max-width: 100%; }
+#pair-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 5px; }
+#pair-fields select { min-width: 0; min-height: 44px; padding: 0 4px; }
+#pairs { list-style: none; margin: 5px 0; padding: 0; }
+#pairs li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 2px; font-size: 13px; }
+.check { display: flex; align-items: center; min-height: 44px; gap: 7px; font-size: 13px; cursor: pointer; }
+.check input { margin: 0; width: 17px; height: 17px; accent-color: var(--green); }
+.check:has(input:disabled) { color: var(--muted); }
+.rules { grid-row: 4; }
+.floor {
+  position: relative; overflow: hidden; border-radius: 12px; background-color: #eee5d5;
+  background-image: radial-gradient(#b5a38b52 .7px, transparent .7px);
+  background-size: 12px 12px;
+}
+.chart { position: relative; margin: auto; touch-action: manipulation; }
+.chalkboard, .desk, .round-table, .seat { position: absolute; }
+.chalkboard {
+  display: grid; place-items: center; border-radius: 7px; background: var(--board); color: var(--chalk);
+  box-shadow: inset 0 -3px 0 #1b332a50; font-size: 13px; font-weight: 750; letter-spacing: .045em;
+}
+.desk { background: var(--wood); border-radius: 10px; box-shadow: inset 0 -2px 0 #c9a97555; }
+.round-table {
+  display: grid; place-items: center; background: var(--wood); border: 1px solid #cfba94;
+  border-radius: 50%; color: #675232; font-weight: 800; font-size: clamp(10px, 2.5vw, 14px); text-align: center;
+}
+.seat {
+  display: grid; place-items: center; min-width: 0; min-height: 0; padding: 2px;
+  border-radius: 8px; font-size: var(--name-size); line-height: 1.1;
+  background: var(--paper); box-shadow: 0 2px 0 #b19b76a0; font-weight: 750;
+}
+.seat span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.seat:focus-visible { z-index: 3; }
+.seat.empty { color: #656970; background: #f4eee3; box-shadow: none; font-weight: 600; }
+.seat.blocked {
+  opacity: 1; color: #65615b; box-shadow: none; font-size: 16px;
+  background: repeating-linear-gradient(45deg, #c8c4bd 0 1px, var(--blocked) 1px 6px);
+}
+.seat.selected { transform: translateY(-3px); border-color: #b26725; box-shadow: 0 3px 0 var(--orange); z-index: 2; }
+.seat.pinned { background: #f4f8ed; border-color: #89a48b; }
+.seat.conflict, .seat.conflict:hover:not(:disabled) { border: 2px solid var(--orange); }
+.conflict.pulse { animation: pulse .4s ease-out 2; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px #f29e4c75; } }
+.result-pane { display: flex; flex-direction: column; width: 100%; }
+.result-inner { width: min(100%, 1190px); margin: auto; padding: 12px clamp(8px, 2vw, 18px); }
+#result-floor { border: 1px solid var(--line); padding: 2px; }
+#result-status { text-align: center; color: var(--board); font-size: 13px; font-weight: 650; margin-top: 8px; min-height: 18px; }
+footer {
+  z-index: 4; padding: 8px clamp(10px, 2vw, 24px) max(8px, env(safe-area-inset-bottom));
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.footer-inner { max-width: 1390px; margin: auto; }
+#why { margin-bottom: 5px; text-align: center; }
+.primary { color: white; background: var(--green); border-color: var(--green); min-height: 48px; font-weight: 800; }
+.primary:hover:not(:disabled) { background: #306c4e; }
+#shuffle { width: 100%; font-size: 17px; }
+#result-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 6px; }
+#result-actions button { padding-inline: 4px; line-height: 1.15; font-size: 13px; }
+#result-actions:not(:has(#flip:not([hidden]))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#toast {
+  position: fixed; z-index: 8; inset: auto 12px 76px; width: fit-content; max-width: calc(100% - 24px);
+  margin-inline: auto; padding: 9px 14px; border-radius: 10px; background: #263e34;
+  color: white; font-size: 13px; box-shadow: 0 4px 14px #28272229; pointer-events: none;
+}
+#toast.warn { background: #804719; }
+.whirl { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.whirl-card {
+  position: absolute; top: 50%; left: 50%; width: 69px; padding: 6px 3px; text-align: center;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 750;
+  border: 1px solid #a8b9a8; border-radius: 6px; background: #fffdf8; color: var(--board);
+  animation: whirl .8s ease-in-out both;
+}
+@keyframes whirl {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) translateX(8px); }
+  20% { opacity: 1; }
+  55% { transform: translate(-50%, -50%) rotate(calc(var(--angle) + 200deg)) translateX(var(--radius)); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(calc(var(--angle) + 440deg)) translateX(0); }
+}
+@keyframes settle { 50% { transform: scale(.985); } }
+@keyframes fade-in { from { opacity: .28; } to { opacity: 1; } }
+.settle { animation: settle .15s ease-out; }
+.fade-in { animation: fade-in .2s ease-out; }
+@media (min-width: 900px) {
+  .setup-grid { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); align-items: start; }
+  .rules { grid-row: 3; }
+  .preview { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 0; }
+}
+@media (max-width: 550px) {
+  header { column-gap: 7px; padding: 8px 10px; }
+  .brand { width: 31px; height: 31px; padding: 6px; border-radius: 8px; }
+  .head-tools { flex-direction: column-reverse; align-items: end; gap: 2px; }
+  .count { font-size: 10px; padding: 2px 4px; }
+  #sound { min-height: 44px; order: -1; }
+  .setup-grid { padding-inline: 4px; }
+  .preview { padding-inline: 2px; }
+  .result-inner { padding-inline: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settle, .conflict.pulse, .whirl-card { animation: none; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div><h1 data-text="appTitle"></h1><p class="subtitle" data-text="appSub"></p></div>
+    <div class="head-tools">
+      <output id="count" class="count" aria-live="polite"></output>
+      <button id="sound" type="button">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sound-waves" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path id="sound-cross" d="m16 9 5 6m0-6-5 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="setup">
+    <div class="setup-grid">
+      <section class="panel names-area">
+        <h2><label for="names" data-text="secNames"></label></h2>
+        <textarea id="names" spellcheck="false" autocomplete="off" aria-describedby="name-note"></textarea>
+        <div class="line"><button id="sample" data-text="sample"></button><button id="clear" data-text="clear"></button></div>
+        <p id="name-note" class="note warning" aria-live="polite" hidden></p>
+        <div id="name-cards" aria-hidden="true" hidden></div>
+      </section>
+
+      <section class="panel">
+        <h2 data-text="secLayout"></h2>
+        <div id="layouts" class="seg"><button data-value="classroom" data-text="classroom"></button><button data-value="tables" data-text="tables"></button></div>
+        <div id="class-steps" class="steps"></div>
+        <div id="table-steps" class="steps" hidden></div>
+        <div id="group-controls"><p class="field-label" data-text="group"></p>
+          <div id="groups" class="seg"><button data-value="1" data-text="groupSolo"></button><button data-value="2" data-text="groupPair"></button><button data-value="3" data-text="groupTrio"></button></div>
+        </div>
+      </section>
+
+      <section class="preview">
+        <div id="modes" class="seg"><button data-value="block" data-text="modeBlock"></button><button data-value="pin" data-text="modePin"></button></div>
+        <div id="preview-floor" class="floor"></div>
+        <div id="pin-panel" hidden>
+          <p id="pin-label" class="field-label" data-text="pinPick"></p><div id="pin-chips"></div>
+          <div class="line"><button id="unpin" data-text="unpin"></button><button id="close-pin" data-text="close"></button></div>
+        </div>
+      </section>
+
+      <section class="panel rules">
+        <h2 data-text="secRules"></h2>
+        <p id="apart-label" class="field-label" data-text="apartLabel"></p>
+        <div id="pair-fields"><select id="apart-a" aria-labelledby="apart-label"></select><select id="apart-b" aria-labelledby="apart-label"></select><button id="add" data-text="add"></button></div>
+        <ul id="pairs"></ul>
+        <p id="one-table" data-text="oneTable" class="note" hidden></p>
+        <label class="check"><input id="avoid" type="checkbox"><span><span data-text="avoidLast"></span> <span id="no-last" data-text="noLast"></span></span></label>
+        <label class="check"><input id="remember" type="checkbox"><span data-text="remember"></span></label>
+        <p class="note" data-text="privacy"></p>
+      </section>
+    </div>
+  </main>
+
+  <main id="result" class="result-pane" hidden>
+    <div class="result-inner">
+      <div id="result-floor" class="floor"></div>
+      <p id="result-status" aria-live="polite"></p>
+    </div>
+  </main>
+  <footer id="footer">
+    <div class="footer-inner">
+      <div id="setup-actions"><p id="why" class="note warning" aria-live="polite" hidden></p><button id="shuffle" class="primary" data-text="shuffle"></button></div>
+      <div id="result-actions" hidden>
+        <button id="again" class="primary" data-text="again"></button><button id="edit" data-text="edit"></button>
+        <button id="save" data-text="save"></button><button id="copy" data-text="copy"></button><button id="flip">⇅</button>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" role="status" hidden></div>
+</div>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '자리 바꾸기 뽑기', appSub: '이름 넣고 섞기 한 번이면 자리 배치 끝',
+    secNames: '이름', namesPh: '한 줄에 한 명씩 (쉼표로 구분해도 돼요)',
+    sample: '예시 이름 넣기', clear: '모두 지우기', clearConfirm: '한 번 더 누르면 지워져요',
+    trimmed: '긴 이름은 10자로 줄였어요', tooMany: '100명까지만 넣을 수 있어요',
+    count: '{n}명 / {s}자리', people: '{n}명',
+    secLayout: '배치', classroom: '교실형', tables: '원탁형', rows: '줄', cols: '칸',
+    group: '묶음', groupSolo: '혼자', groupPair: '2인 짝', groupTrio: '3인',
+    tableCount: '테이블 수', perTable: '테이블당 자리', modeBlock: '빈자리 만들기', modePin: '자리 고정',
+    pinPick: '이 자리에 앉을 사람을 고르세요', unpin: '고정 해제', close: '닫기',
+    secRules: '규칙', apartLabel: '떨어뜨릴 두 사람', add: '추가', remove: '쌍 지우기',
+    apartMax: '20쌍까지 추가할 수 있어요', apartSame: '서로 다른 두 사람을 골라 주세요',
+    avoidLast: '지난번 짝과 떨어뜨리기', noLast: '(지난 결과 없음)', remember: '이름을 이 기기에 기억하기',
+    shuffle: '섞기!', needNames: '이름을 한 명 이상 넣어 주세요',
+    needSeats: '자리가 {k}개 모자라요. 줄·칸을 늘리거나 빈자리를 풀어 주세요',
+    shuffling: '섞는 중... 탭하면 바로 보기', board: '칠판 / 앞', tableN: '{n}번 테이블', empty: '빈자리',
+    conflict: '모든 조건을 지키지는 못했어요 (겹침 {n}개)', swapHint: '두 자리를 차례로 누르면 서로 바뀌어요',
+    again: '다시 섞기', edit: '수정', save: '이미지 저장', copy: '텍스트 복사', flip: '시점 뒤집기',
+    saved: '이미지를 저장했어요', saveFail: '저장에 실패했어요. 화면을 캡처해 주세요',
+    copied: '복사했어요', copyFail: '복사하지 못했어요', chartTitle: '{date} 자리 배치', rowN: '{n}줄',
+    soundOn: '소리 켜기', soundOff: '소리 끄기', privacy: '이름은 이 기기에만 저장돼요',
+    oneTable: '테이블이 1개라 떨어뜨리기를 쓸 수 없어요', seatN: '{n}번 자리',
+    sampleNames: '다람쥐, 펭귄, 수달, 고슴도치, 너구리, 판다, 코알라, 해달, 알파카, 미어캣, 부엉이, 거북이, 햄스터, 토끼, 여우, 곰, 사슴, 고래, 문어, 오리, 양, 고양이, 강아지, 참새'
+  },
+  en: {
+    appTitle: 'Random Seat Shuffler', appSub: 'Add names, hit shuffle, done',
+    secNames: 'Names', namesPh: 'One name per line (commas work too)',
+    sample: 'Add sample names', clear: 'Clear all', clearConfirm: 'Tap again to clear',
+    trimmed: 'Long names were cut to 10 characters', tooMany: 'Up to 100 names',
+    count: '{n} people / {s} seats', people: '{n} people',
+    secLayout: 'Layout', classroom: 'Classroom', tables: 'Round tables', rows: 'Rows', cols: 'Columns',
+    group: 'Desk groups', groupSolo: 'Single', groupPair: 'Pairs', groupTrio: 'Threes',
+    tableCount: 'Tables', perTable: 'Seats per table', modeBlock: 'Block seats', modePin: 'Pin seats',
+    pinPick: 'Choose who sits here', unpin: 'Unpin', close: 'Close',
+    secRules: 'Rules', apartLabel: 'Keep these two apart', add: 'Add', remove: 'Remove pair',
+    apartMax: 'Up to 20 pairs', apartSame: 'Pick two different people',
+    avoidLast: 'Avoid last neighbors', noLast: '(no previous result)', remember: 'Remember names on this device',
+    shuffle: 'Shuffle!', needNames: 'Add at least one name', needSeats: '{k} seats short. Add rows or unblock seats',
+    shuffling: 'Shuffling... tap to skip', board: 'Board / Front', tableN: 'Table {n}', empty: 'Empty',
+    conflict: "Couldn't meet every rule ({n} conflicts)", swapHint: 'Tap two seats to swap them',
+    again: 'Shuffle again', edit: 'Edit', save: 'Save image', copy: 'Copy text', flip: 'Flip view',
+    saved: 'Image saved', saveFail: 'Could not save. Please take a screenshot.',
+    copied: 'Copied', copyFail: 'Could not copy', chartTitle: 'Seating chart {date}', rowN: 'Row {n}',
+    soundOn: 'Sound on', soundOff: 'Sound off', privacy: 'Names stay on this device',
+    oneTable: "Only one table, so keep-apart can't apply", seatN: 'Seat {n}',
+    sampleNames: 'Squirrel, Penguin, Otter, Hedgehog, Raccoon, Panda, Koala, Sea Otter, Alpaca, Meerkat, Owl, Turtle, Hamster, Rabbit, Fox, Bear, Deer, Whale, Octopus, Duck, Sheep, Cat, Puppy, Sparrow'
+  }
+};
+const params = new URLSearchParams(location.search);
+const lang = /^ko(?:-|$)/i.test(params.get('lang') || navigator.language) ? 'ko' : 'en';
+const t = (key, values = {}) => strings[lang][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const demo = location.hash === '#demo' || params.get('thumb') === '1';
+document.documentElement.lang = lang;
+document.title = t('appTitle');
+document.querySelectorAll('[data-text]').forEach(el => { el.textContent = t(el.dataset.text); });
+$('names').placeholder = t('namesPh');
+$('flip').setAttribute('aria-label', t('flip'));
+$('flip').title = t('flip');
+
+const defaults = {mode: 'classroom', rows: 5, cols: 6, group: 2, tables: 4, perTable: 6};
+const ranges = {rows: [1, 10], cols: [1, 10], group: [1, 3], tables: [1, 12], perTable: [2, 12]};
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const normalizedLayout = saved => {
+  const layout = {...defaults};
+  if (saved?.mode === 'tables') layout.mode = 'tables';
+  for (const [key, range] of Object.entries(ranges)) {
+    if (Number.isInteger(saved?.[key])) layout[key] = clamp(saved[key], ...range);
+  }
+  return layout;
+};
+function load(key, fallback) {
+  try { return localStorage.getItem('sts:' + key) ?? fallback; } catch { return fallback; }
+}
+function loadJSON(key, fallback) {
+  try { return JSON.parse(load(key, 'null')) ?? fallback; } catch { return fallback; }
+}
+function store(key, value) {
+  if (demo) return;
+  try {
+    if (value === null) localStorage.removeItem('sts:' + key);
+    else localStorage.setItem('sts:' + key, typeof value === 'string' ? value : JSON.stringify(value));
+  } catch {}
+}
+
+let remember = load('remember', '1') !== '0';
+let layout = demo ? {...defaults} : normalizedLayout(loadJSON('layout', null));
+let blocked = new Set(demo ? ['r4c5'] : [].concat(loadJSON('blocked', [])));
+let pins = demo || !remember ? {} : {...loadJSON('pins', {})};
+let apart = demo || !remember ? [] : loadJSON('apart', []);
+if (!Array.isArray(apart)) apart = [];
+let avoidLast = load('avoidLast', '0') === '1';
+let flip = !demo && load('flip', '0') === '1';
+let sound = !demo && load('sound', '0') === '1';
+let last = demo || !remember ? null : readLast(loadJSON('last', null));
+let names = [];
+let screen = 'setup';
+let editMode = 'block';
+let pinSeat = null;
+let selection = null;
+let result = null;
+let reveal = null;
+let swapEffects = [];
+let clearUntil = 0;
+let clearTimer, toastTimer;
+
+function classroomSeat(row, col) { return 'r' + row + 'c' + col; }
+function tableSeat(table, seat) { return 't' + table + 's' + seat; }
+function seatIds(chartLayout) {
+  const {mode, rows, cols, tables, perTable} = chartLayout;
+  return mode === 'classroom'
+    ? Array.from({length: rows * cols}, (_, i) => classroomSeat(Math.floor(i / cols), i % cols))
+    : Array.from({length: tables * perTable}, (_, i) => tableSeat(Math.floor(i / perTable), i % perTable));
+}
+function readLast(saved) {
+  if (!saved?.layout || !saved.seats || !Array.isArray(saved.blocked)) return null;
+  const savedLayout = normalizedLayout(saved.layout);
+  const unavailable = new Set(saved.blocked);
+  const seats = {};
+  for (const id of seatIds(savedLayout)) {
+    if (!unavailable.has(id) && typeof saved.seats[id] === 'string' && saved.seats[id]) seats[id] = saved.seats[id];
+  }
+  return Object.keys(seats).length ? {layout: savedLayout, blocked: saved.blocked, seats} : null;
+}
+function persistSettings() {
+  store('remember', remember ? '1' : '0');
+  store('layout', layout);
+  store('blocked', [...blocked]);
+  store('avoidLast', avoidLast ? '1' : '0');
+  store('names', remember ? $('names').value : null);
+  store('pins', remember ? pins : null);
+  store('apart', remember ? apart : null);
+  if (!remember) store('last', null);
+  else if (last) store('last', last);
+}
+function cleanRules() {
+  const valid = new Set(seatIds(layout));
+  const people = new Set(names);
+  for (const id of blocked) if (!valid.has(id)) blocked.delete(id);
+  const pinned = new Set();
+  for (const [id, name] of Object.entries(pins)) {
+    if (!valid.has(id) || blocked.has(id) || !people.has(name) || pinned.has(name)) delete pins[id];
+    else pinned.add(name);
+  }
+  apart = apart.filter(pair => Array.isArray(pair) && pair.length === 2 && pair.every(name => people.has(name))).slice(0, 20);
+  if (!valid.has(pinSeat)) pinSeat = null;
+}
+function parseNames(raw) {
+  const entries = raw.split(/[\r\n,\t;]+/).map(part => part.trim()).filter(Boolean);
+  let trimmed = false;
+  const bases = entries.slice(0, 100).map(name => {
+    const points = Array.from(name);
+    if (points.length <= 10) return name;
+    trimmed = true;
+    return points.slice(0, 10).join('');
+  });
+  const reserved = new Set(bases);
+  const counts = new Map();
+  const parsed = bases.map(name => {
+    let count = (counts.get(name) || 0) + 1;
+    if (count === 1) {
+      counts.set(name, count);
+      return name;
+    }
+    while (reserved.has(name + ' (' + count + ')')) count++;
+    counts.set(name, count);
+    return name + ' (' + count + ')';
+  });
+  return {parsed, trimmed, tooMany: entries.length > 100};
+}
+function button(label, click) {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.textContent = label;
+  el.addEventListener('click', click);
+  return el;
+}
+function pressed(container, value) {
+  $(container).querySelectorAll('button').forEach(el => {
+    el.setAttribute('aria-pressed', String(el.dataset.value === String(value)));
+  });
+}
+function toast(key, values, warn = false) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = t(key, values);
+  $('toast').classList.toggle('warn', warn);
+  $('toast').hidden = false;
+  toastTimer = setTimeout(hideToast, 3200);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  $('toast').hidden = true;
+}
+
+
+function stepper(field, label, parent) {
+  const wrapper = document.createElement('div');
+  const title = document.createElement('label');
+  title.className = 'field-label';
+  title.htmlFor = 'step-' + field;
+  title.textContent = t(label);
+  const controls = document.createElement('div');
+  controls.className = 'stepper';
+  const [min, max] = ranges[field];
+  const input = document.createElement('input');
+  input.id = title.htmlFor;
+  input.type = 'number';
+  input.inputMode = 'numeric';
+  input.min = min;
+  input.max = max;
+  const adjust = amount => {
+    const next = clamp(Math.round(Number.isFinite(input.valueAsNumber) ? input.valueAsNumber + amount : layout[field] + amount), min, max);
+    input.value = next;
+    if (layout[field] !== next) {
+      layout[field] = next;
+      updateSetup();
+    }
+  };
+  const minus = button('−', () => adjust(-1));
+  const plus = button('+', () => adjust(1));
+  minus.setAttribute('aria-label', t(label) + ' −');
+  plus.setAttribute('aria-label', t(label) + ' +');
+  input.addEventListener('change', () => adjust(0));
+  controls.append(minus, input, plus);
+  wrapper.append(title, controls);
+  $(parent).append(wrapper);
+}
+stepper('rows', 'rows', 'class-steps');
+stepper('cols', 'cols', 'class-steps');
+stepper('tables', 'tableCount', 'table-steps');
+stepper('perTable', 'perTable', 'table-steps');
+
+function syncNames() {
+  const {parsed, trimmed, tooMany} = parseNames($('names').value);
+  names = parsed;
+  const note = $('name-note');
+  note.textContent = [trimmed && t('trimmed'), tooMany && t('tooMany')].filter(Boolean).join(' · ');
+  note.hidden = !note.textContent;
+  const cards = $('name-cards');
+  cards.replaceChildren(...names.map(name => {
+    const card = document.createElement('span');
+    card.className = 'name-card';
+    card.textContent = name;
+    return card;
+  }));
+  cards.hidden = !names.length;
+  updateSetup();
+}
+function updateSetup(save = true) {
+  cleanRules();
+  if (save) persistSettings();
+  pressed('layouts', layout.mode);
+  pressed('groups', layout.group);
+  pressed('modes', editMode);
+  const round = layout.mode === 'tables';
+  $('class-steps').hidden = $('group-controls').hidden = round;
+  $('table-steps').hidden = !round;
+  for (const field of ['rows', 'cols', 'tables', 'perTable']) {
+    const input = $('step-' + field);
+    input.value = layout[field];
+    input.previousElementSibling.disabled = layout[field] <= Number(input.min);
+    input.nextElementSibling.disabled = layout[field] >= Number(input.max);
+  }
+  const oneTable = round && layout.tables === 1;
+  $('no-last').hidden = Boolean(last);
+  $('one-table').hidden = !oneTable;
+  $('avoid').disabled = !last || oneTable;
+  $('avoid').checked = avoidLast;
+  $('remember').checked = remember;
+  for (const [i, id] of ['apart-a', 'apart-b'].entries()) {
+    const select = $(id);
+    const prior = select.value;
+    const choices = names.length ? names : [''];
+    select.replaceChildren(...choices.map(name => new Option(name || '—', name)));
+    select.value = names.includes(prior) ? prior : choices[i] ?? choices[0];
+    select.disabled = !names.length || oneTable;
+  }
+  $('add').disabled = names.length < 2 || oneTable;
+  $('pairs').replaceChildren(...apart.map(([a, b], i) => {
+    const item = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = a + ' · ' + b;
+    const remove = button('✕', () => { apart.splice(i, 1); updateSetup(); $('add').focus(); });
+    remove.setAttribute('aria-label', t('remove') + ': ' + label.textContent);
+    item.append(label, remove);
+    return item;
+  }));
+  renderPins();
+  const available = seatIds(layout).length - blocked.size;
+  setCount(names.length, available);
+  const why = !names.length ? t('needNames') : names.length > available ? t('needSeats', {k: names.length - available}) : '';
+  $('why').textContent = why;
+  $('why').hidden = !why;
+  $('shuffle').disabled = Boolean(why);
+  if (screen === 'setup') drawPreview();
+}
+function setCount(n, s) { $('count').textContent = t('count', {n, s}); }
+function focusSeat(floor, id) {
+  if (id) $(floor).querySelector('[data-seat="' + id + '"]')?.focus({preventScroll: true});
+}
+function renderPins() {
+  $('pin-panel').hidden = !pinSeat;
+  if (!pinSeat) return;
+  $('unpin').disabled = !pins[pinSeat];
+  $('pin-chips').replaceChildren(...names.map(name => button(name, () => {
+    for (const id of Object.keys(pins)) if (pins[id] === name) delete pins[id];
+    pins[pinSeat] = name;
+    closePins();
+  })));
+}
+function closePins(unpin = false) {
+  const id = pinSeat;
+  if (unpin) delete pins[id];
+  pinSeat = null;
+  updateSetup();
+  focusSeat('preview-floor', id);
+}
+function previewClick(id) {
+  if (editMode === 'pin') {
+    if (blocked.has(id)) return;
+    pinSeat = id;
+    drawPreview();
+    renderPins();
+    $('pin-panel').querySelector('button:not(:disabled)')?.focus();
+    return;
+  }
+  if (blocked.has(id)) blocked.delete(id);
+  else { blocked.add(id); delete pins[id]; }
+  updateSetup();
+  focusSeat('preview-floor', id);
+}
+
+function chartGeometry(chartLayout, width, height, reversed = false) {
+  const objects = [];
+  const {mode, rows, cols, group, tables, perTable} = chartLayout;
+  const add = (type, x, y, w, h, extra = {}) => objects.push({type, x, y, w, h, ...extra});
+  if (mode === 'classroom') {
+    const reserve = 44;
+    const groups = Math.ceil(cols / group);
+    const divide = Math.max(0, groups - 1);
+    const margin = width < 350 ? 4 : 12;
+    const innerWidth = width - margin * 2;
+    const gapRatio = divide ? clamp((innerWidth / 30 - cols) / divide, 0, .12) : 0;
+    const cell = Math.min(126, innerWidth / (cols + divide * gapRatio), Math.max(32, (height - reserve) / rows) / .84);
+    const seatHeight = Math.max(32, Math.min(78, cell * .73));
+    const stride = seatHeight + Math.max(5, Math.min(14, cell * .12));
+    const gap = cell * gapRatio;
+    const gridWidth = cols * cell + divide * gap;
+    const boardTop = reversed ? 10 + rows * stride + 2 : 8;
+    add('chalkboard', margin, boardTop, width - 2 * margin, 28, {label: t('board')});
+    const top = reversed ? 8 : 46;
+    const start = (width - gridWidth) / 2;
+    for (let visualRow = 0; visualRow < rows; visualRow++) {
+      const row = reversed ? rows - 1 - visualRow : visualRow;
+      const y = top + visualRow * stride;
+      for (let visualCol = 0; visualCol < cols;) {
+        const remaining = cols % group;
+        const size = reversed && visualCol === 0 && remaining ? remaining : Math.min(group, cols - visualCol);
+        const deskIndex = reversed ? Math.ceil(visualCol / group) : Math.floor(visualCol / group);
+        const x = start + visualCol * cell + deskIndex * gap;
+        add('desk', x, y - 2, size * cell, seatHeight + 4);
+        for (let j = 0; j < size; j++) {
+          const col = reversed ? cols - 1 - visualCol - j : visualCol + j;
+          add('seat', x + 1 + j * cell, y, cell - 2, seatHeight, {
+            id: classroomSeat(row, col), label: t('rowN', {n: row + 1}) + ' · ' + t('seatN', {n: col + 1})
+          });
+        }
+        visualCol += size;
+      }
+    }
+    return {width, height: Math.ceil(rows * stride + 47), objects};
+  }
+
+  const dense = perTable > 8;
+  const columns = Math.min(tables, 4, Math.max(1, Math.floor(width / (dense ? 283 : 215))));
+  const unit = Math.min(310, width / columns);
+  const seatWidth = Math.min(dense ? 49 : perTable > 6 ? 59 : 65, unit * (dense ? .165 : .25));
+  const radius = Math.min(unit * (dense ? .4 : .31), dense ? 122 : 88);
+  const seatHeight = dense ? Math.floor(clamp(radius * .36, 34, 44)) : 44;
+  const rowHeight = radius * 2 + seatHeight + 17;
+  const diameter = radius * 1.46;
+  for (let table = 0; table < tables; table++) {
+    const cx = (width - columns * unit) / 2 + (table % columns + .5) * unit;
+    const cy = (Math.floor(table / columns) + .5) * rowHeight;
+    const label = t('tableN', {n: table + 1});
+    add('round-table', cx - diameter / 2, cy - diameter / 2, diameter, diameter, {label});
+    for (let pos = 0; pos < perTable; pos++) {
+      const angle = 2 * Math.PI * pos / perTable - Math.PI / 2;
+      add('seat', cx + Math.cos(angle) * radius - seatWidth / 2, cy + Math.sin(angle) * radius - seatHeight / 2,
+        seatWidth, seatHeight, {id: tableSeat(table, pos), label: label + ' · ' + t('seatN', {n: pos + 1})});
+    }
+  }
+  return {width, height: Math.ceil(Math.ceil(tables / columns) * rowHeight), objects};
+}
+function seatFont(width, name) {
+  let units = 0;
+  for (const char of name) units += char === ' ' ? .32 : /^[\u0021-\u00ff]$/.test(char) ? .64 : 1;
+  return Math.floor(Math.max(width < 44 ? 10 : 12, Math.min(18, (width - 6) / Math.max(1, units))));
+}
+function paintSeat(el, data, stage) {
+  const {id, label, width} = {id: el.dataset.seat, label: el.dataset.label, width: parseFloat(el.style.width)};
+  const blockedSeat = data.blocked.has(id);
+  const showing = stage !== 'shuffle' || reveal.shown.has(id);
+  const name = showing ? data.seats[id] : '';
+  const isPinned = Boolean(name && data.pins[id] === name);
+  const labelText = blockedSeat ? '✕' : name ? (isPinned ? '📌 ' : '') + name : t('empty');
+  el.firstChild.textContent = blockedSeat || showing && (stage !== 'setup' || name) ? labelText : '';
+  el.setAttribute('aria-label', label + ' · ' + labelText);
+  el.title = labelText;
+  el.className = 'seat';
+  el.classList.toggle('blocked', blockedSeat);
+  el.classList.toggle('empty', !name && !blockedSeat && showing);
+  el.classList.toggle('pinned', isPinned);
+  el.style.setProperty('--name-size', seatFont(width, labelText) + 'px');
+  if (stage === 'result') {
+    el.classList.toggle('selected', selection === id);
+    el.classList.toggle('conflict', result.violations.seats.has(id));
+    if (!blockedSeat) el.setAttribute('aria-pressed', String(selection === id));
+  }
+}
+function drawBoard(floor, data, stage) {
+  const priorFocus = floor.contains(document.activeElement) ? document.activeElement.dataset.seat : '';
+  const width = Math.max(0, floor.clientWidth - (stage === 'setup' ? 0 : 4));
+  if (!width) return;
+  const reverse = stage !== 'setup' && flip && data.layout.mode === 'classroom';
+  const maxHeight = stage === 'setup'
+    ? Math.max(275, Math.min(580, $('setup').clientHeight - 58))
+    : Math.max(200, $('result').clientHeight - 57);
+  const geometry = chartGeometry(data.layout, width, maxHeight, reverse);
+  const chart = document.createElement('div');
+  chart.className = 'chart';
+  chart.style.width = width + 'px';
+  chart.style.height = geometry.height + 'px';
+
+  for (const obj of geometry.objects) {
+    let el;
+    if (obj.type === 'seat') {
+      el = document.createElement('button');
+      el.type = 'button';
+      el.dataset.seat = obj.id;
+      el.dataset.label = obj.label;
+      el.append(document.createElement('span'));
+      if (stage === 'shuffle') el.tabIndex = -1;
+      if (stage === 'result' && data.blocked.has(obj.id)) el.setAttribute('aria-disabled', 'true');
+    } else {
+      el = document.createElement('div');
+      el.className = obj.type;
+      if (obj.label) el.textContent = obj.label;
+    }
+    el.style.left = obj.x + 'px';
+    el.style.top = obj.y + 'px';
+    el.style.width = obj.w + 'px';
+    el.style.height = obj.h + 'px';
+    if (obj.type === 'seat') paintSeat(el, data, stage);
+    chart.append(el);
+  }
+  if (stage === 'shuffle' && !reduced.matches && !reveal.shown.size && performance.now() - reveal.start < 790) {
+    const whirl = document.createElement('div');
+    whirl.className = 'whirl';
+    whirl.setAttribute('aria-hidden', 'true');
+    const cards = reveal.order;
+    cards.forEach((id, i) => {
+      const card = document.createElement('span');
+      card.className = 'whirl-card';
+      card.textContent = data.seats[id];
+      card.style.setProperty('--angle', 360 * i / cards.length + 'deg');
+      card.style.setProperty('--radius', Math.min(width * .28, 125) * (.5 + (i % 5) * .125) + 'px');
+      card.style.animationDelay = -Math.max(0, performance.now() - reveal.start) + 'ms';
+      whirl.append(card);
+    });
+    chart.append(whirl);
+  }
+  floor.replaceChildren(chart);
+  focusSeat(floor.id, priorFocus);
+}
+function drawPreview() {
+  drawBoard($('preview-floor'), {layout, blocked, pins, seats: pins}, 'setup');
+}
+function drawResult() {
+  drawBoard($('result-floor'), result, screen);
+}
+
+function neighborPairs(chartLayout, unavailable, seats) {
+  const pairs = [];
+  const {mode, rows, cols, group, tables, perTable} = chartLayout;
+  const occupied = id => unavailable.has(id) ? null : seats[id];
+  if (mode === 'classroom') {
+    for (let row = 0; row < rows; row++) {
+      for (let col = 1; col < cols; col++) {
+        if (group > 1 && col % group === 0) continue;
+        const a = occupied(classroomSeat(row, col - 1));
+        const b = occupied(classroomSeat(row, col));
+        if (a && b) pairs.push([a, b]);
+      }
+    }
+  } else {
+    for (let table = 0; table < tables; table++) {
+      const members = [];
+      for (let pos = 0; pos < perTable; pos++) {
+        const name = occupied(tableSeat(table, pos));
+        if (!name) continue;
+        for (const prior of members) pairs.push([prior, name]);
+        members.push(name);
+      }
+    }
+  }
+  return pairs;
+}
+
+function neighbors(chartLayout, a, b) {
+  if (chartLayout.mode === 'tables') return a.split('s')[0] === b.split('s')[0];
+  const [ar, ac] = a.slice(1).split('c').map(Number);
+  const [br, bc] = b.slice(1).split('c').map(Number);
+  const {group} = chartLayout;
+  return ar === br && Math.abs(ac - bc) === 1 && (group === 1 || Math.floor(ac / group) === Math.floor(bc / group));
+}
+function evaluate(chartLayout, seats, rules) {
+  let count = 0;
+  const conflictSeats = new Set();
+  if (rules.length) {
+    const byName = new Map(Object.entries(seats).map(([id, name]) => [name, id]));
+    for (const [nameA, nameB] of rules) {
+      const a = byName.get(nameA), b = byName.get(nameB);
+      if (a && b && neighbors(chartLayout, a, b)) {
+        count++;
+        conflictSeats.add(a);
+        conflictSeats.add(b);
+      }
+    }
+  }
+  return {count, seats: conflictSeats};
+}
+const randomBuffer = new Uint32Array(128);
+let randomIndex = randomBuffer.length;
+function randomBelow(max) {
+  if (!globalThis.crypto?.getRandomValues) return Math.floor(Math.random() * max);
+  const ceiling = 4294967296 - 4294967296 % max;
+  let value;
+  do {
+    if (randomIndex === randomBuffer.length) {
+      crypto.getRandomValues(randomBuffer);
+      randomIndex = 0;
+    }
+    value = randomBuffer[randomIndex++];
+  } while (value >= ceiling);
+  return value % max;
+}
+function shuffle(values) {
+  for (let i = values.length - 1; i > 0; i--) {
+    const j = randomBelow(i + 1);
+    [values[i], values[j]] = [values[j], values[i]];
+  }
+  return values;
+}
+function arrange(chartLayout, people, unavailable, fixed, rules) {
+  const pinnedNames = new Set(Object.values(fixed));
+  const looseNames = people.filter(name => !pinnedNames.has(name));
+  const free = seatIds(chartLayout).filter(id => !unavailable.has(id) && !fixed[id]);
+  let best;
+  const start = performance.now();
+  // ponytail: random restart, ceiling ~100 seats with heavy constraints; add swap-based local search if users hit it
+  for (let attempt = 0; attempt < 4000; attempt++) {
+    if (attempt && performance.now() - start >= 200) break;
+    shuffle(looseNames);
+    shuffle(free);
+    const seats = {...fixed};
+    looseNames.forEach((name, index) => { seats[free[index]] = name; });
+    const violations = evaluate(chartLayout, seats, rules);
+    if (!best || violations.count < best.violations.count) best = {seats, violations};
+    if (!violations.count || !looseNames.length) break;
+  }
+  return best;
+}
+function resultRules(previous) {
+  if (layout.mode === 'tables' && layout.tables === 1) return [];
+  const priorPairs = avoidLast && previous
+    ? neighborPairs(previous.layout, new Set(previous.blocked), previous.seats) : [];
+  return [...apart, ...priorPairs];
+}
+
+
+let audio;
+function updateSound() {
+  const label = t(sound ? 'soundOff' : 'soundOn');
+  $('sound').title = label;
+  $('sound').setAttribute('aria-label', label);
+  $('sound').setAttribute('aria-pressed', String(sound));
+  $('sound-waves').style.display = sound ? '' : 'none';
+  $('sound-cross').style.display = sound ? 'none' : '';
+}
+function unlockAudio() {
+  if (!sound) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+  } catch {}
+}
+function toggleSound() {
+  sound = !sound;
+  store('sound', sound ? '1' : '0');
+  updateSound();
+  unlockAudio();
+}
+function tone(frequency, duration, gain, delay = 0) {
+  if (!sound || audio?.state !== 'running' || document.hidden) return;
+  const start = audio.currentTime + delay;
+  const oscillator = audio.createOscillator();
+  const volume = audio.createGain();
+  oscillator.frequency.value = frequency;
+  volume.gain.setValueAtTime(gain, start);
+  volume.gain.exponentialRampToValueAtTime(.001, start + duration);
+  oscillator.connect(volume).connect(audio.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration);
+}
+function shuffleNoise() {
+  if (!sound || audio?.state !== 'running' || document.hidden) return null;
+  const buffer = audio.createBuffer(1, Math.round(audio.sampleRate * .6), audio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  const filter = audio.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(800, audio.currentTime);
+  filter.frequency.linearRampToValueAtTime(2400, audio.currentTime + .6);
+  const volume = audio.createGain();
+  volume.gain.setValueAtTime(.05, audio.currentTime);
+  volume.gain.linearRampToValueAtTime(0, audio.currentTime + .6);
+  source.connect(filter).connect(volume).connect(audio.destination);
+  source.start();
+  return source;
+}
+
+function updateScreen() {
+  const setup = screen === 'setup';
+  $('setup').hidden = $('setup-actions').hidden = !setup;
+  $('result').hidden = setup;
+  $('footer').hidden = screen === 'shuffle';
+  $('result-actions').hidden = screen !== 'result';
+  $('result-status').textContent = t(screen === 'shuffle' ? 'shuffling' : 'swapHint');
+  $('flip').hidden = !result || result.layout.mode !== 'classroom';
+  $('flip').setAttribute('aria-pressed', String(flip));
+  $('result').setAttribute('aria-busy', String(screen === 'shuffle'));
+}
+function updateResultCount() {
+  setCount(Object.keys(result.seats).length, seatIds(result.layout).length - result.blocked.size);
+}
+function startShuffle(immediate = false) {
+  if (screen === 'shuffle' || !names.length || names.length > seatIds(layout).length - blocked.size) return;
+  if (!immediate) unlockAudio();
+  hideToast();
+  clearSwapEffects();
+  selection = null;
+  const rules = resultRules(last);
+  result = {
+    layout: {...layout}, blocked: new Set(blocked), pins: {...pins}, rules,
+    ...arrange(layout, names, blocked, pins, rules)
+  };
+  if (immediate) {
+    showResult(false);
+    return;
+  }
+  const reducedMotion = reduced.matches;
+  const order = shuffle(Object.keys(result.seats));
+  reveal = {
+    order, shown: new Set(reducedMotion ? order : []), start: performance.now(), next: 0, reducedMotion,
+    interval: Math.min(60, 1700 / order.length), frame: 0, noise: null
+  };
+  screen = 'shuffle';
+  updateScreen();
+  $('result').scrollTop = 0;
+  drawResult();
+  if (reducedMotion) $('result-floor').firstChild?.classList.add('fade-in');
+  else reveal.noise = shuffleNoise();
+  reveal.frame = requestAnimationFrame(tickReveal);
+}
+function tickReveal(now) {
+  const elapsed = now - reveal.start;
+  if (reveal.reducedMotion) {
+    if (elapsed >= 200) { showResult(); return; }
+  } else if (elapsed >= 800) {
+    $('result-floor').querySelector('.whirl')?.remove();
+    while (reveal.next < reveal.order.length && elapsed >= 800 + reveal.next * reveal.interval) {
+      const id = reveal.order[reveal.next++];
+      reveal.shown.add(id);
+      const el = $('result-floor').querySelector('[data-seat="' + id + '"]');
+      paintSeat(el, result, 'shuffle');
+      el.animate([{transform: 'perspective(260px) rotateY(90deg)'}, {transform: 'perspective(260px) rotateY(0deg)'}],
+        {duration: 180, easing: 'ease-out'});
+      tone(1600, .02, .035);
+    }
+    if (elapsed >= 800 + (reveal.order.length - 1) * reveal.interval + 180) { showResult(); return; }
+  }
+  reveal.frame = requestAnimationFrame(tickReveal);
+}
+function saveLast() {
+  last = {layout: {...result.layout}, blocked: [...result.blocked], seats: {...result.seats}};
+  if (remember) store('last', last);
+}
+function announceConflicts(pulse) {
+  if (!result.violations.count) {
+    hideToast();
+    return;
+  }
+  toast('conflict', {n: result.violations.count}, true);
+  if (pulse) $('result-floor').querySelectorAll('.conflict').forEach(el => el.classList.add('pulse'));
+}
+function showResult(celebrate = true, persist = true) {
+  const animated = Boolean(reveal);
+  if (animated) {
+    cancelAnimationFrame(reveal.frame);
+    if (reveal.noise) reveal.noise.stop();
+    reveal = null;
+  }
+  screen = 'result';
+  selection = null;
+  updateScreen();
+  updateResultCount();
+  drawResult();
+  if (persist) saveLast();
+  if (celebrate) {
+    if (!reduced.matches) $('result-floor').firstChild?.classList.add('settle');
+    if (animated) {
+      tone(660, .12, .08);
+      tone(880, .12, .08, .12);
+    }
+  }
+  announceConflicts(celebrate);
+  if (animated && !document.hidden) $('again').focus({preventScroll: true});
+}
+function clearSwapEffects() {
+  for (const effect of swapEffects) effect.cancel();
+  swapEffects = [];
+}
+function resultClick(id) {
+  if (result.blocked.has(id)) return;
+  clearSwapEffects();
+  if (!selection || selection === id) {
+    selection = selection ? null : id;
+    for (const el of $('result-floor').querySelectorAll('.seat')) paintSeat(el, result, 'result');
+    return;
+  }
+  const first = selection;
+  const firstSeat = $('result-floor').querySelector('[data-seat="' + first + '"]');
+  const secondSeat = $('result-floor').querySelector('[data-seat="' + id + '"]');
+  const dx = firstSeat.offsetLeft - secondSeat.offsetLeft;
+  const dy = firstSeat.offsetTop - secondSeat.offsetTop;
+  const a = result.seats[first], b = result.seats[id];
+  if (b) result.seats[first] = b;
+  else delete result.seats[first];
+  if (a) result.seats[id] = a;
+  else delete result.seats[id];
+  selection = null;
+  result.violations = evaluate(result.layout, result.seats, result.rules);
+  for (const el of $('result-floor').querySelectorAll('.seat')) paintSeat(el, result, 'result');
+  if (!reduced.matches) {
+    swapEffects = [[secondSeat, dx, dy], [firstSeat, -dx, -dy]].map(([el, x, y]) => el.animate([
+      {transform: 'translate(' + x + 'px,' + y + 'px)', zIndex: 3},
+      {transform: 'translate(' + x * .47 + 'px,' + (y * .47 - 13) + 'px) scale(1.03)', zIndex: 3},
+      {transform: 'translate(0,0)', zIndex: 3}
+    ], {duration: 250, easing: 'ease-out'}));
+  }
+  saveLast();
+  announceConflicts(true);
+}
+function editResult() {
+  clearSwapEffects();
+  hideToast();
+  selection = null;
+  screen = 'setup';
+  updateScreen();
+  updateSetup();
+  $('names').focus({preventScroll: true});
+}
+function flipView() {
+  if (result.layout.mode !== 'classroom') return;
+  clearSwapEffects();
+  flip = !flip;
+  store('flip', flip ? '1' : '0');
+  $('flip').setAttribute('aria-pressed', String(flip));
+  drawResult();
+}
+
+function dates() {
+  const now = new Date();
+  const parts = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')];
+  return {dotted: parts.join('.'), iso: parts.join('-')};
+}
+function canvasText(ctx, text, width) {
+  const lines = [''];
+  const characters = Array.from(text);
+  let consumed = 0;
+  for (const char of characters) {
+    const line = lines.length - 1;
+    if (lines[line] && ctx.measureText(lines[line] + char).width > width) {
+      if (lines.length === 2) break;
+      lines.push('');
+    }
+    lines[lines.length - 1] += char;
+    consumed++;
+  }
+  if (consumed < characters.length) {
+    let final = Array.from(lines[1]);
+    while (final.length && ctx.measureText(final.join('') + '…').width > width) final.pop();
+    lines[1] = final.join('') + '…';
+  }
+  return lines;
+}
+function exportCanvas() {
+  const sourceWidth = $('result-floor').firstChild.offsetWidth;
+  const scale = 1032 / sourceWidth;
+  const geometry = chartGeometry(result.layout, sourceWidth, Math.max(200, $('result').clientHeight - 57), flip);
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = Math.ceil(geometry.height * scale + 154);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f4efe6';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#2f4a3f';
+  ctx.font = '750 36px system-ui';
+  const date = dates();
+  ctx.fillText(t('chartTitle', {date: lang === 'ko' ? date.dotted : date.iso}), 32, 40);
+  ctx.fillStyle = '#666a72';
+  ctx.font = '600 21px system-ui';
+  ctx.fillText(t('people', {n: Object.keys(result.seats).length}), 33, 76);
+  ctx.save();
+  ctx.translate(24, 101);
+  ctx.scale(scale, scale);
+  ctx.textAlign = 'center';
+  for (const obj of geometry.objects) {
+    const {type, x, y, w, h, id} = obj;
+    const seat = type === 'seat';
+    const name = seat ? result.seats[id] : '';
+    const blockedSeat = seat && result.blocked.has(id);
+    const pinned = seat && name && result.pins[id] === name;
+    const outline = new Path2D();
+    if (type === 'round-table') outline.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI);
+    else outline.roundRect(x, y, w, h, type === 'desk' ? 10 : 8);
+    ctx.fillStyle = type === 'chalkboard' ? '#2f4a3f' : !seat ? '#e9d8b8'
+      : blockedSeat ? '#d6d2ca' : pinned ? '#f4f8ed' : name ? '#fffdf8' : '#f4eee3';
+    ctx.fill(outline);
+    if (blockedSeat) {
+      ctx.save();
+      ctx.clip(outline);
+      ctx.strokeStyle = '#c8c4bd';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let offset = -h; offset < w; offset += 5) {
+        ctx.moveTo(x + offset, y);
+        ctx.lineTo(x + offset + h, y + h);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (seat) {
+      ctx.strokeStyle = result.violations.seats.has(id) ? '#f29e4c' : pinned ? '#89a48b' : '#d9cdb8';
+      ctx.lineWidth = result.violations.seats.has(id) ? 2 : 1;
+      ctx.stroke(outline);
+    }
+    const label = seat ? blockedSeat ? '✕' : name ? (pinned ? '📌 ' : '') + name : t('empty') : obj.label;
+    if (label) {
+      const size = seat ? seatFont(w, label) : 13;
+      ctx.font = '750 ' + size + 'px system-ui';
+      ctx.fillStyle = type === 'chalkboard' ? '#e8efe9' : seat && !name ? '#656970' : '#2b2d33';
+      const lines = canvasText(ctx, label, w - 4);
+      lines.forEach((line, i) => ctx.fillText(line, x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * size * 1.1));
+    }
+  }
+  ctx.restore();
+  ctx.fillStyle = '#666a72';
+  ctx.textAlign = 'right';
+  ctx.font = '12px system-ui';
+  ctx.fillText('play.mesisi.net', 1048, canvas.height - 20);
+  return canvas;
+}
+async function saveImage() {
+  try {
+    const canvas = exportCanvas();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error();
+    const url = URL.createObjectURL(blob);
+    try {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'seating-chart.png';
+      link.click();
+      toast('saved');
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  } catch { toast('saveFail', {}, true); }
+}
+function chartText() {
+  const lines = ['🪑 ' + t('chartTitle', {date: lang === 'ko' ? dates().dotted : dates().iso})];
+  const {mode, rows, cols, group, tables, perTable} = result.layout;
+  const label = id => result.seats[id] || '(' + t('empty') + ')';
+  if (mode === 'classroom') {
+    for (let row = 0; row < rows; row++) {
+      const groups = [];
+      for (let col = 0; col < cols; col += group) {
+        const seats = Array.from({length: Math.min(group, cols - col)}, (_, i) => label(classroomSeat(row, col + i)));
+        groups.push(seats.join(' · '));
+      }
+      lines.push(t('rowN', {n: row + 1}) + ': ' + groups.join(' | '));
+    }
+  } else {
+    for (let table = 0; table < tables; table++) {
+      const seats = Array.from({length: perTable}, (_, i) => label(tableSeat(table, i)));
+      lines.push(t('tableN', {n: table + 1}) + ': ' + seats.join(', '));
+    }
+  }
+  return [...lines, 'play.mesisi.net'].join('\n');
+}
+async function copyText() {
+  const text = chartText();
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('copied');
+    return;
+  } catch {}
+  const prior = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(field);
+  let copied = false;
+  try {
+    field.select();
+    copied = document.execCommand('copy');
+  } catch {} finally {
+    field.remove();
+    prior?.focus({preventScroll: true});
+  }
+  toast(copied ? 'copied' : 'copyFail', {}, !copied);
+}
+
+
+$('names').addEventListener('input', syncNames);
+$('sample').addEventListener('click', () => {
+  resetClear();
+  $('names').value = t('sampleNames').split(', ').join('\n');
+  syncNames();
+});
+function resetClear() {
+  clearTimeout(clearTimer);
+  clearUntil = 0;
+  $('clear').textContent = t('clear');
+}
+$('clear').addEventListener('click', () => {
+  if (performance.now() < clearUntil) {
+    resetClear();
+    $('names').value = '';
+    syncNames();
+  } else {
+    clearTimeout(clearTimer);
+    clearUntil = performance.now() + 2000;
+    $('clear').textContent = t('clearConfirm');
+    clearTimer = setTimeout(resetClear, 2000);
+  }
+});
+for (const [id, apply] of [
+  ['layouts', value => { layout.mode = value; pinSeat = null; }],
+  ['groups', value => { layout.group = Number(value); }],
+  ['modes', value => { editMode = value; pinSeat = null; }]
+]) {
+  $(id).addEventListener('click', event => {
+    const el = event.target.closest('[data-value]');
+    if (!el) return;
+    apply(el.dataset.value);
+    updateSetup();
+  });
+}
+$('close-pin').addEventListener('click', () => closePins());
+$('unpin').addEventListener('click', () => closePins(true));
+$('avoid').addEventListener('change', () => { avoidLast = $('avoid').checked; persistSettings(); });
+$('remember').addEventListener('change', () => { remember = $('remember').checked; persistSettings(); });
+$('add').addEventListener('click', () => {
+  const a = $('apart-a').value, b = $('apart-b').value;
+  if (!a || !b || a === b) { toast('apartSame', {}, true); return; }
+  if (apart.some(([x, y]) => x === a && y === b || x === b && y === a)) return;
+  if (apart.length === 20) { toast('apartMax', {}, true); return; }
+  apart.push([a, b]);
+  updateSetup();
+});
+$('sound').addEventListener('click', toggleSound);
+$('shuffle').addEventListener('click', () => startShuffle());
+$('again').addEventListener('click', () => startShuffle());
+$('edit').addEventListener('click', editResult);
+$('save').addEventListener('click', saveImage);
+$('copy').addEventListener('click', copyText);
+$('flip').addEventListener('click', flipView);
+
+function wireFloor(id, click) {
+  const floor = $(id);
+  floor.addEventListener('click', event => {
+    const seat = event.target.closest('[data-seat]');
+    if (seat) click(seat.dataset.seat);
+  });
+  floor.addEventListener('keydown', event => {
+    const direction = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
+    const current = event.target.closest('[data-seat]');
+    if (!direction || !current) return;
+    event.preventDefault();
+    const [dx, dy] = direction;
+    let closest, distance = Infinity;
+    for (const seat of floor.querySelectorAll('[data-seat]')) {
+      const x = seat.offsetLeft - current.offsetLeft;
+      const y = seat.offsetTop - current.offsetTop;
+      const forward = x * dx + y * dy;
+      const across = Math.abs(x * dy - y * dx);
+      if (forward < 2) continue;
+      const score = forward + across * 4;
+      if (score < distance) { distance = score; closest = seat; }
+    }
+    closest?.focus();
+  });
+}
+wireFloor('preview-floor', previewClick);
+wireFloor('result-floor', resultClick);
+document.addEventListener('click', event => {
+  if (screen !== 'shuffle') return;
+  event.preventDefault();
+  event.stopPropagation();
+  showResult();
+}, true);
+const resultShortcuts = {r: 'again', e: 'edit', p: 'save', c: 'copy', f: 'flip'};
+document.addEventListener('keydown', event => {
+  if (screen === 'shuffle') {
+    event.preventDefault();
+    event.stopPropagation();
+    showResult();
+    return;
+  }
+  if (event.isComposing || event.repeat || event.defaultPrevented) return;
+  const key = event.key.toLowerCase();
+  if (screen === 'setup' && (event.ctrlKey || event.metaKey) && key === 'enter') {
+    event.preventDefault();
+    startShuffle();
+    return;
+  }
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target === $('names')) return;
+  if (key === 'm') {
+    event.preventDefault();
+    toggleSound();
+  } else if (screen === 'setup' && key === 's') {
+    event.preventDefault();
+    startShuffle();
+  } else if (screen === 'result' && Object.hasOwn(resultShortcuts, key)) {
+    const command = $(resultShortcuts[key]);
+    if (!command.hidden) {
+      event.preventDefault();
+      command.click();
+    }
+  } else if (screen === 'result' && key === 'escape' && selection) {
+    event.preventDefault();
+    resultClick(selection);
+  }
+}, true);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && screen === 'shuffle') showResult(false);
+});
+let resizeFrame;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    if (screen === 'setup') drawPreview();
+    else {
+      clearSwapEffects();
+      drawResult();
+    }
+  });
+});
+
+function selftest() {
+  const testLayout = {...defaults};
+  const people = Array.from({length: 30}, (_, i) => 'Test ' + (i + 1));
+  const fixed = {r0c0: people[0], r4c5: people[29]};
+  const rules = Array.from({length: 10}, (_, i) => people.slice(i * 2, i * 2 + 2));
+  let failures = 0, conflicts = 0;
+  for (let i = 0; i < 200; i++) {
+    const shuffled = arrange(testLayout, people, new Set(), fixed, rules);
+    const assigned = Object.values(shuffled.seats);
+    const unique = assigned.length === people.length && people.every(name => assigned.filter(value => value === name).length === 1);
+    const stayed = Object.entries(fixed).every(([id, name]) => shuffled.seats[id] === name);
+    console.assert(unique, 'Seat shuffle self-test: all names must appear once', i);
+    console.assert(stayed, 'Seat shuffle self-test: pinned seats must stay fixed', i);
+    if (!unique || !stayed) failures++;
+    conflicts += shuffled.violations.count;
+  }
+  console.info('Seat shuffle self-test: 200 rounds, ' + failures + ' failures, ' + conflicts + ' conflicts');
+}
+$('names').value = demo ? t('sampleNames').split(', ').join('\n') : remember ? load('names', '') : '';
+updateSound();
+syncNames();
+if (demo) {
+  pins = {r0c0: names[0]};
+  startShuffle(true);
+} else if (last) {
+  const unavailable = new Set(last.blocked);
+  const rules = last.layout.mode === 'tables' && last.layout.tables === 1 ? [] : [...apart];
+  result = {...last, seats: {...last.seats}, blocked: unavailable, pins: {...pins}, rules, violations: evaluate(last.layout, last.seats, rules)};
+  showResult(false, false);
+}
+if (location.hash === '#selftest') selftest();
+</script>
+</body>
+</html>
+

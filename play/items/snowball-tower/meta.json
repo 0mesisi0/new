@@ -1,0 +1,19 @@
+{
+  "slug": "snowball-tower",
+  "date": "2026-11-30",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "눈덩이 타워",
+    "desc": "흔들리는 눈덩이를 떨어뜨려 오로라가 빛나는 밤하늘까지 탑을 쌓아요. 바람 속에서도 균형을 잡고 최고 높이에 도전하세요.",
+    "howto": "화면을 탭하거나 스페이스바 또는 Enter를 눌러 눈덩이를 떨어뜨려요. 바로 아래 눈덩이의 중앙에 올리면 보너스를 얻고, 눈덩이를 세 개 놓치면 끝나요.",
+    "about": "크기가 다른 눈덩이는 부딪히면 살짝 눌리고 쌓인 탑은 균형에 따라 흔들려요. 최고 높이와 소리 설정은 이 브라우저에 저장돼요."
+  },
+  "en": {
+    "title": "Snowball Tower",
+    "desc": "Time your drops to stack swinging snowballs above the pines. Keep your balance through gusts and climb into the northern lights.",
+    "howto": "Tap, press Space, or press Enter to drop. Center a snowball on the one below for a bonus. The run ends after three snowballs fall.",
+    "about": "Snowballs squash on impact and the tower wobbles under its own weight. Your best height and sound setting are saved in this browser."
+  }
+}
