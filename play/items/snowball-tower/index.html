@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>눈덩이 타워</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{background:#0b1531;color:#f4fbff;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+main{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;min-width:44px;min-height:44px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:2px solid #f8e5aa;outline-offset:4px}
+.top{position:absolute;inset:12px 12px auto;max-width:450px;margin:auto;display:flex;align-items:flex-start;gap:8px;justify-content:flex-end;pointer-events:none}
+.top button,.drop{pointer-events:auto}
+.hud,.sound,.drop,.notice{background:#0c1935e8;border:1px solid #a4cce447;box-shadow:0 5px 18px #070f2840}
+.hud{height:68px;flex:1;display:flex;align-items:center;justify-content:space-between;gap:9px;border-radius:18px;padding:0 12px}
+.stat{display:grid;gap:2px;white-space:nowrap}
+.label,.life-label{font-size:10px;font-weight:750;color:#bacce2}
+.value{font-variant-numeric:tabular-nums;font-size:15px;font-weight:780;line-height:1.1}
+.height{min-width:65px}
+.height .value{font-size:clamp(22px,5.8vw,31px);letter-spacing:-.055em;line-height:1}
+.unit{font-size:.55em;margin-left:3px;letter-spacing:0;color:#a9ccd9}
+.bonus .value{color:#9cefdc}
+.life-block{display:grid;justify-items:center;gap:4px;white-space:nowrap}
+.flakes{display:flex;gap:3px}
+.flake{display:block;width:12px;height:12px;color:#bdeaf9;background:linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;position:relative}
+.flake::before,.flake::after{content:"";position:absolute;inset:0;background:inherit;transform:rotate(60deg)}
+.flake::after{transform:rotate(-60deg)}
+.flake.spent{color:#4e637e}
+.sound{width:46px;height:46px;border-radius:15px;color:#deeffa;display:grid;place-items:center;position:relative}
+.sound[aria-pressed=true]{color:#8ca1bf}
+.speaker{height:20px;width:21px;display:block;position:relative}
+.speaker::before{content:"";position:absolute;inset:3px auto 3px 1px;width:12px;background:currentColor;clip-path:polygon(0 32%,35% 32%,100% 0,100% 100%,35% 68%,0 68%)}
+.speaker::after{content:"";position:absolute;left:9px;top:4px;width:10px;height:12px;border-right:2px solid currentColor;border-radius:50%}
+.sound[aria-pressed=true] .speaker::after{left:9px;top:9px;width:12px;height:2px;border:0;background:currentColor;border-radius:2px;transform:rotate(-52deg)}
+.screen{position:absolute;inset:39% 18px auto;max-width:410px;margin:auto;text-align:center;pointer-events:none}
+.start h1{font-size:clamp(40px,10vw,66px);font-weight:900;line-height:.95;letter-spacing:-.075em;margin:0 auto 13px;text-wrap:balance;text-shadow:0 4px 0 #0c1934,0 10px 34px #090f2a}
+.screen p{margin:0;color:#dceaf6;font-size:clamp(13px,3.4vw,16px);font-weight:550;text-wrap:balance}
+.actions{width:min(100%,280px);margin:23px auto 0;display:grid;justify-items:center;gap:10px}
+.primary{width:100%;min-height:52px;padding:8px 18px;color:#0d2d3b;background:linear-gradient(#ddfff6,#99e2db);border:1px solid #e1fff6;border-radius:15px;box-shadow:0 4px 0 #428a91,0 8px 30px #081a3f8c;font-size:17px;font-weight:850;pointer-events:auto}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #428a91}
+.start .best-line{font-size:13px;color:#c4dae9;font-weight:700}
+.end{inset:50% 18px auto;transform:translateY(-50%);max-width:345px;padding:24px;border:1px solid #91c6dc6b;border-radius:24px;background:#0c1935f5;box-shadow:0 25px 100px #02081ccd}
+.end h2{font-size:21px;letter-spacing:-.03em;margin:0}
+.end .result{font-size:clamp(43px,12vw,65px);font-weight:900;line-height:1;letter-spacing:-.07em;color:#fff;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.end .record{color:#ffe4a7;margin:-2px 0 11px;font-size:14px;font-weight:800}
+.end.new-best{border-color:#e3bc7cad;box-shadow:0 0 42px #ffda8d2e,0 25px 100px #02081ccd}
+.new-best .result{color:#ffedc3}
+.summary{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.end .actions{margin-top:18px}
+.drop{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border-radius:15px;color:#ecfafb;font-weight:790;font-size:14px;min-width:142px;padding:0 14px;display:flex;gap:10px;align-items:center;justify-content:center}
+.drop[aria-disabled=true]{color:#abc1d8;cursor:default}
+kbd{font:600 10px system-ui;padding:3px 6px;border:1px solid #aac6dd55;border-radius:5px;color:#bbd4eb}
+.notice{position:absolute;left:50%;top:var(--notice-y,36%);transform:translateX(-50%);border-radius:30px;padding:7px 13px;font-size:12px;font-weight:850;white-space:nowrap;color:#d5fcf2;pointer-events:none}
+.notice[data-tone=wind]{color:#c0efff}
+.notice[data-tone=lost]{color:#ffd3db}
+@media(pointer:coarse){kbd{display:none}}
+@media(max-width:355px){.top{inset-inline:8px;gap:6px}.hud{padding-inline:9px;gap:7px}.flakes{gap:2px}}
+@media(max-height:520px){.screen.start{inset-block-start:40%}.actions{margin-top:16px}.start h1{margin-bottom:9px}.top{top:8px}.hud{height:62px}.drop{bottom:8px}}
+</style>
+</head>
+<body>
+<main id="game">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="top">
+    <div class="hud" id="hud" hidden>
+      <div class="stat height"><span class="label" id="heightLabel"></span><span class="value"><span id="heightValue"></span><span class="unit" id="heightUnit"></span></span></div>
+      <div class="stat"><span class="label" id="bestLabel"></span><span class="value" id="bestValue"></span></div>
+      <div class="stat bonus"><span class="label" id="bonusLabel"></span><span class="value" id="bonusValue"></span></div>
+      <div class="life-block" id="lives" role="img"><span class="life-label" id="livesLabel"></span><span class="flakes" aria-hidden="true"><i class="flake"></i><i class="flake"></i><i class="flake"></i></span></div>
+    </div>
+    <button class="sound" id="sound" type="button"><span class="speaker" aria-hidden="true"></span></button>
+  </div>
+  <section class="screen start" id="startScreen" aria-labelledby="title">
+    <h1 id="title"></h1>
+    <p id="hint"></p>
+    <div class="actions"><button class="primary" id="start" type="button"></button><p class="best-line" id="startBest"></p></div>
+  </section>
+  <section class="screen end" id="endScreen" aria-labelledby="endTitle" hidden>
+    <h2 id="endTitle"></h2>
+    <p class="result" id="result"></p>
+    <p class="record" id="record" hidden></p>
+    <div class="summary"><p id="resultBest"></p><p id="resultBonus"></p></div>
+    <div class="actions"><button class="primary" id="retry" type="button"></button></div>
+  </section>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <button class="drop" id="drop" type="button" hidden><span id="dropText"></span><kbd id="keyHint" aria-hidden="true"></kbd></button>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var strings = {
+    ko: {
+      title:'눈덩이 타워', hint:'타이밍을 맞춰 눈덩이를 떨어뜨리고 높이 쌓아요.',
+      start:'탭하여 시작', retry:'다시 도전', end:'이번 탑의 최고 높이', record:'새 최고 기록!',
+      height:'높이', best:'최고', bonus:'보너스', lives:'기회', unit:'m', mute:'음소거',
+      drop:'눈덩이 놓기', wait:'쌓이는 중…', key:'Space', perfect:'완벽한 착지 +1',
+      milestone:'{n} m 돌파!', wind:'곧 바람이 불어요', gust:'바람이 불어요', lost:'눈덩이가 떨어졌어요'
+    },
+    en: {
+      title:'Snowball Tower', hint:'Time your drop and stack snowballs sky-high.',
+      start:'Tap to start', retry:'Try again', end:'Your tallest tower', record:'New best!',
+      height:'Height', best:'Best', bonus:'Bonus', lives:'Lives', unit:'m', mute:'Mute',
+      drop:'Drop snowball', wait:'Settling…', key:'Space', perfect:'Perfect stack +1',
+      milestone:'{n} m reached!', wind:'Gust incoming', gust:'Gust in play', lost:'Snowball lost'
+    }
+  };
+  var params = new URLSearchParams(location.search);
+  var lang = params.get('lang');
+  if (lang !== 'ko' && lang !== 'en') lang = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+  var T = strings[lang];
+  document.documentElement.lang = lang;
+  document.title = T.title;
+
+  function el(id) { return document.getElementById(id); }
+  var scene = el('scene'), ctx = scene.getContext('2d');
+  var game = el('game'), soundButton = el('sound'), dropButton = el('drop'), dropText = el('dropText');
+  var startScreen = el('startScreen'), endScreen = el('endScreen'), hud = el('hud'), notice = el('notice');
+  var startButton = el('start'), retryButton = el('retry'), livesLabel = el('lives');
+  var flakes = livesLabel.querySelectorAll('.flake');
+  var heightValue = el('heightValue'), bestValue = el('bestValue'), bonusValue = el('bonusValue');
+  var media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = media.matches;
+  var preview = location.hash === '#demo' || params.get('thumb') === '1';
+  var key = 'snowball-tower:';
+  function read(name) {
+    try { return localStorage.getItem(key + name); } catch (err) { return null; }
+  }
+  function store(name, value) {
+    try { localStorage.setItem(key + name, String(value)); } catch (err) {}
+  }
+  function savedBest() {
+    var value = Number(read('best'));
+    return isFinite(value) && value > 0 ? value : 0;
+  }
+  var best = savedBest(), muted = read('muted') === '1';
+  var audio, master, noise;
+
+  function unlockAudio() {
+    if (muted || preview) return;
+    var Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    try {
+      if (!audio) {
+        audio = new Audio();
+        master = audio.createGain();
+        master.gain.value = 0.6;
+        master.connect(audio.destination);
+        noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * 0.8), audio.sampleRate);
+        var samples = noise.getChannelData(0);
+        for (var i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      }
+      master.gain.value = 0.6;
+      if (audio.state === 'suspended') {
+        var resumed = audio.resume();
+        if (resumed && resumed.catch) resumed.catch(function () {});
+      }
+    } catch (err) {}
+  }
+  function tone(from, to, length, volume, delay) {
+    var at = audio.currentTime + delay;
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.setValueAtTime(from, at);
+    osc.frequency.exponentialRampToValueAtTime(to, at + length);
+    gain.gain.setValueAtTime(0.001, at);
+    gain.gain.linearRampToValueAtTime(volume, at + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, at + length);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(at);
+    osc.stop(at + length);
+  }
+  function playSound(which, strength) {
+    if (muted || preview || !audio || !noise || audio.state !== 'running') return;
+    if (which === 'land') {
+      tone(115, 46, 0.17, 0.06 + strength * 0.12, 0);
+    } else if (which === 'lost') {
+      tone(250, 125, 0.24, 0.11, 0);
+    } else if (which === 'chime' || which === 'perfect') {
+      tone(523.25, 523.25, 0.3, 0.075, 0);
+      tone(659.25, 659.25, 0.32, 0.07, 0.08);
+      if (which === 'chime') tone(783.99, 783.99, 0.45, 0.08, 0.16);
+    } else {
+      var at = audio.currentTime, source = audio.createBufferSource();
+      var filter = audio.createBiquadFilter(), gain = audio.createGain();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(370, at);
+      filter.frequency.linearRampToValueAtTime(1100, at + 0.27);
+      filter.frequency.linearRampToValueAtTime(260, at + 0.74);
+      gain.gain.setValueAtTime(0.001, at);
+      gain.gain.linearRampToValueAtTime(0.085, at + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.001, at + 0.76);
+      source.buffer = noise;
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+      source.start(at);
+      source.stop(at + 0.78);
+    }
+  }
+  soundButton.setAttribute('aria-label', T.mute);
+  soundButton.title = T.mute;
+  soundButton.setAttribute('aria-pressed', String(muted));
+  soundButton.addEventListener('click', function () {
+    muted = !muted;
+    soundButton.setAttribute('aria-pressed', String(muted));
+    store('muted', muted ? '1' : '0');
+    if (muted && master) master.gain.value = 0;
+    if (!muted) unlockAudio();
+  });
+
+  el('title').textContent = T.title;
+  el('hint').textContent = T.hint;
+  startButton.textContent = T.start;
+  retryButton.textContent = T.retry;
+  el('endTitle').textContent = T.end;
+  el('record').textContent = T.record;
+  el('heightLabel').textContent = T.height;
+  el('heightUnit').textContent = T.unit;
+  el('bestLabel').textContent = T.best;
+  el('bonusLabel').textContent = T.bonus;
+  el('livesLabel').textContent = T.lives;
+  el('keyHint').textContent = T.key;
+
+  var STEP = 1 / 120, GRAVITY = 1050, METER = 14, DECK = 59;
+  var TAU = Math.PI * 2;
+  var width, height, scale, dpr, ground, anchor;
+  var phase = 'start', state, ambient = 0, lastFrame = null, debt = 0, raf;
+  var particles = [], popups = [], rings = [], sky, stars = [], flakesFar = [], flakesNear = [], woods = [];
+  var hudKey = '';
+
+  function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function metres(value) { return value.toFixed(1) + ' ' + T.unit; }
+  function tenth(value) { return Math.floor((value + 0.0001) * 10) / 10; }
+  function seeded(seed) {
+    return function () {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+  }
+  function drawSize() {
+    if (!state.bag.length) {
+      state.bag = [17, 17, 22, 22, 27, 27];
+      for (var i = state.bag.length - 1; i > 0; i--) {
+        var j = Math.floor(state.random() * (i + 1)), temp = state.bag[i];
+        state.bag[i] = state.bag[j];
+        state.bag[j] = temp;
+      }
+    }
+    return state.bag.pop();
+  }
+  function reset(nextPhase) {
+    phase = nextPhase;
+    best = Math.max(best, savedBest());
+    state = {
+      balls:[], active:null, bag:[], random:preview ? seeded(17) : Math.random, next:22,
+      lives:3, bonus:0, live:0, peak:0, initialBest:best, milestone:10, nextGust:20,
+      windAt:-10, clock:0, swing:nextPhase === 'play' ? -0.24 : 0, camera:0, shake:0, recharge:0,
+      noticeText:'', noticeTone:'', noticeUntil:0, noticeRank:0
+    };
+    if (phase === 'play') state.next = drawSize();
+    particles.length = 0;
+    popups.length = 0;
+    rings.length = 0;
+    debt = 0;
+    ambient = 0;
+    hudKey = '';
+    syncScreen();
+  }
+  function syncScreen() {
+    startScreen.hidden = phase !== 'start';
+    endScreen.hidden = phase !== 'end';
+    hud.hidden = phase === 'start';
+    dropButton.hidden = phase !== 'play';
+    el('startBest').textContent = T.best + ' · ' + metres(best);
+    updateHUD();
+  }
+  function ready() { return !state.active && state.recharge <= 0; }
+  function updateHUD() {
+    var value = tenth(state.live), top = preview ? Math.max(27.4, state.peak) : best;
+    var tag = [value, top, state.bonus, state.lives, ready()].join('/');
+    if (hudKey !== tag) {
+      hudKey = tag;
+      heightValue.textContent = value.toFixed(1);
+      bestValue.textContent = metres(top);
+      bonusValue.textContent = '+' + state.bonus;
+      livesLabel.setAttribute('aria-label', T.lives + ' ' + state.lives + '/3');
+      for (var i = 0; i < flakes.length; i++) flakes[i].className = i < state.lives ? 'flake' : 'flake spent';
+      dropButton.setAttribute('aria-disabled', String(!ready()));
+      dropText.textContent = ready() ? T.drop : T.wait;
+    }
+    notice.hidden = phase !== 'play' || state.clock >= state.noticeUntil;
+    if (!notice.hidden && notice.textContent !== state.noticeText) notice.textContent = state.noticeText;
+    if (!notice.hidden && notice.getAttribute('data-tone') !== state.noticeTone) {
+      notice.setAttribute('data-tone', state.noticeTone);
+    }
+  }
+  function showNotice(text, toneName, length, rank) {
+    if (state.clock < state.noticeUntil && rank < state.noticeRank) return;
+    state.noticeText = text;
+    state.noticeTone = toneName;
+    state.noticeUntil = state.clock + length;
+    state.noticeRank = rank;
+  }
+  function finish() {
+    phase = 'end';
+    el('result').textContent = metres(state.peak);
+    el('resultBest').textContent = T.best + ' · ' + metres(best);
+    el('resultBonus').textContent = T.bonus + ' +' + state.bonus;
+    var record = state.peak > state.initialBest && state.peak >= best;
+    el('record').hidden = !record;
+    endScreen.classList.toggle('new-best', record);
+    syncScreen();
+    retryButton.focus();
+  }
+
+  function sway() {
+    var windAge = state.clock - state.windAt;
+    if (windAge < 1.5 || windAge > 4.1) return 0;
+    return Math.sin((windAge - 1.5) / 2.6 * Math.PI);
+  }
+  function pendulum() {
+    var title = phase === 'start';
+    var climb = Math.min(1, state.peak / 75);
+    var amplitude = title ? (reduce ? 0.26 : 0.57) : 0.99 + climb * 0.15;
+    var gust = sway();
+    var speed = title ? 1.55 : 1.86 + climb * 0.7;
+    var angle = Math.sin(state.swing) * amplitude + gust * 0.14;
+    var length = title ? 78 : 93 + climb * 6;
+    var pivot = title ? Math.max(49, height * 0.10) : anchor;
+    return {
+      x:Math.sin(angle) * length + gust * 6,
+      y:pivot + Math.cos(angle) * length,
+      pivot:pivot, vx:Math.cos(angle) * Math.cos(state.swing) * amplitude * speed * length * 0.21
+    };
+  }
+  function spawn(x, y, r, vx) {
+    var inv = 484 / (r * r);
+    var b = {
+      x:x, y:y, r:r, vx:vx, vy:0, spin:vx / (r * 2), angle:0,
+      inv:inv, inertia:2 * inv / (r * r), squash:0, squashAt:0, hit:false,
+      supported:false, below:null, bond:null, bondImpulse:0, rest:0, age:0, lost:false
+    };
+    state.balls.push(b);
+    state.active = b;
+  }
+  function dropBall() {
+    if (phase !== 'play' || !ready() || preview) return;
+    var p = pendulum();
+    // Keep the release above the pile while the camera is catching up.
+    var y = Math.max(ground + state.camera - p.y, state.live * METER + state.next + 9);
+    spawn(p.x, y, state.next, p.vx);
+    updateHUD();
+  }
+  function surface(b) {
+    var x = clamp(b.x, -DECK, DECK);
+    var dx = b.x - x;
+    if (Math.abs(dx) >= b.r || b.y < 0) return;
+    var distance = Math.sqrt(dx * dx + b.y * b.y);
+    if (distance >= b.r) return;
+    var nx = distance > 0.001 ? dx / distance : 0;
+    var ny = distance > 0.001 ? b.y / distance : 1;
+    var tx = ny, ty = -nx;
+    var normalSpeed = b.vx * nx + b.vy * ny;
+    var normalImpulse = Math.max(0, -normalSpeed * (normalSpeed < -70 ? 1.11 : 1) / b.inv);
+    var tangent = b.vx * tx + b.vy * ty + b.spin * b.r;
+    var friction = clamp(-tangent / (3 * b.inv), -0.85 * normalImpulse, 0.85 * normalImpulse);
+    b.x += nx * (b.r - distance);
+    b.y += ny * (b.r - distance);
+    b.vx += (normalImpulse * nx + friction * tx) * b.inv;
+    b.vy += (normalImpulse * ny + friction * ty) * b.inv;
+    b.spin += friction * b.r * b.inertia;
+    if (normalSpeed < -65) impact(b, -normalSpeed, x, 0);
+  }
+  function collide(a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y, radius = a.r + b.r;
+    var distance2 = dx * dx + dy * dy;
+    if (distance2 >= radius * radius) return;
+    var distance = Math.sqrt(distance2);
+    var nx = distance > 0.001 ? dx / distance : 0;
+    var ny = distance > 0.001 ? dy / distance : 1;
+    var tx = -ny, ty = nx, mass = a.inv + b.inv;
+    var vx = b.vx - a.vx, vy = b.vy - a.vy;
+    var normalSpeed = vx * nx + vy * ny;
+    var normalImpulse = Math.max(0, -normalSpeed * (normalSpeed < -70 ? 1.08 : 1) / mass);
+    var tangent = vx * tx + vy * ty - a.spin * a.r - b.spin * b.r;
+    var friction = clamp(-tangent / (3 * mass), -0.87 * normalImpulse, 0.87 * normalImpulse);
+    var ix = nx * normalImpulse + tx * friction, iy = ny * normalImpulse + ty * friction;
+    var push = Math.max(0, radius - distance - 0.065) * 0.66 / mass;
+    a.x -= nx * push * a.inv;
+    a.y -= ny * push * a.inv;
+    b.x += nx * push * b.inv;
+    b.y += ny * push * b.inv;
+    a.vx -= ix * a.inv;
+    a.vy -= iy * a.inv;
+    b.vx += ix * b.inv;
+    b.vy += iy * b.inv;
+    a.spin -= friction * a.r * a.inertia;
+    b.spin -= friction * b.r * b.inertia;
+    if (normalSpeed < -65) impact(b === state.active ? b : a, -normalSpeed, a.x + nx * a.r, a.y + ny * a.r);
+  }
+  function checkBond(b) {
+    var bond = b.bond;
+    if (!bond) return;
+    var base = bond.base;
+    var dx = b.x - (base ? base.x : 0), dy = b.y - (base ? base.y : 0);
+    var relative = b.vx - (base ? base.vx : 0);
+    var radius = b.r + (base ? base.r : 0);
+    if ((base && (base.lost || dy < radius * 0.77 || dy > radius + 5)) ||
+        (!base && (Math.abs(b.x) > DECK - 3 || dy > b.r + 3)) ||
+        Math.abs(dx - bond.offset) > 15 || Math.abs(relative) > 135) {
+      b.bond = null;
+      return;
+    }
+    b.spin *= 0.86;
+  }
+  function resistShear(b) {
+    var bond = b.bond;
+    if (!bond) return;
+    var base = bond.base, invMass = b.inv + (base ? base.inv : 0);
+    var offset = b.x - (base ? base.x : 0) - bond.offset;
+    var speed = b.vx - (base ? base.vx : 0);
+    // Solve snow cohesion with the collision impulses so tall stacks can carry their weight.
+    var limit = 65 / invMass;
+    var total = clamp(b.bondImpulse - (speed + offset * 24) / invMass, -limit, limit);
+    var impulse = total - b.bondImpulse;
+    b.bondImpulse = total;
+    b.vx += impulse * b.inv;
+    if (base) {
+      base.vx -= impulse * base.inv;
+      var correction = offset * 0.08 / invMass;
+      b.x -= correction * b.inv;
+      base.x += correction * base.inv;
+    }
+  }
+  function lowerFirst(a, b) { return a.y - b.y; }
+  function physics() {
+    var balls = state.balls, i, j, pass, b, a;
+    for (i = balls.length - 1; i >= 0; i--) {
+      b = balls[i];
+      checkBond(b);
+      b.bondImpulse = 0;
+      b.vy = Math.max(-900, b.vy - GRAVITY * STEP);
+      b.vx = clamp(b.vx * 0.9993, -460, 460);
+      b.x += b.vx * STEP;
+      b.y += b.vy * STEP;
+      b.angle += b.spin * STEP;
+      b.spin *= 0.995;
+      b.age += STEP;
+    }
+    balls.sort(lowerFirst);
+    var passes = Math.min(36, 12 + balls.length);
+    for (pass = 0; pass < passes; pass++) {
+      for (i = 0; i < balls.length; i++) {
+        a = balls[i];
+        surface(a);
+        for (j = i + 1; j < balls.length; j++) {
+          b = balls[j];
+          // Allow for positional corrections since the vertical sort.
+          if (b.y - a.y > a.r + 27 + 12) break;
+          if (Math.abs(b.x - a.x) < a.r + b.r) collide(a, b);
+        }
+        resistShear(a);
+      }
+    }
+    state.live = 0;
+    for (i = 0; i < balls.length; i++) {
+      b = balls[i];
+      b.below = null;
+      b.supported = b.y >= 0 && b.y <= b.r + 1.5 && Math.abs(b.x) <= DECK + 2;
+      for (j = i - 1; !b.supported && j >= 0; j--) {
+        a = balls[j];
+        var dx = b.x - a.x, dy = b.y - a.y, reach = a.r + b.r + 1.6;
+        if (dy > reach + 12) break;
+        if (a.supported && dy > (a.r + b.r) * 0.48 && dx * dx + dy * dy < reach * reach) {
+          b.supported = true;
+          b.below = a;
+        }
+      }
+      if (b.supported) {
+        state.live = Math.max(state.live, (b.y + b.r) / METER);
+        var offset = b.x - (b.below ? b.below.x : 0);
+        var packable = b.below ? Math.abs(offset) < (b.below.r + b.r) * 0.33 : Math.abs(offset) < DECK - 9;
+        var settling = packable && Math.abs(b.vx) < 34 && Math.abs(b.vy) < 30;
+        b.rest = settling ? b.rest + STEP : 0;
+        if (!b.bond && packable && Math.abs(b.vy) < 45 && Math.abs(b.vx - (b.below ? b.below.vx : 0)) < 78) {
+          b.bond = {base:b.below, offset:b.below ? offset * 0.4 : offset, landingOffset:offset};
+        }
+      } else {
+        b.rest = 0;
+      }
+    }
+    for (i = balls.length - 1; i >= 0; i--) {
+      b = balls[i];
+      if (b.y + b.r >= -24) continue;
+      b.lost = true;
+      balls.splice(i, 1);
+      if (state.active === b) nextBall();
+      state.lives = Math.max(0, state.lives - 1);
+      showNotice(T.lost, 'lost', 0.85, 3);
+      playSound('lost');
+      if (!state.lives) {
+        finish();
+        return;
+      }
+    }
+    b = state.active;
+    if (b && (b.rest >= 0.25 || (b.supported && b.age >= 1.25))) {
+      var tolerance = b.below ? Math.min(b.r, b.below.r) * 0.27 : 0;
+      if (b.rest >= 0.25 && b.bond && b.bond.base === b.below &&
+          Math.abs(b.bond.landingOffset) < tolerance && Math.abs(b.x - b.below.x) < tolerance) {
+        state.bonus++;
+        showNotice(T.perfect, 'perfect', 0.95, 1);
+        if (rings.length < 10) rings.push({x:b.x, y:b.y - b.r, r:b.r, life:0.62});
+        playSound('perfect');
+      }
+      nextBall();
+    }
+  }
+  function nextBall() {
+    state.active = null;
+    state.next = drawSize();
+    state.recharge = 0.17;
+  }
+  function impact(b, speed, x, y) {
+    if (b !== state.active || b.hit) return;
+    b.hit = true;
+    var strength = clamp(speed / 650, 0.1, 1);
+    b.squash = strength * 0.23;
+    b.squashAt = b.age;
+    state.shake = reduce ? 0 : strength * 4;
+    var count = reduce ? 5 : 9 + Math.floor(strength * 11);
+    for (var i = 0; i < count && particles.length < 96; i++) {
+      particles.push({
+        x:x, y:y + 3, vx:(state.random() - 0.5) * (65 + strength * 180),
+        vy:15 + state.random() * 120, size:1 + state.random() * 3, life:0.32 + state.random() * 0.29
+      });
+    }
+    playSound('land', strength);
+  }
+  function step() {
+    state.clock += STEP;
+    state.recharge -= STEP;
+    state.swing += STEP * (1.86 + Math.min(1, state.peak / 75) * 0.7);
+    physics();
+    if (phase !== 'play') return;
+    var heightNow = tenth(state.live);
+    if (heightNow > state.peak) {
+      var rise = heightNow - state.peak;
+      state.peak = heightNow;
+      if (rise >= 0.4 && popups.length < 6) {
+        popups.push({x:state.active ? state.active.x : 0, y:state.live * METER + 8,
+          text:'+' + rise.toFixed(1) + ' ' + T.unit, life:0.95});
+      }
+      if (!preview && state.peak > best) {
+        best = Math.max(state.peak, savedBest());
+        if (state.peak === best) store('best', best);
+      }
+      if (heightNow >= state.milestone) {
+        showNotice(T.milestone.replace('{n}', state.milestone), 'milestone', 1.45, 2);
+        state.milestone += 10;
+        playSound('chime');
+      }
+      if (heightNow >= state.nextGust) {
+        state.nextGust += 20;
+        // Give the milestone time to clear before the 1.5-second wind warning.
+        state.windAt = state.clock + 1.45;
+      }
+    }
+    var windAge = state.clock - state.windAt;
+    if (windAge >= 0 && windAge < STEP) showNotice(T.wind, 'wind', 1.5, 2);
+    if (windAge >= 1.5 && windAge < 1.5 + STEP) {
+      showNotice(T.gust, 'wind', 1.8, 2);
+      playSound('wind');
+    }
+    var target = Math.max(0, state.live * METER - (ground - anchor - 155));
+    state.camera += (target - state.camera) * (1 - Math.exp(-5 * STEP));
+    state.shake *= 0.9;
+  }
+
+  function resize() {
+    var w = game.clientWidth, h = game.clientHeight;
+    dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+    scale = Math.max(0.1, Math.min(w / 360, h / 560, 1.55));
+    width = w / scale;
+    height = h / scale;
+    ground = height - 74;
+    anchor = Math.max(95, 91 / scale);
+    canvasSize(w, h);
+    var random = seeded(492);
+    stars = [];
+    woods = [];
+    flakesFar = [];
+    flakesNear = [];
+    var i;
+    for (i = 0; i < Math.min(150, Math.floor(width / 4)); i++) {
+      stars.push({x:(random() - 0.5) * width, y:random() * height * 0.78,
+        r:0.35 + random() * 1.12, phase:random() * TAU, bright:random()});
+    }
+    for (i = 0; i < 2; i++) {
+      var grove = [], spacing = i ? 27 : 18;
+      var columns = Math.ceil(width / (spacing * 2)) + 1;
+      for (var column = -columns; column <= columns; column++) {
+        var x = column * spacing + (random() - 0.5) * spacing;
+        var open = clamp(Math.abs(x) / 180, 0, 1);
+        grove.push({x:x, y:random() * 19, h:(i ? 45 : 62) + random() * (i ? 81 : 63) * open});
+      }
+      woods.push(grove);
+    }
+    for (i = 0; i < (reduce ? 22 : 61); i++) {
+      var flake = {x:random(), y:random(), r:0.55 + random() * 1.25, speed:10 + random() * 24, phase:random() * TAU};
+      if (i % 3) flakesFar.push(flake);
+      else flakesNear.push(flake);
+    }
+    game.style.setProperty('--notice-y', Math.round((anchor + 124) * scale) + 'px');
+  }
+  function canvasSize(w, h) {
+    scene.width = Math.round(w * dpr);
+    scene.height = Math.round(h * dpr);
+    ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * w / 2, 0);
+    sky = ctx.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#0b1434');
+    sky.addColorStop(0.39, '#192b51');
+    sky.addColorStop(0.72, '#32527a');
+    sky.addColorStop(1, '#7ca9c2');
+  }
+  function dot(x, y, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, TAU);
+    ctx.fill();
+  }
+  function shine(x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x - size, y);
+    ctx.quadraticCurveTo(x, y - 0.55, x, y - size);
+    ctx.quadraticCurveTo(x + 0.55, y, x + size, y);
+    ctx.quadraticCurveTo(x, y + 0.55, x, y + size);
+    ctx.quadraticCurveTo(x - 0.55, y, x - size, y);
+    ctx.fill();
+  }
+  function aurora(time, glow) {
+    var wash = ctx.createLinearGradient(0, 0, 0, height * 0.83);
+    wash.addColorStop(0, 'rgba(56,24,110,0)');
+    wash.addColorStop(0.48, 'rgba(61,41,126,0.72)');
+    wash.addColorStop(1, 'rgba(23,129,117,0.73)');
+    ctx.globalAlpha = glow;
+    ctx.fillStyle = wash;
+    ctx.fillRect(-width / 2, 0, width, height);
+    for (var layer = 0; layer < 3; layer++) {
+      var top = height * (0.22 + layer * 0.07);
+      var ribbon = ctx.createLinearGradient(0, top - 65, 0, top + 78);
+      ribbon.addColorStop(0, 'rgba(125,123,255,0)');
+      ribbon.addColorStop(0.30, 'rgba(153,116,249,0.26)');
+      ribbon.addColorStop(0.63, 'rgba(80,230,204,0.7)');
+      ribbon.addColorStop(0.79, 'rgba(141,255,220,0.72)');
+      ribbon.addColorStop(1, 'rgba(115,248,207,0)');
+      ctx.beginPath();
+      for (var i = 0; i <= 40; i++) {
+        var t = i / 40, x = (t - 0.5) * width;
+        var y = top + Math.sin(t * 7.8 + layer * 0.69 + time * 0.29) * 27 + (0.5 - t) * 57;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (i = 40; i >= 0; i--) {
+        t = i / 40;
+        y = top + Math.sin(t * 7.8 + layer * 0.69 + time * 0.29) * 27 + (0.5 - t) * 57;
+        ctx.lineTo((t - 0.5) * width, y + 64 + Math.sin(t * 11 + layer) * 14);
+      }
+      ctx.closePath();
+      ctx.fillStyle = ribbon;
+      ctx.globalAlpha = glow * (layer === 1 ? 0.75 : 0.51);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function pine(x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y - size);
+    for (var i = 1; i <= 4; i++) {
+      var level = i * 0.225;
+      ctx.lineTo(x + size * (0.045 + i * 0.042), y - size * (1 - level));
+      if (i < 4) ctx.lineTo(x + size * i * 0.029, y - size * (1 - level + 0.035));
+    }
+    ctx.lineTo(x + size * 0.041, y - size * 0.055);
+    ctx.lineTo(x + size * 0.034, y);
+    ctx.lineTo(x - size * 0.034, y);
+    ctx.lineTo(x - size * 0.041, y - size * 0.055);
+    for (i = 4; i >= 1; i--) {
+      level = i * 0.225;
+      if (i < 4) ctx.lineTo(x - size * i * 0.029, y - size * (1 - level + 0.035));
+      ctx.lineTo(x - size * (0.045 + i * 0.042), y - size * (1 - level));
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+  function ridge(y, stretch, color, phaseShift) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(-width / 2, height);
+    for (var x = -width / 2; x < width / 2 + 15; x += 15) {
+      var rise = Math.abs(Math.sin(x / stretch + phaseShift)) * 45 +
+        Math.abs(Math.sin(x / (stretch * 0.37) + phaseShift)) * 24;
+      ctx.lineTo(x, y - rise);
+    }
+    ctx.lineTo(width / 2 + 15, height);
+    ctx.closePath();
+    ctx.fill();
+  }
+  function drifting(list, time, depth) {
+    var drift = sway() * 18;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i], span = width + 24;
+      var offset = f.x * span + time * 5 * depth + drift + Math.sin(f.phase + time * 0.53) * 12;
+      var x = ((offset % span) + span) % span - span / 2;
+      var y = (f.y * height + time * f.speed * depth) % height;
+      dot(x, y, f.r * depth, depth > 1 ? 'rgba(220,245,255,.62)' : 'rgba(200,232,255,.34)');
+    }
+  }
+  function backdrop(time) {
+    var half = width / 2, climb = state.camera;
+    ctx.fillStyle = sky;
+    ctx.fillRect(-half, 0, width, height);
+    var glow = clamp((state.peak - 5) / 28, 0, 1);
+    if (glow > 0) aurora(time, glow);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.globalAlpha = 0.28 + s.bright * 0.46 + (reduce ? 0 : Math.sin(time * 1.75 + s.phase) * 0.19);
+      if (s.bright > 0.94) shine(s.x, s.y, 2.7, '#d5efff');
+      else dot(s.x, s.y, s.r, '#deecff');
+    }
+    ctx.globalAlpha = 1;
+    var mx = Math.min(246, half * 0.69), my = height * 0.24;
+    var halo = ctx.createRadialGradient(mx, my, 4, mx, my, 72);
+    halo.addColorStop(0, 'rgba(235,246,255,.32)');
+    halo.addColorStop(1, 'rgba(202,226,255,0)');
+    dot(mx, my, 72, halo);
+    var moon = ctx.createLinearGradient(mx - 10, my - 17, mx + 15, my + 22);
+    moon.addColorStop(0, '#f3f8ee');
+    moon.addColorStop(1, '#a4c8e3');
+    dot(mx, my, 19, moon);
+    dot(mx + 4, my + 7, 4.8, '#bad2e5');
+    dot(mx + 10, my - 4, 2.8, '#c5dce9');
+    dot(mx - 7, my - 6, 3.4, '#e0edf0');
+    ridge(height * 0.79 + climb * 0.08, 97, '#576f9c', 0.8);
+    ridge(height * 0.83 + climb * 0.14, 76, '#3a537d', 1.9);
+    for (var layer = 0; layer < woods.length; layer++) {
+      var bank = height * (0.91 + 0.04 * layer) + climb * (0.24 + layer * 0.24);
+      var color = layer ? '#193453' : '#254367';
+      for (i = 0; i < woods[layer].length; i++) {
+        var tree = woods[layer][i];
+        pine(tree.x, bank + tree.y, tree.h, color);
+      }
+      ctx.fillStyle = color;
+      ctx.fillRect(-half, bank + 17, width, Math.max(0, height - bank));
+    }
+    drifting(flakesFar, time, 0.72);
+  }
+  function terrain() {
+    var y = ground + state.camera, half = width / 2;
+    if (y - 24 > height) return;
+    var snow = ctx.createLinearGradient(0, y - 2, 0, y + 87);
+    snow.addColorStop(0, '#bbdce9');
+    snow.addColorStop(0.22, '#86b2ce');
+    snow.addColorStop(1, '#42658c');
+    ctx.fillStyle = snow;
+    ctx.beginPath();
+    ctx.moveTo(-half, y + 18);
+    ctx.bezierCurveTo(-half * 0.5, y - 10, -87, y + 22, 0, y + 13);
+    ctx.bezierCurveTo(80, y + 11, half * 0.66, y - 10, half, y + 10);
+    ctx.lineTo(half, height + 1);
+    ctx.lineTo(-half, height + 1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#749ab9';
+    ctx.beginPath();
+    ctx.ellipse(2, y + 20, 86, 10, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#483951';
+    ctx.fillRect(-42, y + 9, 9, 18);
+    ctx.fillRect(33, y + 9, 9, 18);
+    var wood = ctx.createLinearGradient(0, y, 0, y + 17);
+    wood.addColorStop(0, '#bf9476');
+    wood.addColorStop(0.34, '#92684f');
+    wood.addColorStop(1, '#513750');
+    ctx.fillStyle = wood;
+    ctx.fillRect(-DECK, y, DECK * 2, 14);
+    ctx.fillStyle = '#f0d5b6';
+    ctx.fillRect(-DECK, y, DECK * 2, 2);
+    ctx.strokeStyle = '#49384b70';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-55, y + 7);
+    ctx.quadraticCurveTo(-14, y + 5, 22, y + 8);
+    ctx.moveTo(-18, y + 10);
+    ctx.quadraticCurveTo(23, y + 13, 54, y + 8);
+    ctx.stroke();
+    dot(-50, y + 7, 1.3, '#35283a');
+    dot(50, y + 7, 1.3, '#35283a');
+    dot(-DECK - 3, y + 1, 2.8, '#d3ecf5');
+    dot(DECK + 3, y + 1, 2.8, '#d3ecf5');
+  }
+  function ball(x, y, r, squash, angle, face, time) {
+    ctx.save();
+    ctx.translate(x, y + r * squash);
+    ctx.scale(1 + squash * 0.67, 1 - squash);
+    var ice = ctx.createRadialGradient(-r * 0.33, -r * 0.43, r * 0.11, r * 0.19, r * 0.32, r * 1.09);
+    ice.addColorStop(0, '#f8fdfd');
+    ice.addColorStop(0.56, '#e1f4f9');
+    ice.addColorStop(0.83, '#a9d1e9');
+    ice.addColorStop(1, '#7398c6');
+    dot(0, 1.8, r + 0.45, 'rgba(12,27,58,.43)');
+    dot(0, 0, r, ice);
+    ctx.strokeStyle = '#ecfbff';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.arc(0, 0, r - 1.4, -2.85, -1.48);
+    ctx.stroke();
+    for (var i = 0; i < 11; i++) {
+      var orbit = r * (0.29 + (i % 5) * 0.13), a = i * 2.399 - angle;
+      var px = Math.cos(a) * orbit, py = Math.sin(a) * orbit;
+      dot(px, py, i % 3 ? 0.65 : 0.98, py > 0 ? '#83adcd75' : '#fffdf3aa');
+    }
+    ctx.globalAlpha = 0.70 + (reduce ? 0 : Math.sin(time * 2 + r + x * 0.2) * 0.24);
+    shine(-r * 0.39, -r * 0.47, r * 0.15, '#ffffff');
+    ctx.globalAlpha = 1;
+    if (face) {
+      var eyes = r * 0.26, ey = r * 0.05;
+      var blink = !reduce && time % 4.3 > 4.13;
+      if (blink) {
+        ctx.fillStyle = '#29476d';
+        ctx.fillRect(-eyes - 1.8, ey, 3.6, 1.3);
+        ctx.fillRect(eyes - 1.8, ey, 3.6, 1.3);
+      } else {
+        dot(-eyes, ey, r * 0.072, '#29476d');
+        dot(eyes, ey, r * 0.072, '#29476d');
+      }
+      dot(-r * 0.43, r * 0.20, r * 0.085, '#e1a8ba');
+      dot(r * 0.43, r * 0.20, r * 0.085, '#e1a8ba');
+      ctx.strokeStyle = '#29476d';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(0, r * 0.15, r * 0.11, 0, Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function projectedPath(p) {
+    var r = state.next, y = Math.max(ground + state.camera - p.y, state.live * METER + r + 9);
+    var lastX = p.x, lastY = y;
+    for (var i = 1; i <= 30; i++) {
+      var t = i * 0.052, x = p.x + p.vx * t, nextY = y - GRAVITY * t * t / 2;
+      var touching = nextY <= r && Math.abs(x) <= DECK + r * 0.5;
+      for (var j = state.balls.length - 1; !touching && j >= 0; j--) {
+        var b = state.balls[j], dy = nextY - b.y, dx = x - b.x;
+        if (dy > r + b.r) break;
+        touching = dy * dy + dx * dx <= (r + b.r) * (r + b.r);
+      }
+      if (touching || nextY < -4) {
+        ctx.strokeStyle = 'rgba(175,231,242,.39)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(lastX, ground + state.camera - lastY, 3.5, 0, TAU);
+        ctx.stroke();
+        break;
+      }
+      if (p.y + r + 8 < ground + state.camera - nextY) {
+        dot(x, ground + state.camera - nextY, i % 2 ? 1.35 : 1, 'rgba(193,236,249,.43)');
+      }
+      lastX = x;
+      lastY = nextY;
+    }
+  }
+  function hanging(time) {
+    var p = pendulum();
+    if (phase === 'play') projectedPath(p);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0b1a36';
+    ctx.beginPath();
+    ctx.moveTo(0, p.pivot);
+    ctx.lineTo(p.x, p.y - 3);
+    ctx.stroke();
+    ctx.strokeStyle = '#a4c9e2b0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-0.6, p.pivot);
+    ctx.lineTo(p.x - 0.6, p.y - 3);
+    ctx.stroke();
+    dot(0, p.pivot, 6, '#0d203e');
+    dot(0, p.pivot, 3.25, '#c3e5f0');
+    ball(p.x, p.y, phase === 'start' ? 29 : state.next, 0, 0, true, time);
+  }
+  function windStreaks(time) {
+    var age = state.clock - state.windAt;
+    if (age < 0 || age > 4.1 || phase !== 'play') return;
+    var drift = reduce ? 28 : (age * 131) % 164;
+    for (var i = 0; i < (reduce ? 3 : 7); i++) {
+      var x = ((i * 65 + drift) % 328) - 164, y = anchor + 20 + (i * 17) % 88;
+      ctx.lineWidth = i % 2 ? 1 : 1.7;
+      ctx.strokeStyle = age < 1.5 ? 'rgba(191,238,255,.56)' : 'rgba(168,251,237,.72)';
+      ctx.beginPath();
+      ctx.moveTo(x - 11, y);
+      ctx.quadraticCurveTo(x, y - 5, x + 19 + Math.sin(time + i) * 5, y - 5);
+      ctx.stroke();
+    }
+  }
+  function updateEffects(dt) {
+    var i, item;
+    for (i = particles.length - 1; i >= 0; i--) {
+      item = particles[i];
+      item.life -= dt;
+      if (item.life <= 0) particles.splice(i, 1);
+      else {
+        item.x += item.vx * dt;
+        item.y += item.vy * dt;
+        item.vy -= 270 * dt;
+      }
+    }
+    for (i = popups.length - 1; i >= 0; i--) {
+      popups[i].life -= dt;
+      if (popups[i].life <= 0) popups.splice(i, 1);
+    }
+    for (i = rings.length - 1; i >= 0; i--) {
+      rings[i].life -= dt;
+      if (rings[i].life <= 0) rings.splice(i, 1);
+    }
+  }
+  function effects() {
+    var base = ground + state.camera, i, p;
+    for (i = 0; i < particles.length; i++) {
+      p = particles[i];
+      ctx.globalAlpha = Math.min(0.89, p.life * 3.1);
+      dot(p.x, base - p.y, p.size, '#dffdff');
+    }
+    for (i = 0; i < rings.length; i++) {
+      p = rings[i];
+      ctx.globalAlpha = p.life / 0.62;
+      ctx.strokeStyle = '#9effdc';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(p.x, base - p.y, p.r * (1.18 - p.life) * 1.6, 3 + (0.62 - p.life) * 16, 0, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.font = '800 14px system-ui,sans-serif';
+    ctx.textAlign = 'center';
+    for (i = 0; i < popups.length; i++) {
+      p = popups[i];
+      ctx.globalAlpha = Math.min(1, p.life * 3);
+      ctx.strokeStyle = '#132344';
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = '#c8ffe9';
+      var x = p.x + (p.x < -40 ? -48 : 52), y = base - p.y - (1 - p.life) * 32;
+      ctx.strokeText(p.text, x, y);
+      ctx.fillText(p.text, x, y);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function ruler() {
+    if (phase === 'start') return;
+    var x = -Math.min(width / 2 - 14, 178), baseline = ground + state.camera;
+    var first = Math.max(0, Math.ceil((baseline - height + 70) / (METER * 5)) * 5);
+    ctx.textAlign = 'left';
+    ctx.font = '700 10px system-ui,sans-serif';
+    for (var n = first; n <= (baseline - anchor - 122) / METER; n += 5) {
+      var y = baseline - n * METER;
+      ctx.fillStyle = 'rgba(205,233,247,.49)';
+      ctx.fillRect(x, y, n % 10 ? 5 : 9, 1);
+      if (n % 10 === 0) {
+        ctx.fillStyle = '#c8ddf4';
+        ctx.fillText(n + ' ' + T.unit, x + 15, y + 3);
+      }
+    }
+  }
+  function render() {
+    var time = ambient, base = ground + state.camera;
+    backdrop(time);
+    ctx.save();
+    if (!reduce && state.shake > 0.1) ctx.translate(Math.sin(time * 113) * state.shake, Math.cos(time * 131) * state.shake * 0.75);
+    terrain();
+    ruler();
+    for (var i = 0; i < state.balls.length; i++) {
+      var b = state.balls[i], y = base - b.y;
+      if (y < -b.r || y > height + b.r) continue;
+      var sinceHit = b.age - b.squashAt;
+      var shape = b.hit ? b.squash * Math.cos(sinceHit * 27) * Math.exp(-13 * sinceHit) :
+        -0.05 * clamp(-b.vy / 650, 0, 1);
+      ball(b.x, y, b.r, shape, b.angle, false, time);
+    }
+    effects();
+    ctx.restore();
+    windStreaks(time);
+    if (phase === 'start' || (phase === 'play' && ready())) hanging(time);
+    drifting(flakesNear, time, 1.17);
+    var vignette = ctx.createRadialGradient(0, height * 0.52, height * 0.25, 0, height * 0.52, Math.max(height * 0.66, width * 0.55));
+    vignette.addColorStop(0, 'rgba(5,10,29,0)');
+    vignette.addColorStop(1, 'rgba(5,10,29,.57)');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(-width / 2, 0, width, height);
+  }
+
+  function begin() {
+    reset('play');
+    unlockAudio();
+    dropButton.focus();
+  }
+  startButton.addEventListener('click', begin);
+  retryButton.addEventListener('click', begin);
+  dropButton.addEventListener('click', function () {
+    unlockAudio();
+    dropBall();
+  });
+  scene.addEventListener('pointerdown', function (event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    if (phase === 'play') {
+      unlockAudio();
+      dropBall();
+    }
+  });
+  window.addEventListener('keydown', function (event) {
+    var isSpace = event.key === ' ' || event.key === 'Spacebar' || event.code === 'Space';
+    if (!isSpace && event.key !== 'Enter') return;
+    if (event.target === soundButton) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    if (phase === 'play') {
+      unlockAudio();
+      dropBall();
+    } else begin();
+  });
+  window.addEventListener('resize', function () { resize(); render(); });
+  function changeMotion(event) {
+    reduce = event.matches;
+    resize();
+    render();
+  }
+  if (media.addEventListener) media.addEventListener('change', changeMotion);
+  else if (media.addListener) media.addListener(changeMotion);
+
+  function frame(now) {
+    if (document.hidden) return;
+    var dt = lastFrame === null ? 0 : Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+    lastFrame = now;
+    ambient += reduce ? dt * 0.40 : dt;
+    if (phase === 'play') {
+      debt += dt;
+      while (debt >= STEP && phase === 'play') {
+        step();
+        debt -= STEP;
+      }
+    } else if (phase === 'start') {
+      state.swing += dt * (reduce ? 1.0 : 1.55);
+    }
+    updateEffects(dt);
+    updateHUD();
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function () {
+    cancelAnimationFrame(raf);
+    lastFrame = null;
+    debt = 0;
+    if (master) master.gain.value = document.hidden || muted ? 0 : 0.6;
+    if (!document.hidden) raf = requestAnimationFrame(frame);
+  });
+
+  function demo() {
+    var sizes = [27, 22, 27, 17, 22, 17, 22];
+    var offsets = [0, -3, 0, 4, 1, -2, 1];
+    for (var i = 0; i < sizes.length; i++) {
+      spawn(offsets[i], state.live * METER + sizes[i] + 74, sizes[i], 0);
+      for (var tick = 0; tick < 100; tick++) step();
+    }
+    state.swing = -0.65;
+    state.windAt = state.clock + 0.45;
+    state.noticeUntil = 0;
+    state.shake = 0;
+    particles.length = 0;
+    popups.length = 0;
+    rings.length = 0;
+    ambient = 2.8;
+    updateHUD();
+  }
+  resize();
+  reset(preview ? 'play' : 'start');
+  if (preview) demo();
+  render();
+  if (!document.hidden) raf = requestAnimationFrame(frame);
+}());
+</script>
+</body>
+</html>

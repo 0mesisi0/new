@@ -1,0 +1,20 @@
+{
+  "slug": "seat-shuffle",
+  "date": "2026-11-26",
+  "category": "random",
+  "kind": "tool",
+  "aspect": "3/4",
+  "tags": { "ko": ["자리바꾸기", "랜덤자리배치"], "en": ["seating-chart", "random"] },
+  "ko": {
+    "title": "자리 바꾸기 뽑기 · 랜덤 자리 배치",
+    "desc": "이름만 붙여 넣으면 교실 자리나 송년회 테이블을 랜덤으로 배치해요. 짝 떨어뜨리기, 자리 고정, 빈자리 설정까지 되고 결과는 이미지로 저장할 수 있어요.",
+    "howto": "이름을 한 줄에 하나씩(쉼표도 돼요) 넣고 교실형이나 원탁형을 고르세요. 자리를 눌러 빈자리나 고정 자리를 정하고, 떨어뜨릴 두 사람을 추가한 뒤 '섞기!'를 누르세요. 결과에서 두 자리를 차례로 누르면 서로 바뀌어요.",
+    "about": "이름은 이 기기에만 저장되고 어디로도 전송되지 않아요. '지난번 짝과 떨어뜨리기'를 켜면 직전 결과에서 옆자리였던 사람끼리는 다시 붙지 않게 섞어요."
+  },
+  "en": {
+    "title": "Random Seat Shuffler",
+    "desc": "Paste names and shuffle seats for a classroom or a party table. Pin seats, keep pairs apart, block empty desks and save the chart as an image.",
+    "howto": "Enter one name per line (commas work too), then pick Classroom or Round tables. Tap seats to block or pin them, add pairs to keep apart, and hit Shuffle! On the result, tap two seats to swap them.",
+    "about": "Names stay on this device and are never sent anywhere. Turn on \"Avoid last neighbors\" so people who sat together last time get split up."
+  }
+}
