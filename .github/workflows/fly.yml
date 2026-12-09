@@ -1,0 +1,68 @@
+name: Fly site (test, QA, deploy)
+
+on:
+  push:
+    branches: [main]
+    paths: ['fly/**', '.github/workflows/fly.yml']
+  pull_request:
+    paths: ['fly/**', '.github/workflows/fly.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fly
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit and API tests
+        run: npm test
+      - name: Headless browser check (sample data + not-connected state)
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run qa
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: fly
+      url: https://fly.mesisi.net
+    defaults:
+      run:
+        working-directory: fly
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER: npx --yes wrangler@4.156.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create the Pages project on first deploy
+        run: $WRANGLER pages project create fare-radar --production-branch main || echo "project already exists"
+      - name: Store the Travelpayouts token as a Pages secret
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: |
+          if [ -n "$TRAVELPAYOUTS_TOKEN" ]; then
+            printf '%s' "$TRAVELPAYOUTS_TOKEN" | $WRANGLER pages secret put TRAVELPAYOUTS_TOKEN --project-name fare-radar
+          else
+            echo "TRAVELPAYOUTS_TOKEN not set: the site runs with comparison links only"
+          fi
+      - name: Deploy to Cloudflare Pages
+        run: $WRANGLER pages deploy public --project-name fare-radar --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true
