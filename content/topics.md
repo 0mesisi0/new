@@ -25,7 +25,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 포괄임금제 유효한 경우와 무효인 경우 / All-inclusive wage contracts
 - [x] 해고예고수당 계산 방법 / Dismissal notice pay and how to calculate it
 - [x] 최저임금 위반 시 차액 청구와 신고 / Claiming pay below minimum wage
-- [ ] 퇴직연금 DB·DC·IRP 차이 / Defined benefit, defined contribution and IRP explained
+- [x] 퇴직연금 DB·DC·IRP 차이 / Defined benefit, defined contribution and IRP explained
 - [ ] 병가와 질병휴직, 유급·무급 구분 / Sick leave in Korea
 - [ ] 가족돌봄휴가·휴직 / Family care leave in Korea
 - [ ] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
