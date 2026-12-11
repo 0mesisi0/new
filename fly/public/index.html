@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>항공권 레이더 · 날짜별 최저가 항공권 찾기</title>
+  <meta name="description" content="출발지와 도착지만 넣으면 한 달 동안 어느 날이 가장 싼지 달력으로 보여 줍니다. 인천 출발 특가와 네이버·스카이스캐너·구글 비교 링크까지 한 번에.">
+  <link rel="canonical" href="https://fly.mesisi.net/">
+  <meta property="og:title" content="항공권 레이더 · 날짜별 최저가 항공권 찾기">
+  <meta property="og:description" content="한 달 최저가 달력으로 가장 싼 출발일을 찾아 보세요.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b5cff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true">✈</span> 항공권 레이더</a>
+      <a class="small" href="#tips">싸게 사는 팁</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>가장 싼 날을 먼저 찾고, 그다음에 예약하세요</h1>
+      <p class="lead">출발지와 도착지를 넣으면 한 달 동안 날짜별 최저가를 달력으로 보여 줍니다.</p>
+
+      <form id="search" class="search" autocomplete="off">
+        <fieldset class="trip" aria-label="여정">
+          <label><input type="radio" name="trip" value="round" checked> 왕복</label>
+          <label><input type="radio" name="trip" value="oneway"> 편도</label>
+          <label class="direct"><input type="checkbox" name="direct" value="1"> 직항만</label>
+        </fieldset>
+        <div class="fields">
+          <label class="field">
+            <span>출발</span>
+            <input name="from" list="airports" required placeholder="도시 또는 공항 코드" value="ICN">
+          </label>
+          <button type="button" class="swap" id="swap" aria-label="출발지와 도착지 바꾸기">⇄</button>
+          <label class="field">
+            <span>도착</span>
+            <input name="to" list="airports" required placeholder="예: 도쿄, 다낭, NRT">
+          </label>
+          <label class="field">
+            <span>가는 날</span>
+            <input type="date" name="depart" required>
+          </label>
+          <label class="field" id="return-field">
+            <span>오는 날</span>
+            <input type="date" name="return">
+          </label>
+          <button class="go" type="submit">최저가 찾기</button>
+        </div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <datalist id="airports"></datalist>
+      </form>
+    </section>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <section id="results" hidden>
+      <div class="cal-head">
+        <h2 id="cal-title">날짜별 최저가</h2>
+        <div class="cal-nav">
+          <button type="button" id="prev-month" aria-label="이전 달">‹</button>
+          <strong id="cal-month"></strong>
+          <button type="button" id="next-month" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <p class="small" id="cal-note"></p>
+      <div class="calendar" id="calendar" role="grid" aria-labelledby="cal-title"></div>
+
+      <h2 id="tickets-title">항공권</h2>
+      <ol class="tickets" id="tickets" aria-live="polite"></ol>
+
+      <h2>다른 사이트에서도 비교하기</h2>
+      <p class="small">같은 날짜로 검색된 페이지가 새 탭에서 열립니다. 결제 직전 가격을 한 번 더 확인하세요.</p>
+      <div class="compare" id="compare"></div>
+    </section>
+
+    <section id="deals-section">
+      <h2>인천 출발 편도 특가</h2>
+      <p class="small">최근 이틀 사이 다른 여행자들이 찾은 가장 싼 편도 요금입니다. 누르면 바로 검색합니다.</p>
+      <ul class="deals" id="deals"></ul>
+    </section>
+
+    <section id="tips" class="tips">
+      <h2>항공권 싸게 사는 팁</h2>
+      <ol>
+        <li><strong>날짜를 하루이틀만 옮겨 보세요.</strong> 같은 노선도 요일에 따라 값이 크게 다릅니다. 보통 화·수요일 출발이 금·토요일보다 쌉니다.</li>
+        <li><strong>국제선은 2~3달 전, 국내선은 3~6주 전</strong>에 사는 편이 대체로 유리합니다. 연휴·방학은 더 일찍 움직이세요.</li>
+        <li><strong>가까운 공항도 함께 찾으세요.</strong> 도쿄는 나리타·하네다, 서울은 인천·김포를 번갈아 넣어 보면 차이가 납니다.</li>
+        <li><strong>저비용항공은 수하물 요금을 더해서 비교하세요.</strong> 표시 가격에 위탁 수하물이 빠진 경우가 많습니다.</li>
+        <li><strong>편도 두 장이 왕복보다 쌀 때가 있습니다.</strong> 가는 편과 오는 편을 다른 항공사로 따로 검색해 보세요.</li>
+        <li><strong>항공사 특가 알림과 앱 쿠폰</strong>을 함께 쓰면 몇만 원을 더 아낄 수 있습니다.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap small">
+      <p>표시된 가격은 최근 48시간 사이 다른 이용자의 검색에서 발견된 요금(Travelpayouts·Aviasales 데이터)이며, 좌석 상황에 따라 실제 가격과 다를 수 있습니다. 일부 예약 링크는 제휴 링크로, 예약 시 사이트 운영에 도움이 됩니다.</p>
+      <p>© 항공권 레이더</p>
+    </div>
+  </footer>
+</body>
+</html>

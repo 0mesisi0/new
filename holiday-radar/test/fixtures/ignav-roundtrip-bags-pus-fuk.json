@@ -1,0 +1,2586 @@
+{
+ "origin": "PUS",
+ "destination": "FUK",
+ "departure_date": "2026-12-26",
+ "return_date": "2027-01-02",
+ "itineraries": [
+  {
+   "price": {
+    "amount": 2124100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 355,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1802",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T08:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T23:45:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T09:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T00:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "779",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:40:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:40:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Boeing 777 200"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 395,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1819",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T14:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T05:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "99524177c0cd87264b07ea6c3361567a"
+  },
+  {
+   "price": {
+    "amount": 2124100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 355,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1802",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T08:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T23:45:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T09:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T00:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "779",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:40:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:40:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Boeing 777 200"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 455,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "e8fa531f06983f60cd955f8e93b1d417"
+  },
+  {
+   "price": {
+    "amount": 2158500.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 355,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1802",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T08:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T23:45:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T09:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T00:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "779",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:40:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:40:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Boeing 777 200"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 340,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "e9309c8093b95696a6da019c4a4b746e"
+  },
+  {
+   "price": {
+    "amount": 2158500.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 355,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1802",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T08:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T23:45:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T09:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T00:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "779",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:40:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:40:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Boeing 777 200"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 495,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1835",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T17:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T08:40:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T18:45:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T09:45:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "145f99d7e54b91f37d13c03cb5c4d1f3"
+  },
+  {
+   "price": {
+    "amount": 2295100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 355,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1802",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T08:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T23:45:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T09:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T00:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "779",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:40:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:40:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Boeing 777 200"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 365,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "792",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T13:45:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T04:45:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus Industrie 330 300"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1839",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T18:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T09:45:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T19:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T10:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "27202f7328b522f6d8bdcc47b3d2c012"
+  },
+  {
+   "price": {
+    "amount": 2315700.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 410,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1820",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T14:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T05:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 395,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1819",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T14:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T05:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "a2ade090b829d0c2adf1db85ea1db505"
+  },
+  {
+   "price": {
+    "amount": 2315700.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 470,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1808",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T12:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T03:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T13:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T04:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 395,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1819",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T14:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T05:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "e6e14583c89516eaba1640c9bec7a0c9"
+  },
+  {
+   "price": {
+    "amount": 2315700.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 410,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1820",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T14:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T05:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 455,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "08b2b60f3d418552e938bfffa88ae06a"
+  },
+  {
+   "price": {
+    "amount": 2315700.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 470,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1808",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T12:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T03:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T13:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T04:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 455,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "778",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:35:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:35:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T10:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:10:00Z",
+      "duration_minutes": 95,
+      "aircraft": "Airbus A321 Neo"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "422206ed578034feb114490a516dbd5e"
+  },
+  {
+   "price": {
+    "amount": 2350100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 410,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1820",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T14:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T05:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 340,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "c15c482a3b8d1b23ec0026e9cd1eed3a"
+  },
+  {
+   "price": {
+    "amount": 2350100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 470,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1808",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T12:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T03:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T13:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T04:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 340,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1833",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T15:05:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T06:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:10:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "f82eb05dbfa90f9442f0be6a11ce1877"
+  },
+  {
+   "price": {
+    "amount": 2350100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 410,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1820",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T14:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T05:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 495,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1835",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T17:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T08:40:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T18:45:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T09:45:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "64793310e80415063c4dc065aeaa78c5"
+  },
+  {
+   "price": {
+    "amount": 2350100.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 470,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1808",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T12:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T03:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T13:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T04:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 495,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "788",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:30:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:30:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T12:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T03:00:00Z",
+      "duration_minutes": 90,
+      "aircraft": "Airbus A359"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1835",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T17:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T08:40:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T18:45:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T09:45:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A220 300"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "d76640ba5107666f1256c17346fb319e"
+  },
+  {
+   "price": {
+    "amount": 2486500.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 410,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1820",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T14:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T05:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 365,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "792",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T13:45:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T04:45:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus Industrie 330 300"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1839",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T18:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T09:45:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T19:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T10:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "3a10226526a86afae827409971006fca"
+  },
+  {
+   "price": {
+    "amount": 2486500.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 470,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1808",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T12:15:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T03:15:00Z",
+      "arrival_airport": "GMP",
+      "arrival_time_local": "2026-12-26T13:20:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2026-12-26T04:20:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 900"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "781",
+      "operating_carrier_name": null,
+      "departure_airport": "ICN",
+      "departure_time_local": "2026-12-26T18:40:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:40:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T20:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T11:05:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "대한항공",
+    "duration_minutes": 365,
+    "segments": [
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "792",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T13:45:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T04:45:00Z",
+      "arrival_airport": "ICN",
+      "arrival_time_local": "2027-01-02T15:10:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T06:10:00Z",
+      "duration_minutes": 85,
+      "aircraft": "Airbus Industrie 330 300"
+     },
+     {
+      "marketing_carrier_code": "KE",
+      "flight_number": "1839",
+      "operating_carrier_name": null,
+      "departure_airport": "GMP",
+      "departure_time_local": "2027-01-02T18:45:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2027-01-02T09:45:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T19:50:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T10:50:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "bags": {
+    "checked": 1
+   },
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "reported_included"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "43fb6e57ee134aa17d9da3e22b7d50a7"
+  },
+  {
+   "price": {
+    "amount": 1168200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "502",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T09:25:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T00:25:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:25:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:25:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "3e78b14bf3c7d3623dbadb5fa63527c0"
+  },
+  {
+   "price": {
+    "amount": 1168200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "506",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T13:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T04:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "cdd03e4a24eb8f24fe82ff6d050334f3"
+  },
+  {
+   "price": {
+    "amount": 1168200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "510",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T16:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T07:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T17:05:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "95e72926197d7c1c0390ebd07a78b9ea"
+  },
+  {
+   "price": {
+    "amount": 1168200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "516",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T19:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T10:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T21:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T12:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "bdda3457303c8db8a95599b88c193e15"
+  },
+  {
+   "price": {
+    "amount": 1169700.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1451",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T07:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T22:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1452",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "df12ce40a2f9a2abaf2579beb56725db"
+  },
+  {
+   "price": {
+    "amount": 1269600.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1451",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T07:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T22:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 50,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1454",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T15:10:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T06:10:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:00:00Z",
+      "duration_minutes": 50,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "7703e652fe4d4a8b368df57fe38d9fd6"
+  },
+  {
+   "price": {
+    "amount": 1333200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "501",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:30:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:30:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T08:30:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T23:30:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "502",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T09:25:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T00:25:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:25:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:25:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "bb0fcb9d21f03c37f18367f7667836c6"
+  },
+  {
+   "price": {
+    "amount": 1333200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "501",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:30:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:30:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T08:30:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T23:30:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "506",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T13:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T04:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "f7f298b67c146e3397d9b0e0454c9fc8"
+  },
+  {
+   "price": {
+    "amount": 1333200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "501",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:30:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:30:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T08:30:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T23:30:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "510",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T16:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T07:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T17:05:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "943f206a1b619f0098c6bd40edfd4e81"
+  },
+  {
+   "price": {
+    "amount": 1333200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "501",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T07:30:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-25T22:30:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T08:30:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-25T23:30:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "516",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T19:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T10:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T21:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T12:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "886398f6aeedbba01bc8fc6f13a92ee5"
+  },
+  {
+   "price": {
+    "amount": 1408200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "509",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T14:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T05:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T15:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T06:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "502",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T09:25:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T00:25:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:25:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:25:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "c36dd4ee599a10e79c10f0a31d7b30df"
+  },
+  {
+   "price": {
+    "amount": 1408200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "509",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T14:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T05:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T15:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T06:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "506",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T13:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T04:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "8269f34e4e7cb49389c4f3fdfe48664a"
+  },
+  {
+   "price": {
+    "amount": 1408200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "509",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T14:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T05:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T15:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T06:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "510",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T16:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T07:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T17:05:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "163dea399906f4faff7d8befbbeef834"
+  },
+  {
+   "price": {
+    "amount": 1408200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "509",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T14:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T05:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T15:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T06:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "516",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T19:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T10:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T21:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T12:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "312cdf6ce1d88762d2c2cc46b70fa46d"
+  },
+  {
+   "price": {
+    "amount": 1473600.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1453",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:10:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:10:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1452",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "eecfc2f2c34f593d3a8bae569dd7095c"
+  },
+  {
+   "price": {
+    "amount": 1573500.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1453",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T13:10:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T04:10:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T14:10:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T05:10:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 50,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1454",
+      "operating_carrier_name": "제주항공",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T15:10:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T06:10:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T16:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T07:00:00Z",
+      "duration_minutes": 50,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "eabde5fd41493d18ad7c2792325ed65e"
+  },
+  {
+   "price": {
+    "amount": 1579200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "505",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T10:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T01:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T10:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T01:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "502",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T09:25:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T00:25:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:25:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:25:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "ca8ee9d06ef41237c729a3b30d843124"
+  },
+  {
+   "price": {
+    "amount": 1579200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "505",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T10:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T01:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T10:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T01:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "506",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T13:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T04:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "3ae9ef41444066c16026b073027961af"
+  },
+  {
+   "price": {
+    "amount": 1579200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "505",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T10:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T01:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T10:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T01:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "510",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T16:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T07:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T17:05:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "7c8700cd37648a828e2ec9789cfd7626"
+  },
+  {
+   "price": {
+    "amount": 1579200.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "505",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T10:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T01:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T10:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T01:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "516",
+      "operating_carrier_name": "에어부산",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T19:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T10:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T21:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T12:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Airbus A321"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "ac0cb705a5b1404af6bc91a6a13b0a07"
+  },
+  {
+   "price": {
+    "amount": 2563977.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "타이거항공 타이완",
+    "duration_minutes": 780,
+    "segments": [
+     {
+      "marketing_carrier_code": "IT",
+      "flight_number": "607",
+      "operating_carrier_name": "타이거항공 타이완",
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T21:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T12:00:00Z",
+      "arrival_airport": "TPE",
+      "arrival_time_local": "2026-12-26T22:30:00",
+      "arrival_timezone": "Asia/Taipei",
+      "arrival_time_utc": "2026-12-26T14:30:00Z",
+      "duration_minutes": 150,
+      "aircraft": "Airbus A320"
+     },
+     {
+      "marketing_carrier_code": "IT",
+      "flight_number": "240",
+      "operating_carrier_name": "타이거항공 타이완",
+      "departure_airport": "TPE",
+      "departure_time_local": "2026-12-27T06:45:00",
+      "departure_timezone": "Asia/Taipei",
+      "departure_time_utc": "2026-12-26T22:45:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-27T10:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-27T01:00:00Z",
+      "duration_minutes": 135,
+      "aircraft": "Airbus A320"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "타이거항공 타이완",
+    "duration_minutes": 550,
+    "segments": [
+     {
+      "marketing_carrier_code": "IT",
+      "flight_number": "241",
+      "operating_carrier_name": "타이거항공 타이완",
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T10:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T01:55:00Z",
+      "arrival_airport": "TPE",
+      "arrival_time_local": "2027-01-02T12:40:00",
+      "arrival_timezone": "Asia/Taipei",
+      "arrival_time_utc": "2027-01-02T04:40:00Z",
+      "duration_minutes": 165,
+      "aircraft": "Airbus A320"
+     },
+     {
+      "marketing_carrier_code": "IT",
+      "flight_number": "606",
+      "operating_carrier_name": "타이거항공 타이완",
+      "departure_airport": "TPE",
+      "departure_time_local": "2027-01-02T16:50:00",
+      "departure_timezone": "Asia/Taipei",
+      "departure_time_utc": "2027-01-02T08:50:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T20:05:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T11:05:00Z",
+      "duration_minutes": 135,
+      "aircraft": "Airbus A320"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "baggage_pricing": {
+    "carry_on_bags": 0,
+    "checked_bags": 3,
+    "status": "unknown"
+   },
+   "has_mixed_carriers": false,
+   "ignav_id": "1dfda5d3361eb910921f7749cd4ac35f"
+  }
+ ],
+ "observed_at": "2026-12-11T13:33:55.853879Z"
+}

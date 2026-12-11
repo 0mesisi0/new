@@ -1,0 +1,40 @@
+name: Holiday radar (test, build, browser check)
+
+on:
+  push:
+    branches: [main]
+    paths: ['holiday-radar/**', '.github/workflows/holiday-radar.yml']
+  pull_request:
+    paths: ['holiday-radar/**', '.github/workflows/holiday-radar.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: holiday-radar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: holiday-radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit and provider tests (recorded Ignav responses, no network)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Headless browser check (TEST DATA provider, no API key)
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run e2e

@@ -1,0 +1,11 @@
+{
+  "name": "fare-radar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:sample": "SAMPLE=1 node scripts/dev.mjs",
+    "qa": "node scripts/qa.mjs"
+  }
+}
