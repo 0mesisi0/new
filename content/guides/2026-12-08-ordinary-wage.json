@@ -1,0 +1,83 @@
+{
+  "id": "ordinaryWage",
+  "slug": "ordinary-wage",
+  "date": "2026-12-08",
+  "sources": [
+    [
+      "법률신문: 대법원, 통상임금의 고정성 요건 전면 폐기",
+      "https://www.lawtimes.co.kr/news/articleView.html?idxno=204042"
+    ],
+    [
+      "대법 근무일수 조건부 상여금은 통상임금…고정성 폐기",
+      "https://www.worklaw.co.kr/main2022/view/view.asp?bi_pidx=37395"
+    ],
+    [
+      "통상임금과 고정성: 대법원 2024. 12. 19. 선고 2020다247190 전원합의체 판결",
+      "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003243000"
+    ],
+    [
+      "로시컴: 상여금도 통상임금인가, 2024년 대법원 전원합의체 판결로 달라진 것",
+      "https://www.lawsee.com/blog/labor-bonus-ordinary-wage"
+    ],
+    [
+      "뉴시스: 앞으로 명절상여금·휴가비도 통상임금…고용부 개정 지침 (2025-02-06)",
+      "https://www.newsis.com/view/NISX20250206_0003055155"
+    ],
+    [
+      "고용노동부: 통상임금 노사지도지침 (2025.2.6)",
+      "https://cbcci.korcham.net/file/dext5uploaddata/2025/250206_통상임금 노사지도 지침.pdf"
+    ],
+    [
+      "뉴데일리: 작년 12월 대법원 판결 반영, 일시적 격려금·인센티브는 제외",
+      "https://biz.newdaily.co.kr/site/data/html/2025/02/06/2025020600224.html"
+    ],
+    [
+      "법률신문: 포괄임금 오남용 방지 지도 지침의 내용과 향후 대응",
+      "https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=220164"
+    ]
+  ],
+  "ko": {
+    "nav": "통상임금",
+    "title": "통상임금이란? 정기성·일률성, 2024년 대법원 판결 후 상여금 포함 기준",
+    "desc": "통상임금은 정해진 근로의 대가로 정기적·일률적으로 지급하기로 한 임금입니다. 2024년 12월 대법원이 고정성 요건을 폐기해 재직 조건이 붙은 상여금도 포함될 수 있습니다. 기준과 계산을 정리했습니다.",
+    "h1": "통상임금이란",
+    "lead": "통상임금은 근로자에게 정기적이고 일률적으로 지급하기로 정한 소정근로의 대가입니다. 연장·야간·휴일수당, 연차수당, 해고예고수당을 계산하는 기준이 됩니다. 2024년 12월 19일 대법원 전원합의체가 '고정성' 요건을 폐기하면서, 재직 조건이나 근무일수 조건이 붙은 정기상여금도 통상임금에 들어갈 수 있게 됐습니다.",
+    "body": "<h2>통상임금이 쓰이는 곳</h2><ul><li>연장·야간·휴일근로 가산수당 (<a href=\"{{weekly}}\">주휴수당·시급 계산기</a>와 같은 시급이 기준)</li><li>연차수당</li><li>해고예고수당</li></ul><p>퇴직금은 통상임금이 아니라 평균임금으로 계산하지만, 평균임금이 통상임금보다 낮으면 통상임금을 평균임금으로 봅니다. <a href=\"{{severance}}\">퇴직금 계산기</a>로 예상액을 볼 수 있습니다.</p><h2>판단 기준</h2><p>다음에 해당하면 통상임금입니다.</p><ol><li><strong>소정근로의 대가:</strong> 정해진 근로시간에 일한 대가일 것</li><li><strong>정기성:</strong> 일정한 간격을 두고 계속 지급될 것(월, 분기마다 등)</li><li><strong>일률성:</strong> 모든 근로자 또는 일정한 조건이나 기준에 해당하는 근로자 모두에게 지급될 것</li></ol><p>예전에는 여기에 하나가 더 있었습니다. 추가 조건 없이 지급 여부가 이미 정해져 있어야 한다는 <strong>고정성</strong>입니다.</p><h2>2024년 대법원 판결: 고정성 폐기</h2><p>2024년 12월 19일 대법원 전원합의체(2020다247190, 2023다302838)는 고정성을 통상임금의 요건으로 보지 않는다고 판단했습니다. 법령에 근거가 없고 통상임금 범위를 부당하게 줄이기 때문입니다. 그 결과:</p><ul><li><strong>재직 조건</strong>(특정 날짜에 재직 중인 사람에게만 지급)이 붙은 상여금도 정기적·일률적으로 지급된다면 통상임금입니다.</li><li><strong>근무일수 조건</strong>(소정근로일수 이내의 일정 일수 이상 근무)이 붙은 상여금과 수당도 마찬가지입니다.</li></ul><p>새 기준은 판결 선고일(2024년 12월 19일) 이후의 산정부터 적용됩니다. 이전 기간에 대한 소급 적용 범위는 사건마다 달라 원문 확인이 필요합니다.</p><h2>고용노동부 지침 (2025년 2월)</h2><p>고용노동부는 판결에 맞춰 통상임금 노사지도지침을 11년 만에 고쳤습니다. 이 지침에 따라 정기상여금뿐 아니라 명절상여금, 휴가비, 체력단련비 같은 수당도 정기적·일률적으로 지급되면 통상임금으로 봅니다. 반면 일시적 격려금이나 성과에 따라 달라지는 인센티브는 해당하지 않는다고 설명됩니다.</p><h2>통상시급 계산</h2><p>월급제에서 주 40시간, 주휴 포함 월 209시간이 기준이면 <strong>통상시급 = 월 통상임금 ÷ 209</strong>입니다. 월 통상임금이 300만 원이면 통상시급은 약 14,354원이고, 연장근로 1시간은 50%를 더해 약 21,531원입니다. 어떤 수당이 통상임금에 들어가는지는 지급 조건과 취업규칙에 따라 달라지니 급여명세서의 항목별 지급 조건을 확인하세요.</p><h2>포괄임금과의 관계</h2><p>연장·야간수당을 월급에 포함해 주는 포괄임금 계약이라도 통상임금으로 계산한 수당보다 적게 준다면 차액을 받을 수 있습니다. 고용노동부는 2026년 4월 포괄임금 오남용 방지 지도 지침을 발표했습니다.</p>",
+    "faq": [
+      [
+        "명절 상여금도 통상임금인가요?",
+        "정기적·일률적으로 지급하기로 정해져 있다면 통상임금에 포함된다는 것이 2025년 2월 고용노동부 지침의 입장입니다. 그해 사정에 따라 일시적으로 주는 격려금은 해당하지 않습니다."
+      ],
+      [
+        "재직자에게만 주는 상여금은 통상임금이 아닌가요?",
+        "2024년 12월 대법원 판결 이후에는 재직 조건이 붙어도 정기적·일률적으로 지급된다면 통상임금이 될 수 있습니다. 판결 선고일 이후 산정분부터 적용됩니다."
+      ],
+      [
+        "통상임금을 다시 계산해서 받을 수 있나요?",
+        "연장·야간·휴일수당, 연차수당이 통상임금에 맞게 지급되지 않았다면 차액을 청구할 수 있고, 임금 청구권의 소멸시효는 3년입니다. 소급 적용 범위는 사안마다 다르니 노무사와 상담하세요."
+      ]
+    ]
+  },
+  "en": {
+    "nav": "Ordinary wage",
+    "title": "What Is Ordinary Wage (통상임금) in Korea? The 2024 Supreme Court Ruling and Bonuses",
+    "desc": "Ordinary wage is what you are regularly and uniformly paid for your set hours, and the base for overtime and leave pay. A 2024 Supreme Court ruling means bonuses with conditions can count.",
+    "h1": "What ordinary wage means in Korea",
+    "lead": "Ordinary wage (통상임금) is what you are paid regularly and uniformly for your contracted working hours. It is the base for overtime, night and holiday pay, unused leave pay and dismissal notice pay. In December 2024 the Supreme Court dropped the old \"fixed\" requirement, so a regular bonus with conditions such as being employed on a certain date can now count. This applies to foreign workers as well.",
+    "body": "<h2>Where it is used</h2><ul><li>Overtime, night and holiday premiums (the same hourly rate as in the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a>)</li><li>Unused leave pay</li><li>Dismissal notice pay</li></ul><p>Severance is based on average wage, not ordinary wage, but if average wage is lower than ordinary wage, ordinary wage is used. Estimate it with the <a href=\"{{severance}}\">severance pay calculator</a>.</p><h2>The test</h2><p>A payment is ordinary wage if it is:</p><ol><li><strong>Pay for your contracted work:</strong> for working your set hours</li><li><strong>Regular:</strong> paid at set intervals such as monthly or quarterly</li><li><strong>Uniform:</strong> paid to all workers, or to all who meet a set condition or standard</li></ol><p>There used to be a fourth test, <strong>fixedness</strong>: whether the payment was already settled without any further condition.</p><h2>The December 2024 ruling: fixedness dropped</h2><p>On 19 December 2024 the Supreme Court, sitting as a full bench, held that fixedness is not a requirement for ordinary wage. The law gives no basis for it and it unfairly narrows the scope. As a result:</p><ul><li>A bonus with a <strong>continued-employment condition</strong>, paid only to people still employed on a given date, is ordinary wage if it is paid regularly and uniformly.</li><li>The same goes for a bonus or allowance with an <strong>attendance-days condition</strong> within the working days.</li></ul><p>The new standard applies to calculations from the date of the ruling. How far back claims can go differs by case, so check the original ruling.</p><h2>Ministry guidance (February 2025)</h2><p>The Ministry of Employment and Labor revised its ordinary wage guidelines for the first time in 11 years to match. Under it, regular bonuses and also holiday bonuses, vacation pay and fitness allowances count if they are paid regularly and uniformly. One-off incentive payments and performance-based incentives do not.</p><h2>Working out the hourly rate</h2><p>For monthly pay with a 40-hour week and paid weekly holiday, counted as 209 hours a month, <strong>ordinary hourly wage = monthly ordinary wage ÷ 209</strong>. At ₩3 million a month that is about ₩14,354 an hour, and an overtime hour at +50% is about ₩21,531. Which items count depends on their payment conditions and your work rules, so check each line on your payslip.</p><h2>All-inclusive pay</h2><p>Even with an all-inclusive contract that folds overtime into your salary, you can claim the difference if you were paid less than the overtime pay calculated on your ordinary wage. The Ministry issued guidance against misuse of all-inclusive wages in April 2026.</p>",
+    "faq": [
+      [
+        "Is a holiday bonus part of ordinary wage?",
+        "If it is set to be paid regularly and uniformly, yes under the Ministry's February 2025 guidance. A one-off incentive paid depending on the year's results is not."
+      ],
+      [
+        "My bonus is only paid to people still employed on the payment date. Does it count?",
+        "After the December 2024 ruling it can, if it is paid regularly and uniformly. It applies to calculations from the date of the ruling."
+      ],
+      [
+        "Can I claim extra pay if my overtime was calculated on too low a base?",
+        "Yes. You can claim the difference, and wage claims expire after 3 years. How far back it goes depends on the case, so ask a labor attorney."
+      ]
+    ]
+  }
+}
