@@ -1,0 +1,425 @@
+{
+ "origin": "PUS",
+ "destination": "FUK",
+ "departure_date": "2026-12-26",
+ "return_date": "2027-01-02",
+ "itineraries": [
+  {
+   "price": {
+    "amount": 995195.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "235",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T18:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T19:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T10:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "232",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T11:55:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T02:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Boeing 737"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "e27fe88822de0b52b6c5d8fd9816a5c7"
+  },
+  {
+   "price": {
+    "amount": 1012893.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "235",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T18:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T19:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T10:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1452",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "e9e6ddc9683e3cfd4155ed2a7327847f"
+  },
+  {
+   "price": {
+    "amount": 1023603.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1452",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "8979a8988c48fa3e7a3c6e27549e6d75"
+  },
+  {
+   "price": {
+    "amount": 1036278.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "이스타항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "ZE",
+      "flight_number": "943",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T16:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T07:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T17:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "제주항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "7C",
+      "flight_number": "1452",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T08:55:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-01T23:55:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T10:00:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T01:00:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "afd4fc11bd6d3c3d4be52ceed77c8916"
+  },
+  {
+   "price": {
+    "amount": 1059162.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "232",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T11:55:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T02:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "9f97944f0a2b8599cee671279e391949"
+  },
+  {
+   "price": {
+    "amount": 1068762.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "이스타항공",
+    "duration_minutes": 65,
+    "segments": [
+     {
+      "marketing_carrier_code": "ZE",
+      "flight_number": "943",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T16:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T07:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T17:05:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T08:05:00Z",
+      "duration_minutes": 65,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 55,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "232",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T11:00:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T02:00:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T11:55:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T02:55:00Z",
+      "duration_minutes": 55,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "00df83b28103c4f9bf4d6f2d5a408e19"
+  },
+  {
+   "price": {
+    "amount": 1070805.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "티웨이항공",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "TW",
+      "flight_number": "235",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T18:00:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T09:00:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T19:00:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T10:00:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "이스타항공",
+    "duration_minutes": 50,
+    "segments": [
+     {
+      "marketing_carrier_code": "ZE",
+      "flight_number": "944",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T18:05:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T09:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T18:55:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T09:55:00Z",
+      "duration_minutes": 50,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "7e64ab5b764967bf9bdbc454bfc7abb8"
+  },
+  {
+   "price": {
+    "amount": 1083810.0,
+    "currency": "KRW",
+    "status": "verified"
+   },
+   "outbound": {
+    "carrier": "에어부산",
+    "duration_minutes": 60,
+    "segments": [
+     {
+      "marketing_carrier_code": "BX",
+      "flight_number": "515",
+      "operating_carrier_name": null,
+      "departure_airport": "PUS",
+      "departure_time_local": "2026-12-26T17:55:00",
+      "departure_timezone": "Asia/Seoul",
+      "departure_time_utc": "2026-12-26T08:55:00Z",
+      "arrival_airport": "FUK",
+      "arrival_time_local": "2026-12-26T18:55:00",
+      "arrival_timezone": "Asia/Tokyo",
+      "arrival_time_utc": "2026-12-26T09:55:00Z",
+      "duration_minutes": 60,
+      "aircraft": "Airbus"
+     }
+    ]
+   },
+   "inbound": {
+    "carrier": "이스타항공",
+    "duration_minutes": 50,
+    "segments": [
+     {
+      "marketing_carrier_code": "ZE",
+      "flight_number": "944",
+      "operating_carrier_name": null,
+      "departure_airport": "FUK",
+      "departure_time_local": "2027-01-02T18:05:00",
+      "departure_timezone": "Asia/Tokyo",
+      "departure_time_utc": "2027-01-02T09:05:00Z",
+      "arrival_airport": "PUS",
+      "arrival_time_local": "2027-01-02T18:55:00",
+      "arrival_timezone": "Asia/Seoul",
+      "arrival_time_utc": "2027-01-02T09:55:00Z",
+      "duration_minutes": 50,
+      "aircraft": "Boeing 737 800"
+     }
+    ]
+   },
+   "cabin_class": "economy",
+   "has_mixed_carriers": false,
+   "ignav_id": "69af8e99b5eaadc824cd8c37be09346b"
+  }
+ ],
+ "observed_at": "2026-12-11T13:34:07.311429Z"
+}

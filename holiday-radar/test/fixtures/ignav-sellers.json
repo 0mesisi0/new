@@ -1,0 +1,93 @@
+{
+ "itinerary": {
+  "price": {
+   "amount": 995195.0,
+   "currency": "KRW",
+   "status": "verified"
+  },
+  "outbound": {
+   "carrier": "티웨이항공",
+   "duration_minutes": 60,
+   "segments": [
+    {
+     "marketing_carrier_code": "TW",
+     "flight_number": "235",
+     "operating_carrier_name": null,
+     "departure_airport": "PUS",
+     "departure_time_local": "2026-12-26T18:00:00",
+     "departure_timezone": "Asia/Seoul",
+     "departure_time_utc": "2026-12-26T09:00:00Z",
+     "arrival_airport": "FUK",
+     "arrival_time_local": "2026-12-26T19:00:00",
+     "arrival_timezone": "Asia/Tokyo",
+     "arrival_time_utc": "2026-12-26T10:00:00Z",
+     "duration_minutes": 60,
+     "aircraft": "Boeing 737"
+    }
+   ]
+  },
+  "inbound": {
+   "carrier": "티웨이항공",
+   "duration_minutes": 55,
+   "segments": [
+    {
+     "marketing_carrier_code": "TW",
+     "flight_number": "232",
+     "operating_carrier_name": null,
+     "departure_airport": "FUK",
+     "departure_time_local": "2027-01-02T11:00:00",
+     "departure_timezone": "Asia/Tokyo",
+     "departure_time_utc": "2027-01-02T02:00:00Z",
+     "arrival_airport": "PUS",
+     "arrival_time_local": "2027-01-02T11:55:00",
+     "arrival_timezone": "Asia/Seoul",
+     "arrival_time_utc": "2027-01-02T02:55:00Z",
+     "duration_minutes": 55,
+     "aircraft": "Boeing 737"
+    }
+   ]
+  },
+  "cabin_class": "economy",
+  "has_mixed_carriers": false
+ },
+ "booking_options": [
+  {
+   "legs": [
+    "outbound",
+    "inbound"
+   ],
+   "links": [
+    {
+     "provider_name": "Hutchgo",
+     "provider_type": "third_party",
+     "price": {
+      "amount": 995195.0,
+      "currency": "KRW",
+      "status": "verified"
+     },
+     "url": "https://www.hutchgo.com/redacted-in-fixture"
+    },
+    {
+     "provider_name": "Mytrip",
+     "provider_type": "third_party",
+     "price": {
+      "amount": 1016858.0,
+      "currency": "KRW",
+      "status": "verified"
+     },
+     "url": "https://kr.mytrip.com/redacted-in-fixture"
+    },
+    {
+     "provider_name": "Sky-Tours",
+     "provider_type": "third_party",
+     "price": {
+      "amount": 1080175.0,
+      "currency": "KRW",
+      "status": "verified"
+     },
+     "url": "https://js.stripe.com/redacted-in-fixture"
+    }
+   ]
+  }
+ ]
+}
