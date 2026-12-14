@@ -28,7 +28,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 퇴직연금 DB·DC·IRP 차이 / Defined benefit, defined contribution and IRP explained
 - [x] 병가와 질병휴직, 유급·무급 구분 / Sick leave in Korea
 - [x] 가족돌봄휴가·휴직 / Family care leave in Korea
-- [ ] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
+- [x] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
 - [ ] 공휴일·대체공휴일 민간기업 적용 / Public holidays and substitute holidays for private employees
 - [ ] 임금체불 신고 방법 / What to do about unpaid wages in Korea (검증 실패 2026-11-27: 처벌 수위·반의사불벌 개정, 대지급금 한도가 출처마다 다름. 법령 원문 확인 후 재시도)
 - [ ] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (검증 실패 2026-11-29: 자격 비자·협정국 범위, 청구 기한 5년/10년, 출국 후 청구 가능 여부가 출처마다 다름. 공단 원문 확인 후 재시도)
