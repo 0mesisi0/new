@@ -30,6 +30,16 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 가족돌봄휴가·휴직 / Family care leave in Korea
 - [x] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
 - [x] 공휴일·대체공휴일 민간기업 적용 / Public holidays and substitute holidays for private employees
+- [x] 월세 세액공제 조건과 계산 / Monthly rent tax credit in Korea
+- [ ] 중소기업 취업 청년 소득세 감면 / Income tax reduction for young employees at SMEs
+- [ ] 중도퇴사자 연말정산과 5월 종합소득세 / Tax settlement after leaving a job mid-year
+- [ ] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
+- [ ] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
+- [ ] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
+- [ ] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
+- [ ] 임금명세서 필수 기재사항 / Payslip rules in Korea
+- [ ] 계약직 2년 제한과 무기계약 전환 / Fixed-term contracts and the 2-year rule
+- [ ] 출퇴근 재해 산재 인정 / Commuting accidents and workers' compensation
 - [ ] 임금체불 신고 방법 / What to do about unpaid wages in Korea (검증 실패 2026-11-27: 처벌 수위·반의사불벌 개정, 대지급금 한도가 출처마다 다름. 법령 원문 확인 후 재시도)
 - [ ] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (검증 실패 2026-11-29: 자격 비자·협정국 범위, 청구 기한 5년/10년, 출국 후 청구 가능 여부가 출처마다 다름. 공단 원문 확인 후 재시도)
 - [ ] 육아휴직 급여 계산 / Parental leave pay in Korea (검증 실패 2026-11-30: 월 상한액 구간(250/200/160만 원), 사후지급금 폐지, 1년 6개월 사용기간 시행 시점이 출처마다 다름. 고용24 원문 확인 후 재시도)
