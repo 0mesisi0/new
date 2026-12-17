@@ -31,8 +31,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 실업급여 수급 중 아르바이트 신고 / Working part-time while receiving unemployment benefits
 - [x] 공휴일·대체공휴일 민간기업 적용 / Public holidays and substitute holidays for private employees
 - [x] 월세 세액공제 조건과 계산 / Monthly rent tax credit in Korea
-- [ ] 중소기업 취업 청년 소득세 감면 / Income tax reduction for young employees at SMEs
-- [ ] 중도퇴사자 연말정산과 5월 종합소득세 / Tax settlement after leaving a job mid-year
+- [x] 중도퇴사자 연말정산과 5월 종합소득세 / Tax settlement after leaving a job mid-year
 - [ ] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
 - [ ] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
 - [ ] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
@@ -47,3 +46,4 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs (검증 실패 2026-12-04: 청년도약계좌 신규 종료 후 청년미래적금으로 대체, 12월 모집 일정·조건이 출처에서 확인되지 않음. 금융위원회 공식 자료 확인 후 재시도)
 - [ ] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea (검증 실패 2026-12-04: 재산 요건, 최대 지급액, 맞벌이 소득 기준, 기한 후 신청 감액률이 출처마다 다름. 국세청 원문 확인 후 재시도)
 - [ ] E-2 비자 원어민 강사 권리 / Rights of E-2 English teachers (검증 실패 2026-12-05: 근무처 변경 신고 기한(14일/15일), 이적동의서 법적 필요 여부가 출처마다 다르고 법무부 공식 자료가 없음. 하이코리아·출입국 원문 확인 후 재시도)
+- [ ] 중소기업 취업 청년 소득세 감면 / Income tax reduction for young employees at SMEs (검증 실패 2026-12-18: 현행 감면은 2026년 12월 31일 취업분까지이고, 2027년 이후 취업자 연장·지역별 감면기간(수도권 5년~우대지역 10년)·한도는 정부안과 의원안이 달라 최종 통과 내용을 확인하지 못함. 개정 조특법·시행령 공포 후 재시도)
