@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-18-pending",
+  "site": "play",
+  "slug": null,
+  "status": "failed",
+  "stage": "research",
+  "attempts": 3,
+  "maxAttempts": 3,
+  "owner": "claude",
+  "pr": null,
+  "artifacts": {},
+  "history": [
+    {
+      "at": "2026-12-17T19:10:03.269Z",
+      "stage": "research",
+      "status": "running",
+      "by": "claude"
+    },
+    {
+      "at": "2026-12-17T19:10:07.932Z",
+      "stage": "research",
+      "status": "retry",
+      "by": "claude",
+      "error": "claude exited with 1: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs"
+    },
+    {
+      "at": "2026-12-17T19:10:10.023Z",
+      "stage": "research",
+      "status": "retry",
+      "by": "claude",
+      "error": "claude exited with 1: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs"
+    },
+    {
+      "at": "2026-12-17T19:10:12.189Z",
+      "stage": "research",
+      "status": "retry",
+      "by": "claude",
+      "error": "claude exited with 1: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs"
+    },
+    {
+      "at": "2026-12-17T19:10:12.190Z",
+      "stage": "research",
+      "status": "failed",
+      "by": "claude",
+      "error": "gave up after 3 attempts"
+    }
+  ]
+}
