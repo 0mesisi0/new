@@ -32,7 +32,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 공휴일·대체공휴일 민간기업 적용 / Public holidays and substitute holidays for private employees
 - [x] 월세 세액공제 조건과 계산 / Monthly rent tax credit in Korea
 - [x] 중도퇴사자 연말정산과 5월 종합소득세 / Tax settlement after leaving a job mid-year
-- [ ] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
+- [x] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
 - [ ] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
 - [ ] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
 - [ ] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
