@@ -1,0 +1,21 @@
+{
+  "slug": "windowsill-scallion",
+  "date": "2026-11-26",
+  "category": "weird",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "창가 대파 키우기",
+    "desc": "눈 내리는 창가, 물컵에 대파 뿌리를 꽂았어요. 하루 한 번 물 갈고 햇빛 쬐고 말 걸어 주면 밤사이 쑥쑥 자라요. 15cm 넘으면 싹둑!",
+    "howto": "하루에 한 번씩 💧물 갈기, ☀️햇빛, 💬말 걸기를 눌러 주세요(숫자키 1~3). 다음 날 다시 오면 밤사이 자란 만큼 커져 있어요. 15cm가 넘으면 가위로 줄기를 가로질러 긁거나 H 키로 수확하세요. 한 뿌리는 세 번까지 다시 자라요.",
+    "about": "진짜 대파 뿌리도 물컵에서 다시 자라요. 물은 하루 이틀마다 갈아 주는 게 좋아요. 기록은 이 기기에만 저장되고, 며칠 잊어도 대파는 시들 뿐 죽지 않아요.",
+    "tags": ["대파키우기", "파테크", "방치형"]
+  },
+  "en": {
+    "title": "Windowsill Scallion",
+    "desc": "A scallion root in a cup on a snowy windowsill. Change its water, give it light and say hi once a day. It grows overnight. Snip it at 15 cm!",
+    "howto": "Once a day, tap 💧 Water, ☀️ Light and 💬 Talk (keys 1-3). Come back tomorrow to see how much it grew overnight. At 15 cm, swipe the scissors across the stem or press H to harvest. One root regrows up to three times.",
+    "about": "Real scallion roots really do regrow in a cup of water; change it every day or two. Progress stays on this device only. Forget it for a few days and it droops, but it never dies.",
+    "tags": ["scallion", "idle", "daily"]
+  }
+}

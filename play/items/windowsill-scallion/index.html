@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>창가 대파 키우기</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #27372b;
+    background: #f4ead8;
+    font-variant-numeric: tabular-nums;
+    --paper: #fff9ed;
+    --green: #27543e;
+    --edge: #dccbb0;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { margin: 0; }
+  #app {
+    position: relative; isolation: isolate; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%; max-width: 480px; height: 100vh; height: 100dvh;
+    margin: auto; padding: 0 12px; background: #f4ead8;
+    box-shadow: 0 0 70px #68452224;
+  }
+  button, input { font: inherit; }
+  button {
+    min-width: 48px; min-height: 48px; border-radius: 12px;
+    border: 1px solid var(--edge); background: var(--paper); color: inherit;
+    font-weight: 700; cursor: pointer; touch-action: manipulation;
+  }
+  button:enabled:hover { filter: brightness(.97); }
+  button:enabled:active { transform: translateY(1px); }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid #a8612a; outline-offset: 2px; }
+  .primary { background: var(--green); border-color: var(--green); color: #fffaf0; }
+  #top {
+    display: flex; gap: 7px; align-items: center; min-height: 66px;
+    padding: 8px 0; min-width: 0;
+  }
+  #identity { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 5px; font-size: 13px; }
+  #identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
+  #identity span { color: #526050; white-space: nowrap; }
+  .badge { display: inline-grid; align-items: center; min-height: 35px; padding: 0 8px; border-radius: 9px; font-size: 13px; white-space: nowrap; }
+  #height { background: #dbe9cf; color: #244a31; font-weight: 800; }
+  #harvests { background: #ebe0c9; padding: 0 6px; }
+  #sound { background: transparent; font-size: 19px; }
+  #scene {
+    position: relative; grid-row: 2; overflow: hidden;
+    border-radius: 17px; border: 1px solid #ba956f;
+    background: #8a5a3b; box-shadow: 0 3px 9px #674b2920;
+  }
+  #app.plant #scene { grid-row: 1 / -1; margin: 12px 0; }
+  #view { display: block; width: 100%; height: 100%; touch-action: none; }
+  #plantTarget {
+    position: absolute; bottom: 30.2%; left: 51%; translate: -50% 0;
+    padding: 0; border: 0; background: transparent; touch-action: none;
+  }
+  #plantTarget:focus-visible, #cut:focus-visible {
+    outline: 3px solid #172b24; outline-offset: 2px;
+    box-shadow: 0 0 0 7px #fff9ed; animation: none;
+  }
+  #cut {
+    position: absolute; right: 13px; bottom: 13px; width: 64px; height: 64px;
+    z-index: 2; border-radius: 50%; font-size: 26px; background: #fff4d8;
+    border-color: #ffe4a7; box-shadow: 0 4px 0 #895b39, 0 0 0 4px #fff3c761;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% { box-shadow: 0 4px 0 #895b39, 0 0 0 8px #fff3c72b; }
+  }
+  #controls { padding: 0 0 max(12px, env(safe-area-inset-bottom)); }
+  #status {
+    display: flex; align-items: center; justify-content: center; min-height: 36px;
+    margin: 0; text-align: center; line-height: 1.15; font-size: 14px;
+    letter-spacing: -.025em; color: #415244;
+  }
+  #statusLabel { white-space: nowrap; }
+  #care { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .care {
+    position: relative; min-height: 54px; padding: 0 4px; display: flex;
+    align-items: center; justify-content: center; gap: 4px; font-size: 13px;
+    white-space: nowrap; box-shadow: 0 2px 0 #d7c4a6;
+  }
+  .care .icon { font-size: 17px; }
+  .care.done { background: #e1ebd5; border-color: #b8c9a7; box-shadow: 0 2px 0 #b8c9a7; }
+  .care:disabled:not(.done) { opacity: .7; }
+  .tick { color: #27543e; font-size: 14px; }
+  .tick:not([hidden]) { animation: check .28s ease-out; }
+  @keyframes check { from { transform: scale(1.4); } }
+  .overlay {
+    position: absolute; z-index: 3; inset: 0; display: grid; place-items: center;
+    padding: 16px; background: #24312860;
+  }
+  .card {
+    width: min(100%, 354px); padding: 19px; border-radius: 18px;
+    border: 1px solid #e4cda6; background: var(--paper);
+    box-shadow: 0 12px 42px #19251e40; text-align: center;
+  }
+  #plantScreen { background: #222a3940; align-items: start; padding-top: clamp(20px, 6dvh, 65px); }
+  #plantCard { display: grid; gap: 10px; background: #fff9effa; }
+  #plantCard h1 { font-size: 26px; margin: 0; line-height: 1.08; letter-spacing: -.05em; }
+  #plantCard p { margin: 0; font-size: 13px; line-height: 1.4; color: #4c5b4b; }
+  #plantCard small { color: #5a6253; line-height: 1.3; }
+  #plantName {
+    width: 100%; min-height: 48px; padding: 0 12px;
+    background: #f4eddf; border: 1px solid var(--edge);
+    border-radius: 10px; color: inherit; font-size: 16px;
+  }
+  #talkScreen { align-items: end; }
+  #talkCard { display: grid; gap: 8px; animation: slide-up .22s ease-out; }
+  #talkHead { display: flex; align-items: center; justify-content: space-between; }
+  #talkHead h2 { margin: 0; font-size: 19px; }
+  .phrase { padding: 8px; }
+  #resultCard h2 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.04em; }
+  #resultCard p { margin: 3px 0 8px; }
+  #portion { color: var(--green); font-weight: 750; }
+  #total, #retire { font-size: 14px; }
+  #piece { width: 100%; height: 67px; display: block; margin-bottom: 9px; }
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  #overnight {
+    position: absolute; z-index: 2; top: 76px; left: 23px; right: 23px;
+    padding: 12px; background: var(--paper); text-align: left;
+    box-shadow: 0 6px 22px #282a2540; animation: slide-down .24s ease-out;
+  }
+  #overnight span { display: block; }
+  #overnightNote { margin-top: 3px; font-size: 13px; font-weight: 500; }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes slide-down { from { opacity: 0; transform: translateY(-12px); } }
+  .bubble {
+    position: absolute; left: 50%; top: 10%; transform: translateX(-50%);
+    width: max-content; max-width: 83%; z-index: 1; pointer-events: none;
+    padding: 9px 13px; border-radius: 14px; background: #fdf7e9; color: #274031;
+    text-align: center; font-size: 14px; font-weight: 650; box-shadow: 0 3px 12px #17233550;
+  }
+  .bubble::after {
+    content: ''; position: absolute; left: calc(50% - 6px); top: 100%;
+    border: 6px solid transparent; border-top-color: #fdf7e9;
+  }
+  #bubble:not([hidden]) + #reaction { top: 73%; }
+  #toast {
+    position: absolute; z-index: 5; bottom: max(15px, env(safe-area-inset-bottom)); left: 50%;
+    width: max-content; max-width: calc(100% - 24px); transform: translateX(-50%);
+    padding: 10px 14px; border-radius: 12px; background: #263e32; color: #fff9ed;
+    text-align: center; font-size: 13px; pointer-events: none; box-shadow: 0 4px 14px #19352936;
+  }
+  @media (max-width: 350px) {
+    #top { gap: 5px; }
+    #identity strong { font-size: 15px; }
+    #care { gap: 5px; }
+    .care { font-size: 12px; gap: 3px; }
+    #status { font-size: 12px; }
+  }
+  @media (max-height: 540px) {
+    #plantScreen { padding-top: 18px; }
+    #plantCard { padding: 15px; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main id="app" class="plant">
+  <header id="top" hidden>
+    <div id="identity"><strong id="name"></strong><span aria-hidden="true">·</span><span id="day"></span></div>
+    <strong class="badge" id="height"></strong>
+    <span class="badge" id="harvests"></span>
+    <button id="sound" type="button"></button>
+  </header>
+  <div id="scene">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <button id="plantTarget" type="button" hidden></button>
+    <div class="bubble" id="bubble" role="status" hidden></div>
+    <div class="bubble" id="reaction" role="status" hidden></div>
+    <button id="cut" type="button" hidden>✂️</button>
+  </div>
+  <footer id="controls" hidden>
+    <p id="status" role="status"><span id="statusLabel"></span></p>
+    <div id="care">
+      <button class="care" id="water" type="button"><span class="icon" aria-hidden="true">💧</span><span data-text="water"></span><span class="tick" aria-hidden="true" hidden>✓</span></button>
+      <button class="care" id="sun" type="button"><span class="icon" aria-hidden="true">☀️</span><span data-text="sun"></span><span class="tick" aria-hidden="true" hidden>✓</span></button>
+      <button class="care" id="talk" type="button"><span class="icon" aria-hidden="true">💬</span><span data-text="talk"></span><span class="tick" aria-hidden="true" hidden>✓</span></button>
+    </div>
+  </footer>
+  <button id="overnight" type="button" hidden><span id="overnightGrowth"></span><span id="overnightNote"></span></button>
+  <section class="overlay" id="plantScreen" hidden>
+    <form class="card" id="plantCard">
+      <h1 data-text="appTitle"></h1>
+      <p data-text="plantSub"></p>
+      <input id="plantName" maxlength="8" autocomplete="off">
+      <button class="primary" id="plantButton" type="submit" data-text="plantBtn"></button>
+      <small data-text="privacy"></small>
+    </form>
+  </section>
+  <section class="overlay" id="talkScreen" role="dialog" aria-modal="true" aria-labelledby="talkTitle" hidden>
+    <div class="card" id="talkCard">
+      <div id="talkHead"><h2 id="talkTitle" data-text="talk"></h2><button id="closeTalk" type="button">✕</button></div>
+      <button class="phrase" type="button"></button>
+      <button class="phrase" type="button"></button>
+      <button class="phrase" type="button"></button>
+    </div>
+  </section>
+  <section class="overlay" id="resultScreen" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <article class="card" id="resultCard">
+      <canvas id="piece" aria-hidden="true"></canvas>
+      <h2 id="resultTitle"></h2>
+      <p id="portion"></p>
+      <p id="pajeon"></p>
+      <p id="total"></p>
+      <p id="retire" hidden></p>
+      <div class="result-actions">
+        <button id="copy" type="button" data-text="copy"></button>
+        <button class="primary" id="keep" type="button" data-text="keepGrowing"></button>
+      </div>
+    </article>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</main>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '창가 대파 키우기',
+    plantSub: '물컵에 대파 뿌리를 꽂아 보세요. 하루 한 번 돌보면 밤사이 자라요',
+    namePh: '대파 이름 (선택)', defaultName: '파릇이', plantBtn: '심기',
+    privacy: '기록은 이 기기에만 저장돼요', dayN: '{n}일째',
+    water: '물 갈기', sun: '햇빛', talk: '말 걸기',
+    lampToast: '밤이라 스탠드로 대신했어요',
+    doneToday: '오늘 돌봄 끝! 다음 성장까지 {hh}:{mm}', careLeft: '오늘 할 일 {k}개 남았어요',
+    overnight: '밤사이 +{g}cm 자랐어요', overnightFresh: '물이 맑아요',
+    overnightLimp: '물이 좀 탁해요. 💧 갈아 주세요', wilted: '물 좀…',
+    clockBack: '시계가 거꾸로 갔어요. 내일 다시 와 주세요',
+    readyHint: '15cm 돌파! ✂️로 줄기를 가로질러 긁어 수확하세요',
+    flower: '파꽃이 피었어요 (수확하면 다시 자라요)',
+    harvested: '{h}cm 수확!', ramen: '라면 {k}그릇 분량', pajeon: '파전 {p}장 분량',
+    totalCm: '누적 수확 {t}cm', retire: '{name}의 뿌리가 은퇴했어요. 고마웠어 🌱',
+    nextGen: '{name} {r}세', copy: '텍스트 복사', keepGrowing: '계속 키우기',
+    copied: '복사했어요', copyFail: '복사하지 못했어요', close: '닫기',
+    soundOn: '소리 켜기', soundOff: '소리 끄기',
+    noStorage: '저장이 막혀 있어서 내일은 처음부터 시작해요',
+    resetToast: '기록을 읽지 못해 새로 심었어요',
+    height: '{h}cm', harvestCount: '🍃 {n}', harvest: '수확하기', wiggle: '대파 흔들기', snip: '싹둑', gain: '+0.6cm',
+    share: '🌱 {name} {rootNo}세 · {n}일째에 {h}cm 수확! 라면 {k}그릇 분량 · 누적 {total}cm · play.mesisi.net',
+    phrases: ['오늘도 잘 컸네', '밖에 눈 온다', '넌 나보다 성실하다', '라면에 들어갈 준비 됐어?',
+      '물 시원하지?', '오늘 회사에서 말이야…', '키 재 보자', '잘 자, 내일 봐'],
+    diary: ['오늘의 일기: 물 마심. 위로 감. 끝.', '창밖 눈송이가 나보다 빨리 자란다고 착각함.',
+      '뿌리는 아래로, 마음은 위로.', '냉장고 속 친척들 안부가 궁금하다.', '1cm는 작지만 내 키의 10%다.',
+      '사람은 왜 밤에 휴대폰을 보며 한숨을 쉬는가.', '오늘은 광합성을 열심히 했다. 스탠드라도.',
+      '가위 소리가 들리면 성장통이라 생각하기로 함.', '물컵 속은 생각보다 아늑하다.', '내일도 1cm. 모레도 1cm. 그게 파의 길.'],
+    reactions: ['간지러워', '흔들지 마세요', '파릇파릇', '…(광합성 중)', '오늘 키 몇이게?']
+  },
+  en: {
+    appTitle: 'Windowsill Scallion',
+    plantSub: 'Pop a scallion root in a cup. Care for it once a day and it grows overnight.',
+    namePh: 'Name your scallion (optional)', defaultName: 'Sprout', plantBtn: 'Plant',
+    privacy: 'Progress stays on this device', dayN: 'Day {n}',
+    water: 'Water', sun: 'Light', talk: 'Talk',
+    lampToast: "It's dark, so a desk lamp will do",
+    doneToday: 'All done today! Next growth in {hh}:{mm}', careLeft: '{k} care left today',
+    overnight: 'Grew +{g} cm overnight', overnightFresh: 'The water is clear',
+    overnightLimp: "The water's a bit cloudy. Change it 💧", wilted: 'Water... please',
+    clockBack: 'Your clock went backward. Come back tomorrow.',
+    readyHint: 'Past 15 cm! Swipe ✂️ across the stem to harvest',
+    flower: 'It bloomed! (Harvest to regrow)',
+    harvested: 'Harvested {h} cm!', ramen: 'Enough for {k} bowls of ramen', pajeon: 'Enough for {p} scallion pancakes',
+    totalCm: 'Total harvested {t} cm', retire: "{name}'s root has retired. Thank you 🌱",
+    nextGen: '{name} #{r}', copy: 'Copy text', keepGrowing: 'Keep growing',
+    copied: 'Copied', copyFail: 'Could not copy', close: 'Close', soundOn: 'Sound on', soundOff: 'Sound off',
+    noStorage: 'Storage is blocked, so tomorrow starts fresh',
+    resetToast: "Couldn't read your save, so we planted a new root",
+    height: '{h} cm', harvestCount: '🍃 {n}', harvest: 'Harvest', wiggle: 'Wiggle the scallion', snip: 'Snip', gain: '+0.6 cm',
+    share: '🌱 {name} #{rootNo} · harvested {h} cm on day {n}! Enough for {k} bowls of ramen · total {total} cm · play.mesisi.net',
+    phrases: ['Look at you growing', "It's snowing outside", "You're more diligent than me",
+      'Ready for the ramen pot?', 'Is the water nice and cool?', 'So, at work today...',
+      "Let's measure you", 'Good night, see you tomorrow'],
+    diary: ['Diary: drank water. Went up. The end.', 'Mistook a snowflake for a faster grower.',
+      'Roots go down, spirit goes up.', 'Wondering how my cousins in the fridge are doing.',
+      '1 cm is small, but it is 10% of me.', 'Why do humans sigh at their phones at night?',
+      'Did my best photosynthesis today. Even with a desk lamp.', 'Decided scissor sounds are just growing pains.',
+      "The inside of a cup is cozier than you'd think.", 'One cm tomorrow. One cm after. That is the way of the scallion.'],
+    reactions: ['That tickles', "Please don't shake me", 'Fresh and green', '...(photosynthesizing)', 'Guess my height today?']
+  }
+};
+const params = new URLSearchParams(location.search);
+const requested = params.get('lang');
+const lang = (requested || navigator.language).toLowerCase().startsWith('ko') ? 'ko' : 'en';
+const words = strings[lang];
+const t = (key, fields = {}) => words[key].replace(/\{(\w+)\}/g, (_, field) => fields[field]);
+document.documentElement.lang = lang;
+document.title = words.appTitle;
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-text]').forEach(node => { node.textContent = words[node.dataset.text]; });
+$('plantName').placeholder = words.namePh;
+$('plantName').setAttribute('aria-label', words.namePh);
+$('plantTarget').setAttribute('aria-label', words.wiggle);
+$('cut').setAttribute('aria-label', words.harvest);
+$('closeTalk').setAttribute('aria-label', words.close);
+const careKeys = ['water', 'sun', 'talk'];
+const phrases = Array.from(document.querySelectorAll('.phrase'));
+const demo = location.hash === '#demo' || params.get('thumb') === '1';
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const pad = value => String(value).padStart(2, '0');
+const round = value => Math.round(value * 10) / 10;
+const cm = value => value.toFixed(1);
+const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+const mix = (a, b, fraction) => a + (b - a) * fraction;
+const ease = fraction => 1 - (1 - clamp(fraction)) ** 3;
+const localDay = (date = new Date()) => [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+const midnight = day => new Date(day + 'T00:00:00');
+const dayDiff = (first, last) => Math.round((midnight(last) - midnight(first)) / 86400000);
+function addDays(day, count) {
+  const date = midnight(day);
+  date.setDate(date.getDate() + count);
+  return localDay(date);
+}
+const emptyCare = () => ({ water: false, sun: false, talk: false });
+let today = localDay();
+let state;
+let screen = 'plant';
+let soundOn = false;
+let storageNotice = false;
+let toastTimer;
+let bannerTimer;
+let pendingGrowth;
+let result;
+let talkChoices;
+let visualTime = 0;
+let planting, growth, watering, lighting, wiggling, cutting, floating, speech, reaction;
+let freshTransition;
+let actionUntil = 0;
+let drag;
+let audio;
+let curtainAmount = 0;
+let displayedHeight;
+
+function toast(key) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = words[key];
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2000);
+}
+function storageBlocked() {
+  if (!storageNotice) {
+    storageNotice = true;
+    toast('noStorage');
+  }
+}
+function save() {
+  if (demo) return;
+  try { localStorage.setItem('wsc:state', JSON.stringify(state)); }
+  catch { storageBlocked(); }
+}
+function validDay(day) {
+  return typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && localDay(midnight(day)) === day;
+}
+function validState(data) {
+  return data?.v === 1 && typeof data.name === 'string' && Boolean(data.name.trim()) &&
+    ['plantedDay', 'lastSeenDay', 'lastWaterDay', 'careDay'].every(key => validDay(data[key])) &&
+    careKeys.every(key => typeof data.care?.[key] === 'boolean') &&
+    Number.isInteger(data.rootNo) && data.rootNo >= 1 &&
+    Number.isInteger(data.rootHarvests) && data.rootHarvests >= 0 && data.rootHarvests <= 3 &&
+    Number.isInteger(data.harvests) && data.harvests >= data.rootHarvests &&
+    Number.isFinite(data.totalCm) && data.totalCm >= 0 &&
+    Number.isFinite(data.h) && data.h >= 0 && data.h <= 30;
+}
+function load() {
+  if (demo) {
+    return { v: 1, name: words.defaultName, rootNo: 1, plantedDay: addDays(today, -6),
+      lastSeenDay: today, lastWaterDay: today, careDay: today,
+      care: { water: true, sun: true, talk: true }, h: 16.4, rootHarvests: 1, harvests: 1, totalCm: 15 };
+  }
+  let data;
+  try {
+    soundOn = localStorage.getItem('wsc:sound') === '1';
+    data = localStorage.getItem('wsc:state');
+  } catch {
+    storageBlocked();
+    return null;
+  }
+  if (data === null) return null;
+  try {
+    const saved = JSON.parse(data);
+    if (validState(saved)) return saved;
+  } catch { /* Malformed save. */ }
+  try { localStorage.removeItem('wsc:state'); }
+  catch { storageBlocked(); }
+  if (!storageNotice) toast('resetToast');
+  return null;
+}
+const age = () => Math.max(1, dayDiff(state.plantedDay, today) + 1);
+const clockBack = () => today < state.careDay;
+const freshnessLevels = [
+  { tilt: 0, rgb: [63, 174, 74], cloud: 0 },
+  { tilt: 15, rgb: [127, 191, 90], cloud: .25 },
+  { tilt: 35, rgb: [168, 184, 106], cloud: .45 }
+];
+function freshness() {
+  const dry = state ? dayDiff(state.lastWaterDay, today) : 0;
+  return dry >= 4 ? 2 : dry >= 2 ? 1 : 0;
+}
+function hideBanner() {
+  clearTimeout(bannerTimer);
+  $('overnight').hidden = true;
+}
+function checkDay() {
+  if (demo) return;
+  const date = localDay();
+  const dateChanged = date !== today;
+  today = date;
+  if (dateChanged) {
+    hideBanner();
+    if (screen === 'talk') closeTalk();
+    lighting = null;
+    curtainAmount = 0;
+  }
+  if (!state || state.rootHarvests === 3 || clockBack()) return;
+  const passed = dayDiff(state.lastSeenDay, today);
+  let changed = false;
+  if (passed > 0) {
+    const previous = state.h;
+    growth = null;
+    displayedHeight = undefined;
+    for (let k = 1; k <= Math.min(passed, 14); k++) {
+      const sinceWater = dayDiff(state.lastWaterDay, addDays(state.lastSeenDay, k));
+      state.h = Math.min(30, round(state.h + (sinceWater <= 2 ? .8 : .3)));
+    }
+    state.lastSeenDay = today;
+    changed = true;
+    pendingGrowth = (pendingGrowth ?? 0) + state.h - previous;
+  }
+  if (today > state.careDay) {
+    state.care = emptyCare();
+    state.careDay = today;
+    changed = true;
+  }
+  if (changed) save();
+  if (screen === 'home' && pendingGrowth !== undefined) {
+    $('overnightGrowth').textContent = t('overnight', { g: cm(pendingGrowth) });
+    $('overnightNote').textContent = words[freshness() ? 'overnightLimp' : 'overnightFresh'];
+    $('overnight').hidden = false;
+    pendingGrowth = undefined;
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(hideBanner, 3000);
+  }
+}
+function statusText() {
+  if (clockBack()) return words.clockBack;
+  if (state.h >= 30) return words.flower;
+  const left = careKeys.filter(key => !state.care[key]).length;
+  if (!left) {
+    const tomorrow = midnight(addDays(today, 1));
+    const minutes = Math.max(0, Math.ceil((tomorrow - new Date()) / 60000));
+    return t('doneToday', { hh: pad(Math.floor(minutes / 60)), mm: pad(minutes % 60) });
+  }
+  return state.h >= 15 ? words.readyHint : t('careLeft', { k: left });
+}
+function renderHeight(height) {
+  const label = t('height', { h: cm(height) });
+  if ($('height').textContent !== label) {
+    $('height').textContent = label;
+    if (layout) sizePlantTarget(height);
+  }
+}
+function fitStatus() {
+  const label = $('statusLabel');
+  const available = $('status').clientWidth;
+  if (!available) return;
+  label.style.fontSize = '';
+  const ratio = available / label.getBoundingClientRect().width;
+  if (ratio < 1) label.style.fontSize = Math.max(10, parseFloat(getComputedStyle(label).fontSize) * ratio) + 'px';
+}
+function renderStatus(text) {
+  if ($('statusLabel').textContent === text) return;
+  $('statusLabel').textContent = text;
+  fitStatus();
+}
+function renderHome() {
+  const hasHome = ['home', 'talk', 'cutting', 'result'].includes(screen);
+  $('app').classList.toggle('plant', !hasHome);
+  $('top').hidden = $('controls').hidden = !hasHome;
+  $('plantTarget').hidden = screen !== 'home';
+  if (!hasHome) return;
+  $('name').textContent = state.name;
+  $('day').textContent = t('dayN', { n: age() });
+  renderHeight(displayedHeight ?? state.h);
+  $('harvests').textContent = t('harvestCount', { n: state.harvests });
+  $('sound').textContent = soundOn ? '🔊' : '🔇';
+  $('sound').setAttribute('aria-label', words[soundOn ? 'soundOff' : 'soundOn']);
+  $('sound').setAttribute('aria-pressed', String(soundOn));
+  renderStatus(statusText());
+  $('cut').hidden = state.h < 15;
+  const busy = screen !== 'home' || visualTime < actionUntil;
+  $('cut').disabled = busy;
+  for (const key of careKeys) {
+    const button = $(key);
+    button.classList.toggle('done', state.care[key]);
+    button.querySelector('.tick').hidden = !state.care[key];
+    button.disabled = busy || clockBack() || state.care[key];
+  }
+}
+function setModal(id) {
+  $('talkScreen').hidden = id !== 'talkScreen';
+  $('resultScreen').hidden = id !== 'resultScreen';
+  for (const part of ['top', 'scene', 'controls', 'overnight']) $(part).inert = Boolean(id);
+}
+function showPlant(focus = false) {
+  screen = 'plant';
+  curtainAmount = 0;
+  actionUntil = 0;
+  growth = watering = lighting = wiggling = cutting = floating = speech = reaction = freshTransition = null;
+  displayedHeight = undefined;
+  pendingGrowth = undefined;
+  $('bubble').hidden = $('reaction').hidden = true;
+  hideBanner();
+  setModal(null);
+  $('plantScreen').hidden = false;
+  $('plantName').value = state ? t('nextGen', { name: state.name, r: state.rootNo + 1 }) : '';
+  renderHome();
+  if (focus) $('plantName').focus();
+}
+function plant() {
+  if (screen !== 'plant') return;
+  today = localDay();
+  const name = $('plantName').value.trim() || words.defaultName;
+  state = { v: 1, name, rootNo: state ? state.rootNo + 1 : 1, plantedDay: today,
+    lastSeenDay: today, lastWaterDay: today, careDay: today, care: emptyCare(), h: 1,
+    rootHarvests: 0, harvests: state?.harvests ?? 0, totalCm: state?.totalCm ?? 0 };
+  screen = 'planting';
+  $('plantScreen').hidden = true;
+  displayedHeight = motion.matches ? 1 : 0;
+  planting = { start: visualTime, splashed: false };
+  save();
+  prepareAudio();
+}
+function seedRandom(day) {
+  let seed = 2166136261;
+  for (const character of day) seed = Math.imul(seed ^ character.charCodeAt(0), 16777619);
+  return () => {
+    let n = seed += 0x6D2B79F5;
+    n = Math.imul(n ^ n >>> 15, n | 1);
+    n ^= n + Math.imul(n ^ n >>> 7, n | 61);
+    return ((n ^ n >>> 14) >>> 0) / 4294967296;
+  };
+}
+function dailyTalk() {
+  const random = seedRandom(today);
+  const remaining = [...words.phrases];
+  const options = phrases.map(() => remaining.splice(Math.floor(random() * remaining.length), 1)[0]);
+  return { options, response: words.diary[Math.floor(random() * words.diary.length)] };
+}
+function openTalk() {
+  talkChoices = dailyTalk();
+  phrases.forEach((button, i) => { button.textContent = talkChoices.options[i]; });
+  hideBanner();
+  screen = 'talk';
+  setModal('talkScreen');
+  renderHome();
+  phrases[0].focus();
+}
+function closeTalk() {
+  screen = 'home';
+  setModal(null);
+  renderHome();
+  $('talk').focus();
+}
+function canCare(key) {
+  return screen === 'home' && visualTime >= actionUntil && !clockBack() && !state.care[key];
+}
+function changeHeight(target, start = visualTime) {
+  growth = motion.matches ? null : { from: displayedHeight ?? state.h, to: target, start };
+  displayedHeight = growth ? growth.from : target;
+  state.h = target;
+}
+function doCare(key, choice) {
+  checkDay();
+  if (!canCare(key)) {
+    renderHome();
+    return;
+  }
+  prepareAudio();
+  if (key === 'talk' && choice === undefined) {
+    openTalk();
+    return;
+  }
+  state.care[key] = true;
+  actionUntil = visualTime + 900;
+  const target = Math.min(30, round(state.h + .6));
+  const gained = target > state.h;
+  if (key === 'water') {
+    freshTransition = { from: currentFreshness(), start: visualTime };
+    state.lastWaterDay = today;
+    watering = { start: visualTime };
+    playSound('pour');
+  } else if (key === 'sun') {
+    const hour = skyHour();
+    lighting = { start: visualTime, night: hour < 6 || hour >= 17 };
+    if (lighting.night) toast('lampToast');
+    playSound('click');
+  } else {
+    speech = { start: visualTime, text: choice, reply: talkChoices.response };
+  }
+  changeHeight(target);
+  if (gained) {
+    floating = { start: visualTime, kind: 'gain' };
+    playSound('pop');
+  }
+  save();
+  renderHome();
+}
+function pickPhrase(index) {
+  checkDay();
+  if (screen !== 'talk') return;
+  const choice = talkChoices.options[index];
+  closeTalk();
+  doCare('talk', choice);
+}
+function wiggle() {
+  if (screen !== 'home') return;
+  wiggling = { start: visualTime };
+  const text = freshness() === 2 ? words.wilted :
+    words.reactions[Math.floor(Math.random() * words.reactions.length)];
+  reaction = { start: visualTime, text };
+}
+function harvest() {
+  if (screen !== 'home' || state.h < 15 || visualTime < actionUntil) return;
+  prepareAudio();
+  hideBanner();
+  speech = reaction = floating = growth = wiggling = null;
+  result = { name: state.name, rootNo: state.rootNo, n: age(), h: cm(state.h), k: Math.floor(state.h / 8),
+    p: (state.h / 20).toFixed(1), height: state.h };
+  state.h = .5;
+  state.rootHarvests++;
+  state.harvests++;
+  state.totalCm = round(state.totalCm + result.height);
+  result.total = cm(state.totalCm);
+  result.retired = state.rootHarvests === 3;
+  displayedHeight = state.h;
+  save();
+  playSound('snip');
+  screen = 'cutting';
+  cutting = { start: visualTime, bits: particles(10, false) };
+  floating = { start: visualTime, kind: 'snip' };
+  renderHome();
+  if (motion.matches) showResult();
+}
+function showResult() {
+  screen = 'result';
+  cutting = floating = null;
+  displayedHeight = undefined;
+  $('resultTitle').textContent = t('harvested', result);
+  $('portion').textContent = result.k ? t('ramen', result) : t('pajeon', result);
+  $('pajeon').hidden = !result.k;
+  $('pajeon').textContent = t('pajeon', result);
+  $('total').textContent = t('totalCm', { t: result.total });
+  $('retire').hidden = !result.retired;
+  $('retire').textContent = t('retire', result);
+  setModal('resultScreen');
+  renderHome();
+  drawPiece();
+  $('keep').focus();
+}
+function keepGrowing() {
+  if (screen !== 'result') return;
+  if (result.retired) {
+    showPlant(true);
+  } else {
+    screen = 'home';
+    setModal(null);
+    checkDay();
+    renderHome();
+    const nextCare = careKeys.map($).find(button => !button.disabled);
+    (nextCare ?? $('sound')).focus();
+  }
+}
+async function copyResult() {
+  if (screen !== 'result') return;
+  const text = t('share', result);
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('copied');
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:absolute;opacity:0;left:0;top:0;pointer-events:none';
+    $('resultCard').append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* Clipboard unavailable. */ }
+    field.remove();
+    if (screen === 'result') $('copy').focus();
+    toast(copied ? 'copied' : 'copyFail');
+  }
+}
+function prepareAudio() {
+  if (!soundOn) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+  } catch { /* Audio is optional. */ }
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  if (!demo) {
+    try { localStorage.setItem('wsc:sound', soundOn ? '1' : '0'); }
+    catch { storageBlocked(); }
+  }
+  if (soundOn) {
+    prepareAudio();
+    playSound('click');
+  }
+  renderHome();
+}
+function playSound(type) {
+  if (!soundOn || !audio) return;
+  const now = audio.currentTime;
+  const noise = (at, duration, volume, filterType, from, to = from) => {
+    const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    const filter = audio.createBiquadFilter();
+    filter.type = filterType;
+    filter.frequency.setValueAtTime(from, at);
+    filter.frequency.exponentialRampToValueAtTime(to, at + duration);
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(volume, at);
+    gain.gain.exponentialRampToValueAtTime(.001, at + duration);
+    source.connect(filter).connect(gain).connect(audio.destination);
+    source.start(at);
+  };
+  if (type === 'pour') {
+    noise(now, .5, .05, 'bandpass', 450, 1650);
+  } else if (type === 'snip') {
+    noise(now, .015, .08, 'highpass', 3000);
+    noise(now + .06, .015, .08, 'highpass', 3000);
+  } else {
+    const click = type === 'click';
+    const end = now + (click ? .02 : .09);
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = click ? 'square' : 'sine';
+    oscillator.frequency.setValueAtTime(click ? 1200 : 600, now);
+    if (!click) oscillator.frequency.exponentialRampToValueAtTime(900, end);
+    gain.gain.setValueAtTime(click ? .04 : .06, now);
+    gain.gain.exponentialRampToValueAtTime(.001, end);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(now);
+    oscillator.stop(end);
+  }
+}
+const canvas = $('view');
+const ctx = canvas.getContext('2d');
+let width, height, layout;
+const skyHour = () => demo ? 18 : new Date().getHours();
+const artRandom = seedRandom('windowsill');
+const snow = Array.from({ length: 50 }, () => ({
+  x: artRandom(), y: artRandom(), speed: mix(10, 32, artRandom()),
+  size: mix(.7, 2.3, artRandom()), phase: artRandom() * 7
+}));
+const stars = Array.from({ length: 20 }, () => ({
+  x: artRandom(), y: artRandom() * .63, size: mix(.55, 1.7, artRandom())
+}));
+const pines = Array.from({ length: 23 }, (_, i) => ({
+  x: i / 22 + (artRandom() - .5) * .07,
+  height: mix(.035, .17, artRandom()), layer: i % 3
+}));
+function fitCanvas(element, context) {
+  const { width, height } = element.getBoundingClientRect();
+  const ratio = Math.min(2, window.devicePixelRatio || 1);
+  if (width && height) {
+    element.width = Math.round(width * ratio);
+    element.height = Math.round(height * ratio);
+    context.setTransform(element.width / width, 0, 0, element.height / height, 0, 0);
+  }
+  return { width, height };
+}
+function resize() {
+  ({ width, height } = fitCanvas(canvas, ctx));
+  const frame = clamp(width * .056, 13, 24);
+  const sill = height * .868;
+  const glassHalf = clamp(width * .142, 35, 60);
+  const glassHeight = height * .19;
+  layout = {
+    frame, sill, glassHalf, glassHeight, paneHeight: sill - frame,
+    cx: width * .51, rim: sill - glassHeight - height * .016, scale: height * .018
+  };
+  sizePlantTarget(displayedHeight ?? state?.h ?? 0);
+  if (screen === 'result') drawPiece();
+  fitStatus();
+  if (width && height) drawScene();
+}
+function sizePlantTarget(plantHeight) {
+  const { scale } = layout;
+  $('plantTarget').style.width = plantHeight * scale * .8 + 'px';
+  $('plantTarget').style.height = (plantHeight + 3.5) * scale + 10 + 'px';
+}
+function shape(context, points, fill) {
+  context.beginPath();
+  context.moveTo(...points[0]);
+  for (const point of points.slice(1)) context.lineTo(...point);
+  context.closePath();
+  context.fillStyle = fill;
+  context.fill();
+}
+function oval(context, x, y, rx, ry, fill) {
+  context.beginPath();
+  context.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  context.fillStyle = fill;
+  context.fill();
+}
+function fillRect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function linear(context, x, y, endX, endY, stops) {
+  const gradient = context.createLinearGradient(x, y, endX, endY);
+  for (const [position, color] of stops) gradient.addColorStop(position, color);
+  return gradient;
+}
+function landscape(x, y, w, h, color, baseline, amplitude, phase) {
+  const points = [[x, y + h]];
+  for (let i = 0; i <= 28; i++) {
+    const at = i / 28;
+    const hill = Math.sin(at * 8 + phase) * .7 + Math.cos(at * 20 + phase) * .3;
+    points.push([x + at * w, y + h * (baseline + amplitude * hill)]);
+  }
+  points.push([x + w, y + h]);
+  shape(ctx, points, color);
+}
+function pine(x, y, size, color) {
+  const w = size * .29;
+  shape(ctx, [[x, y - size], [x + w * .62, y - size * .55],
+    [x + w * .37, y - size * .57], [x + w * .86, y - size * .29],
+    [x + w * .55, y - size * .32], [x + w, y - size * .08],
+    [x + w * .13, y - size * .13], [x + w * .1, y], [x - w * .1, y],
+    [x - w * .13, y - size * .13], [x - w, y - size * .08],
+    [x - w * .55, y - size * .32], [x - w * .86, y - size * .29],
+    [x - w * .37, y - size * .57], [x - w * .62, y - size * .55]], color);
+}
+function cabin(x, y, size, night) {
+  const wall = night ? '#615363' : '#677f91';
+  fillRect(x, y - size * .52, size, size * .52, wall);
+  fillRect(x + size * .7, y - size * .87, size * .13, size * .31, wall);
+  shape(ctx, [[x - size * .16, y - size * .49], [x + size * .43, y - size * .95],
+    [x + size * 1.14, y - size * .49]], night ? '#d8ccd9' : '#f8fbfd');
+  for (const offset of [.2, .64]) {
+    fillRect(x + size * offset, y - size * .37, size * .15, size * .16, '#ffe3a2');
+  }
+}
+function drawOutside() {
+  const { frame, paneHeight } = layout;
+  const x = frame, y = frame, w = width - frame * 2, h = paneHeight;
+  const hour = skyHour();
+  const day = hour >= 6 && hour < 17;
+  const dusk = hour >= 17 && hour < 20;
+  const colors = day ? ['#bcdcf5', '#e9f4fb'] : dusk ? ['#f3b38a', '#6a6fa8'] : ['#1b2340', '#34406b'];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  fillRect(x, y, w, h, linear(ctx, x, y, x, y + h, [[0, colors[0]], [1, colors[1]]]));
+  if (!day && !dusk) {
+    for (const star of stars) {
+      oval(ctx, x + star.x * w, y + star.y * h, star.size, star.size, '#fff4caad');
+    }
+    const mx = x + w * .73, my = y + h * .19, radius = clamp(w * .052, 9, 23);
+    oval(ctx, mx, my, radius, radius, '#fff0cd');
+    oval(ctx, mx + radius * .48, my - radius * .32, radius * .87, radius * .87, '#262f50');
+  } else {
+    const radius = clamp(w * .05, 10, 22);
+    oval(ctx, x + w * .73, y + h * (dusk ? .44 : .18), radius, radius, '#fff0c3c7');
+  }
+  landscape(x, y, w, h, day ? '#b7cddb' : dusk ? '#9d839f' : '#455778', .65, .10, 4.5);
+  landscape(x, y, w, h, day ? '#dce7eb' : dusk ? '#b5a4bf' : '#687b97', .76, .08, 1.8);
+  for (const tree of pines) {
+    const ground = y + h * (.83 + tree.layer * .036 + Math.sin(tree.x * 12) * .04);
+    pine(x + tree.x * w, ground, h * tree.height,
+      (day ? ['#94b4bb', '#7396a0', '#628792'] :
+        dusk ? ['#867d9a', '#706e89', '#626380'] : ['#667a97', '#536985', '#465c7a'])[tree.layer]);
+  }
+  cabin(x + w * .14, y + h * .881, Math.min(w * .106, h * .12), !day);
+  cabin(x + w * .78, y + h * .854, Math.min(w * .073, h * .086), !day);
+  landscape(x, y, w, h, day ? '#e9f2f6' : dusk ? '#c3b7cf' : '#8293ae', .91, .036, 3);
+  const month = demo ? 1 : new Date().getMonth() + 1;
+  if (month >= 11 || month <= 2) {
+    const count = motion.matches ? 15 : 50;
+    for (let i = 0; i < count; i++) {
+      const flake = snow[i];
+      const seconds = motion.matches ? 0 : visualTime / 1000;
+      const nx = x + flake.x * w + Math.sin(flake.phase + seconds * .55) * 11;
+      const ny = y + ((flake.y * h + seconds * flake.speed) % h);
+      oval(ctx, nx, ny, flake.size, flake.size, i % 3 ? '#fff9ecb4' : '#fffaf3eb');
+    }
+  }
+  ctx.restore();
+}
+function drawWood() {
+  const { frame, sill } = layout;
+  const wood = linear(ctx, 0, 0, width, height, [[0, '#a57651'], [.55, '#8a5a3b'], [1, '#74492e']]);
+  fillRect(0, 0, width, frame, wood);
+  fillRect(0, 0, frame, sill, wood);
+  fillRect(width - frame, 0, frame, sill, wood);
+  fillRect(frame - 3, frame - 3, width - (frame - 3) * 2, 3, '#4e342a91');
+  fillRect(frame - 3, frame, 3, sill - frame, '#4e342a91');
+  fillRect(width - frame, frame, 3, sill - frame, '#4e342a91');
+  const bar = frame * .53;
+  const barX = width * .5 - bar / 2;
+  fillRect(barX, frame, bar, sill - frame, '#8a5a3b');
+  fillRect(barX + 1, frame, 2, sill - frame, '#d7ac788c');
+  fillRect(barX + bar - 2, frame, 2, sill - frame, '#543b35a1');
+  const cross = height * .443;
+  fillRect(frame, cross, width - frame * 2, bar * .75, '#8a5a3b');
+  fillRect(frame, cross, width - frame * 2, 2, '#d7ac787d');
+  fillRect(0, sill, width, height - sill, '#c89b6d');
+  fillRect(0, sill, width, (height - sill) * .56,
+    linear(ctx, 0, sill, 0, height, [[0, '#d8ae80'], [.57, '#c89b6d'], [1, '#b07850']]));
+  const edge = sill + (height - sill) * .56;
+  fillRect(0, edge, width, 2, '#f4cfa1');
+  fillRect(0, edge + 3, width, height - edge - 3,
+    linear(ctx, 0, edge, 0, height, [[0, '#a5744d'], [1, '#bb8a61']]));
+  for (let i = 1; i <= 5; i++) {
+    ctx.beginPath();
+    ctx.moveTo(-10, sill + i * 3.7);
+    ctx.quadraticCurveTo(width * (.19 + i * .13), sill + i * 3.7 + 8, width + 10, sill + i * 4.5);
+    ctx.strokeStyle = i % 2 ? '#8f5d3839' : '#f9d3a855';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+}
+function drawCurtain(open) {
+  const { frame, sill } = layout;
+  const y = frame * .85;
+  fillRect(frame * .35, y - 2, width - frame * .7, 4, '#654432');
+  oval(ctx, frame * .4, y, 4, 4, '#e6bd83');
+  oval(ctx, width - frame * .4, y, 4, 4, '#e6bd83');
+  const length = sill * .9;
+  for (const mirror of [false, true]) {
+    ctx.save();
+    if (mirror) { ctx.translate(width, 0); ctx.scale(-1, 1); }
+    const edge = width * mix(.205, .105, open);
+    const tie = y + length * .62;
+    ctx.beginPath();
+    ctx.moveTo(0, y + 3);
+    ctx.lineTo(edge, y + 3);
+    ctx.bezierCurveTo(edge * .91, y + length * .31, edge * .57, tie - 14, edge * .45, tie);
+    ctx.quadraticCurveTo(edge * .56, tie + 17, edge * .68, y + length);
+    ctx.quadraticCurveTo(edge * .5, y + length + 8, 0, y + length - 1);
+    ctx.closePath();
+    ctx.fillStyle = linear(ctx, 0, 0, edge, 0,
+      [[0, '#986226'], [.22, '#e0b54a'], [.39, '#c59235'], [.56, '#ebc867'], [.81, '#cb983a'], [1, '#edc260']]);
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    for (const crease of [.14, .33, .67, .85]) {
+      ctx.beginPath();
+      ctx.moveTo(edge * crease, y);
+      ctx.bezierCurveTo(edge * crease * .92, tie - 18, edge * crease * .37, tie + 7, edge * crease * .75, y + length + 2);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#ffe69272';
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(0, tie - 2);
+    ctx.quadraticCurveTo(edge * .21, tie + 3, edge * .5, tie - 1);
+    ctx.strokeStyle = '#8a5a3b';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    oval(ctx, edge * .4, tie, 3, 4, '#fff0bb');
+    ctx.restore();
+  }
+}
+function drawLight(amount) {
+  if (!lighting || amount <= 0) return;
+  const { cx, sill, frame } = layout;
+  ctx.save();
+  if (lighting.night) {
+    const lx = width * .8, ly = sill * .63;
+    const halo = ctx.createRadialGradient(lx, ly + 10, 1, lx, ly + 10, width * .52);
+    halo.addColorStop(0, 'rgba(255, 217, 138,' + .3 * amount + ')');
+    halo.addColorStop(1, '#ffd98a00');
+    fillRect(0, frame, width, sill - frame, halo);
+    ctx.globalAlpha = amount;
+    oval(ctx, lx, sill * .977, width * .071, 5, '#705a4c');
+    ctx.beginPath();
+    ctx.moveTo(lx, sill * .966);
+    ctx.quadraticCurveTo(lx + 13, ly - 20, lx - 11, ly);
+    ctx.strokeStyle = '#624838';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    shape(ctx, [[lx - 21, ly - 12], [lx + 1, ly - 7], [lx + 8, ly + 13], [lx - 31, ly + 3]], '#d59b56');
+    shape(ctx, [[lx - 31, ly + 3], [lx + 8, ly + 13], [lx + 6, ly + 16], [lx - 33, ly + 6]], '#ffe2a0');
+  } else {
+    ctx.globalAlpha = amount;
+    shape(ctx, [[frame, frame * 1.4], [width * .21, frame], [cx + width * .31, sill],
+      [cx - width * .29, sill]], linear(ctx, frame, frame, cx, sill, [[0, '#ffeaa400'], [1, '#ffe69340']]));
+  }
+  ctx.restore();
+}
+function currentFreshness() {
+  const next = freshnessLevels[freshness()];
+  if (!freshTransition || motion.matches) return next;
+  const progress = ease((visualTime - freshTransition.start) / 800);
+  const old = freshTransition.from;
+  return { tilt: mix(old.tilt, next.tilt, progress), cloud: mix(old.cloud, next.cloud, progress),
+    rgb: old.rgb.map((channel, i) => Math.round(mix(channel, next.rgb[i], progress))) };
+}
+function root(context, x, y, scale, alpha = 1) {
+  context.save();
+  context.globalAlpha *= alpha;
+  context.lineCap = 'round';
+  context.beginPath();
+  context.moveTo(x, y);
+  context.quadraticCurveTo(x - scale * .14, y + scale * 1.5, x, y + scale * 3);
+  context.strokeStyle = '#fff5d6';
+  context.lineWidth = scale * 1.22;
+  context.stroke();
+  context.beginPath();
+  context.moveTo(x + scale * .25, y + scale * .25);
+  context.lineTo(x + scale * .31, y + scale * 2.75);
+  context.strokeStyle = '#d2b480';
+  context.lineWidth = 1.5;
+  context.stroke();
+  for (let i = 0; i < 6; i++) {
+    const bend = (i - 2.5) * scale * .44;
+    const start = x + (i - 2.5) * scale * .22;
+    context.beginPath();
+    context.moveTo(start, y + scale * 2.6);
+    context.bezierCurveTo(start + bend * 1.25, y + scale * 3.4, start - bend * .45, y + scale * 4.4,
+      start + bend * 1.1, y + scale * (5.25 - i % 3 * .28));
+    context.strokeStyle = i % 2 ? '#f3deaa' : '#ccab78';
+    context.lineWidth = Math.max(1, scale * .13);
+    context.stroke();
+  }
+  context.restore();
+}
+function leaves(context, x, y, length, scale, fresh, sway = 0, bloom = false) {
+  if (length <= 0) return;
+  const color = 'rgb(' + fresh.rgb.join(',') + ')';
+  const thickness = clamp(scale * 1.06, 4, 14);
+  const angle = fresh.tilt * Math.PI / 180;
+  const tubes = [{ ratio: .85, lean: -.34, shift: -.26 }, { ratio: .7, lean: .34, shift: .26 },
+    { ratio: 1, lean: .03, shift: 0 }];
+  for (const { ratio, lean, shift } of tubes) {
+    const rise = length * ratio;
+    const droop = lean < 0 ? -1 : 1;
+    const endX = x + sway + rise * (lean + droop * Math.sin(angle) * .55);
+    const endY = y - rise * Math.cos(angle);
+    const ctrlX = x + sway * .15 + rise * lean * .46;
+    const ctrlY = y - rise * .68;
+    const startX = x + thickness * shift;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(startX, y);
+    context.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+    context.strokeStyle = color;
+    context.lineWidth = thickness * (ratio === 1 ? 1 : .85);
+    context.stroke();
+    context.beginPath();
+    context.moveTo(startX - thickness * .15, y - 1);
+    context.quadraticCurveTo(ctrlX - thickness * .2, ctrlY, endX - thickness * .17, endY + 1);
+    context.strokeStyle = '#edf8ad91';
+    context.lineWidth = 2;
+    context.stroke();
+    if (bloom && ratio === 1) flower(context, endX, endY, clamp(scale * 1.48, 8, 21));
+  }
+}
+function flower(context, x, y, radius) {
+  oval(context, x, y, radius, radius, '#e6d8ef');
+  for (let i = 0; i < 23; i++) {
+    const theta = i * 2.39996;
+    const distance = radius * .86 * Math.sqrt(i / 23);
+    const dot = radius * (.12 + (i % 3) * .021);
+    oval(context, x + Math.cos(theta) * distance, y + Math.sin(theta) * distance, dot, dot,
+      ['#fffaf0', '#f6ecff', '#b49acb'][i % 3]);
+  }
+}
+function glassPath(cx, y, half, tall) {
+  ctx.beginPath();
+  ctx.moveTo(cx - half, y);
+  ctx.bezierCurveTo(cx - half, y + tall * .18, cx - half * .82, y + tall * .84, cx - half * .78, y + tall * .94);
+  ctx.bezierCurveTo(cx - half * .60, y + tall * 1.08, cx + half * .60, y + tall * 1.08, cx + half * .78, y + tall * .94);
+  ctx.bezierCurveTo(cx + half * .82, y + tall * .84, cx + half, y + tall * .18, cx + half, y);
+  ctx.closePath();
+}
+function drawGlass(fresh, water, planted, plunge) {
+  const { cx, rim, glassHalf: half, glassHeight: tall, scale, sill } = layout;
+  oval(ctx, cx + 3, sill + 5, half * 1.24, Math.min(11, tall * .15), '#6243375c');
+  oval(ctx, cx, rim, half, tall * .105, '#390f1829');
+  glassPath(cx, rim, half, tall);
+  ctx.fillStyle = '#ffffff59';
+  ctx.fill();
+  ctx.strokeStyle = '#fff8e5ad';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.save();
+  ctx.clip();
+  const top = rim + tall * (1 - water);
+  fillRect(cx - half, top, half * 2, tall, linear(ctx, cx, top, cx, sill,
+    [[0, '#8cd7deaa'], [1, '#5a9bae9c']]));
+  const cloudy = 'rgba(226, 205, 154,' + fresh.cloud + ')';
+  fillRect(cx - half, top, half * 2, tall, cloudy);
+  oval(ctx, cx, top, half * .96, tall * .079, '#c7edf0a0');
+  if (fresh.cloud) oval(ctx, cx, top, half * .96, tall * .079, cloudy);
+  if (planted) root(ctx, cx, rim - scale * 1.38 + plunge, scale);
+  ctx.restore();
+  if (planted && plunge <= 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cx - half, rim - scale * 6 + plunge, half * 2, scale * 6 - plunge);
+    ctx.clip();
+    root(ctx, cx, rim - scale * 1.38 + plunge, scale);
+    ctx.restore();
+  }
+  ctx.beginPath();
+  ctx.ellipse(cx, rim, half, tall * .105, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = '#fff8e5dd';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - half * .81, rim + tall * .22);
+  ctx.quadraticCurveTo(cx - half * .77, rim + tall * .47, cx - half * .67, rim + tall * .75);
+  ctx.strokeStyle = '#fffff0be';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx + half * .69, rim + tall * .66);
+  ctx.lineTo(cx + half * .64, rim + tall * .82);
+  ctx.strokeStyle = '#fffff09a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  oval(ctx, cx, rim + tall * .932, half * .75, tall * .083, '#f9ffff4d');
+}
+function particles(count, splash) {
+  return Array.from({ length: count }, () => ({
+    vx: (Math.random() - .5) * (splash ? 150 : 200),
+    vy: -mix(40, 130, Math.random()), angle: Math.random() * Math.PI,
+    color: (splash ? ['#d9f4eb', '#9cdbdf'] : ['#e0e594', '#78c359', '#3fae4a'])[Math.floor(Math.random() * (splash ? 2 : 3))]
+  }));
+}
+function drawParticles(bits, x, y, progress, splash) {
+  if (progress < 0 || progress >= 1) return;
+  ctx.save();
+  ctx.globalAlpha = 1 - progress;
+  for (const bit of bits) {
+    ctx.save();
+    ctx.translate(x + bit.vx * progress, y + bit.vy * progress + 140 * progress ** 2);
+    ctx.rotate(bit.angle + progress * 5);
+    if (splash) oval(ctx, 0, 0, 2.3, 4, bit.color);
+    else fillRect(-2, -2, 5, 8, bit.color);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawScene() {
+  const { cx, rim, scale } = layout;
+  const fresh = currentFreshness();
+  const base = rim - scale * 1.38;
+  const elapsed = planting ? visualTime - planting.start : 0;
+  const floatRoot = screen === 'plant' || (screen === 'planting' && elapsed < 400);
+  const dropDistance = height * mix(.055, .16, clamp((height - 450) / 230));
+  const lift = screen === 'planting' ? mix(-dropDistance, 0, ease(elapsed / 400)) :
+    -dropDistance + (motion.matches ? 0 : Math.sin(visualTime / 650) * 4);
+  const cutProgress = cutting ? clamp((visualTime - cutting.start) / 760) : 0;
+  const sway = wiggling && !motion.matches ? (() => {
+    const p = clamp((visualTime - wiggling.start) / 300);
+    return Math.sin(p * 15) * (1 - p) * 13;
+  })() : 0;
+  ctx.save();
+  if (cutting && !motion.matches && cutProgress < 120 / 760) {
+    ctx.translate(Math.sin(cutProgress * 135) * 4 * (1 - cutProgress * 760 / 120), 0);
+  }
+  drawOutside();
+  drawWood();
+  drawCurtain(curtainAmount);
+  drawLight(curtainAmount);
+  const waterTime = watering ? (visualTime - watering.start) / 900 : 1;
+  const water = waterTime < .45 ? mix(.70, .11, ease(waterTime / .45)) :
+    mix(.11, .70, ease((waterTime - .45) / .55));
+  const shown = displayedHeight ?? state?.h ?? 0;
+  if (!floatRoot) leaves(ctx, cx, base, shown * scale, scale, fresh, sway, shown >= 30);
+  drawGlass(fresh, water, !floatRoot, 0);
+  if (floatRoot) {
+    oval(ctx, cx, base + lift + scale * 2.7, scale * 4, scale * 4, '#fff5c927');
+    leaves(ctx, cx, base + lift, .45 * scale, scale, freshnessLevels[0]);
+    root(ctx, cx, base + lift, scale);
+  }
+  if (planting?.bits && !motion.matches) {
+    drawParticles(planting.bits, cx, rim, (elapsed - 400) / 520, true);
+  }
+  if (cutting && !motion.matches) {
+    ctx.save();
+    ctx.translate(cx + cutProgress * width * .28, base + cutProgress ** 2 * height * .42);
+    ctx.rotate(cutProgress * 1.75);
+    leaves(ctx, 0, 0, result.height * scale, scale, fresh, 0, result.height >= 30);
+    ctx.restore();
+    drawParticles(cutting.bits, cx, base, cutProgress, false);
+  }
+  if (floating) {
+    const progress = clamp((visualTime - floating.start) / 760);
+    const snip = floating.kind === 'snip';
+    const y = snip ? base - scale * 5 : base - Math.min(shown * scale + 18, height * .47);
+    ctx.globalAlpha = 1 - progress;
+    ctx.font = '800 ' + (snip ? 24 : 17) + 'px system-ui';
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#293932';
+    ctx.fillStyle = '#fff4bf';
+    const message = words[floating.kind];
+    const rise = motion.matches ? 0 : progress * 25;
+    ctx.strokeText(message, cx + 19, y - rise);
+    ctx.fillText(message, cx + 19, y - rise);
+  }
+  ctx.restore();
+}
+function drawPiece() {
+  const element = $('piece');
+  const context = element.getContext('2d');
+  const size = fitCanvas(element, context);
+  const x = size.width / 2, y = size.height / 2;
+  oval(context, x, y, Math.min(87, x - 4), 29, '#e0ebd7');
+  oval(context, x, y, Math.min(75, x - 8), 23, '#ecf1e3');
+  context.save();
+  context.translate(x - 37, y + 11);
+  context.rotate(1.25);
+  leaves(context, 0, 0, clamp(result.height * 3.4, 55, 83), 9, freshnessLevels[0], 0, result.height >= 30);
+  context.restore();
+}
+function advance() {
+  if (planting) {
+    const elapsed = visualTime - planting.start;
+    if (elapsed >= 400 && !planting.splashed) {
+      planting.splashed = true;
+      planting.bits = particles(8, true);
+      playSound('pour');
+      playSound('pop');
+    }
+    if (!motion.matches) displayedHeight = ease((elapsed - 400) / 1500);
+    if (elapsed >= (motion.matches ? 400 : 1900)) {
+      screen = 'home';
+      planting = null;
+      displayedHeight = undefined;
+      checkDay();
+      renderHome();
+    }
+  }
+  if (growth) {
+    const progress = ease((visualTime - growth.start) / 600);
+    displayedHeight = mix(growth.from, growth.to, progress);
+    if (progress >= 1 || motion.matches) {
+      displayedHeight = undefined;
+      growth = null;
+    }
+  }
+  if (watering && visualTime - watering.start >= 900) watering = null;
+  if (freshTransition && visualTime - freshTransition.start >= 800) freshTransition = null;
+  if (wiggling && visualTime - wiggling.start >= 300) wiggling = null;
+  if (lighting) {
+    const progress = (visualTime - lighting.start) / 700;
+    curtainAmount = motion.matches ? 1 : ease(progress);
+  }
+  if (floating && visualTime - floating.start >= 760) floating = null;
+  if (cutting && (visualTime - cutting.start >= 760 || motion.matches)) showResult();
+  if (actionUntil && visualTime >= actionUntil) {
+    actionUntil = 0;
+    renderHome();
+  }
+  let bubbleText = '';
+  if (speech) {
+    const age = visualTime - speech.start;
+    if (age < 750) bubbleText = speech.text;
+    else if (age < 3750) bubbleText = speech.reply;
+    else speech = null;
+  }
+  if ($('bubble').textContent !== bubbleText) $('bubble').textContent = bubbleText;
+  $('bubble').hidden = !bubbleText;
+  if (reaction && visualTime - reaction.start >= 1800) reaction = null;
+  const reactionText = reaction?.text ?? '';
+  if ($('reaction').textContent !== reactionText) $('reaction').textContent = reactionText;
+  $('reaction').hidden = !reactionText;
+  if (screen === 'home' && displayedHeight !== undefined) renderHeight(displayedHeight);
+  else if (screen === 'home') renderHeight(state.h);
+}
+let frameId;
+let previousFrame;
+function animate(timestamp) {
+  frameId = undefined;
+  if (document.hidden) return;
+  visualTime += previousFrame === undefined ? 0 : clamp(timestamp - previousFrame, 0, 50);
+  previousFrame = timestamp;
+  advance();
+  if (width && height) drawScene();
+  frameId = requestAnimationFrame(animate);
+}
+function resume() {
+  if (frameId === undefined && !document.hidden) {
+    previousFrame = undefined;
+    frameId = requestAnimationFrame(animate);
+  }
+}
+function tickDay() {
+  checkDay();
+  renderHome();
+}
+$('plantCard').addEventListener('submit', event => { event.preventDefault(); plant(); });
+for (const key of careKeys) $(key).addEventListener('click', () => doCare(key));
+phrases.forEach((button, index) => button.addEventListener('click', () => pickPhrase(index)));
+$('closeTalk').addEventListener('click', closeTalk);
+$('cut').addEventListener('click', harvest);
+$('keep').addEventListener('click', keepGrowing);
+$('copy').addEventListener('click', copyResult);
+$('sound').addEventListener('click', toggleSound);
+$('overnight').addEventListener('click', hideBanner);
+const plantTarget = $('plantTarget');
+plantTarget.addEventListener('click', event => {
+  if (event.detail === 0) wiggle();
+});
+function localPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+const scene = $('scene');
+scene.addEventListener('pointerdown', event => {
+  if (screen !== 'home' || !event.isPrimary || event.button !== 0) return;
+  if (event.target !== canvas && event.target !== plantTarget) return;
+  if (event.target === canvas) event.preventDefault();
+  const point = localPoint(event);
+  drag = { id: event.pointerId, start: point, last: point, minX: point.x, maxX: point.x,
+    crossed: false, onPlant: event.target === plantTarget };
+  event.target.setPointerCapture(event.pointerId);
+});
+function trace(point) {
+  const { cx, rim, scale } = layout;
+  const last = drag.last;
+  drag.minX = Math.min(drag.minX, point.x);
+  drag.maxX = Math.max(drag.maxX, point.x);
+  if (last.x !== point.x && (last.x - cx) * (point.x - cx) <= 0) {
+    const y = mix(last.y, point.y, (cx - last.x) / (point.x - last.x));
+    const base = rim - scale * 1.38;
+    if (y >= base - state.h * scale * Math.cos(currentFreshness().tilt * Math.PI / 180) - 5 && y <= rim + 4) {
+      drag.crossed = true;
+    }
+  }
+  drag.last = point;
+  if (drag.crossed && drag.maxX - drag.minX >= 40 && state.h >= 15) {
+    drag = null;
+    harvest();
+  }
+}
+scene.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId || screen !== 'home') return;
+  event.preventDefault();
+  trace(localPoint(event));
+});
+scene.addEventListener('pointerup', event => {
+  if (drag?.id !== event.pointerId || screen !== 'home') return;
+  event.preventDefault();
+  trace(localPoint(event));
+  if (!drag) return;
+  const { start, last, onPlant } = drag;
+  drag = null;
+  if (onPlant && Math.hypot(last.x - start.x, last.y - start.y) < 12) {
+    wiggle();
+  } else if (state.h >= 15) {
+    renderStatus(words.readyHint);
+  }
+});
+scene.addEventListener('lostpointercapture', event => {
+  if (drag?.id === event.pointerId) drag = null;
+});
+document.addEventListener('keydown', event => {
+  if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+  const key = event.key.toLowerCase();
+  if (event.target === $('plantName') && key !== 'enter') return;
+  if (key === 'tab' && (screen === 'talk' || screen === 'result')) {
+    const modal = screen === 'talk' ? $('talkScreen') : $('resultScreen');
+    const buttons = [...modal.querySelectorAll('button')];
+    if (event.shiftKey && document.activeElement === buttons[0]) {
+      event.preventDefault();
+      buttons.at(-1).focus();
+    } else if (!event.shiftKey && document.activeElement === buttons.at(-1)) {
+      event.preventDefault();
+      buttons[0].focus();
+    }
+    return;
+  }
+  if (!['1', '2', '3', 'h', 'm', 'escape', 'enter', ' '].includes(key)) return;
+  event.preventDefault();
+  if (event.repeat) return;
+  if (key === 'm') {
+    toggleSound();
+  } else if (key === 'escape') {
+    if (screen === 'talk') closeTalk();
+    else if (!$('overnight').hidden) hideBanner();
+  } else if (key === 'enter' || key === ' ') {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLButtonElement && !focused.disabled) focused.click();
+    else if (screen === 'plant' && key === 'enter') plant();
+    else if (screen === 'talk') closeTalk();
+    else if (screen === 'result') keepGrowing();
+    else if (!$('overnight').hidden) hideBanner();
+  } else if (screen === 'home') {
+    if (key === 'h') harvest();
+    else doCare(careKeys[Number(key) - 1]);
+  } else if (screen === 'talk' && key !== 'h') {
+    pickPhrase(Number(key) - 1);
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (frameId !== undefined) cancelAnimationFrame(frameId);
+    frameId = undefined;
+    drag = null;
+  } else {
+    tickDay();
+    resume();
+  }
+});
+window.addEventListener('resize', resize);
+new ResizeObserver(resize).observe($('scene'));
+setInterval(tickDay, 30000);
+
+state = load();
+if (!state || state.rootHarvests === 3) showPlant();
+else {
+  screen = 'home';
+  tickDay();
+}
+resize();
+resume();
+</script>
+</body>
+</html>
