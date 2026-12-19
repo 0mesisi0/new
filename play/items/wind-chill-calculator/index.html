@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2433'/%3E%3Cpath d='M16 6v20M7 11l18 10M7 21l18-10' stroke='%23f5f7fb' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title></title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #23262d;
+    background: #e6edf6;
+    --navy: #1d2433;
+    --snow: #f5f7fb;
+    --accent: #e0453d;
+    --muted: #505e72;
+    --control-edge: #718198;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body { background: radial-gradient(ellipse at 50% 15%, #f8fbff, #dce6f4); }
+  main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    height: 100dvh;
+    margin: auto;
+    padding: clamp(6px, 1.6dvh, 16px) clamp(10px, 3.8vw, 22px);
+    background: var(--snow);
+    box-shadow: 0 0 70px #233c6515;
+    --tier: #5484ca;
+  }
+  h1, p { margin: 0; }
+  button, input { font: inherit; color: inherit; }
+  button { min-height: 44px; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid #255eb0; outline-offset: 2px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  h1 { color: var(--navy); font-size: clamp(18px, 5vw, 26px); font-weight: 850; line-height: 1.05; letter-spacing: -.045em; }
+  .subtitle { margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 650; }
+  .units { display: flex; flex: none; padding: 2px; border: 1px solid #dae2ee; border-radius: 14px; background: #eaf0f8; }
+  .units button { min-width: 44px; border: 0; border-radius: 11px; background: transparent; padding: 0 7px; color: var(--muted); font-size: 11px; font-weight: 800; }
+  .units [aria-pressed="true"] { background: var(--navy); color: white; }
+  .scene { display: block; width: 100%; height: 40dvh; min-height: 32dvh; border-radius: 24px; touch-action: none; overflow: hidden; background: #82a9cf; }
+  .layer { transform-box: fill-box; transform-origin: center; }
+  .pop { animation: pop 180ms ease-out both; }
+  @keyframes pop { from { transform: scale(.6); } to { transform: scale(1); } }
+  .shiver { animation: shiver 160ms linear infinite alternate; }
+  @keyframes shiver { from { transform: translateX(-1.4px); } to { transform: translateX(1.4px); } }
+  .result {
+    position: relative;
+    z-index: 1;
+    margin: -17px 8px 0;
+    padding: 9px 12px 10px;
+    border: 1px solid #dce5ef;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 4px 12px #273f6510;
+    text-align: center;
+  }
+  .feels-label { color: var(--muted); font-size: 12px; font-weight: 750; }
+  .reading { display: block; color: var(--navy); font-size: 48px; line-height: .99; font-weight: 850; letter-spacing: -.07em; white-space: nowrap; }
+  .reading span + span { margin-left: 3px; font-size: .55em; letter-spacing: -.045em; vertical-align: 10%; }
+  .note { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.25; }
+  .note:empty { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tiers { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+  .outfit { font-size: 13px; line-height: 1.25; font-weight: 800; }
+  .dots { display: flex; flex: none; align-items: center; gap: 4px; }
+  .dots i { width: 7px; height: 7px; background: #dce3ed; border-radius: 50%; }
+  .dots .current { background: var(--tier); box-shadow: 0 0 0 2px white, 0 0 0 3px var(--tier); }
+  .controls { display: grid; gap: 2px 12px; margin-top: clamp(4px, 1.4dvh, 12px); }
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 75px;
+    grid-template-areas: "label label" "slider value" "hint hint";
+    align-items: center;
+    column-gap: 10px;
+  }
+  .field label { grid-area: label; color: var(--navy); font-size: 13px; font-weight: 800; }
+  .field input[type="text"] {
+    grid-area: value;
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--control-edge);
+    border-radius: 10px;
+    background: white;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 750;
+  }
+  input[type="range"] {
+    grid-area: slider;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: none;
+    --fill: 0%;
+  }
+  input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--accent) var(--fill), var(--control-edge) var(--fill)); }
+  input[type="range"]::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(to right, var(--accent) var(--fill), var(--control-edge) var(--fill)); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 23px; height: 23px; margin-top: -8.5px; border: 3px solid white; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px #ab3d37; }
+  input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 23px; height: 23px; border: 3px solid white; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px #ab3d37; }
+  .wind-hint { grid-area: hint; color: var(--muted); font-size: 11px; line-height: 1.15; font-weight: 650; min-height: 1.15em; }
+  .chips { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 5px; }
+  .chips button { padding: 0 2px; border: 1px solid #dae3ef; border-radius: 9px; background: #eaf0f8; color: var(--navy); font-size: 11px; font-weight: 750; white-space: nowrap; }
+  .chips [aria-pressed="true"] { border-color: #db9d96; background: #fce6e3; color: #942d28; }
+  footer { margin-top: auto; padding-top: 5px; }
+  .actions { display: flex; gap: 8px; }
+  #copy { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: var(--navy); color: white; font-size: 14px; font-weight: 750; }
+  #copy svg { width: 16px; height: 16px; }
+  #reset { border: 0; padding: 0 12px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .foot { margin-top: 5px; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.2; }
+  .toast { position: absolute; pointer-events: none; z-index: 2; bottom: 68px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border-radius: 20px; background: var(--navy); color: white; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .toast:empty { display: none; }
+  @media (max-width: 340px) {
+    .scene { height: 32dvh; }
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { grid-template-columns: 58px minmax(0, 1fr); grid-template-areas: "label label" "slider slider" "value hint"; column-gap: 6px; }
+  }
+  @media (max-height: 710px) {
+    header { margin-bottom: 4px; }
+    .scene { border-radius: 15px; }
+    .result { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px; margin: -23px 0 0; padding: 2px 5px 3px; border-radius: 13px; }
+    .note, .tiers { margin-top: 2px; }
+    .tiers { flex-wrap: wrap; gap: 4px; }
+    .controls { margin-top: 4px; }
+    footer { padding-top: 3px; }
+    .foot { margin-top: 3px; }
+  }
+  @media (max-height: 540px) {
+    .note { margin-top: 0; font-size: 11px; line-height: 1.2; }
+    .tiers { margin-top: 1px; }
+    .outfit { font-size: 12px; line-height: 1.2; }
+  }
+  @media (max-height: 519px) {
+    .dots { display: none; }
+    main { padding-block: 4px; }
+  }
+  @media (max-height: 519px) and (max-width: 340px) {
+    .result { margin-top: -27px; }
+  }
+  @media (max-height: 710px) and (min-width: 341px) {
+    .result { margin-top: 0; }
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { grid-template-columns: minmax(0, 1fr) 53px; column-gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .shiver { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-text="appTitle"></h1>
+      <p class="subtitle" data-text="sub"></p>
+    </div>
+    <div class="units" role="group" data-label="windLabel">
+      <button type="button" id="ms" data-text="unitMs" aria-pressed="true"></button>
+      <button type="button" id="kmh" data-text="unitKmh" aria-pressed="false"></button>
+    </div>
+  </header>
+  <svg class="scene" viewBox="0 0 480 245" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#537aa9"/><stop offset=".62" stop-color="#9ebfdb"/><stop offset="1" stop-color="#e1e8f1"/>
+      </linearGradient>
+      <linearGradient id="snowbank" x2="0" y2="1">
+        <stop stop-color="#f6f9ff"/><stop offset="1" stop-color="#c8daed"/>
+      </linearGradient>
+      <linearGradient id="pufferFill" x2="1" y2="1">
+        <stop stop-color="#ff8970"/><stop offset="1" stop-color="#d44d47"/>
+      </linearGradient>
+      <radialGradient id="glow"><stop stop-color="#ffe1a2" stop-opacity=".75"/><stop offset="1" stop-color="#ffe1a2" stop-opacity="0"/></radialGradient>
+      <pattern id="knit" width="4" height="6" patternUnits="userSpaceOnUse">
+        <path d="M1 1l2 2-2 2" fill="none" stroke="#ffe6a5" stroke-opacity=".45" stroke-width=".7"/>
+      </pattern>
+    </defs>
+    <rect width="480" height="245" fill="url(#sky)"/>
+    <circle cx="362" cy="60" r="55" fill="url(#glow)"/>
+    <circle cx="362" cy="60" r="26" fill="#fff1cd" opacity=".92"/>
+    <path d="M0 100Q30 84 64 96T123 98M301 79q39-11 64-4t77-2M88 52q25-9 50-2t49-2" fill="none" stroke="#e7f1fa" stroke-opacity=".27" stroke-width="2" stroke-linecap="round"/>
+    <path d="M0 142 43 117l29 10 48-22 27 12 30-16 67 29 37-15 38 13 38-14 28 11 39-21 56 24v70H0Z" fill="#8facc9"/>
+    <path d="M0 157Q56 138 110 145t117 5q52-13 119-8t134 4v56H0Z" fill="#abc5de"/>
+    <g stroke-linejoin="round">
+      <path d="M25 151v-27l25-19 26 19v32m5-2v-37l32-25 32 25v40m0-5v-23l22-15 22 15v29" fill="#718caf"/>
+      <path d="m20 125 30-23 30 23m-3-6 36-29 37 29m-8 12 25-19 26 19" fill="none" stroke="#e0ebf6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M39 131h8v11h-8zm14 0h8v11h-8zm49-9h8v11h-8zm15 0h8v11h-8zm47 12h8v9h-8z" fill="#ffe5b7" opacity=".85"/>
+      <path d="M372 157v-26l22-17 24 17v28m-3 0v-40l30-22 30 22v40" fill="#7893b1"/>
+      <path d="m369 132 25-20 27 20m-10-12 34-25 33 25" fill="none" stroke="#e0ebf6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M387 136h8v9h-8zm43-9h8v11h-8zm17 0h8v11h-8z" fill="#ffe5b7" opacity=".85"/>
+    </g>
+    <path d="M0 164Q63 146 123 154t122 4q72-16 136-7t99 3v91H0Z" fill="url(#snowbank)"/>
+    <path d="M0 207q90-13 163-8t158-6q89-12 159-3v18q-85-3-155 7t-166 6Q75 218 0 235Z" fill="#adc5dc" opacity=".64"/>
+    <path d="M0 206q90-13 163-8t158-6q89-12 159-3" fill="none" stroke="#f9fcff" stroke-width="4"/>
+    <path d="M11 232q79-16 153-12t166-6q80-10 150-7" fill="none" stroke="#f5f9ff" stroke-width="3"/>
+    <g transform="translate(79 5)">
+      <ellipse cx="60" cy="173" rx="36" ry="6" fill="#a0bad3" opacity=".65"/>
+      <path d="M58 137h7v35h-7Z" fill="#576a88"/>
+      <path d="m61 66 18 31-10-3 20 30-13-3 20 30q-35 14-69 0l20-30-13 3 20-30-11 3Z" fill="#4b6d8b"/>
+      <path d="m61 66 18 31-10-3 20 30q-22-1-36-11l-19 11 20-30-11 3Z" fill="#7094ae"/>
+      <path d="m61 66 13 23q-14-1-24 0Zm-16 45 8-10q12 12 29 13l7 10q-24-2-38-10l-17 10Zm-9 27q29 13 50-2l10 15q-35 14-69 0Z" fill="#eaf3fb"/>
+    </g>
+    <g transform="translate(330 5)">
+      <ellipse cx="6" cy="176" rx="22" ry="4" fill="#b2c9df"/>
+      <path d="M6 171v-75q0-14 13-14h10" fill="none" stroke="#405372" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="29" cy="94" r="37" fill="url(#glow)"/>
+      <path d="M20 91h18l-3 12H23Z" fill="#ffe6a9" stroke="#405372" stroke-width="2"/>
+      <path d="M17 92h24l-7-9H24Z" fill="#405372"/>
+      <path d="M24 83h10" stroke="#f4f8ff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="wind-lines" stroke="#f8fbff" stroke-linecap="round"></g>
+    <g id="snow-flakes" fill="#f9fcff"></g>
+    <g transform="translate(240 121)">
+      <ellipse cx="0" cy="72" rx="57" ry="9" fill="#7998ba" opacity=".36"/>
+      <g id="character" stroke="#30364c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-28 51h19v15q-12 8-26 2-4-9 7-13Zm37 0h19v4q11 4 7 13-14 6-26-2Z" fill="#344762"/>
+        <path d="M-29 59q8 3 20 0m18 0q12 3 20 0" fill="none" stroke="#9cb0cc" stroke-width="1.5"/>
+        <path d="M-5 21q-25 0-35 19m45-19q25 0 35 19" fill="none" stroke="#30364c" stroke-width="14"/>
+        <path d="M-29 28q-6 4-11 12m69-12q6 4 11 12" fill="none" stroke="#e89e87" stroke-width="9"/>
+        <g id="jacket" class="layer">
+          <path d="M-28 20q-13 9-11 31 39 14 78 0 2-22-11-31L0 12Z" fill="#dfa862"/>
+          <path d="M0 26v31m-23-16v8m46-8v8" fill="none" stroke="#715444"/>
+        </g>
+        <g id="coat" class="layer">
+          <path d="M-27 19q-13 6-15 36 42 13 84 0-2-30-15-36L0 13Z" fill="#8c716e"/>
+          <path d="M-11 22 0 53l11-31m-33 16-9 7m53-7 9 7" fill="none" stroke="#d7aca1"/>
+          <path d="M0 49v11m0-18h.1" fill="none"/>
+        </g>
+        <g id="long-coat" class="layer">
+          <path d="M-28 19q-17 6-18 44 46 15 92 0-1-38-18-44Z" fill="url(#pufferFill)"/>
+          <path d="M-44 49q44 12 88 0" fill="none" stroke="#94434c"/>
+        </g>
+        <g id="puffer" class="layer">
+          <path d="M-26 15q-18 7-19 35 45 15 90 0-1-28-19-35Z" fill="url(#pufferFill)"/>
+          <path d="M-40 32q40 13 80 0M0 26v31" fill="none" stroke="#99444b"/>
+          <path d="M-27 43l-6 5m60-5 6 5" fill="none" stroke="#ffb09e"/>
+        </g>
+        <path d="M-36 0c-9-4-15-1-14 7s8 12 16 10m70-17c9-4 15-1 14 7s-8 12-16 10" fill="#ecae94"/>
+        <path d="M-39-5q0-34 39-36 39 2 39 36 3 35-39 37-42-2-39-37Z" fill="#ffd7b1"/>
+        <path d="M-37-10q5-29 31-30 24-4 38 15-18 1-35-7-4 11-21 17l5-8q-8 9-18 13Z" fill="#534154"/>
+        <path d="M-15-1v2m30-2v2" stroke-width="4"/>
+        <path d="M-3 10q3 2 6 0" fill="none" stroke="#9c544f" stroke-width="1.6"/>
+        <ellipse cx="-24" cy="8" rx="6" ry="3" fill="#ef8e86" stroke="none"/>
+        <ellipse cx="24" cy="8" rx="6" ry="3" fill="#ef8e86" stroke="none"/>
+        <g id="scarf" class="layer">
+          <path d="M13 28q12 3 28 0l-1 11q-15 6-31 1Z" fill="#f3b955"/>
+          <path d="M-33 18q30 14 66 0l2 13q-34 16-69 1Z" fill="#f3b955"/>
+          <path d="M-27 25q27 11 57 0m2 6-1 8" fill="none" stroke="#ac673b" stroke-width="1.4"/>
+        </g>
+        <g id="gloves" class="layer" fill="#527cb0">
+          <path d="M-41 35q-10-1-13 7-3 10 6 13 10 1 13-7l2-6q-1-5-6-2Z"/>
+          <path d="M41 35q10-1 13 7 3 10-6 13-10 1-13-7l-2-6q1-5 6-2Z"/>
+        </g>
+        <g id="hat" class="layer">
+          <circle cx="1" cy="-51" r="8" fill="#f7c666"/>
+          <path d="M-40-12q-2-39 40-39 40 0 40 38Z" fill="#527cb0"/>
+          <path d="M-25-19q2-18 14-26m36 26q-2-18-14-26" fill="none" stroke="#88acd6" stroke-width="1.8"/>
+          <path d="M-40-20q40-10 80 0l1 12q-42-9-82 0Z" fill="#385e93"/>
+          <path d="M-39-12q-11 1-11 12l1 8q3 8 11 5l3-22m74-3q11 1 11 12l-1 8q-3 8-11 5l-3-22" fill="#527cb0"/>
+          <path d="M-38-17q38-8 76 0v6q-38-7-76 0Z" fill="url(#knit)" stroke="none"/>
+        </g>
+        <g id="warmer" class="layer">
+          <rect x="-11" y="38" width="22" height="17" rx="4" fill="#fae2a7"/>
+          <path d="M0 51c-4-1-4-4-1-7 0 2 1 2 2 0 3 3 3 6-1 7Z" fill="#e66c47" stroke="none"/>
+        </g>
+        <g id="cover" class="layer">
+          <path d="M-36 7q35 12 72 0l-3 14q-33 16-66 0Z" fill="#5c4f80"/>
+          <path d="M-28 15q28 9 56 0" fill="none" stroke="#a797c4" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <section class="result" aria-labelledby="feels-label">
+    <div>
+      <p class="feels-label" id="feels-label" data-text="feelsLabel"></p>
+      <p class="reading"><span id="reading"></span><span>°C</span></p>
+    </div>
+    <div>
+      <p class="note" id="note"></p>
+      <div class="tiers">
+        <p class="outfit" id="outfit"></p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="sr-only" id="result-status" role="status"></p>
+  </section>
+  <div class="controls">
+    <div class="field">
+      <label for="temp-number" id="temp-label" data-text="tempLabel"></label>
+      <input type="range" id="temp-range" min="-30" max="15" step="any" value="0" aria-labelledby="temp-label">
+      <input type="text" inputmode="decimal" id="temp-number" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="wind-number" id="wind-label" data-text="windLabel"></label>
+      <input type="range" id="wind-range" min="0" max="20" step="any" value="3" aria-labelledby="wind-label" aria-describedby="wind-hint">
+      <input type="text" inputmode="decimal" id="wind-number" autocomplete="off" spellcheck="false" aria-describedby="wind-hint">
+      <p class="wind-hint" id="wind-hint"></p>
+    </div>
+    <div class="chips" id="chips" role="group" data-label="windLabel"></div>
+  </div>
+  <footer>
+    <div class="actions">
+      <button type="button" id="copy">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="6" width="10" height="11" rx="2"/><path d="M13 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+        <span data-text="copy"></span>
+      </button>
+      <button type="button" id="reset" data-text="reset"></button>
+    </div>
+    <p class="foot" data-text="foot"></p>
+  </footer>
+  <p class="toast" id="toast" role="status"></p>
+</main>
+<script>
+  const strings = {
+    ko: {
+      appTitle: '체감온도 계산기',
+      sub: '오늘 뭐 입지?',
+      tempLabel: '기온 (°C)',
+      windLabel: '풍속',
+      unitMs: 'm/s',
+      unitKmh: 'km/h',
+      feelsLabel: '체감온도',
+      resultStatus: '체감온도 {w}°C, 옷차림 {n}단계. {tierLine}',
+      diffLine: '바람 때문에 {d}°C 더 춥게 느껴져요',
+      noEffect: '기온이 10°C를 넘거나 바람이 약하면 체감온도는 기온과 같아요',
+      tiers: [
+        '산책하기 좋은 날씨예요', '코트 하나면 충분해요', '목도리가 생각나는 날',
+        '패딩 꺼낼 시간이에요', '손이 시려요, 장갑 챙기세요', '귀가 떨어질 것 같은 날',
+        '롱패딩 풀무장 필수', '꼭 나가야 한다면 피부를 최대한 가리세요'
+      ],
+      calm: '잔잔함', breeze: '산들바람', windy: '바람 강함', gale: '몸이 밀리는 바람',
+      copy: '결과 복사', reset: '초기화',
+      copied: '복사했어요', copyFail: '복사하지 못했어요',
+      foot: '재미용 참고 정보예요. 한파 특보는 기상청에서 확인하세요',
+      shareText: '🥶 오늘 기온 {t}°C, 바람 {v}{unit} → 체감 {w}°C / 옷차림 {n}단계: {tierLine} / play.mesisi.net'
+    },
+    en: {
+      appTitle: 'Wind Chill Calculator',
+      sub: 'What to wear today?',
+      tempLabel: 'Temperature (°C)',
+      windLabel: 'Wind speed',
+      unitMs: 'm/s',
+      unitKmh: 'km/h',
+      feelsLabel: 'Feels like',
+      resultStatus: 'Feels like {w}°C. Outfit level {n}. {tierLine}',
+      diffLine: 'The wind makes it feel {d}°C colder',
+      noEffect: 'Above 10°C or in light wind, it feels like the air temperature',
+      tiers: [
+        'Nice weather for a walk', 'A coat is enough', 'Scarf weather', 'Time for the puffer',
+        'Cold hands, bring gloves', 'Your ears will complain', 'Full long-puffer mode',
+        'If you must go out, cover all bare skin'
+      ],
+      calm: 'Calm', breeze: 'Breezy', windy: 'Windy', gale: 'Pushes you around',
+      copy: 'Copy result', reset: 'Reset',
+      copied: 'Copied', copyFail: 'Could not copy',
+      foot: 'For fun and reference only. Check official weather alerts.',
+      shareText: '🥶 {t}°C with {v}{unit} wind → feels like {w}°C / Outfit level {n}: {tierLine} / play.mesisi.net'
+    }
+  };
+  const language = new URLSearchParams(location.search).get('lang') || navigator.language;
+  const lang = /^ko(?:-|$)/i.test(language) ? 'ko' : 'en';
+  const words = strings[lang];
+  const byId = id => document.getElementById(id);
+  document.documentElement.lang = lang;
+  document.title = words.appTitle;
+  document.querySelectorAll('[data-text]').forEach(node => { node.textContent = words[node.dataset.text]; });
+  document.querySelectorAll('[data-label]').forEach(node => { node.setAttribute('aria-label', words[node.dataset.label]); });
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const fill = (template, parts) => template.replace(/\{(\w+)\}/g, (_, key) => parts[key]);
+  const decimal = (value, digits) => {
+    const rounded = value.toFixed(digits);
+    return Number(rounded) === 0 ? (0).toFixed(digits) : rounded.replace('-', '−');
+  };
+  const shortNumber = value => decimal(value, 8).replace(/\.?0+$/, '');
+  const inputFormat = new Intl.NumberFormat('en-US', { useGrouping: false, maximumSignificantDigits: 21 });
+  const inputNumber = value => inputFormat.format(value === 0 ? 0 : value).replace('-', '−');
+
+  const defaults = { temperature: 0, wind: 3 };
+  let temperature = defaults.temperature;
+  let wind = defaults.wind;
+  let unit = 'ms';
+  try {
+    const storedTemp = localStorage.getItem('wcc:t');
+    const storedWind = localStorage.getItem('wcc:v');
+    if (storedTemp !== null && Number.isFinite(Number(storedTemp))) temperature = clamp(Number(storedTemp), -30, 15);
+    if (storedWind !== null && Number.isFinite(Number(storedWind))) wind = clamp(Number(storedWind), 0, 20);
+    if (localStorage.getItem('wcc:unit') === 'kmh') unit = 'kmh';
+  } catch {}
+
+  // The QA thumbnail runner uses thumb=1. Both preview entry points show the same outfit.
+  if (location.hash === '#demo' || new URLSearchParams(location.search).get('thumb') === '1') {
+    temperature = -5;
+    wind = 6;
+  }
+  let windKmh = wind * 3.6;
+  function save() {
+    try {
+      localStorage.setItem('wcc:unit', unit);
+      localStorage.setItem('wcc:t', temperature);
+      localStorage.setItem('wcc:v', wind);
+    } catch {}
+  }
+
+  function windChill(t, kmh) {
+    if (t > 10 || kmh < 4.8) return t;
+    const power = kmh ** 0.16;
+    return 13.12 + 0.6215 * t - 11.37 * power + 0.3965 * t * power;
+  }
+  if (new URLSearchParams(location.search).get('test') === '1') {
+    // Run the builder's formula assertions against the implementation used by the controls.
+    const examples = [
+      [-5, 6 * 3.6, -11.8], [0, 10, -3.3], [12, 30, 12], [-10, 3, -10],
+      [10, 4.8, 9.8], [10.01, 4.8, 10], [0, 4.8, -1.5], [0, 4.799999999, 0]
+    ];
+    for (const [t, kmh, expected] of examples) {
+      if (Number(windChill(t, kmh).toFixed(1)) !== expected) {
+        throw new Error(`Unexpected wind chill for ${t} °C and ${kmh} km/h`);
+      }
+    }
+  }
+  const colors = ['#f2b84b', '#e5a15b', '#de846c', '#cc777c', '#a681a8', '#7886c4', '#537ed1', '#2f6fd6'];
+  const thresholds = [10, 5, 0, -5, -10, -15, -25];
+  function outfitLevel(value) {
+    const index = thresholds.findIndex(threshold => value >= threshold);
+    return index === -1 ? 8 : index + 1;
+  }
+
+  const main = document.querySelector('main');
+  const tempRange = byId('temp-range');
+  const tempNumber = byId('temp-number');
+  const windRange = byId('wind-range');
+  const windNumber = byId('wind-number');
+  const reading = byId('reading');
+  const note = byId('note');
+  const outfit = byId('outfit');
+  const resultStatus = byId('result-status');
+  const windHint = byId('wind-hint');
+  const character = byId('character');
+  const unitLabel = () => unit === 'ms' ? words.unitMs : words.unitKmh;
+  const displayedWind = () => unit === 'ms' ? wind : windKmh;
+  const windLimit = () => unit === 'ms' ? 20 : 72;
+  function setWind(value, inputUnit = unit) {
+    wind = inputUnit === 'ms' ? value : value / 3.6;
+    windKmh = inputUnit === 'kmh' ? value : value * 3.6;
+  }
+  const dots = colors.map(() => byId('dots').appendChild(document.createElement('i')));
+  const chips = [0, 2, 4, 6, 8].map(speed => {
+    const button = byId('chips').appendChild(document.createElement('button'));
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      setWind(speed, 'ms');
+      commit();
+    });
+    return { speed, button };
+  });
+
+  const layers = [
+    ['jacket', level => level === 1],
+    ['coat', level => level === 2 || level === 3],
+    ['scarf', level => level >= 3],
+    ['puffer', level => level >= 4],
+    ['gloves', level => level >= 5],
+    ['hat', level => level >= 6],
+    ['long-coat', level => level >= 7],
+    ['warmer', level => level >= 7],
+    ['cover', level => level === 8]
+  ].map(([id, applies]) => ({ node: byId(id), applies, shown: false }));
+  let level = 0;
+  function renderOutfit(nextLevel) {
+    if (level === nextLevel) return;
+    for (const layer of layers) {
+      const shown = layer.applies(nextLevel);
+      layer.node.style.display = shown ? '' : 'none';
+      if (shown !== layer.shown) {
+        layer.node.classList.toggle('pop', shown && level !== 0 && !motion.matches && !document.hidden);
+        layer.shown = shown;
+      }
+    }
+    character.classList.toggle('shiver', nextLevel === 8);
+    level = nextLevel;
+    outfit.textContent = words.tiers[level - 1];
+    main.style.setProperty('--tier', colors[level - 1]);
+    dots.forEach((dot, index) => dot.classList.toggle('current', index === level - 1));
+  }
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const windLines = byId('wind-lines');
+  const snowFlakes = byId('snow-flakes');
+  const wrap = (value, length) => ((value % length) + length) % length;
+  const streaks = Array.from({ length: 24 }, (_, index) => {
+    const node = windLines.appendChild(document.createElementNS(windLines.namespaceURI, 'line'));
+    node.setAttribute('opacity', .24 + index % 4 * .12);
+    node.setAttribute('stroke-width', index % 3 === 0 ? 1.5 : .85);
+    return { node, x: wrap(index * 143 + 48, 560) - 55, y: 24 + wrap(index * 43, 163), length: 14 + index % 5 * 7 };
+  });
+  const flakes = Array.from({ length: 26 }, (_, index) => {
+    const node = snowFlakes.appendChild(document.createElementNS(snowFlakes.namespaceURI, 'circle'));
+    node.setAttribute('r', .7 + index % 4 * .42);
+    node.setAttribute('opacity', .34 + index % 5 * .13);
+    return { node, x: wrap(index * 149 + 21, 480), y: wrap(index * 61 + 9, 215), speed: 9 + index % 6 * 3 };
+  });
+  let frame = 0;
+  let lastFrame = 0;
+  let targetReading;
+  let shownReading;
+  let startReading;
+  let tweenElapsed = 200;
+
+  function paintWeather(delta) {
+    const count = Math.ceil(wind / 20 * streaks.length);
+    for (const [index, streak] of streaks.entries()) {
+      streak.node.style.display = index < count ? '' : 'none';
+      if (index >= count) continue;
+      const speed = (20 + wind * 15) * (1 + index % 4 * .13);
+      streak.x = wrap(streak.x + 55 + delta * speed, 560) - 55;
+      streak.node.setAttribute('x1', streak.x);
+      streak.node.setAttribute('x2', streak.x + streak.length);
+      streak.node.setAttribute('y1', streak.y);
+      streak.node.setAttribute('y2', streak.y - 2);
+    }
+    snowFlakes.style.display = temperature <= 0 ? '' : 'none';
+    if (temperature > 0) return;
+    for (const flake of flakes) {
+      flake.x = wrap(flake.x + delta * (4 + wind * 5), 480);
+      flake.y = wrap(flake.y + delta * flake.speed, 215);
+      flake.node.setAttribute('cx', flake.x);
+      flake.node.setAttribute('cy', flake.y);
+    }
+  }
+
+  function showReading(value) {
+    shownReading = value;
+    reading.textContent = decimal(value, 1);
+  }
+  function animate(now) {
+    frame = 0;
+    if (document.hidden || motion.matches) return;
+    const delta = lastFrame ? Math.min(now - lastFrame, 50) : 0;
+    lastFrame = now;
+    if (tweenElapsed < 200) {
+      tweenElapsed = Math.min(tweenElapsed + delta, 200);
+      const progress = 1 - (1 - tweenElapsed / 200) ** 3;
+      showReading(startReading + (targetReading - startReading) * progress);
+    }
+    paintWeather(delta / 1000);
+    scheduleFrame();
+  }
+  function scheduleFrame() {
+    if (frame || motion.matches || document.hidden) return;
+    if (wind > 0 || temperature <= 0 || tweenElapsed < 200) frame = requestAnimationFrame(animate);
+    else lastFrame = 0;
+  }
+  function refreshMotion() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastFrame = 0;
+    if (document.hidden || motion.matches) {
+      tweenElapsed = 200;
+      showReading(targetReading);
+    } else {
+      scheduleFrame();
+    }
+  }
+
+  function render(typing) {
+    const windValue = displayedWind();
+    const actual = windChill(temperature, windKmh);
+    if (actual !== targetReading) {
+      targetReading = actual;
+      if (shownReading === undefined || motion.matches || document.hidden) showReading(actual);
+      else {
+        startReading = shownReading;
+        tweenElapsed = 0;
+      }
+    }
+    const difference = Number((temperature - actual).toFixed(1));
+    note.textContent = temperature > 10 || windKmh < 4.8 ? words.noEffect :
+      difference >= .1 ? fill(words.diffLine, { d: decimal(difference, 1) }) : '';
+    renderOutfit(outfitLevel(actual));
+    windHint.textContent = wind < 1.5 ? words.calm : wind < 5.5 ? words.breeze : wind < 10.8 ? words.windy : words.gale;
+    tempRange.value = temperature;
+    tempRange.style.setProperty('--fill', `${(temperature + 30) / 45 * 100}%`);
+    tempRange.setAttribute('aria-valuetext', `${inputNumber(temperature)} °C`);
+    windRange.max = windLimit();
+    windRange.value = windValue;
+    windRange.style.setProperty('--fill', `${windValue / windLimit() * 100}%`);
+    windRange.setAttribute('aria-valuetext', `${inputNumber(windValue)} ${unitLabel()}`);
+    if (typing !== tempNumber) tempNumber.value = inputNumber(temperature);
+    if (typing !== windNumber) windNumber.value = inputNumber(windValue);
+    byId('ms').setAttribute('aria-pressed', unit === 'ms');
+    byId('kmh').setAttribute('aria-pressed', unit === 'kmh');
+    for (const { speed, button } of chips) {
+      button.textContent = `${Math.round(unit === 'ms' ? speed : speed * 3.6)} ${unitLabel()}`;
+      button.setAttribute('aria-pressed', wind === speed);
+    }
+    paintWeather(0);
+    scheduleFrame();
+  }
+
+  let announcementTimer;
+  function commit(typing) {
+    render(typing);
+    save();
+    clearTimeout(announcementTimer);
+    announcementTimer = setTimeout(() => {
+      const message = fill(words.resultStatus, {
+        w: decimal(targetReading, 1), n: level, tierLine: words.tiers[level - 1]
+      });
+      if (resultStatus.textContent !== message) resultStatus.textContent = message;
+    }, 250);
+  }
+  function parseDecimal(text) {
+    const normalized = text.trim().replace('−', '-').replace(',', '.');
+    return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized) ? Number(normalized) : NaN;
+  }
+  function bindNumber(input, min, max, update) {
+    let edited = false;
+    input.addEventListener('input', () => {
+      edited = true;
+      const value = parseDecimal(input.value);
+      if (value >= min && value <= max()) {
+        update(value);
+        commit(input);
+      }
+    });
+    input.addEventListener('blur', () => {
+      if (!edited) return;
+      edited = false;
+      const value = parseDecimal(input.value);
+      if (Number.isFinite(value) && (value < min || value > max())) update(clamp(value, min, max()));
+      commit();
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        input.blur();
+      }
+    });
+  }
+  bindNumber(tempNumber, -30, () => 15, value => { temperature = value; });
+  bindNumber(windNumber, 0, windLimit, setWind);
+  function bindRange(range, stepSize, update) {
+    // Allow precise number entry on the native range while keeping stepped slider interaction.
+    range.addEventListener('input', () => {
+      const step = stepSize();
+      const min = Number(range.min);
+      update(min + Math.round((range.valueAsNumber - min) / step) * step);
+      commit();
+    });
+    range.addEventListener('keydown', event => {
+      const increase = ['ArrowRight', 'ArrowUp', 'PageUp'].includes(event.key);
+      const decrease = ['ArrowLeft', 'ArrowDown', 'PageDown'].includes(event.key);
+      if (!increase && !decrease) return;
+      event.preventDefault();
+      const step = stepSize();
+      const min = Number(range.min);
+      const max = Number(range.max);
+      let offset = (range.valueAsNumber - min) / step;
+      const nearest = Math.round(offset);
+      if (Math.abs(offset - nearest) <= Number.EPSILON * Math.max(1, Math.abs(offset))) offset = nearest;
+      const count = event.key.startsWith('Page') ? Math.max(1, Math.round((max - min) / step / 10)) : 1;
+      const next = increase ? Math.floor(offset) + count : Math.ceil(offset) - count;
+      update(clamp(min + next * step, min, max));
+      commit();
+    });
+  }
+  bindRange(tempRange, () => .5, value => { temperature = value; });
+  bindRange(windRange, () => unit === 'ms' ? .5 : 1, setWind);
+  function setUnit(nextUnit) {
+    if (nextUnit === unit) return;
+    if (document.activeElement === windNumber) windNumber.blur();
+    unit = nextUnit;
+    commit();
+  }
+  byId('ms').addEventListener('click', () => setUnit('ms'));
+  byId('kmh').addEventListener('click', () => setUnit('kmh'));
+  byId('reset').addEventListener('click', () => {
+    temperature = defaults.temperature;
+    setWind(defaults.wind, 'ms');
+    commit();
+  });
+
+  const toast = byId('toast');
+  let toastTimer;
+  function fallbackCopy(message) {
+    const focused = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = message;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.append(field);
+    try {
+      field.select();
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      focused?.focus({ preventScroll: true });
+    }
+  }
+  async function copyResult() {
+    const message = fill(words.shareText, {
+      t: shortNumber(temperature), v: shortNumber(displayedWind()), unit: unitLabel(),
+      w: decimal(targetReading, 1), n: level, tierLine: words.tiers[level - 1]
+    });
+    let copied;
+    try {
+      await navigator.clipboard.writeText(message);
+      copied = true;
+    } catch {
+      copied = fallbackCopy(message);
+    }
+    clearTimeout(toastTimer);
+    toast.textContent = copied ? words.copied : words.copyFail;
+    toastTimer = setTimeout(() => { toast.textContent = ''; }, 1800);
+  }
+  byId('copy').addEventListener('click', copyResult);
+
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    const key = event.key.toLowerCase();
+    const focused = document.activeElement;
+    if (key === 'u' || key === 'c') {
+      if (focused !== document.body && !focused?.matches('main button, main input[type="range"]')) return;
+      event.preventDefault();
+      if (!event.repeat) {
+        if (key === 'u') setUnit(unit === 'ms' ? 'kmh' : 'ms');
+        else copyResult();
+      }
+    }
+    if (focused !== document.body || (key !== 'arrowup' && key !== 'arrowdown')) return;
+    event.preventDefault();
+    const direction = key === 'arrowup' ? 1 : -1;
+    if (event.shiftKey) setWind(clamp(displayedWind() + direction, 0, windLimit()));
+    else temperature = clamp(temperature + direction, -30, 15);
+    commit();
+  });
+  motion.addEventListener('change', refreshMotion);
+  document.addEventListener('visibilitychange', refreshMotion);
+  render();
+</script>
+</body>
+</html>

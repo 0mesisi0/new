@@ -1,0 +1,21 @@
+{
+  "slug": "wind-chill-calculator",
+  "date": "2026-11-26",
+  "category": "info",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "체감온도 계산기 · 오늘 뭐 입지?",
+    "desc": "기온과 풍속을 넣으면 바람 때문에 실제로 얼마나 춥게 느껴지는지 계산해요. 캐릭터가 그 온도에 맞춰 목도리, 장갑, 롱패딩까지 껴입어요.",
+    "howto": "날씨 앱에 나온 기온(°C)과 풍속을 슬라이더나 숫자로 넣으세요. 풍속 단위는 m/s와 km/h 중에서 고를 수 있어요. 체감온도와 옷차림 단계가 바로 바뀌어요. '결과 복사'를 누르면 친구에게 보낼 수 있어요.",
+    "about": "겨울철 체감온도에 널리 쓰이는 JAG/TI 공식(2001)으로 계산해요. 기온 10°C 이하, 풍속 4.8 km/h(1.3 m/s) 이상일 때만 의미가 있어요. 옷차림 단계는 재미로 만든 참고용이에요. 공식 한파 특보는 기상청에서 확인하세요. 입력한 값은 이 기기 밖으로 나가지 않아요.",
+    "tags": ["체감온도", "겨울옷차림"]
+  },
+  "en": {
+    "title": "Wind Chill Calculator: What to Wear",
+    "desc": "Enter the temperature and wind speed to see how cold it really feels. A little character bundles up to match, from a light coat to a full long puffer.",
+    "howto": "Enter the air temperature (°C) and wind speed from your weather app, using the sliders or number boxes. Switch the wind unit between m/s and km/h. The feels-like temperature and outfit level update instantly. Tap \"Copy result\" to share it.",
+    "about": "Uses the standard JAG/TI wind chill formula (2001). It only applies at 10°C or below with wind of at least 4.8 km/h (1.3 m/s). The outfit levels are a fun guide, not an official warning, so check your national weather service for alerts. Your inputs never leave this device.",
+    "tags": ["wind-chill", "winter-outfit"]
+  }
+}
