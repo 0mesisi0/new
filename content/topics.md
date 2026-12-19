@@ -33,7 +33,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 월세 세액공제 조건과 계산 / Monthly rent tax credit in Korea
 - [x] 중도퇴사자 연말정산과 5월 종합소득세 / Tax settlement after leaving a job mid-year
 - [x] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
-- [ ] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
+- [x] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
 - [ ] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
 - [ ] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
 - [ ] 임금명세서 필수 기재사항 / Payslip rules in Korea
