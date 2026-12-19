@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120d0c">
+<title>유리 오너먼트 불기</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f6efe6; background: #120d0c; --muted: #b9a99a; --gold: #e5bc81; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: radial-gradient(ellipse at 50% 44%, #2a1d1a, #120d0c 80%); }
+  canvas { display: block; }
+  #embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main { position: relative; isolation: isolate; width: min(100%, 480px); height: 100%; margin: auto; padding: clamp(10px, 2.5vh, 28px) 16px; display: flex; flex-direction: column; gap: clamp(6px, 1.4vh, 14px); }
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid #e5bc8133; }
+  h1 { font-size: clamp(21px, 5.4vw, 34px); letter-spacing: -.045em; line-height: 1.06; margin: 0; text-wrap: balance; }
+  main:not([data-screen="start"]) h1 { font-size: clamp(17px, 4.6vw, 22px); letter-spacing: -.025em; }
+  p { margin: 0; }
+  button { font: inherit; font-weight: 650; color: inherit; min-height: 48px; border: 1px solid #f6efe62b; border-radius: 10px; background: rgba(255,255,255,.15); padding: 5px 10px; cursor: pointer; touch-action: manipulation; line-height: 1.15; }
+  button:hover:not(:disabled) { border-color: var(--gold); }
+  button:focus-visible, #stage:has(#scene:focus-visible) { outline: 2px solid #ffdfa3; outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .primary { background: #e0453d; border-color: #f9826e; color: #200e0b; box-shadow: inset 0 1px #ffb5a561, 0 4px 14px #0004; font-weight: 780; }
+  .link { background: none; border-color: transparent; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+  #sound { flex: 0 0 48px; padding: 0; font-size: 19px; background: #140d0b88; }
+  #subtitle { color: var(--gold); font-size: clamp(13px, 3.7vw, 16px); }
+  #stage { position: relative; flex: 1 1 auto; min-height: 0; isolation: isolate; overflow: hidden; touch-action: none; user-select: none; border: 1px solid #e5bc8147; border-radius: clamp(20px, 7vw, 40px) clamp(20px, 7vw, 40px) 12px 12px; background: radial-gradient(ellipse at 50% 48%, #50302766, #1a100eae 80%); box-shadow: inset 0 0 30px #0d0807b0, 0 10px 34px #08050438; }
+  #stage::after { content: ""; position: absolute; z-index: -1; inset: 5px; border: 1px solid #e5bc8122; border-radius: inherit; pointer-events: none; }
+  #scene { width: 100%; height: 100%; }
+  [data-screen="blow"] #stage { cursor: grab; }
+  [data-screen="blow"] #stage:active { cursor: grabbing; }
+  #message { min-height: 1.3em; font-size: 14px; line-height: 1.3; color: var(--muted); text-align: center; }
+  #message[data-tone="warning"] { color: #ffcc86; }
+  #message[data-tone="grade"] { color: #ffe2af; font-weight: 750; }
+  #message[data-pop="true"] { animation: reveal .24s ease-out both; }
+  @keyframes reveal { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+  footer, .controls { display: grid; gap: 5px; }
+  .pair { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px; }
+  #blow { touch-action: none; user-select: none; }
+  #blow[data-held="true"] { background: #ff8063; }
+  .choices { display: grid; gap: 3px; }
+  .label { font-size: 12px; line-height: 1.15; color: var(--muted); font-weight: 650; }
+  #swatches, #patterns { display: grid; align-items: center; gap: 3px 4px; }
+  #swatches { grid-template-columns: repeat(6, 1fr); justify-items: center; }
+  .swatch { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; }
+  .swatch::before { content: ""; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 31% 27%, #ffffffb3, var(--pigment) 42%, #181010 120%); box-shadow: inset 0 0 0 1px #ffffff50; }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 1px #ffe2af; }
+  #patterns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #patterns button { font-size: 13px; padding-inline: 2px; }
+  #patterns button[aria-pressed="true"] { color: #ffe2af; border-color: #e5bc81; background: #73513b; }
+  #treeBar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  #treeBar button { padding-inline: 4px; font-size: clamp(12px, 3.3vw, 15px); }
+  #copy { justify-self: end; min-width: 84px; font-size: 13px; }
+  #detail { justify-self: center; color: #f6dcae; font-size: 12px; padding: 3px 10px; border: 1px solid #e5bc8159; border-radius: 20px; }
+  #complete { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; color: #ffe2a4; font-size: 14px; pointer-events: none; }
+  #safety { color: var(--muted); text-align: center; font-size: 11px; line-height: 1.35; }
+  #toast { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 8px; width: fit-content; max-width: calc(100% - 32px); margin: auto; padding: 9px 13px; text-align: center; border: 1px solid #e5bc8177; border-radius: 9px; background: #271714; font-size: 13px; pointer-events: none; }
+  @media (max-width: 340px) {
+    #swatches { grid-template-columns: repeat(3, 1fr); }
+    #patterns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-height: 530px) {
+    main { gap: 4px; padding-block: 6px; }
+    header { padding-bottom: 0; }
+    footer, .controls { gap: 4px; }
+    #detail { padding-block: 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #message[data-pop="true"] { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<main data-screen="start">
+  <header><h1></h1><button id="sound" type="button"></button></header>
+  <p id="subtitle" data-text="startSub"></p>
+  <div id="stage"><canvas id="scene"></canvas><p id="complete" data-text="complete" hidden></p></div>
+  <p id="treeKeys" data-text="treeKeys" hidden></p>
+  <p id="message" aria-live="polite"></p>
+  <footer>
+    <div id="startControls" class="controls">
+      <button id="start" class="primary" type="button" data-text="startBtn"></button>
+      <button id="view" class="link" type="button" data-text="viewTree" hidden></button>
+      <p id="safety" data-text="safety"></p>
+    </div>
+    <button id="blow" class="primary" type="button" data-text="blow" hidden></button>
+    <button id="retry" class="primary" type="button" data-text="reblow" hidden></button>
+    <div id="decorate" class="controls" hidden>
+      <div class="choices">
+        <span class="label" id="colorLabel" data-text="colorLabel"></span>
+        <div id="swatches" role="group" aria-labelledby="colorLabel"></div>
+      </div>
+      <div class="choices">
+        <span class="label" id="patternLabel" data-text="patternLabel"></span>
+        <div id="patterns" role="group" aria-labelledby="patternLabel"></div>
+      </div>
+      <div class="pair">
+        <button id="hang" class="primary" type="button" data-text="hang"></button>
+        <button id="discard" type="button" data-text="reblow"></button>
+      </div>
+    </div>
+    <div id="treeControls" class="controls" hidden>
+      <p id="detail" aria-live="polite" hidden></p>
+      <div id="treeBar">
+        <button id="another" class="primary" type="button"></button>
+        <button id="save" type="button" data-text="save"></button>
+        <button id="clear" type="button" data-text="clear"></button>
+      </div>
+      <button id="copy" class="link" type="button" data-text="copy"></button>
+    </div>
+  </footer>
+  <p id="toast" role="status" hidden></p>
+</main>
+<script>
+'use strict';
+const strings = {
+  ko: {
+    appTitle: '유리 오너먼트 불기', startSub: '꾹 눌러 불고, 터지기 전에 멈추세요', startBtn: '유리 불기 시작',
+    viewTree: '내 트리 보기', emptyTree: '첫 오너먼트를 걸어 보세요', blow: '불기',
+    blowHint: '꾹 누르고 있으면 부풀어요', tooSmall: '조금 더 불어 주세요', warn: '조심! 곧 터져요',
+    popped: '펑! 유리가 너무 얇아졌어요', reblow: '다시 불기', cooling: '유리를 식히는 중...',
+    colorLabel: '색', patternLabel: '무늬', patterns: ['민무늬', '소용돌이', '줄무늬', '물방울'],
+    colors: ['루비', '금빛', '솔잎', '겨울 하늘', '자두', '눈'],
+    grades: ['꼬마 방울', '반짝 방울', '왕방울', '전설의 왕구슬'],
+    hang: '트리에 걸기', another: '하나 더 불기', replaceSmallest: '가장 작은 것 바꾸기',
+    save: '이미지 저장', copy: '텍스트 복사', clear: '트리 비우기', clearConfirm: '한 번 더 누르면 비워져요',
+    cleared: '트리를 비웠어요', complete: '트리 완성! 🎄', countLine: '{n}/12 오너먼트',
+    treeTitle: '나의 유리 오너먼트 트리', saved: '이미지를 저장했어요',
+    saveFail: '저장에 실패했어요. 화면을 캡처해 주세요', copied: '복사했어요', copyFail: '복사하지 못했어요',
+    sound: '소리', treeKeys: '왼쪽과 오른쪽 화살표 키로 오너먼트를 선택하고 등급을 확인하세요.',
+    safety: '진짜 유리는 1,000℃가 넘어요. 집에서 따라 하지 마세요',
+    share: '🎄 유리 오너먼트 {n}개를 불어서 트리에 걸었어요! 제일 큰 건 {grade} {emoji} / play.mesisi.net',
+    secret: '(펑 터뜨린 건 비밀 🤫)'
+  },
+  en: {
+    appTitle: 'Glass Ornament Blower', startSub: 'Hold to blow. Let go before it bursts.', startBtn: 'Start blowing',
+    viewTree: 'View my tree', emptyTree: 'Hang your first ornament', blow: 'Blow',
+    blowHint: 'Keep holding to inflate', tooSmall: 'Blow a little more', warn: "Careful! It's about to burst",
+    popped: 'Pop! The glass got too thin', reblow: 'Blow again', cooling: 'Cooling the glass...',
+    colorLabel: 'Color', patternLabel: 'Pattern', patterns: ['Plain', 'Swirl', 'Stripes', 'Dots'],
+    colors: ['Ruby', 'Gold', 'Pine', 'Winter Sky', 'Plum', 'Snow'],
+    grades: ['Tiny Bauble', 'Sparkle Bauble', 'Big Bauble', 'Legendary Giant Bauble'],
+    hang: 'Hang on tree', another: 'Blow another', replaceSmallest: 'Replace the smallest',
+    save: 'Save image', copy: 'Copy text', clear: 'Clear tree', clearConfirm: 'Tap again to clear',
+    cleared: 'Tree cleared', complete: 'Tree complete! 🎄', countLine: '{n}/12 ornaments',
+    treeTitle: 'My Glass Ornament Tree', saved: 'Image saved',
+    saveFail: 'Could not save. Please take a screenshot.', copied: 'Copied', copyFail: 'Could not copy',
+    sound: 'Sound', treeKeys: 'Use the Left and Right arrow keys to browse ornaments and hear their grades.',
+    safety: "Real molten glass is over 1,000°C. Don't try this at home.",
+    share: '🎄 I blew {n} glass ornaments and hung them on my tree! Biggest: {grade} {emoji} / play.mesisi.net',
+    secret: '(The ones that popped are a secret 🤫)'
+  }
+};
+const lang = [new URLSearchParams(location.search).get('lang'), navigator.language]
+  .map(value => value?.toLowerCase().split('-')[0])
+  .find(value => value === 'ko' || value === 'en') || 'ko';
+const t = strings[lang];
+document.documentElement.lang = lang;
+document.title = t.appTitle;
+document.querySelector('h1').textContent = t.appTitle;
+document.querySelectorAll('[data-text]').forEach(element => {
+  element.textContent = t[element.dataset.text];
+});
+
+const $ = id => document.getElementById(id);
+const main = document.querySelector('main');
+const stage = $('stage');
+const scene = $('scene');
+const embers = $('embers');
+const ctx = scene.getContext('2d');
+const dusk = embers.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const demo = location.hash === '#demo';
+const tau = 2 * Math.PI;
+const palette = ['#d6334a', '#e0a92e', '#2f9a6b', '#3d8fd6', '#8a4fc1', '#e9eef5'];
+const pitches = [1047, 1175, 1319, 1568, 1760, 2093];
+const gradeEmoji = ['🔹', '✨', '🎐', '🏆'];
+const hooks = [
+  [76, 385], [130, 408], [187, 415], [243, 404], [287, 378],
+  [103, 306], [157, 325], [209, 325], [258, 305],
+  [134, 233], [180, 252], [223, 231]
+];
+const fixedTree = [82, 58, 115, 95, 62, 90, 76, 105, 80].map((r, i) => ({
+  r, color: [1, 6, 2, 4, 5, 4, 1, 6, 2][i], pattern: i % 4, seed: (914217153 * (i + 1)) >>> 0, ts: i
+}));
+const boundedInteger = (value, low, high) => Number.isInteger(value) && value >= low && value <= high;
+function validOrnament(item) {
+  return item && Number.isFinite(item.r) && item.r >= 40 && item.r <= 130 &&
+    boundedInteger(item.color, 1, 6) && boundedInteger(item.pattern, 0, 3) &&
+    boundedInteger(item.seed, 0, 0xffffffff) && Number.isSafeInteger(item.ts) && item.ts >= 0;
+}
+function read(key) {
+  if (demo) return null;
+  try { return localStorage.getItem('gob:' + key); } catch { return null; }
+}
+function write(key, value) {
+  if (demo) return;
+  try { localStorage.setItem('gob:' + key, value); } catch {}
+}
+function loadTree() {
+  if (demo) return fixedTree;
+  try {
+    const saved = JSON.parse(read('tree'));
+    return Array.isArray(saved) ? saved.filter(validOrnament).slice(0, 12) : [];
+  } catch { return []; }
+}
+function seedForOrnament() {
+  try { return crypto.getRandomValues(new Uint32Array(1))[0]; }
+  catch { return Math.floor(Math.random() * 0x100000000); }
+}
+function randomSequence(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+}
+const gradeIndex = r => r < 65 ? 0 : r < 90 ? 1 : r < 110 ? 2 : 3;
+function gradeText(r) {
+  const index = gradeIndex(r);
+  return t.grades[index] + ' ' + gradeEmoji[index];
+}
+const treeRadius = r => 14 + (r - 40) * 16 / 90;
+const countText = () => t.countLine.replace('{n}', tree.length);
+let tree = loadTree();
+let sound = read('sound') === '1';
+const storedMade = Number(read('made'));
+let made = Number.isSafeInteger(storedMade) && storedMade >= 0 ? storedMade : 0;
+let pops = 0;
+let screen = demo ? 'tree' : 'start';
+let draft, burst, held = null, grabTarget = null, particles = [], isHanging = false;
+let clock = 0, phaseStart = 0, hintUntil = 0, nextCrackle = 0, blowStart = 0;
+let hangIndex = 0, starStart = -Infinity, clearUntil = 0, selectedHook = -1;
+let toastTimer, layout, frame = 0, previousFrame = null;
+
+function ellipse(g, x, y, rx, ry, angle, fill) {
+  g.fillStyle = fill;
+  g.beginPath();
+  g.ellipse(x, y, rx, ry, angle, 0, tau);
+  g.fill();
+}
+function roundBox(g, x, y, w, h, r, fill) {
+  g.fillStyle = fill;
+  g.beginPath();
+  g.roundRect(x, y, w, h, r);
+  g.fill();
+}
+function tint(hex, amount) {
+  const value = Number.parseInt(hex.slice(1), 16);
+  const mix = shift => Math.round(((value >> shift) & 255) * (1 - amount) + 255 * amount);
+  return 'rgb(' + [mix(16), mix(8), mix(0)].join(',') + ')';
+}
+function bauble(g, x, y, r, item, time, twinkle = false) {
+  g.save();
+  g.translate(x, y);
+  const base = palette[item.color - 1];
+  const shine = twinkle ? 0.35 + 0.10 * Math.sin(time * tau / (3 + item.seed % 2001 / 1000) + item.seed % 628 / 100) : 0.35;
+  const coat = g.createRadialGradient(-r * .34, -r * .42, r * .04, r * .12, r * .13, r * 1.05);
+  coat.addColorStop(0, tint(base, .72));
+  coat.addColorStop(.36, tint(base, .17));
+  coat.addColorStop(.7, base);
+  coat.addColorStop(1, '#21131f');
+  const metal = g.createLinearGradient(-r * .28, 0, r * .28, 0);
+  metal.addColorStop(0, '#847778');
+  metal.addColorStop(.34, '#f7efe6');
+  metal.addColorStop(.65, '#b5a6a2');
+  metal.addColorStop(1, '#65565a');
+  g.lineWidth = Math.max(1, r * .035);
+  g.strokeStyle = '#dfd5c9';
+  g.beginPath();
+  g.ellipse(0, -r * 1.18, r * .11, r * .12, 0, 0, tau);
+  g.stroke();
+  roundBox(g, -r * .24, -r * 1.11, r * .48, r * .22, r * .055, metal);
+  g.save();
+  g.beginPath();
+  g.arc(0, 0, r, 0, tau);
+  g.fillStyle = coat;
+  g.fill();
+  g.clip();
+  g.strokeStyle = tint(base, .4);
+  g.lineWidth = 3;
+  const rand = randomSequence(item.seed);
+  if (item.pattern === 1) {
+    g.globalAlpha = .74;
+    g.beginPath();
+    const rotation = rand() * tau;
+    for (let arm = 0; arm < 3; arm++) {
+      for (let step = 0; step <= 42; step++) {
+        const fraction = step / 42;
+        const angle = rotation + arm * tau / 3 + fraction * tau * .67;
+        const reach = r * (.07 + fraction * .96);
+        const px = Math.cos(angle) * reach, py = Math.sin(angle) * reach;
+        if (step === 0) g.moveTo(px, py);
+        else g.lineTo(px, py);
+      }
+    }
+    g.stroke();
+  } else if (item.pattern === 2) {
+    g.globalAlpha = .69;
+    g.lineWidth = Math.max(2, r * .055);
+    for (let band = -2; band <= 2; band++) {
+      g.beginPath();
+      g.ellipse(0, band * r * .32 - r * .11, r * 1.05, r * .22, 0, .02, Math.PI - .02);
+      g.stroke();
+    }
+  } else if (item.pattern === 3) {
+    g.globalAlpha = .7;
+    for (let row = -1; row <= 1; row++) {
+      for (let col = -1; col <= 1; col++) {
+        const px = (col * .47 + (rand() - .5) * .2) * r;
+        const py = (row * .47 + (rand() - .5) * .2) * r;
+        ellipse(g, px, py, r * .072, r * .072, 0, '#fff');
+      }
+    }
+  }
+  g.globalAlpha = shine;
+  ellipse(g, -r * .34, -r * .41, r * .24, r * .105, -.67, '#fff');
+  g.globalAlpha = .32;
+  g.strokeStyle = '#fff4dc';
+  g.lineWidth = Math.max(1, r * .026);
+  g.beginPath();
+  g.arc(0, 0, r * .92, .26, 1.47);
+  g.stroke();
+  g.restore();
+  g.beginPath();
+  g.arc(0, 0, r - .5, 0, tau);
+  g.strokeStyle = '#fff3df69';
+  g.lineWidth = 1;
+  g.stroke();
+  g.restore();
+}
+
+function bough(g, top, bottom, width, color) {
+  g.save();
+  g.shadowColor = '#0a1513a8';
+  g.shadowBlur = 16;
+  g.shadowOffsetY = 8;
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(169, top + 10);
+  g.quadraticCurveTo(180, top - 8, 191, top + 10);
+  g.bezierCurveTo(211, top + 52, 181 + width * .62, bottom - 50, 180 + width, bottom - 23);
+  g.quadraticCurveTo(191 + width, bottom - 9, 178 + width, bottom - 3);
+  g.quadraticCurveTo(180, bottom + 20, 182 - width, bottom - 3);
+  g.quadraticCurveTo(169 - width, bottom - 9, 180 - width, bottom - 23);
+  g.bezierCurveTo(179 - width * .62, bottom - 50, 149, top + 52, 169, top + 10);
+  g.fill();
+  g.shadowBlur = 0;
+  g.shadowOffsetY = 0;
+  g.strokeStyle = '#9ed7aa30';
+  g.stroke();
+  const light = g.createLinearGradient(63, 0, 290, 0);
+  light.addColorStop(0, '#bedda11c');
+  light.addColorStop(.55, '#e4ecc000');
+  light.addColorStop(1, '#07140f32');
+  g.fillStyle = light;
+  g.fill();
+  g.restore();
+}
+function star(g, time) {
+  const elapsed = time - starStart;
+  const progress = Math.min(1, Math.max(0, elapsed / .6));
+  const size = motion.matches || progress === 1 ? 1 : 1 - (1 - progress) ** 3 + Math.sin(progress * Math.PI) * .20;
+  g.save();
+  g.translate(180, 95);
+  g.scale(size, size);
+  const gold = g.createLinearGradient(0, -30, 5, 25);
+  gold.addColorStop(0, '#fff0b2');
+  gold.addColorStop(.55, '#efbd62');
+  gold.addColorStop(1, '#a9642b');
+  g.fillStyle = gold;
+  g.strokeStyle = '#fbe7ab';
+  g.shadowColor = '#ffb84c7a';
+  g.shadowBlur = 20;
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + i * Math.PI / 5;
+    const radius = i % 2 === 0 ? 29 : 13;
+    g.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+  }
+  g.closePath();
+  g.fill();
+  g.stroke();
+  g.restore();
+}
+function paintTree(g, time, { exporting = false, flying = false } = {}) {
+  const shade = g.createRadialGradient(180, 469, 2, 180, 469, 122);
+  shade.addColorStop(0, '#0009');
+  shade.addColorStop(1, '#0000');
+  ellipse(g, 180, 469, 125, 21, 0, shade);
+  g.strokeStyle = '#e5bc812a';
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(46, 472);
+  g.quadraticCurveTo(180, 492, 314, 472);
+  g.stroke();
+  const bark = g.createLinearGradient(160, 0, 200, 0);
+  bark.addColorStop(0, '#704431');
+  bark.addColorStop(.44, '#a67151');
+  bark.addColorStop(1, '#492a21');
+  roundBox(g, 160, 391, 40, 79, 7, bark);
+  bough(g, 201, 443, 151, '#1f5a43');
+  bough(g, 150, 346, 119, '#24684d');
+  bough(g, 109, 269, 83, '#2b7757');
+
+  g.save();
+  g.strokeStyle = '#f3c779ad';
+  g.lineWidth = 1.7;
+  g.lineCap = 'round';
+  g.setLineDash([1, 5]);
+  g.beginPath();
+  g.moveTo(62, 352);
+  g.bezierCurveTo(105, 402, 250, 416, 300, 353);
+  g.moveTo(93, 281);
+  g.quadraticCurveTo(180, 340, 267, 280);
+  g.moveTo(125, 211);
+  g.quadraticCurveTo(180, 262, 233, 210);
+  g.stroke();
+  g.restore();
+
+  hooks.forEach(([x, y], i) => {
+    const item = tree[i];
+    if (item && !(flying && i === hangIndex)) {
+      const r = treeRadius(item.r);
+      if (!exporting && screen === 'tree' && i === selectedHook) {
+        g.beginPath();
+        g.arc(x, y, r + 4, 0, tau);
+        g.strokeStyle = '#ffe6a8';
+        g.lineWidth = 1;
+        g.stroke();
+      }
+      bauble(g, x, y, r, item, time, !exporting && !motion.matches);
+    } else {
+      g.beginPath();
+      g.arc(x, y - 10, 4, -.7, 4.7);
+      g.lineWidth = 1.4;
+      g.strokeStyle = '#dfba79';
+      g.stroke();
+    }
+  });
+  if (tree.length === 12) star(g, exporting ? Infinity : time);
+  if (flying) {
+    const [x, y] = hooks[hangIndex];
+    const fraction = Math.min(1, (time - phaseStart) / .5);
+    const ease = 1 - (1 - fraction) ** 3;
+    const bounce = Math.sin(Math.max(0, (fraction - .7) / .3) * Math.PI) * 5;
+    const r = treeRadius(draft.r);
+    bauble(g, 180 + (x - 180) * ease, 64 + (y - 64) * ease - bounce, r + (Math.min(62, draft.r) - r) * (1 - ease), draft, time);
+  }
+}
+
+function hotGlass(g, x, y, radius, time, warning, blowing, cooling = 0) {
+  g.save();
+  const reduced = motion.matches;
+  const pulse = blowing && !reduced ? 1 + .02 * (1 - Math.cos((time - blowStart) * tau / .6)) / 2 : 1;
+  const r = radius * pulse;
+  const glow = g.createRadialGradient(x - r * .29, y - r * .37, r * .05, x, y, r);
+  glow.addColorStop(0, warning ? '#fffde4' : '#ffd58b');
+  glow.addColorStop(.34, warning ? '#fff1ad' : '#ffb347');
+  glow.addColorStop(.75, warning ? '#ffd266' : '#f88e37');
+  glow.addColorStop(1, '#ff6a1a');
+  g.shadowBlur = 24;
+  g.shadowColor = warning ? '#ffe27ba6' : '#ff782caa';
+  g.fillStyle = glow;
+  g.beginPath();
+  const points = [];
+  for (let i = 0; i < 16; i++) {
+    const angle = i * tau / 16;
+    const shape = r * .02 * Math.sin(i * 2.6 + (reduced ? 0 : time * 2)) * (1 - cooling);
+    const wobble = warning && !reduced ? (1.5 + 2.5 * Math.min(1, (radius - burst + 14) / 14)) * Math.sin(angle * 5 + time * 38) : 0;
+    points.push([x + Math.cos(angle) * (r + shape + wobble), y + Math.sin(angle) * (r + shape + wobble)]);
+  }
+  const last = points[points.length - 1];
+  g.moveTo((last[0] + points[0][0]) / 2, (last[1] + points[0][1]) / 2);
+  points.forEach(([px, py], i) => {
+    const [nx, ny] = points[(i + 1) % points.length];
+    g.quadraticCurveTo(px, py, (px + nx) / 2, (py + ny) / 2);
+  });
+  g.closePath();
+  g.fill();
+  g.shadowBlur = 0;
+  g.lineWidth = warning && reduced ? 3 : 1.5;
+  g.strokeStyle = warning && reduced ? '#f13b43' : '#fff2bda1';
+  g.stroke();
+  ellipse(g, x - r * .32, y - r * .41, r * .32, r * .105, -.65, '#fff2dc6b');
+  g.restore();
+}
+
+const emberRand = randomSequence(710942);
+const motes = Array.from({ length: 40 }, () => ({
+  x: emberRand(), y: emberRand(), speed: .014 + emberRand() * .035,
+  size: .45 + emberRand() * 1.5, phase: emberRand() * tau
+}));
+function fitCanvas(canvas, g) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.max(1, Math.round(rect.width * dpr));
+  canvas.height = Math.max(1, Math.round(rect.height * dpr));
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: rect.width, h: rect.height, dpr };
+}
+let background;
+function resize() {
+  background = fitCanvas(embers, dusk);
+  const { w, h, dpr } = fitCanvas(scene, ctx);
+  const type = screen === 'start' || screen === 'tree' || screen === 'hang' ? 'tree' : 'glass';
+  const logicalHeight = type === 'tree' ? 520 : 420;
+  const scale = Math.min(w / 360, h / logicalHeight);
+  layout = { w, h, dpr, scale, x: (w - 360 * scale) / 2, y: (h - logicalHeight * scale) / 2, type };
+}
+function paint() {
+  const { w, h, scale, x, y, type } = layout;
+  dusk.clearRect(0, 0, background.w, background.h);
+  const reduced = motion.matches;
+  for (const mote of motes.slice(0, reduced ? 12 : 40)) {
+    const time = reduced ? 0 : clock;
+    const px = mote.x * background.w + Math.sin(time * .6 + mote.phase) * 11;
+    const py = ((mote.y - time * mote.speed) % 1 + 1) % 1 * background.h;
+    dusk.globalAlpha = .6 * (.68 + .32 * Math.sin(time * 1.3 + mote.phase));
+    ellipse(dusk, px, py, mote.size, mote.size, 0, '#ff9a3c');
+  }
+  dusk.globalAlpha = 1;
+  ctx.clearRect(0, 0, w, h);
+  if (scale <= 0) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  if (type === 'tree') {
+    paintTree(ctx, clock, { flying: screen === 'hang' });
+  } else if (screen === 'blow' || screen === 'pop') {
+    const age = clock - phaseStart;
+    if (screen === 'pop' && age < .15 && !reduced) {
+      ctx.translate(Math.sin(age * 145) * 4 * (1 - age / .15), 0);
+    }
+    const center = 207;
+    const left = -x / scale;
+    const tip = center - (screen === 'pop' ? 18 : draft.r) + 4;
+    const pipe = ctx.createLinearGradient(0, 204, 0, 218);
+    pipe.addColorStop(0, '#55606b');
+    pipe.addColorStop(.31, '#8a96a1');
+    pipe.addColorStop(.53, '#66727d');
+    pipe.addColorStop(1, '#30353c');
+    roundBox(ctx, left - 8, 204, tip - left + 8, 14, 5, pipe);
+    roundBox(ctx, tip - 17, 202, 13, 18, 3, pipe);
+    if (screen === 'blow') {
+      hotGlass(ctx, center, 211, draft.r, clock, draft.r >= burst - 14, held !== null);
+      const puff = (clock - blowStart) % .6;
+      if (held !== null && !reduced && clock - blowStart >= .6 && puff < .36) {
+        ctx.font = '26px system-ui, sans-serif';
+        ctx.globalAlpha = 1 - puff / .36;
+        ctx.fillText('💨', tip - 32 - puff * 18, 187 - puff * 24);
+        ctx.globalAlpha = 1;
+      }
+    } else {
+      particles.forEach(particle => {
+        const life = Math.max(0, 1 - age / particle.life);
+        if (!life) return;
+        const distance = reduced ? .26 : age;
+        const px = center + particle.vx * distance, py = 211 + particle.vy * distance + 44 * distance ** 2;
+        ctx.globalAlpha = life;
+        ellipse(ctx, px, py, particle.size, particle.size * .75, 0, particle.color);
+      });
+      ctx.globalAlpha = 1;
+    }
+  } else {
+    const cool = screen === 'cool' ? Math.min(1, (clock - phaseStart) / 1.2) : 1;
+    const radius = Math.min(130, draft.r);
+    bauble(ctx, 180, 225, radius, draft, clock);
+    if (cool < 1) {
+      ctx.globalAlpha = 1 - cool;
+      hotGlass(ctx, 180, 225, radius, clock, false, false, cool);
+      ctx.globalAlpha = 1;
+    }
+  }
+  ctx.restore();
+}
+
+let audio, noise, breath, breathGain, master;
+function audioReady() {
+  if (!sound) return;
+  try {
+    if (!audio) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      audio = new Audio();
+      master = audio.createGain();
+      master.connect(audio.destination);
+      noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      breath = audio.createBufferSource();
+      breath.buffer = noise;
+      breath.loop = true;
+      const filter = audio.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 600;
+      filter.Q.value = .8;
+      breathGain = audio.createGain();
+      breathGain.gain.value = 0;
+      breath.connect(filter).connect(breathGain).connect(master);
+      breath.start();
+    }
+    master.gain.value = 1;
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+  } catch {}
+}
+function setBreath(active) {
+  if (!breathGain) return;
+  const now = audio.currentTime;
+  const gain = breathGain.gain;
+  gain.cancelAndHoldAtTime?.(now);
+  if (!gain.cancelAndHoldAtTime) {
+    const current = gain.value;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(current, now);
+  }
+  gain.linearRampToValueAtTime(active && sound ? .05 : 0, now + .08);
+}
+function noiseBurst(duration, level, highpass) {
+  if (!sound || !noise) return;
+  const now = audio.currentTime;
+  const node = audio.createBufferSource();
+  node.buffer = noise;
+  const envelope = audio.createGain();
+  envelope.gain.setValueAtTime(level, now);
+  envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
+  if (highpass) {
+    const filter = audio.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = highpass;
+    node.connect(filter).connect(envelope);
+  } else node.connect(envelope);
+  envelope.connect(master);
+  node.start(now, Math.random(), duration);
+}
+function sine(from, to, duration, level) {
+  if (!sound || !master) return;
+  const now = audio.currentTime;
+  const wave = audio.createOscillator();
+  const envelope = audio.createGain();
+  wave.frequency.setValueAtTime(from, now);
+  if (from !== to) wave.frequency.exponentialRampToValueAtTime(to, now + duration);
+  envelope.gain.setValueAtTime(level, now);
+  envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
+  wave.connect(envelope).connect(master);
+  wave.start(now);
+  wave.stop(now + duration);
+}
+function updateSound() {
+  const button = $('sound');
+  button.textContent = sound ? '🔊' : '🔇';
+  button.setAttribute('aria-label', t.sound);
+  button.setAttribute('aria-pressed', String(sound));
+}
+function toggleSound() {
+  sound = !sound;
+  write('sound', sound ? '1' : '0');
+  updateSound();
+  if (sound) audioReady();
+  else if (master) master.gain.value = 0;
+  setBreath(held !== null);
+}
+
+function setMessage(text, tone = '', pop = false) {
+  const node = $('message');
+  if (node.textContent !== text) node.textContent = text;
+  node.dataset.tone = tone;
+  node.dataset.pop = String(pop);
+}
+function toast(text) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2100);
+}
+function show(next, focusId) {
+  screen = next;
+  phaseStart = clock;
+  main.dataset.screen = screen;
+  $('subtitle').hidden = next !== 'start';
+  $('startControls').hidden = next !== 'start';
+  $('view').hidden = tree.length === 0;
+  $('blow').hidden = next !== 'blow';
+  $('retry').hidden = next !== 'pop';
+  $('decorate').hidden = next !== 'cool' && next !== 'decorate';
+  $('treeControls').hidden = next !== 'tree';
+  $('complete').hidden = next !== 'tree' || tree.length !== 12;
+  $('another').textContent = tree.length === 12 ? t.replaceSmallest : t.another;
+  $('copy').disabled = tree.length === 0;
+  $('clear').textContent = t.clear;
+  $('clear').disabled = tree.length === 0;
+  clearUntil = 0;
+  updateDetail();
+  const treeStage = next === 'start' || next === 'tree' || next === 'hang';
+  const canBrowseTree = next === 'tree' && tree.length > 0;
+  scene.setAttribute('aria-label', treeStage ? t.treeTitle : t.appTitle);
+  scene.setAttribute('role', 'img');
+  scene.tabIndex = canBrowseTree ? 0 : -1;
+  if (canBrowseTree) scene.setAttribute('aria-describedby', 'treeKeys');
+  else scene.removeAttribute('aria-describedby');
+  $('message').hidden = next === 'hang';
+  if (next === 'start') setMessage(tree.length ? countText() : t.emptyTree);
+  if (next === 'tree') setMessage(countText());
+  if (next === 'blow') setMessage(t.blowHint);
+  if (next === 'pop') setMessage(t.popped, 'warning');
+  if (next === 'cool') setMessage(t.cooling);
+  if (next === 'decorate') setMessage(gradeText(draft.r), 'grade', true);
+  resize();
+  if (focusId) $(focusId).focus({ preventScroll: true });
+}
+function updateDetail() {
+  const item = tree[selectedHook];
+  $('detail').hidden = screen !== 'tree' || !item;
+  $('detail').textContent = item ? gradeText(item.r) : '';
+}
+function selectHook(index) {
+  selectedHook = index;
+  updateDetail();
+  resize();
+}
+function newGlob(focus = true) {
+  releaseHold(false);
+  isHanging = false;
+  selectedHook = -1;
+  hintUntil = 0;
+  burst = 95 + Math.random() * 33;
+  draft = { r: 18, color: 1, pattern: 0, seed: seedForOrnament(), ts: 0 };
+  show('blow', focus ? 'blow' : null);
+}
+function beginHold(key, target = null) {
+  if (screen !== 'blow' || held !== null || document.hidden) return;
+  held = key;
+  grabTarget = target;
+  blowStart = clock;
+  nextCrackle = clock;
+  hintUntil = 0;
+  $('blow').dataset.held = 'true';
+  audioReady();
+  setBreath(true);
+}
+function releaseHold(finalize = true) {
+  if (held === null) return;
+  const active = held;
+  const target = grabTarget;
+  held = null;
+  grabTarget = null;
+  if (target?.hasPointerCapture(active)) target.releasePointerCapture(active);
+  $('blow').dataset.held = 'false';
+  setBreath(false);
+  if (!finalize || screen !== 'blow') return;
+  if (draft.r < 40) {
+    hintUntil = clock + 1.2;
+    setMessage(t.tooSmall);
+    return;
+  }
+  updateChoices();
+  show(motion.matches ? 'decorate' : 'cool', 'hang');
+}
+function popGlob() {
+  releaseHold(false);
+  pops++;
+  particles = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i + Math.random()) * tau / 24;
+    const speed = 64 + Math.random() * 170;
+    return {
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+      life: .37 + Math.random() * .43, size: .8 + Math.random() * 2.9,
+      color: ['#ffc66e', '#fff1bb', '#f58a58'][i % 3]
+    };
+  });
+  noiseBurst(.06, .12);
+  sine(300, 80, .13, .12);
+  show('pop', 'retry');
+}
+function hangOrnament() {
+  if ((screen !== 'decorate' && screen !== 'cool') || isHanging) return;
+  isHanging = true;
+  audioReady();
+  hangIndex = tree.length === 12 ? tree.reduce((smallest, item, i) => {
+    const current = tree[smallest];
+    return item.r < current.r || (item.r === current.r && item.ts < current.ts) ? i : smallest;
+  }, 0) : tree.length;
+  const wasFull = tree.length === 12;
+  draft.ts = Date.now();
+  tree[hangIndex] = draft;
+  made++;
+  write('tree', JSON.stringify(tree));
+  write('made', String(made));
+  if (!wasFull && tree.length === 12) starStart = clock + (motion.matches ? 0 : .5);
+  const pitch = pitches[draft.color - 1];
+  sine(pitch, pitch, .9, .08);
+  sine(pitch * 2.01, pitch * 2.01, .9, .021);
+  if (motion.matches) finishHang();
+  else show('hang');
+}
+function finishHang() {
+  isHanging = false;
+  selectedHook = hangIndex;
+  show('tree', 'another');
+}
+function clearTree() {
+  if (screen !== 'tree' || !tree.length) return;
+  const now = performance.now();
+  if (clearUntil && now < clearUntil) {
+    tree = [];
+    selectedHook = -1;
+    starStart = -Infinity;
+    write('tree', JSON.stringify(tree));
+    show('tree', 'another');
+    toast(t.cleared);
+  } else {
+    clearUntil = now + 3000;
+    $('clear').textContent = t.clearConfirm;
+  }
+}
+function saveImage() {
+  if (screen !== 'tree') return;
+  try {
+    const output = document.createElement('canvas');
+    output.width = 720;
+    output.height = 1040;
+    const g = output.getContext('2d');
+    g.scale(2, 2);
+    const backdrop = g.createRadialGradient(180, 235, 35, 180, 260, 310);
+    backdrop.addColorStop(0, '#2a1d1a');
+    backdrop.addColorStop(1, '#120d0c');
+    g.fillStyle = backdrop;
+    g.fillRect(0, 0, 360, 520);
+    g.strokeStyle = '#e5bc816b';
+    g.beginPath();
+    g.roundRect(10, 10, 340, 500, 21);
+    g.stroke();
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = 'bold 20px system-ui, sans-serif';
+    g.fillStyle = '#f6efe6';
+    g.fillText(t.treeTitle, 180, 40, 310);
+    paintTree(g, clock, { exporting: true });
+    g.font = '14px system-ui, sans-serif';
+    g.fillStyle = '#b9a99a';
+    g.fillText(tree.length + '/12', 180, 491);
+    g.textAlign = 'right';
+    g.fillText('play.mesisi.net', 337, 491);
+    output.toBlob(blob => {
+      if (!blob) { toast(t.saveFail); return; }
+      let address;
+      try {
+        address = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = address;
+        link.download = 'glass-ornament-tree.png';
+        document.body.append(link);
+        try { link.click(); } finally { link.remove(); }
+        toast(t.saved);
+      } catch { toast(t.saveFail); }
+      finally { if (address) setTimeout(() => URL.revokeObjectURL(address), 1000); }
+    }, 'image/png');
+  } catch { toast(t.saveFail); }
+}
+function legacyCopy(text) {
+  const field = document.createElement('textarea');
+  const previous = document.activeElement;
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.append(field);
+  try {
+    field.select();
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previous?.focus({ preventScroll: true });
+  }
+}
+async function copyTree() {
+  if (screen !== 'tree' || !tree.length) return;
+  const index = gradeIndex(Math.max(...tree.map(item => item.r)));
+  const text = t.share.replace('{n}', tree.length).replace('{grade}', t.grades[index]).replace('{emoji}', gradeEmoji[index])
+    + (pops >= 3 ? '\n' + t.secret : '');
+  try {
+    try { await navigator.clipboard.writeText(text); }
+    catch { if (!legacyCopy(text)) throw new Error(); }
+    toast(t.copied);
+  } catch { toast(t.copyFail); }
+}
+
+const swatches = palette.map((color, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'swatch';
+  button.style.setProperty('--pigment', color);
+  button.title = t.colors[i];
+  button.setAttribute('aria-label', t.colors[i]);
+  button.onclick = () => pickColor(i);
+  $('swatches').append(button);
+  return button;
+});
+const patterns = t.patterns.map((label, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.onclick = () => pickPattern(i);
+  $('patterns').append(button);
+  return button;
+});
+function updateChoices() {
+  swatches.forEach((button, i) => button.setAttribute('aria-pressed', String(i === draft.color - 1)));
+  patterns.forEach((button, i) => button.setAttribute('aria-pressed', String(i === draft.pattern)));
+}
+function pickColor(index) {
+  draft.color = index + 1;
+  updateChoices();
+}
+function pickPattern(index) {
+  draft.pattern = index;
+  updateChoices();
+}
+
+$('sound').onclick = toggleSound;
+$('start').onclick = () => { audioReady(); newGlob(); };
+$('view').onclick = () => show('tree', 'another');
+$('retry').onclick = () => newGlob();
+$('discard').onclick = () => newGlob();
+$('hang').onclick = hangOrnament;
+$('another').onclick = () => newGlob();
+$('save').onclick = saveImage;
+$('clear').onclick = clearTree;
+$('copy').onclick = copyTree;
+
+for (const target of [stage, $('blow')]) {
+  // A touch that starts in BLOW must not click a control revealed on release.
+  target.addEventListener('touchstart', event => {
+    if (screen === 'blow') event.preventDefault();
+  }, { passive: false });
+  target.addEventListener('pointerdown', event => {
+    if (screen !== 'blow' || event.button !== 0) return;
+    event.preventDefault();
+    if (held !== null) return;
+    beginHold(event.pointerId, target);
+    try { target.setPointerCapture(event.pointerId); } catch {}
+  });
+  for (const eventType of ['pointerup', 'pointercancel', 'pointerleave', 'lostpointercapture']) {
+    target.addEventListener(eventType, event => { if (held === event.pointerId) releaseHold(); });
+  }
+  target.addEventListener('pointermove', event => {
+    if (held !== event.pointerId) return;
+    const bounds = target.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) releaseHold();
+  });
+  target.addEventListener('contextmenu', event => { if (screen === 'blow') event.preventDefault(); });
+}
+window.addEventListener('pointerup', event => { if (held === event.pointerId) releaseHold(); });
+window.addEventListener('pointercancel', event => { if (held === event.pointerId) releaseHold(); });
+window.addEventListener('blur', () => releaseHold());
+scene.addEventListener('click', event => {
+  if (screen !== 'tree' || !layout.scale) return;
+  const bounds = scene.getBoundingClientRect();
+  const px = (event.clientX - bounds.left - layout.x) / layout.scale;
+  const py = (event.clientY - bounds.top - layout.y) / layout.scale;
+  let closest = -1, distance = Infinity;
+  tree.forEach((item, i) => {
+    const [x, y] = hooks[i];
+    const candidate = Math.hypot(px - x, py - y);
+    if (candidate <= Math.max(treeRadius(item.r), 22 / layout.scale) && candidate < distance) {
+      closest = i;
+      distance = candidate;
+    }
+  });
+  selectHook(closest);
+});
+
+const isBlowKey = key => key === ' ' || key === 'Enter';
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.repeat && isBlowKey(event.key)) { event.preventDefault(); return; }
+  const key = event.key.toLowerCase();
+  if (key === 'm') {
+    event.preventDefault();
+    if (!event.repeat) toggleSound();
+    return;
+  }
+  if (screen === 'blow' && isBlowKey(event.key)) {
+    if (event.target === $('sound')) return;
+    event.preventDefault();
+    beginHold(event.code || event.key);
+    return;
+  }
+  if (screen === 'start' && isBlowKey(event.key) && (event.target === document.body || event.target === $('start'))) {
+    event.preventDefault();
+    audioReady();
+    newGlob();
+    return;
+  }
+  if (screen === 'cool' || screen === 'decorate') {
+    const color = '123456'.indexOf(key);
+    const pattern = 'qwer'.indexOf(key);
+    if (key.length === 1 && color >= 0) { event.preventDefault(); pickColor(color); }
+    if (key.length === 1 && pattern >= 0) { event.preventDefault(); pickPattern(pattern); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      const focused = swatches.indexOf(document.activeElement);
+      const offset = event.key === 'ArrowLeft' ? -1 : 1;
+      const current = focused < 0 ? draft.color - 1 : focused;
+      swatches[(current + offset + swatches.length) % swatches.length].focus();
+    }
+    if (event.key === 'Enter' && !event.target.closest('button')) {
+      event.preventDefault();
+      hangOrnament();
+    }
+    if (event.key === 'Backspace') {
+      event.preventDefault();
+      if (!event.repeat) newGlob();
+    }
+    return;
+  }
+  if (screen === 'tree') {
+    if (event.target === scene && tree.length && (key === 'arrowleft' || key === 'arrowright')) {
+      event.preventDefault();
+      const offset = key === 'arrowleft' ? -1 : 1;
+      selectHook(selectedHook < 0 ? 0 : (selectedHook + offset + tree.length) % tree.length);
+    }
+    if (key === 'n' || key === 's' || key === 'delete') {
+      event.preventDefault();
+      if (event.repeat) return;
+      if (key === 'n') newGlob();
+      if (key === 's') saveImage();
+      if (key === 'delete') clearTree();
+    }
+  }
+});
+document.addEventListener('keyup', event => {
+  if (screen === 'blow' && isBlowKey(event.key) && event.target !== $('sound')) event.preventDefault();
+  if (held === (event.code || event.key)) { event.preventDefault(); releaseHold(); }
+});
+
+function tick(now) {
+  if (document.hidden) { frame = 0; previousFrame = null; return; }
+  const dt = previousFrame === null ? 0 : Math.min(.05, (now - previousFrame) / 1000);
+  previousFrame = now;
+  clock += dt;
+  if (screen === 'blow') {
+    if (held !== null) {
+      const easing = Math.max(0, Math.min(1, (draft.r / burst - .7) / .16));
+      draft.r = Math.min(130, draft.r + dt * (55 - 20 * easing));
+      if (draft.r >= burst) popGlob();
+      else if (draft.r >= burst - 14 && clock >= nextCrackle) {
+        noiseBurst(.015, .05, 3000);
+        nextCrackle = clock + .12;
+      }
+    }
+    if (screen === 'blow') {
+      const warning = draft.r >= burst - 14;
+      setMessage(warning ? t.warn : clock < hintUntil ? t.tooSmall : t.blowHint, warning ? 'warning' : '');
+    }
+  } else if (screen === 'pop' && clock - phaseStart >= .8) {
+    newGlob();
+  } else if (screen === 'cool' && (motion.matches || clock - phaseStart >= 1.2)) {
+    const active = document.activeElement;
+    show('decorate', active === document.body ? 'hang' : null);
+  } else if (screen === 'hang' && (motion.matches || clock - phaseStart >= .5)) {
+    finishHang();
+  }
+  if (clearUntil && now >= clearUntil) {
+    clearUntil = 0;
+    $('clear').textContent = t.clear;
+  }
+  paint();
+  frame = requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange', () => {
+  previousFrame = null;
+  if (document.hidden) {
+    releaseHold();
+    cancelAnimationFrame(frame);
+    frame = 0;
+  } else if (!frame) frame = requestAnimationFrame(tick);
+});
+window.addEventListener('resize', resize);
+new ResizeObserver(resize).observe(stage);
+updateSound();
+show(screen);
+paint();
+if (!document.hidden) frame = requestAnimationFrame(tick);
+</script>
+</body>
+</html>

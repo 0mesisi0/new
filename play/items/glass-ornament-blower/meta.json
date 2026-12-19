@@ -1,0 +1,21 @@
+{
+  "slug": "glass-ornament-blower",
+  "date": "2026-11-27",
+  "category": "cool",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "유리 오너먼트 불기",
+    "desc": "꾹 눌러 뜨거운 유리를 불어 크리스마스 오너먼트를 만들어요. 터지기 직전에 멈추고 색을 입혀 나만의 트리에 걸어 보세요.",
+    "howto": "화면이나 '불기' 버튼을 꾹 누르면 유리가 부풀어요(스페이스도 돼요). 손을 떼면 멈춰요. 테두리가 떨리면 곧 터지니 조심하세요. 색과 무늬를 고르고 '트리에 걸기'를 누르면 끝! 트리가 다 차면 이미지로 저장할 수 있어요.",
+    "about": "실제 유리 공예를 아주 단순하게 흉내 낸 겨울 장난감이에요. 진짜 유리는 1,000℃가 넘으니 집에서 따라 하지 마세요. 만든 트리는 이 기기에만 저장돼요.",
+    "tags": ["크리스마스 오너먼트", "유리 공예", "겨울"]
+  },
+  "en": {
+    "title": "Glass Ornament Blower",
+    "desc": "Press and hold to blow molten glass into a Christmas bauble. Stop before it bursts, add a color swirl and hang it on your own little tree.",
+    "howto": "Press and hold the screen or the Blow button (Space works too) to inflate the glass, and let go to stop. When the rim starts to wobble, it's about to burst. Pick a color and pattern, then tap Hang on tree. Save your tree as an image any time.",
+    "about": "A winter toy loosely inspired by real glassblowing. Real molten glass is over 1,000°C, so please don't try this at home. Your tree is saved only on this device.",
+    "tags": ["christmas ornament", "glassblowing", "winter"]
+  }
+}
