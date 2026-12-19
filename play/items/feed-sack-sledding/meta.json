@@ -1,0 +1,27 @@
+{
+  "slug": "feed-sack-sledding",
+  "date": "2026-11-27",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "비료포대 눈썰매",
+    "desc": "비료포대 하나 깔고 동네 뒷산을 끝없이 내려가요. 탭으로 점프하고 꾹 눌러 공중제비를 돌아, 귤도 줍고 눈사람은 피하세요. 오늘의 코스는 모두 똑같아요!",
+    "howto": "화면을 탭하거나 스페이스를 누르면 점프해요. 공중에서 꾹 누르고 있으면 뒤로 한 바퀴 돌아요. 썰매 바닥이 비탈과 나란할 때 착지하면 보너스와 가속을 받아요. 바위나 눈사람에 부딪히거나 거꾸로 떨어지면 끝나요.",
+    "about": "겨울마다 비료포대 하나로 뒷산을 내려가던 기억에서 시작했어요. 코스는 날짜로 정해져서 오늘 하루 동안 모두가 같은 언덕을 타요. 내일은 새 언덕이에요.",
+    "tags": [
+      "눈썰매",
+      "비료포대"
+    ]
+  },
+  "en": {
+    "title": "Feed-Sack Sledding",
+    "desc": "Slide down an endless snowy hill on an old feed sack. Tap to jump, hold to flip, grab tangerines and dodge snowmen. Everyone gets the same course today.",
+    "howto": "Tap or press Space to jump. Hold in the air to backflip. Land with the sled roughly parallel to the slope for a bonus and a speed boost. Hitting a rock or a snowman, or landing upside down, ends the run.",
+    "about": "Inspired by the Korean winter memory of sliding down a hill on an empty feed sack. The course is seeded by the date, so everyone rides the same hill today, and tomorrow brings a new one.",
+    "tags": [
+      "sledding",
+      "winter"
+    ]
+  }
+}
