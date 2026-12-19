@@ -1,0 +1,21 @@
+{
+  "slug": "snow-crystal-lab",
+  "date": "2026-11-26",
+  "category": "learn",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "tags": ["눈결정", "과학실험"],
+    "title": "눈 결정 실험실: 온도·습도로 눈송이 키우기",
+    "desc": "구름 속 온도와 습도를 손가락으로 조절하면 눈 결정이 실시간으로 자라요. 판, 기둥, 바늘, 나뭇가지 별까지 7가지 결정을 모두 모아 보세요.",
+    "howto": "아래 구름 패드에서 점을 끌어 온도(가로)와 습도(세로)를 정하고 '떨어뜨리기'를 누르세요. 결정이 12초 동안 떨어지는 사이에도 점을 움직이면 모양이 바뀌어요. 방향키로 점을 움직이고 Space로 시작할 수 있어요.",
+    "about": "눈 결정은 온도에 따라 판으로 자랄지 기둥으로 자랄지가 정해지고, 습도가 높을수록 가지가 화려해져요. 실제 관측으로 만든 '온도·습도별 결정 모양 표'를 단순화한 모형이라 실제 눈은 훨씬 다양해요. 똑같은 눈송이가 없는 이유는 결정마다 지나온 구름 길이 다르기 때문이에요."
+  },
+  "en": {
+    "tags": ["snowflake", "science"],
+    "title": "Snow Crystal Lab: Grow a Snowflake",
+    "desc": "Steer the temperature and humidity inside a cloud and watch a six-sided snow crystal grow live. Collect all 7 crystal types and save your flake.",
+    "howto": "Drag the dot on the cloud pad to set the temperature (left to right) and humidity (bottom to top), then tap Drop. While the crystal falls for 12 seconds, keep moving the dot to change how it grows. Arrow keys move the dot and Space starts.",
+    "about": "Temperature decides whether a snow crystal grows as a plate or a column, and higher humidity makes it branchier. This is a simplified model of the observed chart of crystal shape by temperature and humidity, so real snow is far more varied. No two flakes match because each one takes a different path through the cloud."
+  }
+}
