@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fffdf8;
+    --ink: #22303c;
+    --muted: #7b8794;
+    --quiet: #556574;
+    --control-border: #647687;
+    --tax: #2f6fdc;
+    --gift: #f08a24;
+    --net: #9aa5b1;
+    --gain: #1f9d6b;
+    --warning: #d9822b;
+    --rule: #e5e1d7;
+    font: 14px/1.35 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  body { background: linear-gradient(165deg, #eef3f7, #dfe8ef); }
+  [hidden] { display: none !important; }
+  h1, h2, p, dl, dd { margin: 0; }
+  button, input, summary { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--tax); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .landscape { position: fixed; inset: auto 0 0; height: 160px; pointer-events: none; overflow: hidden; }
+  .landscape::before, .landscape::after {
+    content: ""; position: absolute; left: -5%; width: 110%; bottom: -95px; height: 155px;
+    border-radius: 47% 65% 0 0; background: #f8fbfd; transform: rotate(-3deg);
+  }
+  .landscape::after { bottom: -114px; transform: rotate(4deg); background: #edf4f9; }
+  .house {
+    position: absolute; inset: auto auto 45px var(--left);
+    width: 68px; height: 60px; background: #c9d6e2; transform: scale(var(--scale, 1));
+    clip-path: polygon(0 38%, 50% 0, 100% 38%, 91% 38%, 91% 100%, 9% 100%, 9% 38%);
+  }
+  .house::before { content: ""; position: absolute; inset: 0 0 35px; background: #fff; clip-path: polygon(0 89%, 50% 0, 100% 89%, 91% 100%, 50% 36%, 9% 100%); }
+  .house::after { content: ""; position: absolute; top: 32px; left: 22px; width: 9px; height: 11px; background: #f8eed1; box-shadow: 17px 0 #f8eed1; }
+  .frame { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100vw; height: 100vh; height: 100dvh; }
+  main { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+  .column, .actions { width: min(100%, 520px); margin-inline: auto; padding-inline: 16px; }
+  .column { padding-block: 12px 4px; }
+  .masthead { position: relative; padding-bottom: 8px; }
+  .masthead h1 { position: relative; font-size: clamp(19px, 4.8vw, 25px); font-weight: 850; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+  .masthead p { position: relative; margin-top: 4px; font-size: 12px; color: var(--quiet); }
+  .badges { position: relative; display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+  .badge { padding: 2px 7px; border-radius: 4px; background: #dce8f8; color: #224f89; font-size: 11px; font-weight: 750; }
+  .deadline { background: #f9e9d6; color: #844719; }
+  .stamp {
+    position: absolute; top: 0; right: 5px; display: none; width: 45px; height: 49px; rotate: 8deg;
+    border: 3px dotted #f8fbfd; background: #dae6f1;
+  }
+  .stamp .house { --left: 5px; --scale: .42; bottom: 3px; transform-origin: bottom left; background: #a5bbce; }
+  @media (min-width: 475px) {
+    .masthead { padding-right: 54px; }
+    .stamp { display: block; }
+  }
+  .receipt, .tables {
+    background: var(--paper); border: 1px solid #dadfdc; border-radius: 13px;
+    box-shadow: 0 3px 0 #23344509, 0 7px 20px #2334450a;
+  }
+  .inputs, .result, .brackets, .compare { padding: 6px 10px; }
+  .amount-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .amount-row label, .tax-row label { font-size: 12px; font-weight: 750; }
+  .money-field { flex: 0 0 clamp(136px, 42%, 173px); position: relative; }
+  .money-field input {
+    display: block; width: 100%; height: 44px; min-width: 0; padding: 0 28px 0 6px;
+    border: 1px solid var(--control-border); border-radius: 7px; background: #f5f8fa;
+    text-align: right; font-weight: 750; font-size: 16px;
+  }
+  .amount-row input { font-size: 18px; background: #edf4fd; }
+  .money-field input[aria-invalid="true"] { border-color: #a24226; }
+  .money-field span { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); font-size: 11px; color: var(--quiet); pointer-events: none; }
+  .quick { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px; }
+  .quick button {
+    flex: 1 0 44px; min-width: 44px; min-height: 44px; padding: 2px 3px;
+    border: 1px solid #e2ded4; border-radius: 6px; background: #faf7ef;
+    line-height: 1.12; font-size: 11px; font-weight: 750;
+    transition: transform 120ms ease;
+  }
+  .quick button:last-child { flex-basis: 52px; }
+  .quick button[aria-pressed="true"] { background: #dceafd; border-color: #aac8f0; color: #164c98; }
+  .quick button:active { transform: scale(.96); }
+  .range { position: relative; display: flex; align-items: center; height: 44px; }
+  .range::before {
+    content: ""; position: absolute; inset: calc(50% - 3px) 0 auto; height: 6px; border-radius: 6px;
+    background: linear-gradient(to right, var(--tax) var(--fill, 0%), #e0e7ee var(--fill, 0%));
+  }
+  .range::after { content: ""; position: absolute; top: calc(50% - 5px); left: 60%; width: 2px; height: 10px; background: #647d99; pointer-events: none; }
+  .range input { appearance: none; position: relative; z-index: 1; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+  .range input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--tax); border: 2px solid #fff; box-shadow: 0 0 0 1px #2f6fdc; }
+  .range input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--tax); border: 2px solid #fff; box-shadow: 0 0 0 1px #2f6fdc; }
+  .tax-row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .tax-copy { flex: 1; }
+  .hint { color: var(--quiet); font-size: 11px; line-height: 1.25; }
+  .gift-control { position: relative; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; font-size: 12px; font-weight: 750; }
+  .switch { width: 40px; height: 22px; flex: 0 0 40px; border: 1px solid var(--control-border); background: #d4dde6; border-radius: 15px; padding: 2px; }
+  .switch::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: white; box-shadow: 0 1px 2px #22303c3d; }
+  .gift-control input:checked + .switch { background: var(--tax); border-color: var(--tax); }
+  .gift-control input:checked + .switch::before { transform: translateX(18px); }
+  .gift-control input:focus-visible + .switch { outline: 2px solid var(--tax); outline-offset: 2px; }
+  .result { position: relative; background: #fffaf0; border-top: 1px dashed #c6c3b8; border-radius: 0 0 12px 12px; }
+  .result::before, .result::after {
+    content: ""; position: absolute; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: #e7eef3;
+  }
+  .result::before { left: -6px; }
+  .result::after { right: -6px; }
+  .credit-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; }
+  .credit-row h2, .tables h2 { font-size: 13px; font-weight: 800; }
+  .credit-value { display: block; color: var(--tax); font-size: clamp(26px, 6vw, 32px); font-weight: 850; letter-spacing: -.045em; line-height: 1.04; }
+  .rate { font-size: 11px; color: #225aaa; text-align: right; font-weight: 750; }
+  .tax-breakdown { display: flex; gap: 2px 10px; flex-wrap: wrap; margin-top: 3px; }
+  .tax-breakdown div { display: flex; gap: 4px; }
+  .tax-breakdown dt, .tax-breakdown dd { font-size: 11px; }
+  .tax-breakdown dt { color: var(--quiet); }
+  .tax-breakdown dd { font-weight: 700; }
+  .outcomes { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 8px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; font-weight: 800; }
+  .gift-value { color: #8a4b15; }
+  .net-value { margin-left: auto; }
+  .gain { color: #126b49; }
+  .bar { display: flex; height: 7px; background: #e0e4e8; border-radius: 7px; overflow: hidden; margin-top: 4px; }
+  .bar span { height: 100%; flex: 0 0 auto; width: 0; transition: width 200ms ease; }
+  .blue { --swatch: var(--tax); }
+  .orange { --swatch: var(--gift); }
+  .gray { --swatch: var(--net); }
+  .bar span, .legend span::before { background: var(--swatch); }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 9px; margin: 3px 0; font-size: 10px; color: var(--quiet); }
+  .legend span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-inline-end: 4px; }
+  .warning { margin: 4px 0; padding: 4px 6px; border-left: 2px solid var(--warning); background: #fff0db; color: #79420f; font-size: 11px; font-weight: 700; }
+  .disclaimer { border-top: 1px solid var(--rule); padding-top: 3px; }
+  .tables { margin-top: 6px; }
+  .table-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1px 6px; }
+  table { width: 100%; border-collapse: collapse; text-align: right; font-size: 11px; }
+  th, td { padding: 2px 4px; }
+  th:first-child { text-align: left; }
+  .brackets th { font-weight: 650; }
+  .brackets tr.active { background: #e8f0fb; color: #184f98; }
+  .brackets tr.active th { box-shadow: inset 2px 0 var(--tax); }
+  .compare { border-top: 1px solid var(--rule); }
+  .compare table { table-layout: fixed; }
+  .compare thead { color: var(--quiet); }
+  .compare th, .compare td { padding-inline: 1px; }
+  .compare th:first-child { width: 23%; }
+  .compare th:last-child { width: 15%; }
+  .compare tbody tr { border-top: 1px solid var(--rule); }
+  .compare tr[data-amount] { cursor: pointer; }
+  .compare .selected { background: #edf3fb; }
+  .compare tbody tr:nth-child(even):not(.selected) { background-color: #fbf8f1; }
+  .compare tbody th { padding-block: 0; }
+  .compare button { display: block; width: 100%; min-height: 44px; min-width: 44px; border: 0; background: transparent; text-align: left; padding: 0 2px; font-weight: 800; }
+  .compare td { white-space: nowrap; }
+  @media (hover: hover) { .compare tr[data-amount]:hover { background: #e5eefb; } }
+  .compare.compact-compare table { font-size: 10px; }
+  .compact-compare th:first-child, .compact-compare th:last-child { width: auto; }
+  .compact-compare th:first-child { width: 48px; }
+  .compact-compare thead th:not(:first-child) { padding-inline: 0; }
+  .compact-compare th:first-child, .compact-compare td { padding-block: 0; }
+  .compact-compare button { text-align: center; padding-inline: 0; font-size: clamp(9px, 2.7vw, 11px); letter-spacing: -.025em; }
+  .compact-compare td { cursor: pointer; }
+  .notes { margin-top: 3px; color: var(--quiet); }
+  .notes summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; font-weight: 750; font-size: 12px; padding-inline: 6px; }
+  .notes summary::-webkit-details-marker { display: none; }
+  .notes summary::after { content: ""; border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 7px; height: 7px; rotate: 45deg; margin-right: 3px; }
+  .notes[open] summary::after { rotate: 225deg; }
+  .notes ul { margin: 0 0 6px; padding: 0 6px 0 23px; font-size: 12px; }
+  .notes li + li { margin-top: 4px; }
+  .actions { display: grid; position: relative; grid-template-columns: 1.75fr 1fr; gap: 6px; padding-block: 4px 6px; background: linear-gradient(0deg, #e5edf3 72%, #e5edf300); }
+  .actions button { min-height: 44px; border-radius: 8px; border: 1px solid #b6c7d9; background: var(--paper); font-size: 13px; font-weight: 800; }
+  .actions .copy { background: #244e7e; border-color: #244e7e; color: white; }
+  .copy-status { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); border-radius: 6px; background: var(--ink); color: white; padding: 5px 9px; white-space: nowrap; font-size: 12px; }
+  .copy-status:empty { display: none; }
+  @media (max-width: 365px) {
+    .quick button:last-child { flex-basis: 72px; }
+    .quick button { flex-basis: calc((100% - 9px) / 4); }
+    .quick button:nth-child(n+5) { flex-basis: calc((100% - 6px) / 3); }
+    .inputs, .result, .brackets, .compare { padding-inline: 7px; }
+    .compare table { font-size: 10px; }
+  }
+  @media (min-height: 620px) {
+    .column { padding-block: 6px 2px; }
+    .masthead { padding-bottom: 5px; }
+    .masthead h1 { font-size: clamp(18px, 4.5vw, 24px); text-wrap: wrap; }
+    .masthead p { margin-top: 2px; }
+    .badges { margin-top: 3px; }
+    .inputs {
+      display: grid;
+      grid-template: "amount slider" auto "quick quick" auto "tax gift" auto "help help" auto / minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2px 8px;
+      padding-block: 4px;
+      align-items: center;
+    }
+    .amount-row { grid-area: amount; }
+    .range { grid-area: slider; }
+    .quick { grid-area: quick; margin-top: 0; }
+    .tax-row { grid-area: tax; }
+    .gift-control { grid-area: gift; padding-left: 3px; }
+    .inputs > .hint { grid-area: help; }
+    .inputs .money-field { flex-basis: 130px; }
+    .amount-row input { font-size: 16px; }
+    .quick button { flex-basis: 44px; }
+    .quick button:last-child { flex-basis: 54px; }
+    .result, .brackets, .compare { padding-block: 3px; }
+    .brackets th, .brackets td { padding-block: 0; }
+    .compare th { padding-block: 0; }
+    .compare tbody tr { border-top: 0; box-shadow: inset 0 1px var(--rule); }
+    .notes { margin: 0; }
+    .notes summary {
+      position: fixed; z-index: 2; bottom: 6px;
+      left: max(16px, calc((100vw - 520px) / 2 + 16px));
+      width: calc((min(100vw, 520px) - 44px) * .28);
+      justify-content: center; gap: 5px;
+      background: var(--paper); border: 1px solid #b6c7d9; border-radius: 8px;
+      text-align: center;
+    }
+    .notes summary::after { flex: none; margin-right: 0; }
+    .notes ul { margin-top: 6px; }
+    .actions { grid-template-columns: 28fr 45fr 27fr; }
+    .actions .copy { grid-column: 2; }
+  }
+  @media (min-height: 620px) and (max-width: 430px) {
+    .inputs { grid-template-columns: minmax(118px, 1fr) minmax(0, .85fr); }
+    .amount-row, .tax-row { display: block; }
+    .inputs .money-field { width: 100%; margin-top: 1px; }
+    .quick { margin-block: 1px; gap: 1px; }
+    .quick button, .quick button:nth-child(n+5) { flex-basis: 44px; }
+    .quick button:last-child { flex-basis: 44px; overflow-wrap: anywhere; }
+    .gift-control { padding-left: 0; }
+  }
+  @media (min-height: 620px) and (max-width: 365px) {
+    .quick button { padding-inline: 1px; }
+    .credit-row > div { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+    .quick button, .quick button:last-child { flex-basis: calc((100% - 3px) / 4); }
+    .quick button:nth-child(n+5) { flex-basis: calc((100% - 2px) / 3); }
+  }
+  @media (min-height: 760px) and (max-width: 520px) {
+    .column { padding: 4px 9px 2px; }
+    .masthead { padding-bottom: 4px; }
+    .masthead p { font-size: 10.5px; }
+    .inputs { grid-template-columns: minmax(130px, 1fr) minmax(0, .9fr); }
+    .amount-row, .tax-row { display: block; }
+    .inputs .money-field { width: 100%; margin-top: 0; }
+    .amount-row label, .tax-row label { display: block; line-height: 1.2; }
+    .quick { width: max(100%, 308px); margin-inline: 50%; transform: translateX(-50%); gap: 0; }
+    .quick button, .quick button:nth-child(n+5), .quick button:last-child { flex: 1 0 44px; padding-inline: 1px; }
+    .quick button:focus-visible { outline-offset: -3px; }
+    .tax-breakdown { gap: 0 6px; margin-top: 2px; }
+    .tax-breakdown div { gap: 3px; }
+    .tax-breakdown dt, .tax-breakdown dd { font-size: 10px; }
+    .outcomes { margin-top: 2px; font-size: 11px; }
+    .legend { margin-block: 1px; }
+    .brackets .hint { font-size: 10px; }
+    .warning { margin-block: 2px; padding-block: 2px; }
+  }
+  @media (min-height: 760px) and (width > 520px) {
+    .tables { display: grid; grid-template-columns: minmax(100px, .7fr) minmax(240px, 1.5fr); }
+    .brackets { padding-right: 5px; }
+    .brackets .table-head { display: block; }
+    .brackets tr { border-top: 1px solid var(--rule); }
+    .brackets tr th { overflow-wrap: anywhere; }
+    .brackets tr td { white-space: nowrap; }
+    .brackets th, .brackets td { padding-block: 4px; }
+    .compare { border-top: 0; border-left: 1px solid var(--rule); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="landscape" aria-hidden="true">
+  <i class="house" style="--left: 4%; --scale: .72"></i><i class="house" style="--left: 11%; --scale: 1.15"></i>
+  <i class="house" style="--left: 81%; --scale: .84"></i><i class="house" style="--left: 91%; --scale: 1.23"></i>
+</div>
+<div class="frame">
+  <main>
+    <div class="column">
+      <header class="masthead">
+        <i class="stamp" aria-hidden="true"><i class="house"></i></i>
+        <h1 data-text="appTitle"></h1>
+        <p data-text="sub"></p>
+        <div class="badges"><span class="badge" data-text="badge"></span><span class="badge deadline" id="deadline"></span></div>
+      </header>
+      <div class="receipt">
+        <section class="inputs" aria-labelledby="amount-label">
+          <div class="amount-row">
+            <label for="amount" id="amount-label" data-text="amountLabel"></label>
+            <div class="money-field"><input id="amount" type="text" inputmode="numeric" autocomplete="off"><span data-text="won" aria-hidden="true"></span></div>
+          </div>
+          <div class="quick" id="quick"></div>
+          <div class="range"><input id="slider" type="range" min="0" max="750" step="1" aria-labelledby="amount-label"></div>
+          <div class="tax-row">
+            <div class="tax-copy">
+              <label for="tax" data-text="taxLabel"></label>
+            </div>
+            <div class="money-field"><input id="tax" type="text" inputmode="numeric" autocomplete="off" aria-describedby="tax-help"><span data-text="won" aria-hidden="true"></span></div>
+          </div>
+          <p class="hint" id="tax-help" data-text="taxHelp"></p>
+          <label class="gift-control"><span data-text="giftToggle"></span><input class="sr-only" id="gift" type="checkbox" role="switch"><span class="switch" aria-hidden="true"></span></label>
+        </section>
+        <section class="result" aria-labelledby="result-title">
+          <div class="credit-row">
+            <div><h2 id="result-title" data-text="creditBig"></h2><strong class="credit-value" id="credit"></strong></div>
+            <span class="rate" id="rate"></span>
+          </div>
+          <dl class="tax-breakdown">
+            <div><dt data-text="itLine"></dt><dd id="income"></dd></div>
+            <div><dt data-text="ltLine"></dt><dd id="local"></dd></div>
+          </dl>
+          <div class="outcomes"><span class="gift-value" id="gift-value"></span><span class="net-value" id="net"></span></div>
+          <div class="bar" aria-hidden="true"><span class="blue"></span><span class="orange"></span><span class="gray"></span></div>
+          <div class="legend" aria-hidden="true"><span class="blue" data-text="bar1"></span><span class="orange" id="gift-key" data-text="bar2"></span><span class="gray" data-text="bar3"></span></div>
+          <p class="warning" id="warning-max" data-text="warnMax" hidden></p>
+          <p class="warning" id="warning-tax" hidden></p>
+          <p class="warning" id="warning-amount-input" data-text="invalidDonation" hidden></p>
+          <p class="warning" id="warning-tax-input" data-text="invalidTax" hidden></p>
+          <p class="hint disclaimer" data-text="note5"></p>
+          <p class="sr-only" id="result-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+      </div>
+      <div class="tables">
+        <section class="brackets" aria-labelledby="bracket-title">
+          <div class="table-head"><h2 id="bracket-title" data-text="bracketTitle"></h2><p class="hint" data-text="brNote"></p></div>
+          <table aria-labelledby="bracket-title"><tbody id="bracket-rows">
+            <tr><th scope="row" data-text="br1"></th><td></td></tr>
+            <tr><th scope="row" data-text="br2"></th><td></td></tr>
+            <tr><th scope="row" data-text="br3"></th><td></td></tr>
+          </tbody></table>
+        </section>
+        <section class="compare" aria-labelledby="compare-title">
+          <div class="table-head"><h2 id="compare-title" data-text="compareTitle"></h2><p class="hint" data-text="sweetSpot"></p></div>
+          <table id="comparison" aria-labelledby="compare-title">
+            <thead></thead>
+            <tbody id="compare-rows"></tbody>
+          </table>
+        </section>
+      </div>
+      <details class="notes" id="notes">
+        <summary data-text="notesTitle"></summary>
+        <ul><li data-text="note1"></li><li data-text="note2"></li><li data-text="note3"></li><li data-text="note4"></li><li data-text="disasterNote"></li><li data-text="note5"></li></ul>
+      </details>
+    </div>
+  </main>
+  <footer class="actions">
+    <button type="button" class="copy" id="copy" data-text="copy"></button>
+    <button type="button" id="reset" data-text="reset"></button>
+    <output class="copy-status" id="copy-status" role="status"></output>
+  </footer>
+</div>
+<script>
+  'use strict';
+  const strings = {
+    ko: {
+      appTitle: '고향사랑기부 세액공제 계산기 2026',
+      sub: '얼마 내면 얼마 돌아올까? 금액만 넣으면 바로 계산돼요',
+      badge: '2026년 기부분 기준',
+      dday: '올해 마감 D-{n} (12/31)', closed: '2026년분 마감됨', ddayToday: '오늘 마감!',
+      amountLabel: '올해 기부 총액', won: '원', currency: '{n}원',
+      chips: ['10만', '20만', '30만', '50만', '100만', '500만', '2,000만(한도)'],
+      taxLabel: '올해 결정세액(소득세), 선택',
+      taxHelp: '모르면 비워 두세요. 입력액은 소득세 공제 한도예요. 총액에는 지방소득세 공제도 포함돼요.',
+      giftToggle: '답례품 받기 (최대 30% 가정)',
+      creditBig: '돌려받는 세금', ofDonation: '기부액의 {rate}%',
+      itLine: '소득세 공제', ltLine: '지방소득세 공제',
+      giftLine: '답례품 최대 {gift}원어치', netLine: '내 실제 부담', gainLine: '오히려 {x}원 이득',
+      bar1: '세금 환급', bar2: '답례품', bar3: '실제 부담',
+      bracketTitle: '구간별 일반 공제율',
+      br1: '10만 원까지 100%', br2: '10만 원 초과~20만 원 44%', br3: '20만 원 초과 16.5%',
+      brNote: '지방소득세 포함',
+      disasterNote: '요건을 충족한 특별재난지역 기부는 20만 원 초과분에 33%가 적용돼요.',
+      compareTitle: '금액별 비교 (원)',
+      colAmt: '기부액', colCredit: '환급', colGift: '답례품', colNet: '실부담', colRate: '환급률',
+      warnCap: '소득세 공제는 결정세액 {income}까지예요. 지방소득세 공제 {local}을 더해 총 {credit}이에요.',
+      warnZeroTax: '낼 세금이 없으면 세액공제를 받을 수 없어요',
+      warnMax: '연간 한도는 2,000만 원이에요. 2,000만 원으로 계산했어요',
+      sweetSpot: '소득세 결정세액이 충분하면 10만 원까지 전액 공제돼요.',
+      invalidDonation: '기부액을 0 이상의 정수로 입력하세요. 마지막으로 입력한 유효한 기부액으로 계산 중이에요.',
+      invalidTax: '결정세액을 0 이상의 정수로 입력하거나 비워 두세요. 마지막으로 입력한 유효한 설정으로 계산 중이에요.',
+      resultStatus: '기부액 {amount}. {label} {credit}. {net}.',
+      notesTitle: '꼭 알아두세요',
+      note1: '주민등록상 주소지 지자체(시·군·구와 그 광역시·도)에는 기부할 수 없어요',
+      note2: '올해 연말정산에 넣으려면 12월 31일까지 기부해야 해요',
+      note3: '2027년 기부분부터 지역별 공제율을 적용하는 개정안은 2026년 12월 2일 국회를 통과했어요',
+      note4: '다른 세액공제가 많으면 실제 공제액은 줄 수 있어요',
+      note5: '재미와 참고용 계산이에요. 정확한 금액은 국세청 연말정산 간소화 서비스에서 확인하세요',
+      copy: '결과 복사', reset: '초기화', copied: '복사했어요', copyFail: '복사하지 못했어요',
+      shareText: '🏡 고향사랑기부 {D}원 → 일반 공제율 기준 세금 {credit}원 환급 예상 + 답례품 최대 {gift}원어치 / 예상 부담 {net}원 / play.mesisi.net'
+    },
+    en: {
+      appTitle: 'Hometown Donation Tax Credit Calculator 2026',
+      sub: 'How much comes back? Enter an amount and see it instantly.',
+      badge: 'For 2026 donations',
+      dday: 'Deadline in {n} days (Dec 31)', closed: '2026 window closed', ddayToday: 'Last day today!',
+      amountLabel: 'Total donated this year', won: 'won', currency: '{n} won',
+      chips: ['100k', '200k', '300k', '500k', '1M', '5M', '20M (max)'],
+      taxLabel: 'Income tax due',
+      taxHelp: 'Leave blank if unsure. This caps the income tax credit. The total includes local tax credit.',
+      giftToggle: 'Take the gift (up to 30%)',
+      creditBig: 'Tax you get back', ofDonation: '{rate}% of your donation',
+      itLine: 'Income tax credit', ltLine: 'Local income tax credit',
+      giftLine: 'Gift worth up to {gift} won', netLine: 'Your real cost', gainLine: 'You come out {x} won ahead',
+      bar1: 'Tax back', bar2: 'Gift', bar3: 'Real cost',
+      bracketTitle: 'Standard credit by bracket',
+      br1: 'Up to 100k: 100%', br2: '100k–200k: 44%', br3: 'Over 200k: 16.5%',
+      brNote: 'Includes local tax',
+      disasterNote: 'Eligible special-disaster-area donations get 33% on the portion over 200,000 won.',
+      compareTitle: 'Compare amounts (won)',
+      colAmt: 'Donation', colCredit: 'Tax back', colGift: 'Gift', colNet: 'Real cost', colRate: 'Return',
+      warnCap: 'Income tax credit capped at {income}. Total {credit} with {local} in local income tax credit.',
+      warnZeroTax: 'With no tax due, there is no credit to receive.',
+      warnMax: 'The yearly limit is 20M won, so 20M was used.',
+      sweetSpot: 'Full credit up to 100k won if you owe enough income tax.',
+      invalidDonation: 'Enter a nonnegative whole donation amount. The estimate uses the last valid donation amount.',
+      invalidTax: 'Enter a nonnegative whole tax amount or leave it blank. The estimate uses the last valid setting.',
+      resultStatus: 'Donation {amount}. {label} {credit}. {net}.',
+      notesTitle: 'Good to know',
+      note1: "You can't donate to the local government where you are registered as living.",
+      note2: "Donate by Dec 31 for it to count in this year's filing.",
+      note3: 'The bill introducing region-based rates for 2027 donations passed the National Assembly on December 2, 2026.',
+      note4: 'Other credits can use up your tax and lower this credit.',
+      note5: 'For reference only. Confirm exact figures with the NTS year-end tax service.',
+      copy: 'Copy result', reset: 'Reset', copied: 'Copied', copyFail: 'Could not copy',
+      shareText: '🏡 Hometown donation {D} won → estimated tax credit at standard rates {credit} won + gift up to {gift} won / estimated cost {net} won / play.mesisi.net'
+    }
+  };
+
+  const requested = new URLSearchParams(location.search).get('lang');
+  const lang = requested === 'ko' || requested === 'en' ? requested : /^ko\b/i.test(navigator.language) ? 'ko' : 'en';
+  const t = strings[lang];
+  const locale = lang === 'ko' ? 'ko-KR' : 'en-US';
+  const number = n => n.toLocaleString(locale);
+  const message = (key, values) => t[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const money = n => message('currency', { n: number(n) });
+  const percent = (credit, amount) => amount ? (credit * 100 / amount).toFixed(1) : '–';
+  const el = id => document.getElementById(id);
+
+  document.documentElement.lang = lang;
+  document.title = t.appTitle;
+  document.querySelectorAll('[data-text]').forEach(node => { node.textContent = t[node.dataset.text]; });
+
+  const DEFAULT = 100_000;
+  const LIMIT = 20_000_000;
+  const UNIT = 10_000;
+  const SLIDER_MAX = 2_000_000;
+  const QUICK = [100_000, 200_000, 300_000, 500_000, 1_000_000, 5_000_000, LIMIT];
+  const amountInput = el('amount');
+  const taxInput = el('tax');
+  const slider = el('slider');
+  const giftInput = el('gift');
+  const notes = el('notes');
+  const creditValue = el('credit');
+  const copyStatus = el('copy-status');
+  const resultStatus = el('result-status');
+  const inputWarnings = [el('warning-amount-input'), el('warning-tax-input')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(min-height: 760px) and (max-width: 520px)');
+  const bars = [...document.querySelectorAll('.bar span')];
+  const brackets = [...el('bracket-rows').rows];
+  const comparisonRows = [];
+  const chips = [];
+  let donation = DEFAULT;
+  let clamped = false;
+  let taxDue = null;
+  let result;
+  let shownCredit = null;
+  let targetCredit;
+  let animation = 0;
+  let copyTimer;
+  let announcementTimer;
+  let deadlineTimer;
+
+  function parseAmount(raw) {
+    const value = raw.trim();
+    if (!value) return null;
+    const numeral = value.replace(/\s*(?:원|won)$/i, '');
+    if (!/^(?:\d+|\d{1,3}(?:(?:\s*,\s*|\s+)\d{3})+)$/.test(numeral)) return NaN;
+    return Math.min(Number(numeral.replace(/[,\s]/g, '')), Number.MAX_SAFE_INTEGER);
+  }
+
+  function calculate(raw, tax, takesGift) {
+    const amount = Math.min(LIMIT, Math.max(0, raw));
+    const b1 = Math.min(amount, 100_000);
+    const b2 = Math.min(Math.max(amount - 100_000, 0), 100_000);
+    const b3 = Math.max(amount - 200_000, 0);
+    const firstIncome = Math.round(b1 * 10 / 11);
+    const remainingIncome = Math.floor(b2 * 40 / 100) + Math.floor(b3 * 15 / 100);
+    const uncappedIncome = firstIncome + remainingIncome;
+    const uncappedLocal = b1 - firstIncome + Math.floor(remainingIncome / 10);
+    const capped = tax !== null && tax < uncappedIncome;
+    const income = capped ? tax : uncappedIncome;
+    const local = capped ? Math.floor(uncappedLocal * income / uncappedIncome) : uncappedLocal;
+    const credit = income + local;
+    const gift = takesGift ? Math.floor(amount * 30 / 100) : 0;
+    return { amount, income, local, credit, gift, net: amount - credit - gift, capped, clamped: raw > LIMIT, brackets: [b1, b2, b3] };
+  }
+
+  function showDeadline(now = new Date()) {
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = (Date.UTC(2026, 11, 31) - today) / 86_400_000;
+    el('deadline').textContent = days < 0 ? t.closed : days === 0 ? t.ddayToday : message('dday', { n: number(days) });
+    clearTimeout(deadlineTimer);
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    deadlineTimer = setTimeout(showDeadline, midnight - now);
+  }
+
+  function moveSlider(position) {
+    const steps = position <= 450 ? position / 9 : 50 + (position - 450) / 2;
+    setAmount(Math.round(steps) * UNIT);
+  }
+
+  function syncSlider() {
+    const steps = Math.min(donation, SLIDER_MAX) / UNIT;
+    const position = Math.round(steps <= 50 ? steps * 9 : 450 + (steps - 50) * 2);
+    slider.value = position;
+    slider.setAttribute('aria-valuetext', money(Math.min(donation, SLIDER_MAX)));
+    slider.parentElement.style.setProperty('--fill', position / 7.5 + '%');
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem('htd:amount', String(donation));
+      localStorage.setItem('htd:gift', giftInput.checked ? '1' : '0');
+    } catch {}
+  }
+
+  function setAmount(raw, formatField = true) {
+    result = calculate(raw, taxDue, giftInput.checked);
+    donation = result.amount;
+    clamped = result.clamped;
+    if (formatField) {
+      amountInput.value = number(donation);
+      setInputValidity(amountInput, inputWarnings[0], true);
+    }
+    saveSettings();
+    render();
+  }
+
+  function drawCredit(value) {
+    shownCredit = value;
+    creditValue.textContent = money(value);
+  }
+
+  function animateCredit(next) {
+    if (targetCredit === next) return;
+    targetCredit = next;
+    cancelAnimationFrame(animation);
+    if (shownCredit === null || motion.matches || document.hidden) {
+      drawCredit(next);
+      return;
+    }
+    const from = shownCredit;
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / 250));
+      drawCredit(Math.round(from + (next - from) * (1 - (1 - progress) ** 3)));
+      if (progress < 1) animation = requestAnimationFrame(frame);
+    }
+    animation = requestAnimationFrame(frame);
+  }
+
+  function finishAnimation() {
+    cancelAnimationFrame(animation);
+    drawCredit(targetCredit);
+  }
+
+  function renderComparisons() {
+    comparisonRows.forEach(({ amount, selection, button, values }) => {
+      const example = calculate(amount, null, giftInput.checked);
+      const selected = amount === donation;
+      selection.forEach(cell => cell.classList.toggle('selected', selected));
+      button.setAttribute('aria-pressed', selected);
+      values[0].textContent = number(example.credit);
+      values[1].textContent = number(example.gift);
+      values[2].textContent = number(example.net);
+      values[2].classList.toggle('gain', example.net < 0);
+      values[3].textContent = percent(example.credit, amount) + '%';
+    });
+  }
+
+  function setInputValidity(input, warning, valid) {
+    const description = input === taxInput ? ['tax-help'] : [];
+    if (valid) {
+      input.removeAttribute('aria-invalid');
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+      description.push(warning.id);
+    }
+    if (description.length) input.setAttribute('aria-describedby', description.join(' '));
+    else input.removeAttribute('aria-describedby');
+    warning.hidden = valid;
+    return valid;
+  }
+
+  function announceResult() {
+    clearTimeout(announcementTimer);
+    announcementTimer = setTimeout(() => {
+      const summary = message('resultStatus', {
+        amount: money(result.amount), label: t.creditBig, credit: money(result.credit), net: el('net').textContent
+      });
+      const giftSummary = giftInput.checked ? el('gift-value').textContent + '.' : '';
+      const warnings = [el('warning-max'), el('warning-tax'), ...inputWarnings]
+        .filter(warning => !warning.hidden)
+        .map(warning => warning.textContent);
+      resultStatus.textContent = [summary, giftSummary, ...warnings].filter(Boolean).join(' ');
+    }, 300);
+  }
+
+  function render(announce = true) {
+    const { amount, credit, income, local, gift, net, capped } = result;
+    const rate = percent(credit, amount);
+    animateCredit(credit);
+    el('rate').textContent = amount ? message('ofDonation', { rate }) : rate;
+    el('income').textContent = money(income);
+    el('local').textContent = money(local);
+    el('gift-value').textContent = message('giftLine', { gift: number(gift) });
+    el('gift-value').hidden = !giftInput.checked;
+    el('gift-key').hidden = !giftInput.checked;
+    el('net').textContent = net < 0 ? message('gainLine', { x: number(-net) }) : t.netLine + ' ' + money(net);
+    el('net').classList.toggle('gain', net < 0);
+    const pieces = [credit, gift, Math.max(0, net)];
+    const scale = Math.max(amount, credit + gift, 1);
+    bars.forEach((bar, i) => { bar.style.width = (pieces[i] * 100 / scale) + '%'; });
+    el('warning-max').hidden = !clamped;
+    const taxWarning = taxDue === 0 ? t.warnZeroTax : capped ? message('warnCap', {
+      income: money(income), local: money(local), credit: money(credit)
+    }) : '';
+    el('warning-tax').hidden = !taxWarning;
+    el('warning-tax').textContent = taxWarning;
+    const active = amount === 0 ? -1 : amount <= 100_000 ? 0 : amount <= 200_000 ? 1 : 2;
+    brackets.forEach((row, i) => {
+      row.cells[1].textContent = money(result.brackets[i]);
+      row.classList.toggle('active', i === active);
+      if (i === active) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    });
+    chips.forEach((button, i) => button.setAttribute('aria-pressed', QUICK[i] === amount));
+    syncSlider();
+    renderComparisons();
+    if (announce) announceResult();
+  }
+
+  QUICK.forEach((amount, i) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = t.chips[i];
+    chip.addEventListener('click', () => setAmount(amount));
+    chips.push(chip);
+    el('quick').append(chip);
+  });
+
+  function buildComparisons() {
+    const table = el('comparison');
+    const body = el('compare-rows');
+    const focused = comparisonRows.find(entry => entry.button === document.activeElement)?.amount;
+    const compactLayout = compact.matches;
+    table.closest('.compare').classList.toggle('compact-compare', compactLayout);
+    table.tHead.replaceChildren();
+    body.replaceChildren();
+    comparisonRows.length = 0;
+    const header = table.tHead.insertRow();
+    const labels = [t.colCredit, t.colGift, t.colNet, t.colRate];
+    function heading(row, scope, label) {
+      const cell = document.createElement('th');
+      cell.scope = scope;
+      cell.textContent = label;
+      row.append(cell);
+      return cell;
+    }
+    heading(header, 'col', t.colAmt);
+    const metricRows = compactLayout
+      ? labels.map(label => {
+        const row = body.insertRow();
+        heading(row, 'row', label);
+        return row;
+      })
+      : [];
+    if (!compactLayout) labels.forEach(label => heading(header, 'col', label));
+    QUICK.slice(0, 5).forEach(amount => {
+      const row = compactLayout ? header : body.insertRow();
+      const cell = heading(row, compactLayout ? 'col' : 'row', '');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = number(amount);
+      button.setAttribute('aria-label', money(amount));
+      cell.append(button);
+      const values = compactLayout ? metricRows.map(metric => metric.insertCell()) : labels.map(() => row.insertCell());
+      const selection = compactLayout ? [cell, ...values] : [row];
+      if (!compactLayout) row.dataset.amount = amount;
+      selection.forEach(target => target.addEventListener('click', () => setAmount(amount)));
+      comparisonRows.push({ amount, selection, button, values });
+      if (amount === focused) button.focus({ preventScroll: true });
+    });
+    renderComparisons();
+  }
+
+  amountInput.addEventListener('input', () => {
+    const value = parseAmount(amountInput.value);
+    if (setInputValidity(amountInput, inputWarnings[0], !Number.isNaN(value))) setAmount(value ?? 0, false);
+    else announceResult();
+  });
+  amountInput.addEventListener('blur', () => {
+    if (inputWarnings[0].hidden) amountInput.value = number(donation);
+  });
+  amountInput.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const delta = (event.shiftKey ? 10 : 1) * UNIT;
+    setAmount(donation + (event.key === 'ArrowUp' ? delta : -delta));
+  });
+
+  slider.addEventListener('input', () => moveSlider(Number(slider.value)));
+  slider.addEventListener('keydown', event => {
+    const arrows = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 };
+    if (!(event.key in arrows) && event.key !== 'Home' && event.key !== 'End') return;
+    event.preventDefault();
+    const current = Math.round(Math.min(donation, SLIDER_MAX) / UNIT) * UNIT;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? SLIDER_MAX : current + arrows[event.key] * UNIT;
+    setAmount(Math.min(SLIDER_MAX, Math.max(0, next)));
+  });
+
+  taxInput.addEventListener('input', () => {
+    const value = parseAmount(taxInput.value);
+    if (!setInputValidity(taxInput, inputWarnings[1], !Number.isNaN(value))) {
+      announceResult();
+      return;
+    }
+    taxDue = value;
+    result = calculate(donation, taxDue, giftInput.checked);
+    render();
+  });
+  taxInput.addEventListener('blur', () => {
+    if (inputWarnings[1].hidden) taxInput.value = taxDue === null ? '' : number(taxDue);
+  });
+  giftInput.addEventListener('change', () => {
+    result = calculate(donation, taxDue, giftInput.checked);
+    saveSettings();
+    render();
+  });
+
+  function fallbackCopy(value) {
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.readOnly = true;
+    field.className = 'sr-only';
+    field.style.position = 'fixed';
+    document.body.append(field);
+    try {
+      field.select();
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      active?.focus({ preventScroll: true });
+    }
+  }
+
+  async function copyResult() {
+    const value = message('shareText', {
+      D: number(result.amount), credit: number(result.credit), gift: number(result.gift), net: number(result.net)
+    });
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch {
+      try { copied = fallbackCopy(value); } catch {}
+    }
+    copyStatus.textContent = copied ? t.copied : t.copyFail;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+  }
+
+  el('copy').addEventListener('click', copyResult);
+  notes.addEventListener('toggle', () => {
+    if (notes.open) notes.querySelector('ul').scrollIntoView({ block: 'nearest' });
+  });
+  el('reset').addEventListener('click', () => {
+    taxDue = null;
+    taxInput.value = '';
+    setInputValidity(taxInput, inputWarnings[1], true);
+    giftInput.checked = true;
+    notes.open = false;
+    clearTimeout(copyTimer);
+    copyStatus.textContent = '';
+    setAmount(DEFAULT);
+    document.querySelector('main').scrollTop = 0;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && notes.open) {
+      if (notes.contains(document.activeElement)) notes.querySelector('summary').focus();
+      notes.open = false;
+    }
+    if (event.target === amountInput || event.target === taxInput) {
+      if (event.key === 'Enter' && !event.isComposing) event.target.blur();
+      return;
+    }
+    if (event.key.toLowerCase() === 'c' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat && !(event.target instanceof HTMLInputElement)) {
+      event.preventDefault();
+      copyResult();
+    }
+  });
+  motion.addEventListener('change', () => { if (motion.matches) finishAnimation(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) finishAnimation();
+    else showDeadline();
+  });
+
+  function selfTest() {
+    const cases = [
+      [100_000, 100_000, 30_000, -30_000], [200_000, 144_000, 60_000, -4_000],
+      [500_000, 193_500, 150_000, 156_500], [0, 0, 0, 0]
+    ];
+    const checks = cases.every(([amount, credit, gift, net]) => {
+      const r = calculate(amount, null, true);
+      return r.credit === credit && r.gift === gift && r.net === net;
+    });
+    const max = calculate(30_000_000, null, true);
+    const cap = calculate(DEFAULT, 50_000, true);
+    const parsed = parseAmount('20,000,000원') === LIMIT && parseAmount('50 000 won') === 50_000
+      && parseAmount('') === null && parseAmount('0') === 0
+      && ['1.5', 'abc123', '-123', '1,5', '원'].every(value => Number.isNaN(parseAmount(value)));
+    const ok = checks && parsed && max.amount === LIMIT && max.clamped && cap.income === 50_000 && cap.local === 5_000;
+    console[ok ? 'log' : 'error']('selfTest: ' + (ok ? 'ok' : 'fail'));
+  }
+
+  showDeadline();
+  let saved = null;
+  giftInput.checked = true;
+  const demo = location.hash === '#demo' || new URLSearchParams(location.search).get('thumb') === '1';
+  if (demo) {
+    donation = 200_000;
+  } else {
+    try {
+      saved = localStorage.getItem('htd:amount');
+      giftInput.checked = localStorage.getItem('htd:gift') !== '0';
+    } catch {}
+    const savedAmount = parseAmount(saved ?? '');
+    donation = Number.isFinite(savedAmount) ? Math.min(savedAmount, LIMIT) : DEFAULT;
+  }
+  amountInput.value = number(donation);
+  result = calculate(donation, taxDue, giftInput.checked);
+  buildComparisons();
+  compact.addEventListener('change', buildComparisons);
+  render(false);
+  if (location.hash.includes('test')) selfTest();
+</script>
+</body>
+</html>

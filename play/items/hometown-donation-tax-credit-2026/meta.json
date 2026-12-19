@@ -1,0 +1,21 @@
+{
+  "slug": "hometown-donation-tax-credit-2026",
+  "date": "2026-11-27",
+  "category": "tools",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "고향사랑기부 세액공제 계산기 2026",
+    "desc": "2026년 고향사랑기부금의 일반 세액공제율과 최대 30% 답례품을 기준으로 세액공제와 예상 부담액을 계산해요.",
+    "howto": "올해 기부할(또는 이미 한) 금액을 입력하거나 빠른 버튼(10만·20만·30만·50만·100만)을 누르세요. 결정세액을 넣으면 소득세 공제액을 그 금액까지로 제한해요. 표시된 총액에는 지방소득세 공제도 포함돼요. 답례품을 받을지 켜고 끄면 예상 부담액이 바뀌어요.",
+    "about": "2026년 기부분, 2027년 1월 연말정산 기준이에요. 일반 공제율은 10만 원까지 100%, 10만 원 초과 20만 원까지 44%, 20만 원 초과분은 16.5%(지방소득세 포함)예요. 요건을 충족한 특별재난지역 기부는 20만 원 초과분에 33%가 적용돼요. 답례품은 기부액의 최대 30%로 가정해요. 2027년 기부분부터 지역별 공제율을 적용하는 개정안은 2026년 12월 2일 국회를 통과했어요. 정확한 금액은 국세청 연말정산 간소화 서비스(1월 중순 개통)에서 확인하세요. 입력한 숫자는 이 기기 밖으로 나가지 않아요.",
+    "tags": ["고향사랑기부제", "세액공제", "연말정산"]
+  },
+  "en": {
+    "title": "Hometown Donation Tax Credit 2026",
+    "desc": "Estimate your 2026 Korean hometown donation tax credit at standard rates and your out-of-pocket cost with a thank-you gift worth up to 30%.",
+    "howto": "Type this year's donation total or tap a quick amount (100k to 1M won). Enter your income tax due to cap the income tax credit. The total also includes local income tax credit. Toggle the gift to see how it affects your estimated cost.",
+    "about": "The calculator uses standard rates for 2026 donations, settled in the January 2027 year-end tax filing. Rates including local income tax are 100% up to 100,000 won, 44% on the portion from 100,000 to 200,000 won, and 16.5% on the portion over 200,000 won. Eligible special-disaster-area donations get 33% on the portion over 200,000 won. The gift estimate assumes the maximum value of 30% of the donation. The bill introducing region-based rates for 2027 donations passed the National Assembly on December 2, 2026. Check exact figures in the NTS year-end tax service (opens mid-January). Your numbers never leave this device.",
+    "tags": ["hometown-donation", "tax-credit", "year-end-tax"]
+  }
+}
