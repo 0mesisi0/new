@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title></title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bench: #f6f3ea;
+      --ink: #22252b;
+      --muted: #7c8190;
+      --secondary: #565d6c;
+      --blue: #2f5bd3;
+      --yellow: #ffe38a;
+      --green: #2f9e6a;
+      --line: #e4dfd2;
+      --blue-line: #2f5bd322;
+      --mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+      font-family: system-ui, sans-serif;
+      background: var(--bench);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+    body {
+      background-image: radial-gradient(#847c6a24 .75px, transparent .75px);
+      background-size: 16px 16px;
+    }
+    button, textarea, input { font: inherit; color: inherit; }
+    button { min-width: 44px; min-height: 44px; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: default; opacity: .53; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    h1, p { margin: 0; }
+    .shell {
+      display: flex; flex-direction: column; gap: clamp(8px, 1.65vh, 16px);
+      width: 100%; max-width: 560px; height: 100vh; height: 100dvh; margin: auto;
+      padding: clamp(12px, 2.6vh, 26px) clamp(12px, 4vw, 24px) 10px;
+      background: var(--bench);
+      border-inline: 1px solid var(--line);
+    }
+    header { display: flex; align-items: center; gap: 11px; }
+    h1 { font-size: clamp(20px, 5vw, 29px); font-weight: 790; letter-spacing: -.045em; line-height: 1.15; }
+    .seal {
+      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; background: var(--blue);
+      position: relative; box-shadow: 0 2px 0 #1d419f;
+    }
+    .seal i { position: absolute; display: block; border-color: #fff; border-style: solid; }
+    .seal i:nth-child(1) { left: 9px; top: 9px; width: 10px; height: 10px; border-width: 2px 0 0 2px; }
+    .seal i:nth-child(2) { right: 10px; top: 9px; width: 8px; height: 13px; border-width: 0 0 2px 2px; }
+    .seal i:nth-child(3) { left: 12px; bottom: 9px; width: 14px; height: 8px; border-width: 0 0 2px 2px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line); border-radius: 12px; background: #eeeadf;
+    }
+    .tab {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 0; padding: 0 4px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--secondary); font-size: 14px; font-weight: 700;
+    }
+    .tab[aria-selected="true"] { color: var(--blue); background: #fff; box-shadow: inset 0 -3px var(--blue); }
+    .tab-icon { color: var(--blue); font: 16px var(--mono); }
+    .panel { flex: 1; min-height: 0; overflow: hidden; }
+    .fix { display: flex; flex-direction: column; gap: 7px; }
+    .fix-pair { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) 30px minmax(0, 1fr); }
+    .paper {
+      border: 1px solid var(--line); border-radius: 11px; background: #fff;
+      box-shadow: 0 2px 0 #e4dfd259;
+    }
+    .fix-input, .inspect-input { width: 100%; padding: 12px; font-size: 16px; border-color: var(--muted); }
+    .fix-input { resize: none; }
+    .fix-input:focus, .inspect-input:focus { border-color: var(--blue); }
+    ::placeholder { color: var(--secondary); opacity: 1; }
+    .transfer { display: grid; place-items: center; }
+    .transfer span {
+      display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #c8d4f2;
+      border-radius: 50%; background: #edf2ff; color: var(--blue); font-size: 17px; line-height: 1;
+    }
+    .result {
+      min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+      background: #fffdf6; border-color: #ddd5bb;
+    }
+    .result-label {
+      padding: 8px 12px 5px; color: #504828; font-size: 12px; font-weight: 750;
+      border-bottom: 1px solid #eee8d6;
+    }
+    .fix-output {
+      flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
+      padding: 8px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px;
+      -webkit-user-select: text; user-select: text;
+    }
+    .fix-output:focus-visible { outline-offset: -3px; }
+    .manual-copy { width: 100%; border: 0; background: transparent; resize: none; }
+    mark { color: inherit; background: var(--yellow); border-radius: 2px; }
+    .overflow-note { color: var(--secondary); }
+    .status { min-height: 1.3em; display: flex; align-items: baseline; gap: 4px; font-size: 13px; line-height: 1.3; color: var(--secondary); }
+    .check { color: #237c52; text-shadow: 0 0 6px #2f9e6a40; font-weight: 900; display: inline-block; }
+    .hint, .foot { color: var(--secondary); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+    .compat { color: #5e4c25; }
+    .foot { border-top: 1px solid var(--line); padding-top: 6px; text-align: center; }
+    .actions { display: flex; gap: 6px; }
+    .action {
+      padding: 0 11px; border: 1px solid #d9d3c4; border-radius: 8px;
+      background: #fffdf7; font-size: 13px; font-weight: 750; line-height: 1.15;
+    }
+    .action:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .primary { flex: 1; background: var(--blue); border-color: var(--blue); color: white; }
+    .primary:hover:not(:disabled) { color: #fff; background: #244ab7; }
+    .build { display: flex; flex-direction: column; gap: 6px; }
+    .specimen {
+      flex: 1; min-height: 96px; display: grid; place-items: center; position: relative;
+      overflow: hidden; overflow: clip; container-type: size; border: 1px solid var(--blue-line); border-radius: 12px;
+      background-color: #edf1fa;
+      background-image: linear-gradient(var(--blue-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--blue-line) 1px, transparent 1px);
+      background-size: 19px 19px;
+      background-position: center;
+    }
+    .specimen::before {
+      content: ""; position: absolute; inset: 10% 50%; width: 1px; background: #2f5bd34d; pointer-events: none;
+    }
+    .specimen::after {
+      content: ""; position: absolute; inset: 50% 5%; height: 1px; background: #2f5bd34d; pointer-events: none;
+    }
+    .glyph {
+      position: relative; z-index: 1; display: block; font-weight: 800; line-height: 1;
+      font-size: clamp(96px, 28vmin, 220px);
+      font-size: min(clamp(96px, 28vmin, 220px), max(96px, 95cqh));
+      text-shadow: .035em .035em #2f5bd322; user-select: text;
+    }
+    .readout {
+      text-align: center; padding: 6px 4px; border-block: 1px solid var(--line);
+      background: #fffdf6; font-variant-numeric: tabular-nums;
+    }
+    .formula { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .65ch; font: 700 clamp(11px, 2.7vw, 14px)/1.3 var(--mono); }
+    .expression, .equation-result { white-space: nowrap; }
+    .equation-result { color: var(--blue); }
+    .details { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 3px; color: var(--secondary); font-size: 11px; line-height: 1.35; }
+    .details code, .card code { font-family: var(--mono); color: var(--ink); }
+    .formula-hint { text-align: center; }
+    .jamo-rows { display: grid; gap: 3px; }
+    .jamo-row { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 6px; align-items: center; }
+    .row-name { font-size: 12px; font-weight: 750; color: var(--secondary); }
+    .strip {
+      display: flex; gap: 5px; padding: 3px; overflow: auto hidden;
+      scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-x; user-select: none;
+    }
+    .strip::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 0 6px; border: 1px solid var(--line); border-radius: 7px;
+      background: white; font-size: 28px; font-weight: 650; line-height: 1;
+    }
+    .chip.none { border-style: dashed; font-size: 12px; }
+    .chip[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .inspect { display: flex; flex-direction: column; gap: 8px; }
+    .inspect-input { flex: 0 0 auto; height: 44px; }
+    .inspect-status { display: grid; gap: 4px; }
+    #inspect-count { font-size: 12px; color: var(--secondary); }
+    .cards {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      grid-auto-rows: max-content; align-content: start; gap: 7px;
+      overflow: auto; padding: 3px 4px 5px 3px; overscroll-behavior: contain; touch-action: pan-y;
+    }
+    .card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0;
+      padding: 9px; text-align: left; border: 1px solid var(--line); border-radius: 8px;
+      background: #fff; font-size: 11px; line-height: 1.25;
+    }
+    button.card:hover { border-color: var(--blue); background: #f5f8ff; }
+    .card-glyph {
+      align-self: stretch; display: grid; place-items: center; min-height: 46px; border-radius: 4px;
+      background: #f0f3fa; color: var(--ink); font-size: 32px; line-height: 1.15;
+    }
+    .card-point { font-size: 12px; font-weight: 750; }
+    .card-type, .card-units, .card-bytes { color: var(--secondary); }
+    .card-bytes { min-width: 0; overflow-wrap: anywhere; }
+    .card-bytes code { display: block; }
+    .card-parts { display: flex; flex-wrap: wrap; gap: 3px; }
+    .part {
+      display: inline-grid; place-items: center; min-width: 19px; height: 20px; padding: 0 2px;
+      border-radius: 3px; background: #edf2ff; color: #2546a2; font-weight: 700;
+    }
+    .part.none { border: 1px dashed #aab9e2; }
+    .toast {
+      position: fixed; z-index: 2; inset: auto 0 22px; display: flex; justify-content: center;
+      padding: 0 12px; pointer-events: none;
+    }
+    .toast span:not(:empty) {
+      padding: 8px 12px; border-radius: 8px; background: var(--ink); color: white;
+      font-size: 13px; box-shadow: 0 3px 12px #22252b38;
+    }
+    @media (max-width: 360px) {
+      .shell { padding-inline: 12px; border-inline: 0; }
+      .tab-icon { display: none; }
+      .chip { font-size: 32px; }
+      .formula .equation-result { flex-basis: 100%; }
+      .action { padding-inline: 8px; }
+    }
+    @media (max-height: 550px) {
+      .shell { padding-block: 8px 6px; gap: 5px; }
+      .seal { flex-basis: 36px; width: 36px; height: 36px; }
+      .seal i:nth-child(2) { right: 8px; }
+      .fix, .build { gap: 5px; }
+      .fix-pair { grid-template-rows: minmax(0, 1fr) 25px minmax(0, 1fr); }
+      .jamo-rows { gap: 0; }
+      .strip { padding-block: 0; }
+      .chip:focus-visible { outline: 2px solid #102654; outline-offset: -4px; }
+      .chip[aria-pressed="true"]:focus-visible { outline-color: white; }
+      .readout { padding-block: 4px; }
+      .details .decimal-detail, .formula-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <span class="seal" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1 id="app-title" data-text="appTitle"></h1>
+    </header>
+    <div class="tabs" role="tablist" aria-labelledby="app-title">
+      <button class="tab" type="button" id="tab-fix" role="tab" aria-controls="fix">
+        <span class="tab-icon" aria-hidden="true">⇣</span><span data-text="tabFix"></span>
+      </button>
+      <button class="tab" type="button" id="tab-build" role="tab" aria-controls="build">
+        <span class="tab-icon" aria-hidden="true">⊞</span><span data-text="tabBuild"></span>
+      </button>
+      <button class="tab" type="button" id="tab-inspect" role="tab" aria-controls="inspect">
+        <span class="tab-icon" aria-hidden="true">⌕</span><span data-text="tabInspect"></span>
+      </button>
+    </div>
+    <section class="panel fix" id="fix" role="tabpanel" aria-labelledby="tab-fix" hidden>
+      <div class="fix-pair">
+        <textarea class="fix-input paper" id="fix-input" spellcheck="false" autocomplete="off"></textarea>
+        <div class="transfer" aria-hidden="true"><span>↓</span></div>
+        <div class="result paper">
+          <div class="result-label" id="result-label" data-text="fixOutLabel"></div>
+          <div class="fix-output" id="fix-output" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="result-label" tabindex="0"></div>
+          <textarea class="fix-output manual-copy" id="manual-copy" aria-labelledby="result-label" readonly hidden></textarea>
+        </div>
+      </div>
+      <p class="status" id="fix-status" role="status"></p>
+      <p class="hint compat" id="compat" data-text="compatHint" hidden></p>
+      <div class="actions">
+        <button class="action primary" type="button" id="copy-fix" data-text="copy"></button>
+        <button class="action" type="button" id="clear" data-text="clear"></button>
+        <button class="action" type="button" id="example" data-text="fixExample"></button>
+      </div>
+      <p class="hint" data-text="fixTip"></p>
+    </section>
+    <section class="panel build" id="build" role="tabpanel" aria-labelledby="tab-build" hidden>
+      <div class="specimen"><span class="glyph" id="glyph" tabindex="0" aria-live="polite"></span></div>
+      <div class="readout">
+        <p class="formula">
+          <span class="expression">0xAC00 + (<span id="formula-l"></span>×21 + <span id="formula-v"></span>)×28 + <span id="formula-t"></span></span>
+          <span class="equation-result">= <span id="decimal"></span> = <span id="point"></span></span>
+        </p>
+        <p class="details">
+          <span id="nth"></span>
+          <span class="decimal-detail"><span data-text="decimal"></span> <code id="value"></code></span>
+          <span><span data-text="utf8"></span> <code id="bytes"></code></span>
+        </p>
+      </div>
+      <p class="hint formula-hint" data-text="formulaHint"></p>
+      <div class="jamo-rows" id="jamo-rows"></div>
+      <div class="actions">
+        <button class="action" id="random" type="button" data-text="random"></button>
+        <button class="action primary" id="copy-letter" type="button" data-text="copyLetter"></button>
+      </div>
+    </section>
+    <section class="panel inspect" id="inspect" role="tabpanel" aria-labelledby="tab-inspect" hidden>
+      <input class="inspect-input paper" id="inspect-input" type="text" spellcheck="false" autocomplete="off">
+      <div class="inspect-status" role="status">
+        <p id="inspect-count"></p>
+        <p class="hint compat" id="nfd-notice" data-text="nfdNotice" hidden></p>
+        <p class="hint compat" id="long-notice" data-text="tooLong" hidden></p>
+      </div>
+      <div class="cards" id="cards" role="region" tabindex="0"></div>
+    </section>
+    <footer class="foot" data-text="foot"></footer>
+  </main>
+  <div class="toast" role="status" aria-live="polite"><span id="toast"></span></div>
+  <script>
+    'use strict';
+    const strings = {
+      ko: {
+        appTitle: '한글 유니코드 실험실',
+        tabFix: '고치기', tabBuild: '조립', tabInspect: '분해',
+        fixPh: '깨진 글자를 여기에 붙여 넣으세요 (예: ㅎㅏㄴㄱㅡㄹ.pdf)',
+        fixOutLabel: '고친 결과',
+        fixEmpty: '맥에서 받은 파일 이름이나 글을 붙여 넣어 보세요',
+        fixNone: '고칠 곳이 없어요. 이미 정상이에요 ✓',
+        fixDone: '자모 {before}개가 글자 {after}개로 붙었어요 ✓',
+        fixExample: '예시 넣기', clear: '지우기', copy: '복사', copyLetter: '글자 복사',
+        copied: '복사했어요', copyFail: '복사하지 못했어요. 길게 눌러 직접 복사해 주세요',
+        fixTip: "파일 이름은 이 도구가 바꿀 수 없어요. 고친 이름을 복사해 '이름 바꾸기'에 붙여 넣으세요",
+        rowL: '초성', rowV: '중성', rowT: '종성', none: '없음',
+        random: '🎲 무작위', nth: '11,172자 중 {n}번째', decimal: '10진수', utf8: 'UTF-8 바이트',
+        utf16: 'UTF-16 단위 {n}개', inspectPh: '문장을 입력하세요 (최대 40자)',
+        typeSyllable: '한글 음절', typeJamo: '한글 자모', typeSpace: '공백', typeOther: '다른 문자',
+        nfdNotice: '쪼개진 자모가 있어요. [고치기] 탭에서 붙일 수 있어요',
+        tooLong: '앞의 40자까지만 보여 줘요', sendToBuild: '눌러서 조립해 보기',
+        foot: '입력한 글은 이 기기 밖으로 나가지 않아요',
+        formulaHint: '한글 음절 = 0xAC00 + (초성×21 + 중성)×28 + 종성',
+        compatHint: '직접 친 ㅎㅏㄴ 같은 낱자는 맥 자소 분리와 달라서 붙지 않아요',
+        nonSyllables: '한글 음절이 아닌 문자 {n}개',
+        truncated: '…'
+      },
+      en: {
+        appTitle: 'Hangul Unicode Lab',
+        tabFix: 'Fix', tabBuild: 'Build', tabInspect: 'Inspect',
+        fixPh: 'Paste broken text here (for example, split Korean file names)',
+        fixOutLabel: 'Fixed result',
+        fixEmpty: 'Paste a file name or text you got from a Mac',
+        fixNone: 'Nothing to fix. It is already fine ✓',
+        fixDone: 'Joined {before} characters into {after} ✓',
+        fixExample: 'Try an example', clear: 'Clear', copy: 'Copy', copyLetter: 'Copy letter',
+        copied: 'Copied', copyFail: 'Could not copy. Press and hold to copy it yourself',
+        fixTip: 'This tool cannot rename files. Copy the fixed name and paste it when you rename',
+        rowL: 'Initial', rowV: 'Vowel', rowT: 'Final', none: 'none',
+        random: '🎲 Random', nth: 'Syllable {n} of 11,172', decimal: 'Decimal', utf8: 'UTF-8 bytes',
+        utf16: '{n} UTF-16 unit(s)', inspectPh: 'Type a sentence (up to 40 characters)',
+        typeSyllable: 'Hangul syllable', typeJamo: 'Hangul jamo', typeSpace: 'Space', typeOther: 'Other',
+        nfdNotice: 'Some jamo are split. Join them in the Fix tab',
+        tooLong: 'Showing the first 40 characters only', sendToBuild: 'Tap to build it',
+        foot: 'Your text never leaves this device',
+        formulaHint: 'Syllable = 0xAC00 + (initial×21 + vowel)×28 + final',
+        compatHint: "Typed letters like ㅎㅏㄴ are not Mac-split text and won't join",
+        nonSyllables: 'Non-syllable characters: {n}',
+        truncated: '…'
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const lang = /^(ko|en)(-|$)/i.exec(params.get('lang') || '')?.[1].toLowerCase()
+      || (/^ko(-|$)/i.test(navigator.language) ? 'ko' : 'en');
+    const t = strings[lang];
+    const format = (key, values) => t[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    const $ = (id) => document.getElementById(id);
+    const element = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    document.documentElement.lang = lang;
+    document.title = t.appTitle;
+    document.querySelectorAll('[data-text]').forEach((node) => { node.textContent = t[node.dataset.text]; });
+
+    const fixInput = $('fix-input');
+    const fixOutput = $('fix-output');
+    const manualCopy = $('manual-copy');
+    const inspectInput = $('inspect-input');
+    for (const [field, key] of [[fixInput, 'fixPh'], [inspectInput, 'inspectPh']]) {
+      field.placeholder = t[key];
+      field.setAttribute('aria-label', t[key]);
+    }
+    $('cards').setAttribute('aria-label', t.tabInspect);
+    document.querySelector('.formula').setAttribute('aria-description', t.formulaHint);
+
+    const SBase = 0xAC00;
+    const LCount = 19;
+    const VCount = 21;
+    const TCount = 28;
+    const NCount = VCount * TCount;
+    const SCount = LCount * NCount;
+    const jamo = [
+      [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],
+      [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],
+      ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ']
+    ];
+    const rowNames = [t.rowL, t.rowV, t.rowT];
+    const rowSizes = [LCount, VCount, TCount];
+    const defaultSelection = [18, 0, 4];
+    const splitIndex = (index) => [Math.floor(index / NCount), Math.floor(index % NCount / TCount), index % TCount];
+    const compose = (l, v, final) => String.fromCodePoint(SBase + (l * VCount + v) * TCount + final);
+    const decompose = (char) => splitIndex(char.codePointAt(0) - SBase);
+    const hex = (n, digits) => n.toString(16).toUpperCase().padStart(digits, '0');
+    const codePoint = (char) => 'U+' + hex(char.codePointAt(0), 4);
+    const encoder = new TextEncoder();
+    const utf8 = (char) => Array.from(encoder.encode(char), (byte) => hex(byte, 2)).join(' ');
+    function countPoints(text) {
+      let count = 0;
+      for (const char of text) count++;
+      return count;
+    }
+
+    function readSetting(key) {
+      try { return localStorage.getItem('hul:' + key); } catch { return null; }
+    }
+    function writeSetting(key, value) {
+      try { localStorage.setItem('hul:' + key, value); } catch { /* Storage is optional. */ }
+    }
+    function restoreSelection() {
+      const saved = readSetting('build');
+      if (!/^\d+,\d+,\d+$/.test(saved || '')) return defaultSelection;
+      const parts = saved.split(',').map(Number);
+      return parts.every((part, row) => part < rowSizes[row]) ? parts : defaultSelection;
+    }
+
+    const tabIds = ['fix', 'build', 'inspect'];
+    const tabs = tabIds.map((id) => $('tab-' + id));
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const demo = location.hash === '#demo' || params.get('thumb') === '1';
+    let activeTab;
+    let selection = demo ? defaultSelection : restoreSelection();
+    let focusRow = 0;
+    let fixedText = '';
+    let toastTimer;
+
+    function setTab(id, { focus = false, save = true } = {}) {
+      activeTab = id;
+      for (const [index, panelId] of tabIds.entries()) {
+        const selected = id === panelId;
+        tabs[index].setAttribute('aria-selected', String(selected));
+        tabs[index].tabIndex = selected ? 0 : -1;
+        $(panelId).hidden = !selected;
+        if (selected && focus) tabs[index].focus({ preventScroll: true });
+      }
+      if (save) writeSetting('tab', id);
+      if (id === 'build') revealSelection();
+    }
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => setTab(tabIds[index])));
+
+    const animations = new WeakMap();
+    function animate(node, frames, duration) {
+      animations.get(node)?.cancel();
+      if (!motion.matches && !document.hidden) {
+        animations.set(node, node.animate(frames, { duration, easing: 'ease-out' }));
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) document.getAnimations().forEach((animation) => animation.cancel());
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) document.getAnimations().forEach((animation) => animation.cancel());
+    });
+
+    const segmenter = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(lang, { granularity: 'grapheme' }) : null;
+
+    function appendHighlights(fragment, source, output) {
+      const input = [...source];
+      let cursor = 0;
+      for (const char of output) {
+        let consumed = '';
+        let end = cursor;
+        // Canonical equivalents have the same NFD, which bounds the search.
+        const limit = Math.min(input.length, cursor + [...char.normalize('NFD')].length);
+        while (end < limit) {
+          consumed += input[end++];
+          if (consumed.normalize('NFC') === char) break;
+        }
+        if (consumed.normalize('NFC') === char) {
+          cursor = end;
+          fragment.append(consumed !== char ? element('mark', '', char) : char);
+        } else {
+          // A reordered combining sequence may have no contiguous match.
+          return false;
+        }
+      }
+      return cursor === input.length;
+    }
+
+    function updateFix() {
+      const source = fixInput.value;
+      fixedText = source.normalize('NFC');
+      const changed = fixedText !== source;
+      const status = $('fix-status');
+      const before = changed ? countPoints(source) : 0;
+      const after = changed ? countPoints(fixedText) : 0;
+      let end = fixedText.length;
+      if (end > 20000) {
+        end = 0;
+        let count = 0;
+        for (const char of fixedText) {
+          if (count++ === 20000) break;
+          end += char.length;
+        }
+      }
+      const output = fixedText.slice(0, end);
+      manualCopy.hidden = true;
+      manualCopy.value = '';
+      fixOutput.hidden = false;
+      fixOutput.replaceChildren();
+      if (changed && before <= 5000 && after <= 5000) {
+        const segments = segmenter ? segmenter.segment(source) : [{ segment: source }];
+        const highlights = document.createDocumentFragment();
+        for (const { segment } of segments) {
+          const normalized = segment.normalize('NFC');
+          if (segment === normalized) {
+            highlights.append(segment);
+          } else {
+            const part = document.createDocumentFragment();
+            if (appendHighlights(part, segment, normalized)) highlights.append(part);
+            else highlights.append(element('mark', '', normalized));
+          }
+        }
+        fixOutput.append(highlights);
+      } else {
+        fixOutput.textContent = output;
+      }
+      if (end < fixedText.length) fixOutput.append(element('span', 'overflow-note', t.truncated));
+      if (changed) {
+        const message = format('fixDone', { before, after });
+        const check = element('span', 'check', '✓');
+        status.replaceChildren(message.slice(0, -1), check);
+        animate(check, [{ transform: 'scale(.55)', opacity: .3 }, { transform: 'scale(1)', opacity: 1 }], 160);
+      } else {
+        status.textContent = source ? t.fixNone : t.fixEmpty;
+      }
+      $('compat').hidden = changed || !/[\u3131-\u318e]/u.test(source);
+      $('copy-fix').disabled = !fixedText;
+      $('clear').disabled = !source;
+    }
+    fixInput.addEventListener('input', updateFix);
+    $('clear').addEventListener('click', () => {
+      fixInput.value = '';
+      updateFix();
+      fixInput.focus();
+    });
+    $('example').addEventListener('click', () => {
+      fixInput.value = '한글 문서.pdf\n하루한판 사진.jpg'.normalize('NFD');
+      updateFix();
+    });
+
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      $('toast').textContent = message;
+      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 1600);
+    }
+    function fallbackCopy(value) {
+      const originalFocus = document.activeElement;
+      const field = element('textarea');
+      field.value = value;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0;pointer-events:none';
+      document.body.append(field);
+      try {
+        field.focus({ preventScroll: true });
+        field.select();
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        originalFocus?.focus({ preventScroll: true });
+      }
+    }
+    async function copyText(value, output) {
+      if (!value) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch { /* Try the synchronous clipboard command below. */ }
+      if (!copied) {
+        try { copied = fallbackCopy(value); } catch { /* Select the result below. */ }
+      }
+      if (!copied && output === fixOutput && (value !== fixedText || activeTab !== 'fix')) return;
+      if (!copied && output === fixOutput && fixOutput.querySelector('.overflow-note')) {
+        manualCopy.value = value;
+        manualCopy.hidden = false;
+        fixOutput.hidden = true;
+        manualCopy.focus({ preventScroll: true });
+        manualCopy.select();
+      } else if (!copied) {
+        output.focus({ preventScroll: true });
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selectedText = window.getSelection();
+        selectedText.removeAllRanges();
+        selectedText.addRange(range);
+      }
+      showToast(copied ? t.copied : t.copyFail);
+    }
+    $('copy-fix').addEventListener('click', () => copyText(fixedText, fixOutput));
+    $('copy-letter').addEventListener('click', () => copyText($('glyph').textContent, $('glyph')));
+
+    function enableStripDrag(strip) {
+      let drag = null;
+      let suppressClick = false;
+      strip.addEventListener('wheel', (event) => {
+        if (event.ctrlKey || strip.scrollWidth <= strip.clientWidth) return;
+        const vertical = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+        if (vertical) {
+          const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? strip.clientWidth : 1;
+          strip.scrollLeft += event.deltaY * unit;
+          event.preventDefault();
+        }
+      }, { passive: false });
+      strip.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        suppressClick = false;
+        drag = { id: event.pointerId, x: event.clientX, left: strip.scrollLeft, moved: false };
+      });
+      strip.addEventListener('pointermove', (event) => {
+        if (drag?.id !== event.pointerId || !event.buttons) return;
+        const dx = event.clientX - drag.x;
+        if (!drag.moved && Math.abs(dx) < 5) return;
+        if (!drag.moved) {
+          drag.moved = true;
+          strip.setPointerCapture(event.pointerId);
+        }
+        strip.scrollLeft = drag.left - dx;
+        event.preventDefault();
+      });
+      function endDrag(event) {
+        if (drag?.id !== event.pointerId) return;
+        suppressClick = drag.moved;
+        drag = null;
+      }
+      strip.addEventListener('pointercancel', endDrag);
+      strip.addEventListener('pointerup', endDrag);
+      strip.addEventListener('click', (event) => {
+        if (!suppressClick || event.detail === 0) return;
+        suppressClick = false;
+        event.stopImmediatePropagation();
+      }, true);
+    }
+
+    const strips = jamo.map((letters, row) => {
+      const wrapper = element('div', 'jamo-row');
+      const label = element('span', 'row-name', rowNames[row]);
+      label.id = 'row-' + row;
+      const strip = element('div', 'strip');
+      strip.setAttribute('role', 'group');
+      strip.setAttribute('aria-labelledby', label.id);
+      letters.forEach((letter, index) => {
+        const chip = element('button', letter ? 'chip' : 'chip none', letter || t.none);
+        chip.type = 'button';
+        chip.addEventListener('focus', () => { focusRow = row; });
+        chip.addEventListener('click', () => chooseChip(row, index));
+        strip.append(chip);
+      });
+      enableStripDrag(strip);
+      wrapper.append(label, strip);
+      $('jamo-rows').append(wrapper);
+      return strip;
+    });
+
+    function revealSelection() {
+      strips.forEach((strip, row) => {
+        const chip = strip.children[selection[row]];
+        const box = chip.getBoundingClientRect();
+        const track = strip.getBoundingClientRect();
+        if (box.left < track.left + 3 || box.right > track.right - 3) {
+          strip.scrollLeft += (box.left + box.right - track.left - track.right) / 2;
+        }
+      });
+    }
+    window.addEventListener('resize', () => { if (activeTab === 'build') revealSelection(); });
+
+    function renderBuild(previous = null) {
+      const char = compose(...selection);
+      const cp = char.codePointAt(0);
+      $('glyph').textContent = char;
+      if (previous) animate($('glyph'), [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 160);
+      const values = [
+        ...selection.map(String), String(cp), codePoint(char), String(cp), utf8(char)
+      ];
+      ['formula-l', 'formula-v', 'formula-t', 'decimal', 'point', 'value', 'bytes'].forEach((id, index) => {
+        const node = $(id);
+        if (previous && node.textContent !== values[index]) {
+          animate(node, [{ color: '#2f5bd3', backgroundColor: '#dce7ff' }, { backgroundColor: '#dce7ff00' }], 300);
+        }
+        node.textContent = values[index];
+      });
+      $('nth').textContent = format('nth', { n: (cp - SBase + 1).toLocaleString(lang) });
+      strips.forEach((strip, row) => {
+        Array.from(strip.children).forEach((chip, index) => {
+          const selected = index === selection[row];
+          chip.setAttribute('aria-pressed', String(selected));
+          chip.tabIndex = selected ? 0 : -1;
+        });
+      });
+      if (activeTab === 'build') revealSelection();
+    }
+    function setSelection(parts) {
+      const previous = selection;
+      selection = parts;
+      writeSetting('build', selection.join(','));
+      renderBuild(previous);
+    }
+    function chooseChip(row, index, focus = false) {
+      focusRow = row;
+      const parts = selection.slice();
+      parts[row] = index;
+      setSelection(parts);
+      if (focus) strips[row].children[index].focus({ preventScroll: true });
+    }
+    function randomize() {
+      const chipFocused = strips.some((strip) => strip.contains(document.activeElement));
+      setSelection(splitIndex(Math.floor(Math.random() * SCount)));
+      if (chipFocused) strips[focusRow].children[selection[focusRow]].focus({ preventScroll: true });
+    }
+    $('random').addEventListener('click', randomize);
+
+    const conjoining = /[\u1100-\u11ff\ua960-\ua97f\ud7b0-\ud7ff]/u;
+    const compatibility = /[\u3130-\u318f]/u;
+    function classify(char) {
+      const index = char.codePointAt(0) - SBase;
+      if (index >= 0 && index < SCount) return 'typeSyllable';
+      if (conjoining.test(char) || compatibility.test(char)) return 'typeJamo';
+      return /\s/u.test(char) ? 'typeSpace' : 'typeOther';
+    }
+    function makeCard(char, type) {
+      const syllable = type === 'typeSyllable';
+      const card = element(syllable ? 'button' : 'article', 'card');
+      const display = type === 'typeSpace' ? '␣' : char;
+      card.append(element('span', 'card-glyph', display), element('code', 'card-point', codePoint(char)),
+        element('span', 'card-type', t[type]));
+      if (syllable) {
+        const parts = decompose(char);
+        const chips = element('span', 'card-parts');
+        parts.forEach((index, row) => {
+          const letter = jamo[row][index];
+          const chip = element('span', letter ? 'part' : 'part none', letter || t.none);
+          chip.title = rowNames[row];
+          chips.append(chip);
+        });
+        card.type = 'button';
+        card.title = t.sendToBuild;
+        card.setAttribute('aria-description', t.sendToBuild);
+        card.append(chips, element('code', '', '(' + parts.join(', ') + ')'));
+        card.addEventListener('click', () => {
+          setSelection(parts);
+          setTab('build', { focus: true });
+        });
+      }
+      const bytes = element('span', 'card-bytes', t.utf8);
+      bytes.append(element('code', '', utf8(char)));
+      card.append(bytes, element('span', 'card-units', format('utf16', { n: char.length })));
+      return card;
+    }
+    function updateInspect(composing = false) {
+      const points = [];
+      let tooLong = false;
+      for (const char of inspectInput.value) {
+        if (points.length === 40) {
+          tooLong = true;
+          break;
+        }
+        points.push(char);
+      }
+      const text = points.join('');
+      if (tooLong && !composing) inspectInput.value = text;
+      $('long-notice').hidden = !tooLong;
+      const jamoCount = points.filter((char) => conjoining.test(char)).length;
+      const normalizedJamoCount = [...text.normalize('NFC')].filter((char) => conjoining.test(char)).length;
+      $('nfd-notice').hidden = normalizedJamoCount >= jamoCount;
+      const cards = document.createDocumentFragment();
+      let nonSyllables = 0;
+      for (const char of points) {
+        const type = classify(char);
+        if (type !== 'typeSyllable') nonSyllables++;
+        cards.append(makeCard(char, type));
+      }
+      $('inspect-count').textContent = format('nonSyllables', { n: nonSyllables });
+      $('cards').replaceChildren(cards);
+      $('cards').scrollTop = 0;
+    }
+    inspectInput.addEventListener('input', (event) => updateInspect(event.isComposing));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.isComposing || event.target.matches('input, textarea, [contenteditable]')) return;
+      const { key } = event;
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && key.toLowerCase() === 'c') {
+        if (activeTab === 'fix' && fixedText) {
+          event.preventDefault();
+          copyText(fixedText, fixOutput);
+        } else if (activeTab === 'build') {
+          event.preventDefault();
+          copyText($('glyph').textContent, $('glyph'));
+        }
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (['1', '2', '3'].includes(key)) {
+        event.preventDefault();
+        setTab(tabIds[Number(key) - 1], { focus: true });
+        return;
+      }
+      if (tabs.includes(event.target) && (key === 'ArrowLeft' || key === 'ArrowRight')) {
+        event.preventDefault();
+        const step = key === 'ArrowLeft' ? -1 : 1;
+        setTab(tabIds[(tabs.indexOf(event.target) + step + tabs.length) % tabs.length], { focus: true });
+        return;
+      }
+      if (activeTab !== 'build') return;
+      if (key.toLowerCase() === 'r') {
+        event.preventDefault();
+        randomize();
+      } else if (key === 'ArrowUp' || key === 'ArrowDown') {
+        event.preventDefault();
+        const step = key === 'ArrowUp' ? -1 : 1;
+        focusRow = (focusRow + step + strips.length) % strips.length;
+        revealSelection();
+        strips[focusRow].children[selection[focusRow]].focus({ preventScroll: true });
+      } else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+        event.preventDefault();
+        const step = key === 'ArrowLeft' ? -1 : 1;
+        const size = rowSizes[focusRow];
+        chooseChip(focusRow, (selection[focusRow] + step + size) % size, true);
+      }
+    });
+
+    function selfCheck() {
+      function assert(condition, name) {
+        if (!condition) throw new Error('Hangul self-check failed: ' + name);
+      }
+      assert(compose(18, 0, 4) === '한' && compose(18, 0, 4).codePointAt(0) === 0xD55C, 'compose 한');
+      assert(compose(...decompose('똠')) === '똠', 'round-trip 똠');
+      assert('한글'.normalize('NFD').normalize('NFC') === '한글', 'normalization');
+      assert(utf8('한') === 'ED 95 9C', 'UTF-8');
+      for (let index = 0; index < SCount; index++) {
+        const parts = splitIndex(index);
+        const char = compose(...parts);
+        assert(char.codePointAt(0) === SBase + index && decompose(char).every((part, row) => part === parts[row]), 'index ' + index);
+      }
+      console.log('ok');
+    }
+
+    if (demo) inspectInput.value = '하루한판';
+    updateFix();
+    updateInspect();
+    renderBuild();
+    const storedTab = readSetting('tab');
+    setTab(demo ? 'build' : tabIds.includes(storedTab) ? storedTab : 'fix', { save: false });
+    if (activeTab === 'fix' && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      fixInput.focus({ preventScroll: true });
+    }
+    if (location.hash === '#test') selfCheck();
+  </script>
+</body>
+</html>

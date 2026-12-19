@@ -1,0 +1,21 @@
+{
+  "slug": "hangul-unicode-lab",
+  "date": "2026-11-27",
+  "category": "tech",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "한글 자소 분리 해결 · 유니코드 조합 실험실",
+    "desc": "맥에서 받은 파일 이름이 'ㅎㅏㄴㄱㅡㄹ'처럼 깨졌나요? 붙여 넣으면 바로 고쳐 드려요. 자모 버튼으로 11,172자를 직접 조립하며 한글 코드 공식도 볼 수 있어요.",
+    "howto": "위쪽 탭 3개 중 하나를 고르세요. [고치기]에는 깨진 글자를 붙여 넣고 '복사'를 누르면 돼요. [조립]에서는 초성·중성·종성 버튼을 눌러 글자를 만들어요. [분해]에 문장을 넣으면 글자마다 코드값과 UTF-8 바이트가 나와요. 키보드로는 숫자 1~3으로 탭을 바꾸고, 조립 탭에서 R을 누르면 무작위 글자가 나와요.",
+    "about": "맥(macOS)은 파일 이름을 자모로 쪼개진 NFD 형태로 저장할 때가 있어요. 윈도우에서는 그 이름이 'ㅎㅏㄴ'처럼 보여요. 이 도구는 브라우저 기본 기능인 NFC 정규화로 자모를 다시 붙여요. 입력한 글은 이 기기 밖으로 나가지 않고 저장되지도 않아요. 한글 음절 코드는 0xAC00 + (초성×21 + 중성)×28 + 종성 공식으로 정해져요.",
+    "tags": ["자소분리", "한글 유니코드"]
+  },
+  "en": {
+    "title": "Hangul Unicode Lab: Fix Split Syllables",
+    "desc": "Paste file names with split Korean letters and fix them in one tap. Build any of the 11,172 Hangul syllables from jamo and watch the Unicode formula work.",
+    "howto": "Pick one of the 3 tabs at the top. In Fix, paste the broken text and tap Copy. In Build, tap initial, vowel and final buttons to make a syllable. In Inspect, type a sentence to see each character's code point and UTF-8 bytes. On a keyboard, keys 1–3 switch tabs and R gives a random syllable in Build.",
+    "about": "macOS sometimes stores file names in decomposed (NFD) form, so on Windows they show up as loose jamo. This tool joins them back with NFC normalization, which is built into the browser. Your text never leaves this device and is never saved. Every Hangul syllable's code is 0xAC00 + (initial×21 + vowel)×28 + final.",
+    "tags": ["hangul", "unicode"]
+  }
+}
