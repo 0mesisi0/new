@@ -1,0 +1,21 @@
+{
+  "slug": "geminid-wish-catch",
+  "date": "2026-11-27",
+  "category": "cool",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "쌍둥이자리 유성우 소원 잡기",
+    "desc": "12월 밤하늘에 쏟아지는 별똥별을 사라지기 전에 톡! 비행기와 인공위성은 속지 말고 피하세요. 60초 동안 소원을 몇 번 빌 수 있을까요?",
+    "howto": "별똥별이 지나가는 순간 그 위를 누르세요. 깜빡이는 비행기와 천천히 가는 인공위성을 누르면 감점이에요. 연속으로 잡으면 점수가 두 배, 금빛 불덩이 유성은 3점! 키보드는 스페이스바로 가장 밝게 빛나는 순간을 맞춰 잡아요.",
+    "about": "쌍둥이자리 유성우는 소행성 3200 파에톤이 남긴 부스러기가 지구 대기에 부딪히며 생겨요. 매년 12월 중순에 가장 많이 떨어지고, 아주 맑고 어두운 곳에서는 한 시간에 100개 넘게 보이기도 해요. 2026년 극대는 12월 14일 무렵으로 예상되지만, 정확한 시각은 한국천문연구원 발표를 확인하세요. 게임은 소원을 자동으로 저장하거나 전송하지 않아요. 내보낸 이미지에는 소원이 담겨요.",
+    "tags": ["쌍둥이자리 유성우", "별똥별", "소원"]
+  },
+  "en": {
+    "title": "Geminid Wish Catcher",
+    "desc": "Tap shooting stars before they fade in a 60-second December meteor shower. Don't be fooled by planes and satellites. How many wishes can you make?",
+    "howto": "Tap a shooting star while it streaks across the sky. Tapping a blinking plane or a slow satellite costs points. Catch 5 in a row for double points, and golden fireballs are worth 3. On a keyboard, press Space when a meteor is at its brightest.",
+    "about": "The Geminids come from debris left by asteroid 3200 Phaethon burning up in Earth's atmosphere. They peak every mid-December, and under very dark, clear skies you can see more than 100 an hour. The 2026 peak is expected around December 14. Check the Korea Astronomy and Space Science Institute announcement for exact times. The game never stores or sends your wish automatically. Exported images include your wish.",
+    "tags": ["geminids", "meteor shower", "shooting star"]
+  }
+}
