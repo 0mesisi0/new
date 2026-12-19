@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff2d7; background: #0f1630; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; }
+  [hidden] { display: none !important; }
+  button, input { font: inherit; }
+  button { min-height: 48px; border-radius: 12px; cursor: pointer; touch-action: manipulation; font-weight: 750; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #ffcf5a; outline-offset: 3px; }
+  .scene, .play, .panel { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .play { touch-action: none; cursor: grab; }
+  .play.pulling { cursor: grabbing; }
+  .play:focus-visible { outline: 2px solid #ffcf5a; outline-offset: -3px; }
+  .center { position: absolute; left: 50%; translate: -50% 0; width: min(100% - 32px, 460px); text-align: center; }
+  #start { background: linear-gradient(180deg, #0c14286b, #0c14283d 22%, transparent 36%); }
+  .intro { top: clamp(36px, 8.4dvh, 100px); }
+  h1 { margin: 0 auto; max-width: 15ch; font-family: ui-serif, Georgia, 'Batang', serif; font-size: clamp(30px, 7.5vmin, 55px); line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; text-shadow: 0 3px 22px #040710; }
+  :lang(ko) h1 { max-width: 13ch; word-break: keep-all; line-height: 1.12; }
+  .intro p { margin: 12px auto 0; max-width: 35ch; font-size: clamp(13px, 2.5vmin, 16px); line-height: 1.45; color: #e3dfec; text-wrap: balance; word-break: keep-all; }
+  .controls { bottom: max(18px, min(6dvh, 48px)); max-width: 340px; display: grid; gap: 8px; padding: 12px; border: 1px solid #cbb18540; border-radius: 20px; background: #111932e8; box-shadow: 0 16px 40px #0a102859; }
+  .controls input { width: 100%; min-height: 48px; padding: 0 11px; border: 1px solid #a897734d; border-radius: 10px; background: #0d142c; color: #fff2d7; }
+  .controls input::placeholder { font-size: clamp(12px, 3.4vw, 14px); color: #bdc5dc; opacity: 1; }
+  .primary { border: 1px solid #ffe1a1; color: #302019; background: linear-gradient(113deg, #ffe2a0, #ffcf5a 64%, #edb758); box-shadow: 0 3px 0 #936735, 0 6px 16px #0b102c50; }
+  .primary:active { translate: 0 2px; box-shadow: 0 1px 0 #936735; }
+  .secondary { border: 1px solid #d5b37b66; background: #17213e; color: #fff0d0; }
+  .best { margin: 3px 0 0; color: #e7cc94; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .sound { position: absolute; z-index: 5; top: 10px; right: max(10px, calc((100vw - 620px) / 2)); width: 48px; padding: 10px; border-radius: 50%; background: #131d39dc; border: 1px solid #ac98665e; color: #f9dda0; }
+  .sound canvas { display: block; width: 26px; height: 26px; }
+  .hud { pointer-events: none; position: absolute; top: 16px; left: 50%; translate: -50% 0; width: min(100% - 32px, 608px); text-align: center; }
+  .total { position: absolute; left: 0; top: 6px; text-align: left; margin: 0; color: #e6d3ac; font-size: 16px; }
+  .total strong { display: block; margin-top: 2px; font-size: clamp(21px, 5vmin, 34px); color: #fff3dc; }
+  .counter, .combo, .total strong { font-variant-numeric: tabular-nums; }
+  .counter { font-size: clamp(32px, 8vmin, 52px); font-weight: 850; line-height: 1.15; letter-spacing: -.045em; }
+  .combo { margin-top: 3px; font-size: 16px; font-weight: 750; color: #ffcf5a; }
+  .feedback { bottom: 10%; min-height: 64px; pointer-events: none; text-shadow: 0 2px 8px #0b1128; }
+  .judge { display: block; color: #fff7e6; font-weight: 850; font-size: clamp(23px, 5vmin, 38px); text-shadow: 0 0 16px #ffcf5a91, 0 3px 5px #0b1128; }
+  .feedback.final-ring { bottom: 19%; }
+  .timing, .hint { display: block; font-size: 16px; font-weight: 700; color: #ffe090; }
+  .miss { color: #c0c9dc; }
+  .hint { display: inline-block; border-radius: 999px; padding: 10px 16px; background: #141d37ed; border: 1px solid #f5d18555; animation: breathe 1.7s ease-in-out infinite alternate; }
+  @keyframes breathe { from { opacity: .76; } to { opacity: 1; } }
+  .pop { animation: pop .22s ease-out both; }
+  @keyframes pop { from { scale: 1.4; } to { scale: 1; } }
+  .flash { animation: flash .36s ease-out; }
+  @keyframes flash { from { background: #ffcf5a; color: #262035; } to { background: #141d37ed; color: #ffe090; } }
+  .finale { bottom: 9%; text-shadow: 0 2px 14px #371e38, 0 2px 3px #2d2038; }
+  .finale strong { display: block; font-size: clamp(34px, 9vmin, 58px); line-height: 1.12; text-wrap: balance; }
+  .finale span { display: block; margin-top: 7px; font-size: clamp(16px, 3.5vmin, 23px); }
+  .result { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 64px 10px 8px; background: #131a36ad; }
+  .result canvas { display: block; flex: none; height: min(calc(100dvh - 184px), 143.11vw, 622.22px); width: min(92vw, 400px); filter: drop-shadow(0 10px 24px #090d22a6); }
+  .actions { width: min(92vw, 400px); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .actions .primary { grid-column: 1 / -1; }
+  .toast { z-index: 8; bottom: 126px; color: #fff4d8; pointer-events: none; }
+  .toast span { display: inline-block; border-radius: 10px; background: #0e162b; border: 1px solid #a78c5b; padding: 10px 12px; }
+  .paused { z-index: 4; display: grid; place-items: center; background: #0c142acb; touch-action: none; }
+  .paused button { max-width: calc(100% - 36px); padding: 10px 18px; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-height: 540px) {
+    .intro { top: 24px; }
+    :lang(en) h1 { font-size: clamp(26px, 8.6vw, 40px); }
+    .intro p { margin-top: 6px; }
+    .controls { bottom: 10px; padding: 8px; gap: 5px; }
+    .feedback { bottom: 5%; }
+  }
+  @media (max-height: 360px) {
+    .intro { top: 6px; }
+    h1 { font-size: 23px; }
+    .controls { bottom: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <section class="panel" id="start">
+    <div class="center intro"><h1 id="title"></h1><p id="startSub"></p></div>
+    <form class="center controls" id="startForm" autocomplete="off">
+      <input type="text" id="wish" autocomplete="off" enterkeyhint="go">
+      <button class="primary" id="startBtn" type="submit"></button>
+      <p class="best" id="startBest" hidden></p>
+    </form>
+  </section>
+  <div class="play" id="playArea" role="application" tabindex="0" aria-describedby="playHelp" hidden></div>
+  <p class="sr" id="playHelp" hidden></p>
+  <div class="sr" id="windowCue" aria-live="assertive" aria-atomic="true"></div>
+  <div class="hud" id="hud" hidden>
+    <p class="total"><span id="scoreLabel"></span><strong id="score"></strong></p>
+    <div class="counter" id="counter"></div><div class="combo" id="combo" hidden></div>
+  </div>
+  <div class="center feedback" id="feedback" hidden aria-live="polite">
+    <span class="hint" id="hint"></span>
+    <span class="judge" id="judge" hidden></span><span class="timing" id="timing" hidden></span>
+  </div>
+  <div class="center finale" id="finale" hidden><strong id="finalYear"></strong><span id="finalGreet"></span></div>
+  <section class="panel result" id="result" aria-labelledby="resultHeading" hidden>
+    <h2 class="sr" id="resultHeading" tabindex="-1"></h2>
+    <canvas id="card" width="360" height="560" aria-hidden="true"></canvas>
+    <div class="actions">
+      <button class="primary" id="again" type="button"></button>
+      <button class="secondary" id="save" type="button"></button>
+      <button class="secondary" id="copy" type="button"></button>
+    </div>
+  </section>
+  <div class="panel paused" id="pause" hidden><button class="secondary" id="resume" type="button"></button></div>
+  <div class="center toast" role="status"><span id="toast" hidden></span></div>
+  <button class="sound" id="sound" type="button"><canvas id="soundIcon" width="52" height="52" aria-hidden="true"></canvas></button>
+</main>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '제야의 종 33번 치기',
+    startSub: '꾹 눌러 당기고, 떼서 댕~ 울림이 잦아들 때 다음 종을 쳐요',
+    wishPh: '새해 소원 한 줄 (선택, 20자)', startBtn: '종 치러 가기',
+    bestLabel: n => `최고 점수 ${n}`, holdHint: '꾹 눌렀다 떼세요',
+    playHelp: '스페이스바나 엔터를 꾹 눌러 당기세요. “떼세요” 안내나 높은 신호음에 키를 떼면 깊은 울림이 나요. “여운” 안내나 낮은 신호음은 다음 종을 칠 여운 구간이 열렸다는 뜻이에요.',
+    powerCue: '떼세요', humCue: '여운',
+    counter: n => `${n} / 33`, scoreLabel: '점수', combo: n => `콤보 ×${n}`,
+    deep: '깊은 울림', good: '좋은 울림', hard: '쾅! 너무 세요', soft: '통… 약해요',
+    onHum: '여운 이어 치기', tooSoon: '급해요, 소리가 겹쳐요', faded: '여운이 끊겼어요',
+    finaleGreet: '새해 복 많이 받으세요',
+    finaleYear: (y, ganji, animal, emoji) => `${y} ${ganji}년 ${emoji}`,
+    yearLine: (y, ganji, animal, emoji) => `${y} ${ganji}년 첫 종소리 ${emoji}`,
+    defaultWish: '올해도 수고했어요, 새해엔 더 좋은 일만',
+    bestNow: n => `최고 ${n}`, stats: (d, c) => `깊은 울림 ${d}/33 · 최고 콤보 ${c}`,
+    newBest: '신기록!', again: '다시 치기', save: '이미지 저장', copy: '텍스트 복사',
+    saved: '이미지를 저장했어요', saveFail: '저장에 실패했어요. 화면을 캡처해 주세요',
+    copied: '복사했어요', copyFail: '복사하지 못했어요',
+    soundOn: '소리 켜기', soundOff: '소리 끄기',
+    paused: '잠시 멈춤, 화면을 누르면 이어서 쳐요', footer: 'play.mesisi.net',
+    titles: ['살살 치는 새해 손님', '첫 종 치는 견습생', '여운을 아는 사람', '동네 종지기', '새해를 여는 종지기', '전설의 종지기']
+  },
+  en: {
+    appTitle: 'Ring the Year-End Bell 33 Times',
+    startSub: 'Hold to pull, release to ring. Strike again as the hum fades.',
+    wishPh: "One-line New Year's wish (optional, 20 chars)", startBtn: 'Go ring the bell',
+    bestLabel: n => `Best ${n}`, holdHint: 'Press, hold, then release',
+    playHelp: 'Hold Space or Enter to pull. Release on “Release” or the high tone for a Deep Ring. “Hum” or the low tone marks the start of the window for your next hit.',
+    powerCue: 'Release', humCue: 'Hum',
+    counter: n => `${n} / 33`, scoreLabel: 'Score', combo: n => `Combo ×${n}`,
+    deep: 'Deep Ring', good: 'Good Ring', hard: 'Clang! Too hard', soft: 'Tunk… too soft',
+    onHum: 'On the hum', tooSoon: 'Too soon, it clashes', faded: 'The hum faded',
+    finaleGreet: 'Happy New Year',
+    finaleYear: (y, ganji, animal, emoji) => `${y} Year of the ${animal} ${emoji}`,
+    yearLine: (y, ganji, animal, emoji) => `${y} Year of the ${animal}: First Bell ${emoji}`,
+    defaultWish: 'You did well this year. Only good things ahead',
+    bestNow: n => `Best ${n}`, stats: (d, c) => `Deep Rings ${d}/33 · Best combo ${c}`,
+    newBest: 'NEW BEST!', again: 'Ring again', save: 'Save image', copy: 'Copy text',
+    saved: 'Image saved', saveFail: 'Could not save. Please take a screenshot.',
+    copied: 'Copied', copyFail: 'Could not copy',
+    soundOn: 'Sound on', soundOff: 'Sound off',
+    paused: 'Paused. Tap to keep ringing', footer: 'play.mesisi.net',
+    titles: ['Gentle New Year Guest', 'Apprentice Bell Ringer', 'One Who Hears the Hum', 'Neighborhood Bell Keeper', 'Bell Keeper of the New Year', 'Legendary Bell Keeper'],
+    animals: ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Sheep', 'Monkey', 'Rooster', 'Dog', 'Pig']
+  }
+};
+
+const query = new URLSearchParams(location.search);
+const lang = /^ko\b/i.test(query.get('lang') || navigator.language || 'ko') ? 'ko' : 'en';
+const t = strings[lang];
+const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map(el => [el.id, el]));
+document.documentElement.lang = lang;
+document.title = ui.title.textContent = t.appTitle;
+for (const key of ['startSub', 'startBtn', 'scoreLabel', 'again', 'save', 'copy']) ui[key].textContent = t[key];
+ui.wish.placeholder = t.wishPh;
+ui.wish.setAttribute('aria-label', t.wishPh);
+ui.hint.textContent = t.holdHint;
+ui.resume.textContent = t.paused;
+ui.finalGreet.textContent = t.finaleGreet;
+ui.playArea.setAttribute('aria-label', t.appTitle);
+ui.playHelp.textContent = t.playHelp;
+
+const COUNT = 33;
+const SWING = .22;
+const RETURN = .6;
+const glyphs = ['🐭', '🐮', '🐯', '🐰', '🐲', '🐍', '🐴', '🐑', '🐵', '🐔', '🐶', '🐷'];
+const stamps = ['🧤', '🔔', '🌙', '🏮', '✨', '🐉'];
+const thresholds = [.25, .45, .65, .85, Infinity];
+const prefersLessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
+const fade = (value, start, end) => clamp((value - start) / (end - start));
+const lerp = (from, to, amount) => from + (to - from) * amount;
+const points = (power, timing, combo) => Math.round((power + timing) * (1 + Math.min(combo, 10) * .1));
+const MAX = Array.from({ length: COUNT - 1 }, (_, i) => points(100, 50, i + 1))
+  .reduce((sum, value) => sum + value, points(100, 0, 0));
+const powerJudgment = p => p < .45 ? 'soft' : p < .70 ? 'good' : p <= .90 ? 'deep' : 'hard';
+const powerPoints = { soft: 20, good: 60, deep: 100, hard: 30 };
+const humRatio = age => Math.exp(-age / 1.6);
+const inWindow = ratio => ratio >= .25 && ratio <= .45;
+const zodiacIndex = y => (y - 4) % 12;
+const ganji = y => '갑을병정무기경신임계'[(y - 4) % 10] + '자축인묘진사오미신유술해'[zodiacIndex(y)];
+const yearArgs = y => [y, ganji(y), strings.en.animals[zodiacIndex(y)], glyphs[zodiacIndex(y)]];
+function targetYear() {
+  const date = new Date();
+  return date.getFullYear() + Number(date.getMonth() >= 10);
+}
+function stored(key) {
+  try { return localStorage.getItem('jb33:' + key); } catch { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem('jb33:' + key, String(value)); } catch { /* Storage is optional. */ }
+}
+function wishText(value) {
+  return Array.from(value.replace(/[\r\n\u2028\u2029]/g, '').trim()).slice(0, 20).join('').trim();
+}
+ui.wish.addEventListener('input', event => {
+  if (event.isComposing) return;
+  const raw = ui.wish.value.replace(/[\r\n\u2028\u2029]/g, '').trimStart();
+  const clipped = Array.from(raw).slice(0, 20).join('');
+  if (clipped !== ui.wish.value) ui.wish.value = clipped;
+});
+
+let best = Math.max(0, Number.parseInt(stored('best'), 10) || 0);
+let plays = Math.max(0, Number.parseInt(stored('plays'), 10) || 0);
+let muted = stored('sound') === '0';
+let audioFailed = false;
+let wish = '';
+let year = targetYear();
+let mode = 'start';
+let paused = false;
+let time = 0;
+let skyTime = 0;
+let lastFrame = null;
+let frameId = 0;
+let hold = null;
+let swing = null;
+let powerWindow = false;
+let humWindow = false;
+let lastImpact = -Infinity;
+let latestPower = 0;
+let ripples = [];
+let sparks = [];
+let finaleParticles = [];
+let hintUntil = -Infinity;
+let finishAt = -Infinity;
+let resultAt = -Infinity;
+let extraRung = false;
+let count = 0;
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
+let deepCount = 0;
+let newBest = false;
+let cardBest = best;
+let toastTimeout;
+
+function updateHud() {
+  ui.counter.textContent = t.counter(count);
+  ui.score.textContent = score;
+  ui.combo.textContent = combo >= 2 ? t.combo(combo) : '';
+  ui.combo.hidden = combo < 2;
+}
+function showMode() {
+  ui.start.hidden = mode !== 'start';
+  ui.hud.hidden = mode !== 'play';
+  ui.playArea.hidden = mode !== 'play';
+  ui.playArea.inert = paused;
+  ui.playHelp.hidden = mode !== 'play';
+  ui.feedback.hidden = mode !== 'play' && !(mode === 'finale' && time - finishAt < .7);
+  ui.feedback.classList.toggle('final-ring', mode === 'finale');
+  ui.finale.hidden = mode !== 'finale';
+  ui.result.hidden = mode !== 'result';
+  ui.pause.hidden = !paused;
+  ui.sound.disabled = mode === 'finale';
+  ui.startBest.hidden = best === 0;
+  ui.startBest.textContent = best ? t.bestLabel(best) : '';
+}
+function resetRun() {
+  clearTimeout(toastTimeout);
+  ui.toast.hidden = true;
+  syncClock();
+  hold = swing = null;
+  powerWindow = humWindow = false;
+  ui.windowCue.textContent = '';
+  ripples = [];
+  sparks = [];
+  finaleParticles = [];
+  count = score = combo = maxCombo = deepCount = latestPower = 0;
+  lastImpact = finishAt = resultAt = hintUntil = -Infinity;
+  extraRung = newBest = paused = false;
+  ui.hint.classList.remove('flash');
+  ui.hint.hidden = false;
+  ui.judge.hidden = ui.timing.hidden = true;
+  mode = 'play';
+  updateHud();
+  showMode();
+  ui.playArea.focus({ preventScroll: true });
+}
+function beginGame() {
+  if (mode !== 'start') return;
+  activateAudio();
+  wish = wishText(ui.wish.value);
+  ui.wish.value = wish;
+  year = targetYear();
+  resetRun();
+}
+function currentPower() {
+  if (!hold) return 0;
+  const phase = ((time - hold.at) / 1.1) % 2;
+  return phase <= 1 ? phase : 2 - phase;
+}
+function beginHold(source, id) {
+  if (mode !== 'play' || paused || document.hidden || hold || swing) return false;
+  hold = { source, id, at: time };
+  ui.playArea.classList.add('pulling');
+  startCreak();
+  return true;
+}
+function clearHold() {
+  const active = hold;
+  hold = null;
+  if (powerWindow) {
+    powerWindow = false;
+    ui.windowCue.textContent = '';
+  }
+  stopCreak();
+  ui.playArea.classList.remove('pulling');
+  if (active?.source === 'pointer' && ui.playArea.hasPointerCapture(active.id)) {
+    ui.playArea.releasePointerCapture(active.id);
+  }
+}
+function releaseHold(source, id) {
+  if (!hold || hold.source !== source || hold.id !== id) return;
+  const duration = time - hold.at;
+  const power = currentPower();
+  clearHold();
+  if (duration < .1) {
+    hintUntil = time + .7;
+    ui.hint.hidden = false;
+    ui.hint.classList.remove('flash');
+    void ui.hint.offsetWidth;
+    ui.hint.classList.add('flash');
+    return;
+  }
+  swing = { at: time, power, hit: false };
+  prepareVoice();
+}
+function pauseRun() {
+  if (mode !== 'play' || paused) return;
+  syncClock();
+  if (mode !== 'play') return;
+  clearHold();
+  paused = true;
+  ui.windowCue.textContent = '';
+  showMode();
+  if (!document.hidden) ui.resume.focus({ preventScroll: true });
+}
+function resumeRun() {
+  if (!paused || document.hidden) return;
+  syncClock();
+  paused = false;
+  showMode();
+  ui.playArea.focus({ preventScroll: true });
+  resumeAudio();
+}
+function impact(at, power) {
+  const judgment = powerJudgment(power);
+  const ratio = humRatio(at - lastImpact);
+  const timing = !count ? '' : inWindow(ratio) ? 'onHum' : ratio > .45 ? 'tooSoon' : 'faded';
+  combo = timing === 'onHum' ? combo + 1 : 0;
+  maxCombo = Math.max(maxCombo, combo);
+  deepCount += Number(judgment === 'deep');
+  score += points(powerPoints[judgment], timing === 'onHum' ? 50 : 0, combo);
+  count += 1;
+  lastImpact = at;
+  latestPower = power;
+  ripples.push({ at, clash: timing === 'tooSoon' });
+  for (let i = 0; i < Math.round(12 + 8 * power); i++) {
+    sparks.push({ at, angle: Math.random() * Math.PI * 2, speed: 24 + Math.random() * 112,
+      life: .35 + Math.random() * .56, size: .9 + Math.random() * 1.9 });
+  }
+  ring(power, judgment === 'hard', timing === 'tooSoon');
+  if (!muted && !audioFailed) {
+    try { navigator.vibrate?.(25); } catch { /* Haptics are optional. */ }
+  }
+  updateHud();
+  hintUntil = -Infinity;
+  ui.hint.hidden = true;
+  ui.judge.textContent = t[judgment];
+  ui.timing.textContent = timing ? t[timing] : '';
+  ui.timing.classList.toggle('miss', Boolean(timing && timing !== 'onHum'));
+  ui.judge.hidden = false;
+  ui.timing.hidden = !timing;
+  ui.judge.classList.remove('pop');
+  void ui.judge.offsetWidth;
+  ui.judge.classList.add('pop');
+  if (count === COUNT) {
+    finishAt = at;
+    mode = 'finale';
+    ui.finalYear.textContent = t.finaleYear(...yearArgs(year));
+    finaleParticles = prefersLessMotion.matches ? [] : Array.from({ length: 40 }, () => ({
+      x: Math.random(), y: Math.random() * .26, speed: .10 + Math.random() * .23,
+      size: 1 + Math.random() * 3, phase: Math.random() * Math.PI * 2
+    }));
+    showMode();
+  }
+}
+function finishRun() {
+  newBest = score > best;
+  if (newBest) {
+    best = score;
+    store('best', best);
+  }
+  cardBest = best;
+  store('plays', ++plays);
+  enterResult();
+}
+function rank() {
+  if (deepCount === COUNT && maxCombo === COUNT - 1) return stamps.length - 1;
+  return thresholds.findIndex(threshold => score / MAX < threshold);
+}
+function enterResult() {
+  resultAt = time;
+  mode = 'result';
+  const yearLine = t.yearLine(...yearArgs(year));
+  ui.resultHeading.textContent = yearLine;
+  ui.resultHeading.setAttribute('aria-description', [cardWish(), `${t.scoreLabel} ${score}`,
+    t.bestNow(cardBest), t.stats(deepCount, maxCombo), t.titles[rank()], newBest ? t.newBest : '']
+    .filter(Boolean).join(' · '));
+  showMode();
+  measureCard();
+  drawResultCard();
+  ui.resultHeading.focus({ preventScroll: true });
+}
+function updateWindowCues() {
+  const power = Boolean(hold) && powerJudgment(currentPower()) === 'deep';
+  const hum = inWindow(humRatio(time - lastImpact));
+  const powerEntered = power && !powerWindow;
+  const humEntered = hum && !humWindow;
+  if (power === powerWindow && hum === humWindow) return;
+  powerWindow = power;
+  humWindow = hum;
+  ui.windowCue.textContent = [powerEntered && t.powerCue, humEntered && t.humCue].filter(Boolean).join('. ');
+  if (humEntered) playWindowTone(440);
+  if (powerEntered) playWindowTone(880);
+}
+function updateGame() {
+  if (swing) {
+    const age = time - swing.at;
+    if (!swing.hit && age >= SWING) {
+      swing.hit = true;
+      impact(swing.at + SWING, swing.power);
+    }
+    if (age >= SWING + RETURN) swing = null;
+  }
+  if (mode === 'play') {
+    updateWindowCues();
+    ui.hint.hidden = !(time < hintUntil || (count === 0 && !hold && !swing));
+    if (time - lastImpact >= .7) ui.judge.hidden = ui.timing.hidden = true;
+  }
+  if (mode === 'finale') {
+    const age = time - finishAt;
+    if (age >= .7) ui.feedback.hidden = true;
+    if (!extraRung && age >= .75) {
+      extraRung = true;
+      ring(.12, false, false, true);
+    }
+    if (age >= 2.5) finishRun();
+  }
+  while (ripples.length && time - ripples[0].at > 1.38) ripples.shift();
+  if (sparks.length) sparks = sparks.filter(spark => time - spark.at < spark.life);
+}
+function syncClock(now = performance.now()) {
+  if (lastFrame !== null) {
+    now = Math.max(now, lastFrame);
+    const delta = clamp((now - lastFrame) / 1000, 0, .05);
+    if (!document.hidden) {
+      skyTime += delta;
+      if (!paused) {
+        time += delta;
+        updateGame();
+      }
+    }
+  }
+  lastFrame = now;
+}
+function frame(now) {
+  syncClock(now);
+  drawScene();
+  if (mode === 'finale') {
+    const age = time - finishAt;
+    ui.finalYear.style.opacity = fade(age, .35, 1.15);
+    ui.finalGreet.style.opacity = fade(age, 1.05, 1.85);
+  }
+  if (mode === 'result' && time - resultAt <= .65) drawResultCard();
+  frameId = requestAnimationFrame(frame);
+}
+
+ui.startForm.addEventListener('submit', event => {
+  event.preventDefault();
+  beginGame();
+});
+ui.startBtn.addEventListener('pointerdown', () => { if (mode === 'start') activateAudio(); });
+ui.startBtn.addEventListener('keydown', event => {
+  if (!event.repeat && isActionKey(event.code)) activateAudio();
+});
+ui.playArea.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  syncClock();
+  if (beginHold('pointer', event.pointerId)) {
+    ui.playArea.focus({ preventScroll: true });
+    ui.playArea.setPointerCapture(event.pointerId);
+  }
+});
+ui.playArea.addEventListener('pointerup', event => {
+  event.preventDefault();
+  syncClock();
+  releaseHold('pointer', event.pointerId);
+});
+function cancelPointer(event) {
+  if (hold?.source === 'pointer' && hold.id === event.pointerId) pauseRun();
+}
+ui.playArea.addEventListener('pointercancel', cancelPointer);
+ui.playArea.addEventListener('lostpointercapture', cancelPointer);
+ui.playArea.addEventListener('focusout', event => {
+  if (hold?.source === 'key' && event.relatedTarget) clearHold();
+});
+ui.pause.addEventListener('click', resumeRun);
+ui.again.addEventListener('click', resetRun);
+ui.save.addEventListener('click', saveCard);
+ui.copy.addEventListener('click', copyCard);
+ui.sound.addEventListener('click', toggleSound);
+const isEnter = code => code === 'Enter' || code === 'NumpadEnter';
+const isActionKey = code => code === 'Space' || isEnter(code);
+window.addEventListener('keydown', event => {
+  const { code, target } = event;
+  const actionKey = isActionKey(code);
+  if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (target === ui.wish && !isEnter(code)) return;
+  if (actionKey && target instanceof HTMLButtonElement) return;
+  const playKey = mode === 'play' && !paused && target === ui.playArea && actionKey;
+  const enterShortcut = (mode === 'start' || mode === 'result') && isEnter(code);
+  if (playKey || enterShortcut || (mode === 'finale' && actionKey)) event.preventDefault();
+  if (event.repeat) return;
+  if (code === 'KeyM') { toggleSound(); return; }
+  if (mode === 'start' && enterShortcut) beginGame();
+  if (mode === 'result') {
+    if (enterShortcut || code === 'KeyR') resetRun();
+    if (code === 'KeyS') saveCard();
+    if (code === 'KeyC') copyCard();
+  }
+  if (playKey) {
+    syncClock();
+    beginHold('key', code);
+  }
+});
+window.addEventListener('keyup', event => {
+  if (event.target !== ui.playArea || hold?.source !== 'key' || hold.id !== event.code) return;
+  event.preventDefault();
+  syncClock();
+  releaseHold('key', event.code);
+});
+window.addEventListener('blur', () => { if (hold) pauseRun(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    cancelAnimationFrame(frameId);
+    pauseRun();
+    audio?.suspend().catch(() => {});
+    lastFrame = null;
+  } else {
+    lastFrame = performance.now();
+    if (paused) ui.resume.focus({ preventScroll: true });
+    else resumeAudio();
+    frameId = requestAnimationFrame(frame);
+  }
+});
+
+function cardText(c, value, y, style, color, maxWidth = 308) {
+  c.font = style;
+  c.fillStyle = color;
+  c.fillText(value, 180, y, maxWidth);
+}
+function cardWish() {
+  return wish ? `“${wish}”` : t.defaultWish;
+}
+function wrapWish(c, value, maxWidth) {
+  const separator = lang === 'en' ? ' ' : '';
+  const units = lang === 'en' ? value.split(/\s+/) : Array.from(value);
+  const lines = [''];
+  for (const unit of units) {
+    const index = lines.length - 1;
+    const line = lines[index];
+    const next = line ? line + separator + unit : unit;
+    if (line && c.measureText(next).width > maxWidth) lines.push(unit);
+    else lines[index] = next;
+  }
+  if (lines.length > 2) lines[1] += '…';
+  return lines.slice(0, 2);
+}
+function cardSpark(c, x, y, radius) {
+  fillShape(c, '#e8c380', path => {
+    path.moveTo(x, y - radius);
+    path.quadraticCurveTo(x + 1, y - 1, x + radius, y);
+    path.quadraticCurveTo(x + 1, y + 1, x, y + radius);
+    path.quadraticCurveTo(x - 1, y + 1, x - radius, y);
+    path.quadraticCurveTo(x - 1, y - 1, x, y - radius);
+  });
+}
+let cardWidth = 360;
+let cardHeight = 560;
+function measureCard() {
+  const bounds = ui.card.getBoundingClientRect();
+  cardWidth = bounds.width;
+  cardHeight = bounds.height;
+}
+function drawResultCard() {
+  drawCard(ui.card, dpr, time - resultAt, cardWidth, cardHeight);
+}
+function drawCard(canvas, scale, elapsed = Infinity, cardWidth = 360, cardHeight = 560) {
+  const w = Math.round(cardWidth * scale);
+  const h = Math.round(cardHeight * scale);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  const c = canvas.getContext('2d');
+  c.setTransform(w / cardWidth, 0, 0, h / cardHeight, 0, 0);
+  c.clearRect(0, 0, cardWidth, cardHeight);
+  const compact = cardHeight < 470;
+  const y = (full, short) => compact ? short * cardHeight / 296 : full * cardHeight / 560;
+  const center = cardWidth / 2;
+  const edge = 180 - center;
+  c.translate(-edge, 0);
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  const fill = c.createLinearGradient(0, 0, 220, cardHeight);
+  fill.addColorStop(0, '#212a50');
+  fill.addColorStop(.56, '#111934');
+  fill.addColorStop(1, '#211d36');
+  rounded(c, edge + 2, 2, cardWidth - 4, cardHeight - 4, 23, fill, '#dbb978', 2);
+  rounded(c, edge + 11, 11, cardWidth - 22, cardHeight - 22, 16, null, '#a9824f85');
+  for (const x of [edge + 22, 338 - edge]) {
+    cardSpark(c, x, 23, 4);
+    cardSpark(c, x, cardHeight - 23, 4);
+  }
+  cardText(c, t.yearLine(...yearArgs(year)), y(51, 29), compact ? '750 17px system-ui, sans-serif' : '750 20px system-ui, sans-serif', '#ffebbf', cardWidth - 51);
+
+  c.save();
+  c.translate(180, y(122, 68));
+  if (compact) c.scale(.5, .5);
+  c.translate(-180, -122);
+  for (const radius of [40, 49]) {
+    c.beginPath();
+    c.arc(180, 122, radius, 0, Math.PI * 2);
+    c.strokeStyle = '#d7af6263';
+    c.lineWidth = 1;
+    c.stroke();
+  }
+  cardSpark(c, 116, 115, 8);
+  cardSpark(c, 240, 132, 7);
+  disc(c, 132, 151, 1.7, '#ecce90');
+  disc(c, 229, 87, 1.7, '#ecce90');
+  c.save();
+  c.translate(180, 121);
+  c.scale(.47, .47);
+  bellArt(c);
+  c.restore();
+  c.restore();
+
+  const wishStyle = compact ? '500 16px system-ui, sans-serif' : '500 18px system-ui, sans-serif';
+  const wishWidth = cardWidth - (compact ? 40 : 78);
+  c.font = wishStyle;
+  const lines = wrapWish(c, cardWish(), wishWidth);
+  lines.forEach((row, i) => cardText(c, row, y(201, 110) + (i - (lines.length - 1) / 2) * (compact ? 18 : 23), wishStyle, '#fbecdc', wishWidth));
+  const divider = y(241, 135);
+  strokeLine(c, '#c49a656f', 1, edge + 43, divider, 317 - edge, divider);
+  cardSpark(c, 180, divider, 4);
+
+  cardText(c, t.scoreLabel, y(263, 149), '700 13px system-ui, sans-serif', '#dfcb9f');
+  cardText(c, String(score), y(297, 173), compact ? '800 30px ui-monospace, Consolas, monospace' : '800 40px ui-monospace, Consolas, monospace', '#ffcf5a');
+  cardText(c, t.bestNow(cardBest), y(328, 197), '650 15px system-ui, sans-serif', '#ded6d6');
+  if (!compact) rounded(c, edge + 35, y(367, 218) - 17, cardWidth - 70, 34, 9, '#0b122a88', '#d4af754d');
+  cardText(c, t.stats(deepCount, maxCombo), y(367, 218), '650 14px system-ui, sans-serif', '#f8e6c4', cardWidth - (compact ? 36 : 88));
+
+  const title = rank();
+  const stampProgress = prefersLessMotion.matches ? 1 : fade(elapsed, 0, .43);
+  c.save();
+  c.globalAlpha = Math.max(.3, stampProgress);
+  c.translate(180, y(450, 250));
+  c.rotate(-Math.PI / (compact ? 90 : 30));
+  const stampScale = 1 + (1 - stampProgress) ** 3;
+  c.scale(stampScale, stampScale);
+  const stampHeight = compact ? 38 : 88;
+  rounded(c, -129, -stampHeight / 2, 258, stampHeight, 13, '#2b263b', '#f4c970', 1.8);
+  rounded(c, -123, -stampHeight / 2 + 6, 246, stampHeight - 12, 9, null, '#d1a660', .85);
+  c.translate(-180, 0);
+  if (compact) {
+    cardText(c, `${stamps[title]} ${t.titles[title]}`, 0, '800 14px system-ui, sans-serif', '#ffdf91', 227);
+  } else {
+    cardText(c, stamps[title], -13, '23px system-ui, sans-serif', '#fff1da');
+    cardText(c, t.titles[title], 16, '800 17px system-ui, sans-serif', '#ffdf91', 227);
+  }
+  c.restore();
+
+  if (newBest) {
+    const right = 344 - edge;
+    const left = compact ? right - 79 : Math.min(232, right - 99);
+    const top = y(275, 160);
+    fillShape(c, '#ffcf5a', path => {
+      path.moveTo(left, top); path.lineTo(right, top); path.lineTo(right, top + 25);
+      path.lineTo(left, top + 25); path.lineTo(left + 9, top + 12.5); path.closePath();
+    });
+    c.fillStyle = '#302019';
+    c.font = '850 11px system-ui, sans-serif';
+    c.fillText(t.newBest, (left + right) / 2 + 4, top + 13, right - left - 22);
+  }
+  cardText(c, t.footer, y(523, 281), '650 13px system-ui, sans-serif', '#c2af93');
+}
+function toast(key) {
+  clearTimeout(toastTimeout);
+  ui.toast.textContent = t[key];
+  ui.toast.hidden = false;
+  toastTimeout = setTimeout(() => { ui.toast.hidden = true; }, 2400);
+}
+function saveCard() {
+  if (mode !== 'result') return;
+  try {
+    const exportCanvas = document.createElement('canvas');
+    drawCard(exportCanvas, 2);
+    exportCanvas.toBlob(blob => {
+      if (!blob) { toast('saveFail'); return; }
+      let url;
+      try {
+        url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'jeya-bell-33.png';
+        document.body.append(link);
+        try { link.click(); } finally { link.remove(); }
+        toast('saved');
+      } catch {
+        toast('saveFail');
+      } finally {
+        if (url) setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }, 'image/png');
+  } catch {
+    toast('saveFail');
+  }
+}
+async function copyCard() {
+  if (mode !== 'result') return;
+  const parts = [`🔔 ${t.appTitle}`, t.yearLine(...yearArgs(year)), `${t.scoreLabel} ${score} · ${t.titles[rank()]}`];
+  if (wish) parts.push(`"${wish}"`);
+  parts.push(t.footer);
+  const text = parts.join(' / ');
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('copied');
+    return;
+  } catch { /* Try the selection-based clipboard API. */ }
+
+  const active = document.activeElement;
+  const field = document.createElement('textarea');
+  field.className = 'sr';
+  field.tabIndex = -1;
+  field.readOnly = true;
+  field.value = text;
+  field.setAttribute('aria-label', t.copy);
+  document.body.append(field);
+  let copied = false;
+  try {
+    field.focus({ preventScroll: true });
+    field.select();
+    copied = document.execCommand('copy');
+  } catch { /* The clipboard may be unavailable. */ }
+  finally {
+    field.remove();
+    if (active instanceof HTMLElement) active.focus({ preventScroll: true });
+  }
+  toast(copied ? 'copied' : 'copyFail');
+}
+
+function demo() {
+  const checks = [
+    [MAX === 9025, 'maximum score'],
+    [ganji(2027) === '정미', '2027 ganji'],
+    [Math.abs(humRatio(1.28) - .45) <= .01, 'early edge of gold window'],
+    [Math.abs(humRatio(2.22) - .25) <= .01, 'late edge of gold window'],
+    [[.69, .70, .90, .91].map(powerJudgment).join(',') === 'good,deep,deep,hard', 'power judgments']
+  ];
+  for (const [passed, label] of checks) console.assert(passed, label);
+  console.info(`jb33 self-test: ${checks.filter(([passed]) => passed).length}/${checks.length}`);
+}
+
+let audio;
+let bus;
+let noiseBuffer;
+let creak;
+let voices = [];
+const partials = [
+  [.5, .35, 6], [1, 1, 4], [1.19, .5, 3], [1.5, .3, 2.5],
+  [2, .45, 2], [2.74, .2, 1.2], [3.76, .12, .8]
+];
+
+function renderSoundButton() {
+  const off = muted || audioFailed;
+  const label = off ? t.soundOn : t.soundOff;
+  ui.sound.title = label;
+  ui.sound.setAttribute('aria-label', label);
+  const icon = ui.soundIcon.getContext('2d');
+  icon.setTransform(2, 0, 0, 2, 0, 0);
+  icon.clearRect(0, 0, 26, 26);
+  icon.strokeStyle = '#f9dda0';
+  icon.lineWidth = 1.65;
+  icon.lineJoin = icon.lineCap = 'round';
+  icon.beginPath();
+  icon.moveTo(3, 10);
+  icon.lineTo(7, 10);
+  icon.lineTo(12, 6);
+  icon.lineTo(12, 20);
+  icon.lineTo(7, 16);
+  icon.lineTo(3, 16);
+  icon.closePath();
+  if (off) {
+    icon.moveTo(17, 10); icon.lineTo(23, 16);
+    icon.moveTo(23, 10); icon.lineTo(17, 16);
+  } else {
+    icon.moveTo(16, 9); icon.quadraticCurveTo(20, 13, 16, 17);
+    icon.moveTo(19, 6); icon.quadraticCurveTo(25, 13, 19, 20);
+  }
+  icon.stroke();
+}
+function audioUnavailable() {
+  audioFailed = true;
+  if (bus) bus.gain.value = 0;
+  renderSoundButton();
+}
+function activateAudio() {
+  if (audioFailed) return;
+  if (!audio) {
+    try {
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      audio = new AudioEngine();
+      bus = audio.createGain();
+      bus.gain.value = muted ? 0 : 1;
+      const compressor = audio.createDynamicsCompressor();
+      bus.connect(compressor).connect(audio.destination);
+      noiseBuffer = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const samples = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    } catch {
+      audioUnavailable();
+      return;
+    }
+  }
+  resumeAudio();
+}
+function resumeAudio() {
+  if (audio && !audioFailed && audio.state !== 'running') {
+    audio.resume().catch(() => { if (!document.hidden) audioUnavailable(); });
+  }
+}
+function toggleSound() {
+  if (mode === 'finale' || audioFailed) return;
+  muted = !muted;
+  store('sound', Number(!muted));
+  if (bus) bus.gain.setTargetAtTime(muted ? 0 : 1, audio.currentTime, .015);
+  if (muted) stopCreak();
+  else {
+    if (!paused) resumeAudio();
+    if (hold) startCreak();
+  }
+  renderSoundButton();
+}
+function playWindowTone(frequency) {
+  if (muted || audio?.state !== 'running') return;
+  const when = audio.currentTime;
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  tone.frequency.value = frequency;
+  gain.gain.setValueAtTime(.001, when);
+  gain.gain.exponentialRampToValueAtTime(.075, when + .008);
+  gain.gain.exponentialRampToValueAtTime(.001, when + .09);
+  tone.connect(gain).connect(bus);
+  tone.start(when);
+  tone.stop(when + .09);
+}
+function filteredNoise(type, frequency, gain, output, when, length) {
+  const source = audio.createBufferSource();
+  source.buffer = noiseBuffer;
+  source.loop = !length;
+  const filter = audio.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = frequency;
+  filter.Q.value = type === 'bandpass' ? 1.2 : .7;
+  const level = audio.createGain();
+  level.gain.setValueAtTime(length ? gain : 0, when);
+  source.connect(filter).connect(level).connect(output);
+  source.start(when);
+  if (length) {
+    level.gain.exponentialRampToValueAtTime(.0001, when + length);
+    source.stop(when + length);
+  } else {
+    level.gain.linearRampToValueAtTime(gain, when + .14);
+  }
+  return { source, level, filter };
+}
+function startCreak() {
+  if (!audio || audioFailed || muted || creak || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  creak = filteredNoise('bandpass', 260, .02, bus, now);
+  creak.filter.frequency.exponentialRampToValueAtTime(820, now + 1.1);
+}
+function stopCreak() {
+  if (!creak) return;
+  const now = audio.currentTime;
+  creak.level.gain.cancelScheduledValues(now);
+  creak.level.gain.setTargetAtTime(0, now, .025);
+  creak.source.stop(now + .12);
+  creak = null;
+}
+function prepareVoice() {
+  if (!audio || audioFailed || muted || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  voices = voices.filter(voice => voice.end > now);
+  if (voices.length < 3 || voices[0].fading) return;
+  const oldest = voices[0];
+  if (oldest.end <= now + .3) return;
+  oldest.fading = true;
+  oldest.end = now + .3;
+  oldest.level.gain.linearRampToValueAtTime(0, oldest.end);
+  oldest.sources.forEach(source => source.stop(oldest.end));
+}
+function ring(power, hard, clash, extra = false) {
+  if (!audio || audioFailed || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  voices = voices.filter(voice => voice.end > now);
+  if (voices.length >= 3 && !voices[0].fading) {
+    // An extra finale note has no pull to prepare its voice.
+    if (muted) return;
+    prepareVoice();
+  }
+  const start = voices.length >= 3 ? Math.max(now, voices.shift().end) : now;
+  const level = audio.createGain();
+  const amplitude = .4 + .6 * power;
+  const volume = .5 * amplitude * (clash ? .5 : 1) * (extra ? .36 : 1);
+  level.gain.setValueAtTime(volume, start);
+  if (clash) {
+    const lowpass = audio.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.value = 900;
+    level.connect(lowpass).connect(bus);
+  } else level.connect(bus);
+
+  const fundamental = 82 * (.98 + Math.random() * .04) * (extra ? .5 : 1);
+  const sources = [];
+  let end = start;
+  function oscillator(type, freq, gain, duration, tau) {
+    const osc = audio.createOscillator();
+    const envelope = audio.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    envelope.gain.setValueAtTime(.0001, start);
+    envelope.gain.linearRampToValueAtTime(gain, start + .008);
+    envelope.gain.setTargetAtTime(0, start + .008, tau);
+    osc.connect(envelope).connect(level);
+    osc.start(start);
+    osc.stop(start + duration);
+    end = Math.max(end, start + duration);
+    sources.push(osc);
+  }
+  for (const [ratio, gain, decay] of partials) {
+    const tau = decay * (extra ? 1.5 : 1);
+    const hz = fundamental * ratio;
+    const doubled = ratio === .5 || ratio === 1;
+    oscillator('sine', hz, doubled ? gain / 2 : gain, tau * 5, tau);
+    if (doubled) oscillator('sine', hz + .35, gain / 2, tau * 5, tau);
+  }
+  filteredNoise('bandpass', 600, .15, level, start, .04);
+  if (hard) oscillator('square', 420, .05, .12, .031);
+  voices.push({ sources, level, end, fading: false });
+}
+
+const ctx = ui.scene.getContext('2d');
+let width;
+let height;
+let dpr;
+let sceneWidth;
+let centerX;
+let bellY;
+let bellSize;
+let backdrop;
+const snow = Array.from({ length: 50 }, () => ({
+  x: Math.random(), y: Math.random(), size: .65 + Math.random() * 1.85,
+  speed: .022 + Math.random() * .042, phase: Math.random() * Math.PI * 2
+}));
+const stars = Array.from({ length: 110 }, (_, i) => ({
+  x: ((i * 83) % 113) / 113, y: ((i * 127) % 109) / 109,
+  r: i % 12 === 0 ? 1.35 : .58, strength: .21 + ((i * 13) % 17) / 32
+}));
+
+function resize() {
+  width = ui.scene.clientWidth;
+  height = ui.scene.clientHeight;
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  ui.scene.width = Math.round(width * dpr);
+  ui.scene.height = Math.round(height * dpr);
+  sceneWidth = Math.min(width, height * .75);
+  centerX = width / 2;
+  bellY = height * .45;
+  bellSize = Math.min(sceneWidth * .62, height * .42);
+  backdrop = ctx.createLinearGradient(0, 0, 0, height);
+  backdrop.addColorStop(0, '#0f1630');
+  backdrop.addColorStop(.57, '#1e2a52');
+  backdrop.addColorStop(1, '#3c4a71');
+  if (mode === 'result') {
+    measureCard();
+    drawResultCard();
+  }
+  drawScene();
+}
+function fillShape(c, fill, build) {
+  c.beginPath();
+  build(c);
+  c.fillStyle = fill;
+  c.fill();
+}
+function strokeLine(c, color, weight, x1, y1, x2, y2) {
+  c.beginPath();
+  c.moveTo(x1, y1);
+  c.lineTo(x2, y2);
+  c.strokeStyle = color;
+  c.lineWidth = weight;
+  c.stroke();
+}
+function rounded(c, x, y, w, h, r, fill, border, weight = 1) {
+  c.beginPath();
+  c.roundRect(x, y, w, h, r);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (border) { c.strokeStyle = border; c.lineWidth = weight; c.stroke(); }
+}
+function disc(c, x, y, radius, fill) {
+  fillShape(c, fill, path => path.arc(x, y, radius, 0, Math.PI * 2));
+}
+function drawSky(dawn) {
+  ctx.fillStyle = backdrop;
+  ctx.fillRect(0, 0, width, height);
+  if (dawn > 0) {
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, '#3b2d5c');
+    gradient.addColorStop(.54, '#725579');
+    gradient.addColorStop(1, '#f2a65a');
+    ctx.globalAlpha = dawn;
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalAlpha = 1;
+  }
+  stars.forEach(star => {
+    ctx.globalAlpha = star.strength * (1 - dawn * .82);
+    disc(ctx, width * star.x, height * .71 * star.y, star.r, '#d3e0fc');
+  });
+  ctx.globalAlpha = 1;
+  const moonX = centerX + sceneWidth * .35;
+  const moonY = height * .235;
+  const radius = clamp(sceneWidth * .054, 14, 33);
+  const halo = ctx.createRadialGradient(moonX, moonY, 0, moonX, moonY, radius * 3.5);
+  halo.addColorStop(0, '#ffdd993c');
+  halo.addColorStop(1, '#ffe7b200');
+  disc(ctx, moonX, moonY, radius * 3.5, halo);
+  disc(ctx, moonX, moonY, radius, '#f8e2aa');
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(moonX, moonY, radius, 0, Math.PI * 2);
+  ctx.clip();
+  disc(ctx, moonX - radius * .25, moonY + radius * .27, radius * .37, '#d5b5843e');
+  disc(ctx, moonX + radius * .52, moonY - radius * .15, radius * .3, '#d5b58438');
+  disc(ctx, moonX - radius * .46, moonY - radius * .47, radius * .15, '#d5b5844d');
+  ctx.restore();
+
+  const layers = [
+    { y: .69, a: .030, color: '#354567', dawn: '#926d87', phase: .4 },
+    { y: .751, a: .028, color: '#2b3b5c', dawn: '#765c77', phase: 2 },
+    { y: .818, a: .023, color: '#26344f', dawn: '#5f506b', phase: 4 }
+  ];
+  function ridge(x, layer) {
+    return height * (layer.y + layer.a * (Math.sin(x / (height * .15) + layer.phase)
+      + .55 * Math.cos(x / (height * .071) - layer.phase)));
+  }
+  for (const layer of layers) {
+    const outline = path => {
+      path.moveTo(0, ridge(0, layer));
+      for (let x = 7; x < width; x += 7) path.lineTo(x, ridge(x, layer));
+      path.lineTo(width, ridge(width, layer));
+      path.lineTo(width, height);
+      path.lineTo(0, height);
+    };
+    fillShape(ctx, layer.color, outline);
+    if (dawn > 0) {
+      ctx.globalAlpha = dawn;
+      fillShape(ctx, layer.dawn, outline);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  const treeCount = Math.ceil(width / 24);
+  for (let i = 0; i < treeCount; i++) {
+    const x = i * 24 + (i * 19 % 15);
+    const base = ridge(x, layers[1]) + height * .035;
+    const size = height * (.018 + (i * 23 % 14) / 500);
+    const opacity = 1 - .52 * Math.max(0, 1 - Math.abs(x - centerX) / (sceneWidth * .45));
+    ctx.globalAlpha = opacity;
+    fillShape(ctx, '#202e48', path => {
+      path.moveTo(x, base - size);
+      path.lineTo(x + size * .18, base - size * .55);
+      path.lineTo(x + size * .10, base - size * .56);
+      path.lineTo(x + size * .33, base);
+      path.lineTo(x - size * .31, base);
+      path.lineTo(x - size * .10, base - size * .56);
+      path.lineTo(x - size * .18, base - size * .55);
+      path.closePath();
+    });
+  }
+  ctx.globalAlpha = 1;
+
+  const ground = ctx.createLinearGradient(0, height * .69, 0, height);
+  ground.addColorStop(0, '#7b8ca8');
+  ground.addColorStop(.35, '#4e607d');
+  ground.addColorStop(1, '#222e4b');
+  fillShape(ctx, ground, path => {
+    path.moveTo(0, height * .85);
+    path.bezierCurveTo(width * .23, height * .82, centerX - sceneWidth * .28, height * .767, centerX, height * .776);
+    path.bezierCurveTo(centerX + sceneWidth * .28, height * .77, width * .78, height * .81, width, height * .845);
+    path.lineTo(width, height);
+    path.lineTo(0, height);
+  });
+  const clearing = ctx.createRadialGradient(centerX, height * .73, 0, centerX, height * .73, sceneWidth * .66);
+  clearing.addColorStop(0, dawn > .5 ? '#f4b78b55' : '#bcd4ed44');
+  clearing.addColorStop(1, '#bcd4ed00');
+  ctx.fillStyle = clearing;
+  ctx.fillRect(0, height * .70, width, height * .26);
+}
+function drawSnow() {
+  const reduced = prefersLessMotion.matches;
+  const length = reduced ? 15 : snow.length;
+  const driftTime = reduced ? skyTime * .38 : skyTime;
+  for (let i = 0; i < length; i++) {
+    const flake = snow[i];
+    const x = flake.x * width + Math.sin(driftTime * .72 + flake.phase) * (5 + flake.size * 6);
+    const y = (flake.y + driftTime * flake.speed) % 1;
+    disc(ctx, x, y * height, flake.size, i % 3 === 0 ? '#f7f4eac4' : '#d9e7ff84');
+  }
+}
+
+function bellOutline(c) {
+  c.moveTo(-28, -52);
+  c.quadraticCurveTo(0, -65, 28, -52);
+  c.bezierCurveTo(41, -48, 44, -38, 45, -27);
+  c.bezierCurveTo(47, 1, 47, 24, 55, 38);
+  c.quadraticCurveTo(61, 44, 61, 50);
+  c.quadraticCurveTo(61, 57, 53, 59);
+  c.quadraticCurveTo(0, 69, -53, 59);
+  c.quadraticCurveTo(-61, 57, -61, 50);
+  c.quadraticCurveTo(-61, 44, -55, 38);
+  c.bezierCurveTo(-47, 24, -47, 1, -45, -27);
+  c.bezierCurveTo(-44, -38, -41, -48, -28, -52);
+  c.closePath();
+}
+function bellArt(c, glow = 0, gold = false, flash = 0, ornament = true) {
+  const bronze = c.createLinearGradient(-61, -38, 60, 59);
+  bronze.addColorStop(0, '#4a3820');
+  bronze.addColorStop(.24, '#8a6a3a');
+  bronze.addColorStop(.47, '#c9a463');
+  bronze.addColorStop(.75, '#957044');
+  bronze.addColorStop(1, '#4a3820');
+
+  if (ornament) {
+    rounded(c, -13, -69, 26, 19, 8, '#513e29', '#b38d53', 2);
+    rounded(c, -8, -64, 16, 11, 4, '#28263a');
+  }
+  fillShape(c, '#3b2921', path => path.ellipse(0, 57, 57, 10, 0, 0, Math.PI * 2));
+  if (glow > 0) {
+    c.save();
+    c.globalAlpha = glow;
+    c.shadowBlur = gold ? 17 : 10;
+    c.shadowColor = gold ? '#ffcf5a' : '#a4b9ee';
+    c.strokeStyle = gold ? '#ffcf5a' : '#9aaecf';
+    c.lineWidth = gold ? 4 : 2.7;
+    c.beginPath();
+    bellOutline(c);
+    c.stroke();
+    c.restore();
+  }
+  fillShape(c, bronze, bellOutline);
+  c.save();
+  c.clip();
+  const shade = c.createLinearGradient(0, -58, 0, 60);
+  shade.addColorStop(0, '#291c184f');
+  shade.addColorStop(.26, '#ffffff00');
+  shade.addColorStop(.75, '#291c1814');
+  shade.addColorStop(1, '#281a1c95');
+  c.fillStyle = shade;
+  c.fillRect(-63, -61, 126, 127);
+  fillShape(c, '#ffe6a525', path => {
+    path.moveTo(-26, -48);
+    path.bezierCurveTo(-39, -20, -26, 20, -39, 55);
+    path.lineTo(-26, 58);
+    path.bezierCurveTo(-16, 30, -24, -22, -14, -53);
+    path.closePath();
+  });
+  for (const [y, thickness] of [[-33, 5], [-21, 2], [34, 3], [45, 7], [53, 2]]) {
+    c.beginPath();
+    c.moveTo(-63, y - 4);
+    c.quadraticCurveTo(0, y + 6, 63, y - 4);
+    c.strokeStyle = '#4c3526b5';
+    c.lineWidth = thickness + 1.2;
+    c.stroke();
+    c.translate(0, -1.5);
+    c.strokeStyle = '#e5b879a3';
+    c.lineWidth = thickness * .49;
+    c.stroke();
+    c.translate(0, 1.5);
+  }
+  for (let x = -50; x <= 55; x += 10) {
+    fillShape(c, '#ead19b6f', path => {
+      path.moveTo(x, -28); path.lineTo(x + 2.5, -25);
+      path.lineTo(x, -22); path.lineTo(x - 2.5, -25); path.closePath();
+    });
+  }
+  if (flash > 0) {
+    c.fillStyle = `rgba(255, 224, 145, ${flash * .52})`;
+    c.fillRect(-64, -60, 128, 128);
+  }
+  c.restore();
+  c.beginPath();
+  bellOutline(c);
+  c.strokeStyle = '#ecd0929c';
+  c.lineWidth = 1.25;
+  c.stroke();
+  if (ornament) {
+    disc(c, -36, 18, 10.1, '#4f3828');
+    disc(c, -36, 17, 8.6, '#d3ae71');
+    disc(c, -36, 17, 6.9, '#886242');
+    disc(c, -36, 17, 2.25, '#e8bf7e');
+  }
+}
+
+function timber(x, y, w, h, horizontal = false) {
+  const gradient = ctx.createLinearGradient(x, y, x + (horizontal ? 0 : w), y + (horizontal ? h : 0));
+  gradient.addColorStop(0, '#825d3e');
+  gradient.addColorStop(.28, '#6b4a2b');
+  gradient.addColorStop(.75, '#453043');
+  gradient.addColorStop(1, '#2d2335');
+  rounded(ctx, x, y, w, h, 2, gradient, '#a0826070', .8);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 2);
+  ctx.clip();
+  for (let i = 0; i < 6; i++) {
+    const cross = ((i * 61) % 17) / 17;
+    const start = ((i * 23) % 29) / 70;
+    if (horizontal) strokeLine(ctx, '#d2a16b40', .55, x + start * w, y + cross * h, x + (start + .44) * w, y + cross * h + .8);
+    else strokeLine(ctx, '#d2a16b40', .55, x + cross * w, y + start * h, x + cross * w + .7, y + (start + .44) * h);
+  }
+  ctx.restore();
+}
+function drawFrame() {
+  ctx.save();
+  ctx.scale(1, .28);
+  const shadow = ctx.createRadialGradient(-8, 449, 4, -8, 449, 91);
+  shadow.addColorStop(0, '#111a34a0');
+  shadow.addColorStop(1, '#111a3400');
+  disc(ctx, -8, 449, 91, shadow);
+  ctx.restore();
+  timber(-91, -76, 11, 207);
+  timber(69, -76, 11, 207);
+  timber(-95, -81, 181, 13, true);
+  timber(-92, -77, 175, 5, true);
+  timber(-98, 124, 25, 8, true);
+  timber(62, 124, 25, 8, true);
+  fillShape(ctx, '#dfebfa', path => {
+    path.moveTo(-97, -79);
+    path.quadraticCurveTo(-92, -88, -78, -86);
+    path.quadraticCurveTo(-53, -85, -33, -86);
+    path.quadraticCurveTo(-3, -90, 12, -87);
+    path.quadraticCurveTo(42, -86, 59, -88);
+    path.quadraticCurveTo(83, -87, 88, -82);
+    path.quadraticCurveTo(91, -77, 82, -78);
+    path.bezierCurveTo(65, -79, 66, -75, 61, -76);
+    path.quadraticCurveTo(28, -78, 11, -77);
+    path.quadraticCurveTo(-15, -81, -35, -77);
+    path.quadraticCurveTo(-75, -81, -88, -76);
+    path.quadraticCurveTo(-99, -76, -97, -79);
+  });
+  for (const x of [-85.5, 74.5]) {
+    disc(ctx, x, -73, 2.1, '#d4aa75');
+    fillShape(ctx, '#cfdef0', path => path.ellipse(x, 131, 13, 3.2, -.04, 0, Math.PI * 2));
+  }
+  rounded(ctx, -2.5, -72, 9, 11, 2, '#775b45', '#b59368', 1);
+}
+function strikerAngle() {
+  if (hold) return 28 * currentPower();
+  if (!swing) return 0;
+  const age = time - swing.at;
+  if (age < SWING) return lerp(28 * swing.power, -10, (age / SWING) ** 2);
+  return -10 * (1 - fade(age, SWING, SWING + RETURN)) ** 2;
+}
+function drawStriker() {
+  const angle = strikerAngle() * Math.PI / 180;
+  const ropeLength = 86;
+  const shift = -Math.sin(angle) * ropeLength;
+  const endY = -70 + Math.cos(angle) * ropeLength;
+  ctx.lineCap = 'round';
+  for (const anchor of [-77, -56]) {
+    disc(ctx, anchor, -70, 2.3, '#d9c7a0');
+    strokeLine(ctx, '#231d30', 3, anchor + .5, -70, anchor + shift + .5, endY + 1);
+    strokeLine(ctx, '#d9c7a0', 1.6, anchor, -70, anchor + shift, endY);
+    strokeLine(ctx, '#f2d8a298', .48, anchor - .48, -67, anchor + shift - .48, endY - 3);
+  }
+  ctx.save();
+  ctx.translate(shift, endY);
+  const wood = ctx.createLinearGradient(0, -7, 0, 8);
+  wood.addColorStop(0, '#b58b59');
+  wood.addColorStop(.38, '#83613c');
+  wood.addColorStop(1, '#463027');
+  rounded(ctx, -88, -7, 44, 15, 6, wood, '#d1a575', .85);
+  rounded(ctx, -50, -7, 7, 15, 3, '#795232', '#d3a470', .8);
+  strokeLine(ctx, '#e5b48480', .85, -84, -2.5, -54, -2);
+  strokeLine(ctx, '#362324b8', .85, -83, 3, -53, 3.5);
+  for (const anchor of [-77, -56]) {
+    rounded(ctx, anchor - 1.6, -7.5, 3.1, 15.8, 1, '#d9c7a0');
+  }
+  ctx.restore();
+}
+
+function drawEffects() {
+  const reduced = prefersLessMotion.matches;
+  for (const ripple of ripples) {
+    const age = time - ripple.at;
+    for (let i = 0; i < 3; i++) {
+      const progress = (age - i * .09) / 1.18;
+      if (progress < 0 || progress > 1) continue;
+      const radius = reduced ? 14 + i * 14 : 8 + progress * 97;
+      ctx.beginPath();
+      ctx.ellipse(-34, 17, radius, radius * .89, 0, 0, Math.PI * 2);
+      ctx.globalAlpha = (1 - progress) ** 1.4 * (.65 - i * .11);
+      ctx.strokeStyle = ripple.clash ? '#9aa3b5' : '#ffdf89';
+      ctx.lineWidth = 1.4 - i * .16;
+      ctx.stroke();
+    }
+  }
+  for (const spark of sparks) {
+    const age = time - spark.at;
+    const distance = 7 + (reduced ? .15 : age) * spark.speed;
+    const x = -34 + Math.cos(spark.angle) * distance;
+    const y = 17 + Math.sin(spark.angle) * distance + (reduced ? 0 : 45 * age * age);
+    ctx.globalAlpha = clamp(1 - age / spark.life);
+    disc(ctx, x, y, spark.size, spark.size > 1.8 ? '#ffda76' : '#fff1ac');
+  }
+  ctx.globalAlpha = 1;
+}
+function drawGauge() {
+  const x = centerX - sceneWidth / 2 + 16;
+  const h = clamp(bellSize * .71, 89, 210);
+  const y = bellY - h * .48;
+  const w = 12;
+  const power = hold ? currentPower() : swing ? swing.power : 0;
+  rounded(ctx, x - 4, y - 5, w + 8, h + 10, 10, '#101832ec', '#d5c19d68');
+  rounded(ctx, x, y, w, h, 5, '#222e49');
+  ctx.fillStyle = '#8b8272';
+  ctx.fillRect(x, y + h * .30, w, h * .25);
+  ctx.fillStyle = '#c99a41';
+  ctx.fillRect(x, y + h * .10, w, h * .20);
+  if (power > 0) {
+    const fill = ctx.createLinearGradient(0, y, 0, y + h);
+    fill.addColorStop(0, '#fff0b4');
+    fill.addColorStop(1, '#a47c57');
+    rounded(ctx, x + 2, y + h * (1 - power), w - 4, h * power, Math.min(3, h * power / 2), fill);
+    strokeLine(ctx, '#fff2bf', 2, x - 2, y + h * (1 - power), x + w + 2, y + h * (1 - power));
+  }
+  for (const ratio of [.45, .70, .90]) {
+    const tick = y + h * (1 - ratio);
+    strokeLine(ctx, ratio === .45 ? '#ddd0b2' : '#ffdc80', 1, x + w + 4, tick, x + w + 8, tick);
+  }
+}
+function drawScene() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const reduced = prefersLessMotion.matches;
+  const dawn = Number(mode === 'result') || (mode === 'finale' ? fade(time - finishAt, 0, 2.5) : 0);
+  const age = time - lastImpact;
+  const ratio = humRatio(age);
+  drawSky(dawn);
+  drawSnow();
+
+  ctx.save();
+  const shake = !reduced && age < .12 ? 3 * (1 - age / .12) : 0;
+  ctx.translate(centerX + (shake ? shake * Math.cos(age * 131) : 0),
+    bellY + (shake ? shake * Math.sin(age * 109) : 0));
+  ctx.scale(bellSize / 122, bellSize / 122);
+  drawFrame();
+  ctx.save();
+  if (!reduced && age < 2.8) {
+    ctx.translate(0, -65);
+    ctx.rotate((Math.PI / 120) * Math.sin(age * 13) * Math.exp(-age * 1.9));
+    ctx.translate(0, 65);
+  }
+  const gold = inWindow(ratio);
+  bellArt(ctx, ratio, gold, powerJudgment(latestPower) === 'deep' ? 1 - fade(age, 0, .15) : 0);
+  ctx.restore();
+  drawStriker();
+  drawEffects();
+  if (mode === 'play' && gold) {
+    ctx.save();
+    ctx.translate(0, 69);
+    ctx.rotate(Math.PI / 4);
+    rounded(ctx, -5, -5, 10, 10, 1, '#fff2c6', '#211a2e', 1.6);
+    ctx.restore();
+  }
+  ctx.restore();
+  if (mode === 'play') drawGauge();
+
+  if (mode === 'finale' && !reduced) {
+    const elapsed = time - finishAt;
+    for (const particle of finaleParticles) {
+      const x = centerX + (particle.x - .5) * sceneWidth * 1.18 + Math.sin(elapsed * 3 + particle.phase) * 10;
+      const y = height * (.85 + particle.y - elapsed * particle.speed);
+      ctx.globalAlpha = fade(elapsed, 0, .35) * (1 - fade(elapsed, 1.8, 2.6));
+      disc(ctx, x, y, particle.size, '#ffe08d');
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+renderSoundButton();
+showMode();
+resize();
+window.addEventListener('resize', resize);
+if (query.get('selftest') === '1') demo();
+if (location.hash === '#demo') {
+  year = 2027;
+  score = 7420;
+  deepCount = 28;
+  maxCombo = 19;
+  count = COUNT;
+  cardBest = Math.max(best, score);
+  enterResult();
+} else if (location.hash === '#demo-play') {
+  resetRun();
+  count = 17;
+  score = 3520;
+  combo = 5;
+  lastImpact = time - .68;
+  latestPower = .80;
+  ripples.push({ at: lastImpact, clash: false });
+  updateHud();
+}
+if (!document.hidden) frameId = requestAnimationFrame(frame);
+</script>
+</body>
+</html>

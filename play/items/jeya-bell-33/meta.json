@@ -1,0 +1,23 @@
+{
+  "slug": "jeya-bell-33",
+  "date": "2026-11-27",
+  "category": "cool",
+  "kind": "game",
+  "aspect": "9/16",
+  "tags": {
+    "ko": ["제야의종", "새해"],
+    "en": ["new-year-bell", "new-year"]
+  },
+  "ko": {
+    "title": "제야의 종 33번 치기",
+    "desc": "꾹 눌러 당목을 당기고, 떼면 댕~ 하고 종이 울려요. 울림이 잦아들 때 맞춰 33번 치면 새해 첫 종소리 카드가 나와요.",
+    "howto": "화면을 꾹 누르면(스페이스바도 돼요) 당목이 뒤로 당겨지고 힘 게이지가 차요. 금색 구간에서 손을 떼면 '깊은 울림'이에요. 앞 종소리가 반쯤 잦아들어 테두리가 금색으로 빛날 때 다음 종을 치면 콤보가 쌓여요. 33번을 다 치면 점수와 칭호가 나와요.",
+    "about": "한 해의 마지막 밤에 종을 33번 치는 풍습에서 따왔어요. 종소리는 브라우저가 직접 합성해요. 실제 장소나 실제 종의 모습을 본뜨지 않았어요. 새해 소원은 이 기기 밖으로 나가지 않고 저장되지도 않아요."
+  },
+  "en": {
+    "title": "Ring the Year-End Bell 33 Times",
+    "desc": "Hold to pull back the striker and release to ring the great bell. Time 33 deep strikes to the fading hum and get your New Year bell card.",
+    "howto": "Press and hold (or hold Space) to pull back the striker while the power gauge fills. Release in the gold zone for a Deep Ring. Strike again when the last hum has faded about halfway and the rim glows gold to build a combo. After 33 strikes you get a score and a title.",
+    "about": "Inspired by the custom of ringing a great bell 33 times on New Year's Eve. The browser synthesizes every bell sound. No real place or real bell is depicted. Your wish never leaves this device and is not saved."
+  }
+}
