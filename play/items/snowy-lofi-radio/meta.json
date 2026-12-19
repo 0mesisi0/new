@@ -1,0 +1,21 @@
+{
+  "slug": "snowy-lofi-radio",
+  "date": "2026-11-26",
+  "category": "radio",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "겨울밤 로파이 라디오",
+    "desc": "브라우저가 실시간으로 만드는 끝없는 로파이 비트. 공부·작업할 때 틀어 두세요. 같은 곡은 두 번 나오지 않고, 마음에 든 곡은 ♥로 저장해 다시 들을 수 있어요.",
+    "howto": "'라디오 켜기'를 누르면 음악이 시작돼요. 분위기(포근·졸림·집중)를 고르고, 드럼·베이스·건반·멜로디·LP 잡음을 켜고 끌 수 있어요. 스페이스는 재생/정지, N은 다음 곡, ↑↓는 볼륨, 1~5는 악기 켜고 끄기예요. 수면 타이머를 맞추면 소리가 천천히 줄어들다 꺼져요.",
+    "about": "녹음된 음원은 하나도 없어요. 모든 소리는 Web Audio로 그 자리에서 합성되고, 곡마다 코드 진행·박자·멜로디가 새로 정해져요. 아이폰은 무음 모드를 끄면 소리가 나요.",
+    "tags": ["로파이", "공부할 때 듣는 음악", "작업용 음악"]
+  },
+  "en": {
+    "title": "Snowy Night Lo-fi Radio",
+    "desc": "Endless lo-fi beats composed live in your browser while snow falls outside the window. Keep it on for study or work, and heart a track to replay it later.",
+    "howto": "Tap \"Turn on the radio\" to start. Pick a mood (Cozy, Sleepy or Focus) and switch the drums, bass, keys, melody and vinyl crackle on or off. Space plays or pauses, N skips, ↑↓ change the volume and 1–5 toggle the layers. The sleep timer fades the music out.",
+    "about": "There are no recordings at all. Every sound is synthesized on the spot with Web Audio, and each track gets its own key, chords, groove and melody. On iPhone, turn off silent mode to hear it.",
+    "tags": ["lofi", "study music", "generative music"]
+  }
+}

@@ -1,0 +1,1637 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+:root {
+  color-scheme: dark;
+  --night:#141a2e; --panel:#1b2036; --card:#252b45; --cream:#f4ead5;
+  --muted:#adb2c8; --amber:#ffb86b; --accent:#ff7a59; --line:#3c425e;
+  font: 500 14px/1.4 system-ui,sans-serif;
+  background:var(--night); color:var(--cream);
+}
+*,*::before,*::after { box-sizing:border-box }
+[hidden] { display:none !important }
+html,body { width:100%; height:100%; margin:0; overflow:hidden; overscroll-behavior:none }
+button,input { font:inherit }
+button { cursor:pointer; color:inherit; border:1px solid var(--line); background:var(--card); border-radius:9px; padding:0 8px; min-width:44px; min-height:44px }
+button:disabled { cursor:default; opacity:.5 }
+@media (hover:hover) { button:hover:not(:disabled) { border-color:var(--amber) } }
+:focus-visible { outline:2px solid var(--amber); outline-offset:3px }
+.app { --scene-height:clamp(200px,46dvh,420px); position:relative; display:grid; grid-template-rows:var(--scene-height) minmax(0,1fr); width:100vw; height:100dvh; isolation:isolate }
+.scene { position:relative; overflow:hidden; background:#141a2e; border-bottom:1px solid #755143 }
+canvas { display:block; width:100%; height:100%; touch-action:none }
+.shade { position:absolute; inset:0; pointer-events:none; background:#080c1e; opacity:0; transition:opacity 600ms }
+[data-state="off"] .shade { opacity:.47 }
+.screen { position:absolute; display:grid; grid-template-rows:auto minmax(0,1fr) auto 4px; align-items:center; gap:2px; overflow:hidden; padding:6px 8px; pointer-events:none; color:var(--amber); background:radial-gradient(ellipse at 40% 35%,#462c17,#2a1d10 85%); border:1px solid #1b120d; border-radius:6px; box-shadow:inset 0 0 8px #190d05,0 1px 0 #fff5dabc }
+[data-state="off"] .screen { background:#211b17; color:#cb9c73 }
+.station { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:var(--station-size,9px); color:#ffd1a0 }
+.track-window { overflow:hidden; min-width:0; display:flex; align-items:center }
+.track-line { width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:clamp(12px,3.5vw,20px); font-weight:700; line-height:1.22 }
+.track-line small { color:#e9ae7d; font-size:.67em; font-weight:500 }
+.track-line.moving { overflow:visible; width:max-content; animation:marquee var(--travel-time) linear infinite }
+@keyframes marquee { 0%,18%,100% { transform:translateX(0) } 65%,81% { transform:translateX(var(--travel)) } }
+.track-window.flash { animation:title-in 200ms ease-out }
+@keyframes title-in { from { opacity:0 } }
+.readout { display:flex; justify-content:space-between; gap:4px; font:10px/1.1 ui-monospace,"Courier New",monospace; white-space:nowrap }
+.cells { display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:1px; height:4px }
+.cells i { background:#684931; border-radius:1px }
+.cells .filled { background:#ffb86b }
+.panel { position:relative; min-height:0; background:var(--panel); display:flex; flex-direction:column }
+.panel-scroll { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:thin; scrollbar-color:#525977 transparent; display:flex; flex-direction:column }
+[data-state="off"] .panel-scroll { visibility:hidden }
+.controls { width:min(100%,480px); margin:auto; display:grid; gap:10px; padding:12px 20px 10px }
+.transport { display:grid; grid-template-columns:64px repeat(3,minmax(0,1fr)); gap:7px; align-items:center }
+.transport button { min-height:48px; display:grid; justify-items:center; align-content:center; gap:1px; line-height:1.1; font-size:12px; font-weight:650 }
+.transport .power { min-height:64px; width:64px; border-radius:50%; font-size:11px; font-weight:800 }
+.power .icon { font-size:20px }
+.primary { background:var(--accent); border-color:transparent; color:#221921; font-weight:800; box-shadow:0 3px 0 #a64136 }
+.primary:active { transform:translateY(2px); box-shadow:0 1px 0 #a64136 }
+.icon { font-size:17px; line-height:1.15 }
+#save[aria-pressed="true"] .icon { color:var(--accent) }
+.group { margin:0; padding:0; min-width:0; border:0 }
+.group legend { color:var(--muted); font-size:11px; padding:0; margin-bottom:4px }
+.moods { display:grid; grid-template-columns:repeat(3,1fr); background:var(--night); border:1px solid var(--line); border-radius:10px; gap:2px; padding:2px }
+.moods button { border:1px solid transparent; background:transparent; border-radius:7px }
+.moods button[aria-pressed="true"] { background:#453544; color:#ffd0a4; border-color:#735657 }
+.layers { display:flex; gap:5px; flex-wrap:wrap }
+.layers button { flex:1 1 auto; border-radius:22px; white-space:nowrap; font-size:12px }
+.layers button[aria-pressed="false"] { background:color-mix(in srgb,var(--card) 40%,transparent); border-color:color-mix(in srgb,var(--line) 40%,transparent); text-decoration:line-through }
+.layers button[aria-pressed="false"] .layer-icon { opacity:.4 }
+.volume { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; min-height:44px; padding:0 3px; border-top:1px solid var(--line) }
+.volume input { width:100%; min-width:0; height:44px; margin:0; accent-color:var(--amber) }
+#mute { font-size:12px; white-space:nowrap }
+#mute[aria-pressed="true"] { background:#453544; color:#ffd0a4; border-color:#735657 }
+.bottom { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center }
+.bottom button { white-space:nowrap; font-size:12px }
+#timer-btn { text-align:left; padding-inline:10px }
+#timer-left { color:var(--amber); margin-inline-start:5px; font-variant-numeric:tabular-nums }
+#list-btn { min-width:59px }
+#list-btn span:first-child { color:var(--accent) }
+.listened { grid-column:1/-1; margin:0; justify-self:center; font-size:11px; color:var(--muted) }
+.start { position:absolute; inset:var(--scene-height) 0 0; display:grid; align-items:center; justify-items:center; text-align:center; padding:10px 16px max(14px,env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% 10%,#2b304b,var(--panel) 70%); }
+.start-content { max-width:440px }
+.start h1 { margin:0 0 10px; font-family:Georgia,"Batang",serif; font-size:clamp(27px,7.5vw,47px); line-height:1.08; letter-spacing:-.035em; text-wrap:balance }
+.start p { margin:0; color:var(--muted); text-wrap:balance }
+#hash-title { margin-top:8px; color:var(--amber); font-size:13px }
+.start .primary { margin:16px 0 12px; padding:0 24px; min-height:52px; border-radius:28px; font-size:15px }
+.start .note { font-size:11px }
+#no-audio { color:var(--amber); font-size:12px; margin-top:5px }
+.backdrop { position:absolute; z-index:2; inset:0; background:#080b18aa }
+.drawer { position:absolute; z-index:3; inset:auto 0 0; max-height:100%; width:min(100%,480px); margin-inline:auto; display:flex; flex-direction:column; background:var(--card); border:1px solid #535a79; border-radius:18px 18px 0 0; box-shadow:0 -12px 40px #0a102588; animation:drawer-up 220ms ease-out }
+@keyframes drawer-up { from { transform:translateY(100%) } }
+.drawer-head { display:flex; align-items:center; justify-content:space-between; padding:7px 12px; border-bottom:1px solid var(--line) }
+.drawer h2 { margin:0; font-size:16px }
+.drawer-items { min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:4px 12px 12px }
+.drawer-items p { margin:12px 2px; color:var(--muted) }
+.favorite { display:grid; grid-template-columns:minmax(0,1fr) 44px; border-bottom:1px solid var(--line) }
+.favorite button { background:transparent; border-color:transparent; text-align:left }
+.favorite button:last-child { text-align:center }
+.toast { position:absolute; z-index:4; bottom:10px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 20px); text-align:center; pointer-events:none }
+.toast.show { display:flex; align-items:center; gap:8px; padding:5px 12px; min-height:36px; border-radius:12px; border:1px solid #686480; background:#36314a; box-shadow:0 3px 12px #080b18aa }
+.toast button { pointer-events:auto; background:transparent }
+@media (max-width:340px) {
+  .app { --scene-height:clamp(200px,40dvh,420px) }
+  .controls,.start { padding-inline:12px }
+  .layers { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .layers button { grid-column:span 2; padding:0 3px }
+  .layers button:nth-child(n+4) { grid-column:span 3 }
+  .screen { padding-inline:5px }
+}
+@media (min-width:900px) and (orientation:landscape) {
+  .app { grid-template: minmax(0,1fr) / 60% 40% }
+  .scene { border-bottom:0; border-right:1px solid #755143 }
+  .start { inset:0 0 0 60%; align-items:center }
+  .controls { padding-inline:22px; gap:15px }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none !important; transition:none !important }
+  .track-line.moving { overflow:hidden; width:100% }
+}
+</style>
+</head>
+<body>
+<main class="app" id="app" data-state="off">
+  <div class="scene" id="scene">
+    <canvas id="canvas" role="img"></canvas>
+    <div class="shade"></div>
+    <div class="screen" id="screen">
+      <span class="station" data-text="station"></span>
+      <div class="track-window" id="track-window"><div class="track-line" id="track-line"></div></div>
+      <div class="readout"><span id="seed-code"></span><span id="bar-code"></span></div>
+      <div class="cells" id="cells" aria-hidden="true"></div>
+    </div>
+  </div>
+  <section class="panel" id="panel" inert>
+    <div class="panel-scroll" id="panel-scroll">
+      <div class="controls">
+        <div class="transport">
+          <button id="power" class="primary power"><span class="icon" aria-hidden="true"></span><span></span></button>
+          <button id="next"><span class="icon" aria-hidden="true">⏭</span><span data-text="next"></span></button>
+          <button id="save"><span class="icon" aria-hidden="true">♡</span><span data-text="save"></span></button>
+          <button id="copy"><span class="icon" aria-hidden="true">📋</span><span data-text="copy"></span></button>
+        </div>
+        <fieldset class="group"><legend data-text="moodLabel"></legend><div class="moods" id="moods"></div></fieldset>
+        <fieldset class="group"><legend data-text="layersLabel"></legend><div class="layers" id="layers"></div></fieldset>
+        <div class="volume">
+          <label for="volume" aria-hidden="true">🔈</label><input id="volume" type="range" min="0" max="100">
+          <button id="mute" type="button" aria-pressed="false"><span aria-hidden="true">🔊</span> <span data-text="mute"></span></button>
+        </div>
+        <div class="bottom">
+          <button id="timer-btn"><span aria-hidden="true">⏲ </span><span id="timer-text"></span><span id="timer-left"></span></button>
+          <button id="list-btn"><span aria-hidden="true">♥</span> <span id="fav-count"></span></button>
+          <p class="listened" id="listened"></p>
+        </div>
+      </div>
+    </div>
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-head"><h2 id="drawer-title" data-text="favsTitle"></h2><button id="close" data-text="close"></button></div>
+      <div class="drawer-items" id="drawer-items"></div>
+    </div>
+  </section>
+  <div class="start" id="start">
+    <div class="start-content">
+      <h1 data-text="appTitle"></h1>
+      <p data-text="startSub"></p>
+      <p id="hash-title" hidden></p>
+      <button class="primary" id="start-btn" data-text="startBtn"></button>
+      <p class="note" data-text="startNote"></p>
+      <p id="no-audio" data-text="noAudio" hidden></p>
+    </div>
+  </div>
+  <div class="backdrop" id="backdrop" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><span id="toast-text"></span><button id="undo" data-text="undo" hidden></button></div>
+</main>
+<script>
+'use strict';
+const strings = {
+  ko: {
+    appTitle:'겨울밤 로파이 라디오', startSub:'눈 오는 밤, 브라우저가 지금 만드는 끝없는 로파이', startBtn:'📻 라디오 켜기',
+    startNote:'소리가 나요. 볼륨을 확인해 주세요 · 아이폰은 무음 모드를 꺼 주세요', station:'하루한판 FM · 겨울밤 로파이',
+    off:'OFF', paused:'⏸ 잠시 멈춤', tuning:'주파수 맞추는 중...', trackNo:'Track {nn}', play:'재생', pause:'정지',
+    next:'다음 곡', save:'저장', saved:'저장됨', copy:'복사', moodLabel:'분위기', moodCozy:'포근', moodSleepy:'졸림', moodFocus:'집중',
+    layersLabel:'악기', layerDrums:'드럼', layerBass:'베이스', layerKeys:'건반', layerMelody:'멜로디', layerVinyl:'LP 잡음',
+    volume:'볼륨', mute:'음소거', timer:'타이머', timerOff:'끄기', timerMin:'{n}분', timerLeft:'{mm}:{ss} 남음',
+    timerDone:'타이머가 끝나 라디오를 껐어요. 잘 자요 🌙', timerCleared:'정지해서 타이머를 껐어요',
+    listened:'누적 {h}시간 {m}분', favsTitle:'저장한 곡', favsEmpty:'아직 저장한 곡이 없어요. 마음에 드는 곡에서 ♥를 눌러 보세요',
+    close:'닫기', delete:'삭제', undo:'되돌리기', savedToast:'♥ 저장했어요', unsaved:'저장을 취소했어요',
+    alreadySaved:'이미 저장한 곡이에요', favFull:'20곡이 꽉 차서 가장 오래된 곡을 지웠어요', deleted:'삭제했어요',
+    copied:'복사했어요', copyFail:'복사하지 못했어요', layerMin:'악기를 하나는 켜 두어야 해요',
+    noAudio:'이 브라우저는 소리 합성을 지원하지 않아요', audioBlocked:'소리를 켜지 못했어요. 한 번 더 눌러 주세요',
+    sceneHint:'창문을 눌러도 재생/정지돼요',
+    share:'🎧 지금 듣는 곡: {title} ({moodName}) · #{SEED} · 하루한판 겨울밤 로파이 라디오 play.mesisi.net',
+    titleA:['눈 내리는','졸린','느린','따뜻한','조용한','퇴근길','일요일 밤의','작은','늦은','포근한','반쯤 식은','새벽'],
+    titleB:['귤','머그컵','가로등','목도리','버스 정류장','보리차','창가','편지','털양말','골목','전기장판','눈사람']
+  },
+  en: {
+    appTitle:'Snowy Night Lo-fi Radio', startSub:'Endless lo-fi, composed live while the snow falls', startBtn:'📻 Turn on the radio',
+    startNote:'This plays sound. Check your volume. On iPhone, turn off silent mode.', station:'Daily Toybox FM · Snowy Night Lo-fi',
+    off:'OFF', paused:'⏸ Paused', tuning:'Tuning...', trackNo:'Track {nn}', play:'Play', pause:'Pause',
+    next:'Next track', save:'Save', saved:'Saved', copy:'Copy', moodLabel:'Mood', moodCozy:'Cozy', moodSleepy:'Sleepy', moodFocus:'Focus',
+    layersLabel:'Layers', layerDrums:'Drums', layerBass:'Bass', layerKeys:'Keys', layerMelody:'Melody', layerVinyl:'Vinyl',
+    volume:'Volume', mute:'Mute', timer:'Timer', timerOff:'Off', timerMin:'{n} min', timerLeft:'{mm}:{ss} left',
+    timerDone:'Timer finished. Radio off. Good night 🌙', timerCleared:'Paused, so the timer was turned off',
+    listened:'{h}h {m}m listened', favsTitle:'Saved tracks', favsEmpty:'No saved tracks yet. Tap ♥ on a track you like.',
+    close:'Close', delete:'Delete', undo:'Undo', savedToast:'♥ Saved', unsaved:'Removed from saved',
+    alreadySaved:'Already saved', favFull:'List full: the oldest track was removed', deleted:'Deleted',
+    copied:'Copied', copyFail:'Could not copy', layerMin:'Keep at least one layer on',
+    noAudio:'This browser cannot synthesize sound', audioBlocked:'Could not start audio. Tap once more.',
+    sceneHint:'Tap the window to play or pause',
+    share:'🎧 Now playing: {title} ({moodName}) · #{SEED} · Daily Toybox Snowy Night Lo-fi Radio play.mesisi.net',
+    titleA:['Snowy','Sleepy','Slow','Warm','Quiet','Homebound','Sunday Night','Little','Late','Cozy','Half-Cooled','Dawn'],
+    titleB:['Tangerine','Mug','Streetlight','Scarf','Bus Stop','Barley Tea','Windowsill','Letter','Wool Socks','Alley','Heated Blanket','Snowman']
+  }
+};
+const lang = (new URLSearchParams(location.search).get('lang') || navigator.language).toLowerCase().startsWith('ko') ? 'ko' : 'en';
+const t = strings[lang];
+const byId = id => document.getElementById(id);
+const format = (key, values) => t[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+const label = (node, value) => node.setAttribute('aria-label', value);
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const pad = number => String(number).padStart(2, '0');
+const hex = seed => seed.toString(16).toUpperCase().padStart(8, '0');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.lang = lang;
+document.title = t.appTitle;
+document.querySelectorAll('[data-text]').forEach(node => {
+  node.textContent = t[node.dataset.text];
+  if (node.tagName === 'BUTTON') label(node, node.textContent);
+});
+
+const moods = {
+  cozy: {icon:'☕', name:'moodCozy', tempo:[74,84], drums:[0,1], comps:[1,2], melody:.22, warmth:[3200,4200]},
+  sleepy: {icon:'🌙', name:'moodSleepy', tempo:[62,70], drums:[3], comps:[0,1], melody:.12, warmth:[1800,2600]},
+  focus: {icon:'📖', name:'moodFocus', tempo:[80,88], drums:[1,2], comps:[2,3], melody:.10, warmth:[2800,3600]}
+};
+const layerNames = ['layerDrums','layerBass','layerKeys','layerMelody','layerVinyl'];
+const layerIcons = ['🥁','🎸','🎹','🎶','📀'];
+const moodName = mood => t[moods[mood].name];
+const validMood = mood => Object.hasOwn(moods, mood);
+function load(key) {
+  try { return localStorage.getItem('slr:' + key); } catch { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem('slr:' + key, String(value)); } catch {}
+}
+function loadFavorites() {
+  try {
+    const list = JSON.parse(load('favs'));
+    const seeds = new Set();
+    if (!Array.isArray(list)) return [];
+    return list.filter(entry => {
+      if (!entry || !Number.isInteger(entry.s) || entry.s < 0 || entry.s > 0xffffffff || !validMood(entry.m) || seeds.has(entry.s)) return false;
+      seeds.add(entry.s);
+      return true;
+    }).slice(0,20);
+  } catch { return []; }
+}
+const storedVolume = load('vol');
+let volume = storedVolume !== null && /^\d+$/.test(storedVolume) && Number(storedVolume) <= 100 ? Number(storedVolume) : 70;
+let muted = false;
+const storedMood = load('mood');
+let selectedMood = validMood(storedMood) ? storedMood : 'cozy';
+const storedLayers = load('layers');
+const layers = (/^[01]{5}$/.test(storedLayers) && storedLayers.includes('1') ? storedLayers : '11111').split('').map(value => value === '1');
+let favorites = loadFavorites();
+const storedMinutes = load('mins');
+let minutes = /^\d+$/.test(storedMinutes) && Number.isSafeInteger(Number(storedMinutes)) ? Number(storedMinutes) : 0;
+let listeningRemainder = 0;
+let playingSince = null;
+let timerIndex = 0;
+let timerDeadline = 0;
+let timerLabel = '';
+let state = 'off';
+let transitionInProgress = false;
+let lastToggle = -Infinity;
+let nextAllowed = -Infinity;
+let displayedBar = 0;
+let dialing = false;
+const demo = location.hash === '#demo';
+const hashTrack = /^#t=([\da-f]{8})(?:&m=(cozy|sleepy|focus))?$/i.exec(location.hash);
+const lastTrack = /^([\da-f]{8})\|(cozy|sleepy|focus)$/i.exec(load('last') || '');
+const app = byId('app');
+const canvas = byId('canvas');
+const panel = byId('panel');
+const drawer = byId('drawer');
+const screen = byId('screen');
+const trackLine = byId('track-line');
+const trackWindow = byId('track-window');
+const power = byId('power');
+const startButton = byId('start-btn');
+const volumeInput = byId('volume');
+const muteButton = byId('mute');
+const toast = byId('toast');
+const Audio = window.AudioContext || window.webkitAudioContext;
+const moodButtons = {};
+const layerButtons = [];
+let toastTimeout;
+let pendingUndo;
+let drawerOpen = false;
+const cells = Array.from({length:32}, () => byId('cells').appendChild(document.createElement('i')));
+
+function mulberry32(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let value = Math.imul(seed ^ (seed >>> 15), seed | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function randomSeed() {
+  try { return crypto.getRandomValues(new Uint32Array(1))[0]; }
+  catch { return Math.random() * 2 ** 32 >>> 0; }
+}
+const pick = (rng, values) => values[Math.floor(rng() * values.length)];
+const integer = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
+const scale = [0,2,4,5,7,9,11];
+const progressions = [[2,5,1,6],[1,6,2,5],[4,3,2,1],[6,4,1,5],[1,4,3,6],[4,5,3,6]];
+const evenSteps = [0,2,4,6,8,10,12,14];
+const drums = [
+  {kick:[0,7,10], snare:[4,12], hat:evenSteps},
+  {kick:[0,3,8,11], snare:[4,12], hat:evenSteps, ghostHat:[14,15]},
+  {kick:[0,6,9], snare:[4,12], hat:evenSteps, ghostSnare:15, open:6},
+  {kick:[0,10], snare:[8], hat:[0,4,8,12]}
+];
+const comps = [[0],[0,6],[0,3,10],[2,10]];
+const intoOctave = (note, minimum) => minimum + (((note - minimum) % 12) + 12) % 12;
+function makeTrack(seed, mood) {
+  const config = moods[mood];
+  const rng = mulberry32(seed);
+  const key = pick(rng,[48,50,51,53,55,56,58]);
+  const bpm = integer(rng,...config.tempo);
+  const degrees = pick(rng,progressions);
+  const groove = drums[pick(rng,config.drums)];
+  const comp = comps[pick(rng,config.comps)];
+  const swing = .18 + rng() * .15;
+  const warmth = config.warmth[0] + rng() * (config.warmth[1] - config.warmth[0]);
+  const a = integer(rng,0,11);
+  const b = integer(rng,0,11);
+  const number = integer(rng,1,99);
+  const chords = degrees.map(degree => {
+    const root = key + scale[degree - 1];
+    const quality = degree === 5 ? [0,4,7,10] : degree === 1 || degree === 4 ? [0,4,7,11] : [0,3,7,10];
+    const ninth = rng();
+    const notes = quality.map(interval => {
+      let note = root + 12 + interval;
+      while (note > 74) note -= 12;
+      while (note < 55) note += 12;
+      return note;
+    });
+    if (degree !== 5 && ninth < .5) notes.push(intoOctave(root + 14,63));
+    return {root, notes, tones:quality.map(interval => (root + interval) % 12)};
+  });
+  const pitches = Array.from({length:18}, (_, i) => i + 67)
+    .filter(note => [0,2,4,7,9].includes((note - key) % 12));
+  return {seed,mood,title:t.titleA[a] + ' ' + t.titleB[b],number,chords,groove,comp,swing,warmth,pitches,step:15/bpm};
+}
+function freshTrack(mood, previous) {
+  let seed = randomSeed();
+  if (seed === previous?.seed) seed = (seed + 1) >>> 0;
+  return makeTrack(seed,mood);
+}
+let track = demo ? makeTrack(0x5EA50A11,'cozy')
+  : hashTrack ? makeTrack(parseInt(hashTrack[1],16),hashTrack[2]?.toLowerCase() || selectedMood)
+  : lastTrack ? makeTrack(parseInt(lastTrack[1],16),lastTrack[2].toLowerCase())
+  : freshTrack(selectedMood);
+selectedMood = track.mood;
+if (hashTrack) {
+  byId('hash-title').hidden = false;
+  byId('hash-title').textContent = '♪ ' + track.title + ' · ' + format('trackNo',{nn:pad(track.number)});
+}
+if (!Audio && !demo) {
+  startButton.disabled = true;
+  byId('no-audio').hidden = false;
+}
+
+label(canvas,t.sceneHint);
+canvas.title = t.sceneHint;
+label(volumeInput,t.volume);
+label(muteButton,t.mute);
+volumeInput.value = volume;
+Object.entries(moods).forEach(([mood, config]) => {
+  const button = byId('moods').appendChild(document.createElement('button'));
+  button.textContent = config.icon + ' ' + t[config.name];
+  label(button,t[config.name]);
+  button.addEventListener('click',() => chooseMood(mood));
+  moodButtons[mood] = button;
+});
+layerNames.forEach((key,index) => {
+  const button = byId('layers').appendChild(document.createElement('button'));
+  const icon = button.appendChild(document.createElement('span'));
+  icon.className = 'layer-icon';
+  icon.setAttribute('aria-hidden','true');
+  icon.textContent = layerIcons[index];
+  button.append(' ' + t[key]);
+  label(button,t[key]);
+  button.addEventListener('click',() => toggleLayer(index));
+  layerButtons.push(button);
+});
+function showToast(key, undo) {
+  clearTimeout(toastTimeout);
+  pendingUndo = undo;
+  byId('toast-text').textContent = t[key];
+  byId('undo').hidden = !undo;
+  toast.classList.add('show');
+  toastTimeout = setTimeout(hideToast,undo ? 4000 : 2200);
+}
+function hideToast() {
+  clearTimeout(toastTimeout);
+  pendingUndo = null;
+  byId('toast-text').textContent = '';
+  byId('undo').hidden = true;
+  toast.classList.remove('show');
+}
+byId('undo').addEventListener('click',() => {
+  const action = pendingUndo;
+  hideToast();
+  if (action) action();
+});
+function updateMarquee() {
+  trackLine.classList.remove('moving');
+  if (reduce.matches || state !== 'on' || dialing) return;
+  const overflow = trackLine.scrollWidth - trackWindow.clientWidth;
+  if (overflow <= 1) return;
+  trackLine.style.setProperty('--travel',-overflow + 'px');
+  trackLine.style.setProperty('--travel-time',Math.max(5,overflow / 18 + 4) + 's');
+  trackLine.classList.add('moving');
+}
+function updateReadout() {
+  byId('seed-code').textContent = state === 'off' ? '' : '#' + hex(track.seed);
+  byId('bar-code').textContent = state === 'off' ? '' : (muted || volume === 0 ? '🔇 ' : '') + displayedBar + '/32';
+  cells.forEach((cell,index) => cell.classList.toggle('filled',state !== 'off' && index < displayedBar));
+}
+function renderDisplay(fade = false) {
+  const playingTitle = state === 'on' && !dialing;
+  trackLine.textContent = state === 'off' ? t.off : state === 'paused' ? t.paused : dialing ? t.tuning : '♪ ' + track.title;
+  if (playingTitle) {
+    const suffix = trackLine.appendChild(document.createElement('small'));
+    suffix.textContent = ' · ' + format('trackNo',{nn:pad(track.number)});
+  }
+  trackLine.title = trackLine.textContent;
+  if (fade) {
+    trackWindow.classList.remove('flash');
+    void trackWindow.offsetWidth;
+    trackWindow.classList.add('flash');
+  }
+  updateReadout();
+  updateMarquee();
+}
+function renderFavoriteControls() {
+  const saved = favorites.some(entry => entry.s === track.seed);
+  const saveButton = byId('save');
+  saveButton.setAttribute('aria-pressed',saved);
+  saveButton.lastElementChild.textContent = saved ? t.saved : t.save;
+  saveButton.firstElementChild.textContent = saved ? '♥' : '♡';
+  label(saveButton,saved ? t.saved : t.save);
+  byId('fav-count').textContent = favorites.length;
+  label(byId('list-btn'),t.favsTitle + ' (' + favorites.length + ')');
+}
+function renderFavoriteRows() {
+  const list = byId('drawer-items');
+  list.replaceChildren();
+  if (!favorites.length) {
+    list.appendChild(document.createElement('p')).textContent = t.favsEmpty;
+    return;
+  }
+  favorites.forEach((entry,index) => {
+    const favorite = makeTrack(entry.s,entry.m);
+    const row = list.appendChild(document.createElement('div'));
+    row.className = 'favorite';
+    const play = row.appendChild(document.createElement('button'));
+    play.textContent = '♪ ' + favorite.title + ' · ' + moodName(entry.m);
+    label(play,play.textContent);
+    play.addEventListener('click',() => playFavorite(favorite));
+    const remove = row.appendChild(document.createElement('button'));
+    remove.textContent = '✕';
+    label(remove,t.delete + ' · ' + favorite.title);
+    remove.addEventListener('click',() => {
+      favorites.splice(index,1);
+      persistFavorites();
+      (list.children[Math.min(index,list.children.length - 1)]?.lastElementChild || byId('close')).focus();
+      showToast('deleted',() => {
+        if (favorites.some(item => item.s === entry.s)) return showToast('alreadySaved');
+        favorites.splice(index,0,entry);
+        favorites.length = Math.min(favorites.length,20);
+        persistFavorites();
+      });
+    });
+  });
+}
+function persistFavorites() {
+  store('favs',JSON.stringify(favorites));
+  renderFavoriteControls();
+  if (drawerOpen) renderFavoriteRows();
+}
+function toggleFavorite() {
+  const index = favorites.findIndex(entry => entry.s === track.seed);
+  if (index >= 0) {
+    favorites.splice(index,1);
+    persistFavorites();
+    showToast('unsaved');
+    return;
+  }
+  const full = favorites.length === 20;
+  favorites.unshift({s:track.seed,m:track.mood});
+  if (full) favorites.pop();
+  persistFavorites();
+  showToast(full ? 'favFull' : 'savedToast');
+}
+function setDrawer(open, restoreFocus = true) {
+  drawerOpen = open;
+  drawer.hidden = !open;
+  byId('backdrop').hidden = !open;
+  byId('panel-scroll').inert = open;
+  byId('list-btn').setAttribute('aria-pressed',open);
+  byId('list-btn').setAttribute('aria-expanded',open);
+  if (open) {
+    renderFavoriteRows();
+    byId('close').focus();
+  } else if (restoreFocus) {
+    byId('list-btn').focus();
+  }
+}
+async function copyTrack() {
+  const text = format('share',{title:track.title,moodName:moodName(track.mood),SEED:hex(track.seed)});
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('copied');
+  } catch {
+    const previousFocus = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+    app.appendChild(field);
+    let copied = false;
+    try {
+      field.select();
+      copied = document.execCommand('copy');
+    } catch {}
+    field.remove();
+    previousFocus?.focus({preventScroll:true});
+    showToast(copied ? 'copied' : 'copyFail');
+  }
+}
+function renderControls() {
+  app.dataset.state = state;
+  byId('start').hidden = state !== 'off';
+  panel.inert = state === 'off';
+  const playing = state === 'on';
+  power.firstElementChild.textContent = playing ? '❚❚' : '▶';
+  power.lastElementChild.textContent = playing ? t.pause : t.play;
+  label(power,playing ? t.pause : t.play);
+  power.setAttribute('aria-pressed',playing);
+  Object.entries(moodButtons).forEach(([mood,button]) => button.setAttribute('aria-pressed',selectedMood === mood));
+  layerButtons.forEach((button,index) => button.setAttribute('aria-pressed',layers[index]));
+  renderFavoriteControls();
+}
+function renderListened() {
+  byId('listened').textContent = format('listened',{h:Math.floor(minutes / 60),m:minutes % 60});
+}
+function recordListening(now) {
+  if (playingSince === null) return;
+  listeningRemainder += Math.max(0,now - playingSince);
+  playingSince = now;
+  if (listeningRemainder >= 60000) {
+    const elapsedMinutes = Math.floor(listeningRemainder / 60000);
+    minutes += elapsedMinutes;
+    listeningRemainder %= 60000;
+    store('mins',minutes);
+    renderListened();
+  }
+}
+const timerOptions = [0,15,30,60];
+function renderTimer(now = performance.now()) {
+  const selection = timerIndex ? format('timerMin',{n:timerOptions[timerIndex]}) : t.timerOff;
+  const title = t.timer + ': ' + selection;
+  const seconds = Math.max(0,Math.ceil((timerDeadline - now) / 1000));
+  const left = timerIndex ? format('timerLeft',{mm:pad(Math.floor(seconds / 60)),ss:pad(seconds % 60)}) : '';
+  if (timerLabel === title + left) return;
+  timerLabel = title + left;
+  byId('timer-text').textContent = title;
+  byId('timer-left').textContent = left;
+  label(byId('timer-btn'),[title,left].filter(Boolean).join(' · '));
+  byId('timer-btn').setAttribute('aria-pressed',Boolean(timerIndex));
+}
+function clearTimer(message) {
+  const wasActive = timerIndex > 0;
+  timerIndex = 0;
+  timerDeadline = 0;
+  renderTimer();
+  if (wasActive && message) showToast(message);
+}
+function cycleTimer() {
+  if (state !== 'on' || demo) return;
+  timerIndex = (timerIndex + 1) % timerOptions.length;
+  timerDeadline = timerIndex ? performance.now() + timerOptions[timerIndex] * 60000 : 0;
+  renderTimer();
+  applyVolume(.05);
+}
+const reservedVoices = new Set(['kick','bass','hiss','tuning']);
+const voices = new Set();
+const sourceLimit = 47; // The continuous wow oscillator is the other source.
+const drawsPerStep = 11;
+let audio;
+let audioGraph;
+let noise;
+let hiss;
+let scheduledRun;
+let audibleRun;
+let dial;
+let deferredTrack;
+let lastKick = -Infinity;
+let visualEvents = [];
+let analyserSamples;
+let suspendTask = Promise.resolve();
+let schedulerId;
+
+function buildAudio() {
+  const bus = audio.createBiquadFilter();
+  bus.type = 'lowpass';
+  bus.Q.value = .7;
+  const drumFilter = audio.createBiquadFilter();
+  drumFilter.type = 'lowpass';
+  drumFilter.frequency.value = 900;
+  drumFilter.connect(bus);
+
+  const layerGains = layers.map((on,index) => {
+    const gain = audio.createGain();
+    gain.gain.value = Number(on);
+    gain.connect(index === 0 ? drumFilter : bus);
+    return gain;
+  });
+  const wow = audio.createDelay(.02);
+  wow.delayTime.value = .004;
+  const flutter = audio.createOscillator();
+  flutter.frequency.value = .55;
+  const depth = audio.createGain();
+  depth.gain.value = .0012;
+  flutter.connect(depth).connect(wow.delayTime);
+  flutter.start();
+
+  const compressor = audio.createDynamicsCompressor();
+  compressor.threshold.value = -18;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 3;
+  compressor.attack.value = .01;
+  compressor.release.value = .25;
+  const master = audio.createGain();
+  master.gain.value = 0;
+  const analyser = audio.createAnalyser();
+  analyser.fftSize = 256;
+  analyser.smoothingTimeConstant = reduce.matches ? .95 : .85;
+  bus.connect(wow).connect(compressor).connect(master).connect(analyser).connect(audio.destination);
+  audioGraph = {bus,drumFilter,layerGains,wow,master,analyser};
+  analyserSamples = new Float32Array(analyser.fftSize);
+  noise = audio.createBuffer(1,audio.sampleRate * 2,audio.sampleRate);
+  const samples = noise.getChannelData(0);
+  const random = mulberry32(0x741d03aa);
+  for (let i = 0; i < samples.length; i++) samples[i] = random() * 2 - 1;
+  audio.addEventListener('statechange',() => {
+    if (state === 'on' && (audio.state === 'interrupted' || audio.state === 'suspended')) {
+      pausePlayback({interrupted:true});
+    }
+  });
+}
+function hold(param,time) {
+  if (typeof param.cancelAndHoldAtTime === 'function') {
+    param.cancelAndHoldAtTime(time);
+  } else {
+    const value = param.value;
+    param.cancelScheduledValues(time);
+    param.setValueAtTime(value,time);
+  }
+}
+function ramp(param,value,time,duration) {
+  hold(param,time);
+  param.linearRampToValueAtTime(value,time + duration);
+}
+function applyVolume(duration = .05) {
+  if (!audioGraph || state !== 'on') return;
+  const now = audio.currentTime;
+  const realNow = performance.now();
+  const master = audioGraph.master.gain;
+  const level = muted ? 0 : (volume / 100) ** 2 * .9;
+  hold(master,now);
+  if (timerIndex && realNow >= timerDeadline) {
+    const remaining = Math.max(0,(timerDeadline + 8000 - realNow) / 1000);
+    const settle = Math.min(duration,remaining);
+    master.linearRampToValueAtTime(level * (remaining - settle) / 8,now + settle);
+    if (remaining > settle) master.linearRampToValueAtTime(0,now + remaining);
+    return;
+  }
+  master.linearRampToValueAtTime(level,now + duration);
+  if (timerIndex) {
+    const fadeAt = now + Math.max(duration,(timerDeadline - realNow) / 1000);
+    master.setValueAtTime(level,fadeAt);
+    master.linearRampToValueAtTime(0,fadeAt + 8);
+  }
+}
+function setVolume(value) {
+  volume = clamp(Math.round(value),0,100);
+  volumeInput.value = volume;
+  store('vol',volume);
+  applyVolume();
+  updateReadout();
+}
+function toggleMute() {
+  muted = !muted;
+  muteButton.setAttribute('aria-pressed',muted);
+  muteButton.firstElementChild.textContent = muted ? '🔇' : '🔊';
+  applyVolume();
+  updateReadout();
+}
+function toggleLayer(index) {
+  if (layers[index] && layers.filter(Boolean).length === 1) return showToast('layerMin');
+  layers[index] = !layers[index];
+  layerButtons[index].setAttribute('aria-pressed',layers[index]);
+  store('layers',layers.map(Number).join(''));
+  if (audioGraph) ramp(audioGraph.layerGains[index].gain,Number(layers[index]),audio.currentTime,.3);
+}
+const frequency = note => 440 * 2 ** ((note - 69) / 12);
+function oscillator(type,hz,time) {
+  const node = audio.createOscillator();
+  node.type = type;
+  node.frequency.setValueAtTime(hz,time);
+  return node;
+}
+function noiseSource(loop = false) {
+  const node = audio.createBufferSource();
+  node.buffer = noise;
+  node.loop = loop;
+  return node;
+}
+function filter(type,hz,q = .7) {
+  const node = audio.createBiquadFilter();
+  node.type = type;
+  node.frequency.value = hz;
+  node.Q.value = q;
+  return node;
+}
+function gain(value = 1) {
+  const node = audio.createGain();
+  node.gain.value = value;
+  return node;
+}
+function disconnectVoice(voice) {
+  if (!voices.delete(voice)) return;
+  for (const node of voice.nodes) node.disconnect();
+}
+function stopVoice(voice,time,immediate = false) {
+  if (!voices.has(voice)) return;
+  voice.end = Math.min(voice.end,time);
+  for (const source of voice.sources) {
+    try { source.stop(voice.end); } catch {}
+  }
+  if (immediate || voice.end <= voice.time) disconnectVoice(voice);
+}
+function room(count,kind,time,end) {
+  const overlapping = [...voices].filter(voice => voice.time < end && time < voice.end);
+  const capacity = sourceLimit - count;
+  if (overlapping.reduce((total,voice) => total + voice.sources.length,0) <= capacity) return true;
+
+  // The count can only increase at a start time. Stops at that time are already over.
+  const starts = new Set([time,...overlapping.map(voice => Math.max(time,voice.time))]);
+  const evictions = new Map();
+  for (const at of [...starts].sort((a,b) => a - b)) {
+    const active = overlapping.filter(voice => voice.time <= at && at < voice.end && !evictions.has(voice));
+    let total = active.reduce((sum,voice) => sum + voice.sources.length,0);
+    if (total <= capacity) continue;
+    if (!reservedVoices.has(kind)) return false;
+    for (const voice of active) {
+      if (reservedVoices.has(voice.kind)) continue;
+      evictions.set(voice,at);
+      total -= voice.sources.length;
+      if (total <= capacity) break;
+    }
+    if (total > capacity) return false;
+  }
+  for (const [voice,at] of evictions) stopVoice(voice,at);
+  return true;
+}
+function startVoice(kind,time,end,sources,nodes,offsets = []) {
+  const voice = {kind,time,end,sources,nodes:[...sources,...nodes],remaining:sources.length};
+  voices.add(voice);
+  sources.forEach((source,index) => {
+    source.onended = () => {
+      source.disconnect();
+      if (!voices.has(voice)) return;
+      voice.remaining--;
+      if (voice.remaining === 0) disconnectVoice(voice);
+    };
+    if (offsets[index] === undefined) source.start(time);
+    else source.start(time,offsets[index]);
+    if (Number.isFinite(end)) source.stop(end);
+  });
+  return voice;
+}
+function envelope(node,time,peak,attack,held,release,sustain = 1,decay = 0) {
+  const param = node.gain;
+  const attackEnd = time + Math.min(attack,held);
+  const releaseStart = time + held;
+  const decayTime = Math.min(decay,Math.max(0,releaseStart - attackEnd));
+  param.setValueAtTime(.0001,time);
+  param.linearRampToValueAtTime(Math.max(.0001,peak),attackEnd);
+  if (decayTime > 0) param.exponentialRampToValueAtTime(Math.max(.0001,peak * sustain ** (decayTime / decay)),attackEnd + decayTime);
+  param.setValueAtTime(Math.max(.0001,peak * (decayTime ? sustain ** (decayTime / decay) : 1)),releaseStart);
+  param.exponentialRampToValueAtTime(.0001,releaseStart + release);
+}
+function doubleTone(kind,midi,time,length,velocity) {
+  const piano = kind === 'keys';
+  const release = piano ? .25 : .08;
+  const end = time + length + release + .005;
+  if (!room(2,kind,time,end)) return;
+  const hz = frequency(midi);
+  const sine = oscillator('sine',hz,time);
+  const triangle = oscillator('triangle',hz,time);
+  if (piano) triangle.detune.value = 5;
+  const overtone = gain(piano ? .35 : .3);
+  const lowpass = filter('lowpass',piano ? 2200 : 420);
+  const amp = gain();
+  envelope(amp,time,(piano ? .09 : .22) * velocity,piano ? .008 : .01,length,release,piano ? .3 : 1,piano ? 1.2 : 0);
+  sine.connect(lowpass);
+  triangle.connect(overtone).connect(lowpass);
+  lowpass.connect(amp).connect(audioGraph.layerGains[piano ? 2 : 1]);
+  startVoice(kind,time,end,[sine,triangle],[overtone,lowpass,amp]);
+}
+function kick(time,velocity) {
+  const end = time + .285;
+  if (!room(1,'kick',time,end)) return;
+  const wave = oscillator('sine',120,time);
+  wave.frequency.exponentialRampToValueAtTime(45,time + .12);
+  const amp = gain();
+  envelope(amp,time,.9 * velocity,.003,.003,.277);
+  wave.connect(amp).connect(audioGraph.layerGains[0]);
+  startVoice('kick',time,end,[wave],[amp]);
+}
+function snare(time,velocity,offset) {
+  const end = time + .165;
+  if (!room(2,'snare',time,end)) return;
+  const source = noiseSource();
+  const band = filter('bandpass',1800,.8);
+  const air = gain();
+  const body = oscillator('sine',185,time);
+  const thump = gain();
+  envelope(air,time,.35 * velocity,.002,.002,.158);
+  envelope(thump,time,.2 * velocity,.002,.002,.078);
+  source.connect(band).connect(air).connect(audioGraph.layerGains[0]);
+  body.connect(thump).connect(audioGraph.layerGains[0]);
+  startVoice('snare',time,end,[source,body],[band,air,thump],[offset]);
+}
+function texturedHit(kind,time,hz,level,duration,offset) {
+  const end = time + duration + .001;
+  if (!room(1,kind,time,end)) return;
+  const source = noiseSource();
+  const highpass = filter('highpass',hz);
+  const amp = gain();
+  const attack = kind === 'crackle' ? .0003 : .002;
+  envelope(amp,time,level,attack,attack,duration - attack);
+  source.connect(highpass).connect(amp).connect(audioGraph.layerGains[kind === 'hat' ? 0 : 4]);
+  startVoice(kind,time,end,[source],[highpass,amp],[offset]);
+}
+function melodyVoice(midi,time,length,velocity) {
+  const release = .12;
+  const end = time + length + release + .005;
+  if (!room(1,'melody',time,end)) return;
+  const wave = oscillator('triangle',frequency(midi),time);
+  const lowpass = filter('lowpass',1600);
+  const amp = gain();
+  envelope(amp,time,.07 * velocity,.015,length,release);
+  for (let elapsed = .15; elapsed < length + release; elapsed += .025) {
+    wave.detune.linearRampToValueAtTime(6 * Math.sin((elapsed - .15) * Math.PI * 8),time + elapsed);
+  }
+  wave.connect(lowpass).connect(amp).connect(audioGraph.layerGains[3]);
+  startVoice('melody',time,end,[wave],[lowpass,amp]);
+}
+function resetHiss(time) {
+  if (hiss) stopVoice(hiss,time);
+  if (!room(1,'hiss',time,Infinity)) return;
+  const source = noiseSource(true);
+  const band = filter('bandpass',3000,.5);
+  const amp = gain(.012);
+  source.connect(band).connect(amp).connect(audioGraph.layerGains[4]);
+  hiss = startVoice('hiss',time,Infinity,[source],[band,amp],[0]);
+}
+function tuningNoise(time) {
+  const end = time + .35;
+  if (!room(1,'tuning',time,end)) return;
+  const source = noiseSource();
+  const band = filter('bandpass',800,1);
+  const amp = gain();
+  band.frequency.setValueAtTime(800,time);
+  band.frequency.linearRampToValueAtTime(2400,time + .35);
+  envelope(amp,time,.19,.035,.11,.24);
+  source.connect(band).connect(amp).connect(audioGraph.wow);
+  startVoice('tuning',time,end,[source],[band,amp],[.4]);
+}
+function makeRun(song,time,stepIndex = 0,pitchIndex = Math.floor(song.pitches.length / 2)) {
+  const seed = (song.seed ^ 0x9E3779B9) + Math.imul(0x6D2B79F5,stepIndex * drawsPerStep);
+  return {
+    song, time, firstTime:time, firstStep:stepIndex, stepIndex, pitchIndex, rng:mulberry32(seed),
+    pitchAtBar:new Map([[stepIndex / 16,pitchIndex]])
+  };
+}
+function clockStep(run,stepIndex) {
+  return run.firstTime + (stepIndex - run.firstStep) * run.song.step;
+}
+function configureRun(run,warming = false) {
+  const {bus,drumFilter} = audioGraph;
+  if (warming) {
+    bus.frequency.setValueAtTime(500,run.firstTime);
+    bus.frequency.linearRampToValueAtTime(run.song.warmth,run.firstTime + .6);
+  } else {
+    bus.frequency.setValueAtTime(run.song.warmth,run.firstTime);
+  }
+  const intro = run.firstStep < 64;
+  drumFilter.frequency.setValueAtTime(intro ? 900 : 18000,run.firstTime);
+  if (intro) {
+    const fourthBarEnd = clockStep(run,64);
+    drumFilter.frequency.setValueAtTime(900,fourthBarEnd);
+    drumFilter.frequency.linearRampToValueAtTime(18000,fourthBarEnd + .3);
+  }
+}
+function poisson(mean,roll) {
+  let probability = Math.exp(-mean);
+  let count = 0;
+  while (roll >= probability && count < 12) {
+    roll -= probability;
+    probability *= mean / ++count;
+  }
+  return count;
+}
+function snapToChord(note,tones) {
+  for (let distance = 0; distance <= 6; distance++) {
+    if (note - distance >= 67 && tones.includes((note - distance) % 12)) return note - distance;
+    if (note + distance <= 84 && tones.includes((note + distance) % 12)) return note + distance;
+  }
+  return note;
+}
+function scheduleStep(run,now) {
+  const {song,stepIndex,rng} = run;
+  const step = stepIndex % 16;
+  const bar = Math.floor(stepIndex / 16) + 1;
+  const grid = run.time;
+  const chord = song.chords[(bar - 1) % 4];
+  const nextChord = song.chords[bar % 4];
+  const swing = step % 2 ? song.swing * song.step : 0;
+  const time = Math.max(now,grid + swing + (rng() * .012 - .006));
+  const velocity = .85 + rng() * .3;
+  const bassRoll = rng();
+  const melodyRoll = rng();
+  const walk = rng();
+  const melodyLength = 1 + Math.floor(rng() * 3);
+  const crackles = poisson(6 * song.step,rng());
+  const texture = mulberry32(rng() * 4294967296);
+  const windowsRoll = rng();
+  const snareOffset = rng() * 1.7;
+  const hatOffset = rng() * 1.7;
+  const melodySection = (bar >= 5 && bar <= 12) || (bar >= 17 && bar <= 24);
+  let melodyNote;
+  if (melodySection && step % 2 === 0 && melodyRoll < moods[song.mood].melody) {
+    run.pitchIndex = clamp(run.pitchIndex + [-2,-1,1,2][Math.floor(walk * 4)],0,song.pitches.length - 1);
+    melodyNote = song.pitches[run.pitchIndex];
+    if (step === 0) melodyNote = snapToChord(melodyNote,chord.tones);
+  }
+  if (step === 15) run.pitchAtBar.set(bar,run.pitchIndex);
+
+  // Advance the musical state even if a sleeping device missed this step.
+  if (grid < now - song.step) return;
+  if (step === 0 && bar % 2 === 0) visualEvents.push({time:grid,flicker:windowsRoll});
+  const beat = song.groove;
+  if (bar <= 30) {
+    if (beat.kick.includes(step)) {
+      const kickTime = step === 0 ? Math.max(now,grid) : time;
+      kick(kickTime,velocity);
+      visualEvents.push({time:kickTime,kick:true});
+    }
+    if (beat.snare.includes(step) || beat.ghostSnare === step) snare(time,velocity * (beat.ghostSnare === step ? .3 : 1),snareOffset);
+    const hatLevel = .10 * velocity * (bar >= 25 ? .7 : 1);
+    if (beat.hat.includes(step)) texturedHit('hat',time,7000,hatLevel,beat.open === step ? .18 : .035,hatOffset);
+    if (beat.ghostHat?.includes(step)) texturedHit('hat',time,7000,hatLevel * .4,.035,(hatOffset + .85) % 1.7);
+  }
+  if (bar >= 3) {
+    if (step === 0) doubleTone('bass',intoOctave(chord.root,36),time,6 * song.step,velocity);
+    if (step === 10) doubleTone('bass',intoOctave(chord.root + (bassRoll < .5 ? 7 : 0),36),time,4 * song.step,velocity);
+    if (step === 14 && bassRoll < .3) doubleTone('bass',intoOctave(nextChord.root - 1,36),time,2 * song.step,velocity);
+  }
+  const hits = bar >= 31 ? comps[0] : song.comp;
+  const hitIndex = hits.indexOf(step);
+  if (hitIndex >= 0) {
+    const next = hits[hitIndex + 1] ?? 16;
+    const nextTime = grid + (next - step + (next % 2 ? song.swing : 0)) * song.step;
+    const length = Math.max(.015,nextTime - time);
+    for (const note of chord.notes) doubleTone('keys',note,time,length,velocity);
+  }
+  if (melodyNote !== undefined) melodyVoice(melodyNote,time,melodyLength * 2 * song.step,velocity);
+  for (let i = 0; i < crackles; i++) {
+    const at = Math.max(now,grid + texture() * song.step);
+    texturedHit('crackle',at,2000,.02 + texture() * .06,.002 + texture() * .002,texture() * 1.9);
+  }
+}
+function rememberTrack(song) {
+  store('last',hex(song.seed) + '|' + song.mood);
+}
+function activateRun(run) {
+  audibleRun = run;
+  track = run.song;
+  selectedMood = deferredTrack?.mood || track.mood;
+  displayedBar = run.firstStep / 16 + 1;
+  dialing = false;
+  rememberTrack(track);
+  renderControls();
+  renderDisplay(true);
+}
+function beginDial(song,at,cutOld = false) {
+  const noiseAt = at + .4;
+  const startAt = noiseAt + .35;
+  if (cutOld) {
+    for (const voice of voices) {
+      if (voice !== hiss && voice.end > noiseAt) stopVoice(voice,noiseAt);
+    }
+    visualEvents = visualEvents.filter(event => event.time < noiseAt);
+  }
+  ramp(audioGraph.bus.frequency,500,at,.4);
+  hold(audioGraph.drumFilter.frequency,at);
+  tuningNoise(noiseAt);
+  const run = makeRun(song,startAt);
+  resetHiss(startAt);
+  configureRun(run,true);
+  dial = {at,startAt,run};
+  scheduledRun = run;
+}
+function updateAudioDisplay(now) {
+  if (dial && now >= dial.at) {
+    if (now >= dial.startAt) {
+      const next = dial.run;
+      dial = null;
+      nextAllowed = performance.now() + 800;
+      activateRun(next);
+    } else if (!dialing) {
+      dialing = true;
+      renderDisplay();
+    }
+  }
+  if (!audibleRun || dialing) return;
+  const elapsed = Math.max(0,now - audibleRun.firstTime);
+  const bar = clamp(Math.floor((elapsed / audibleRun.song.step + audibleRun.firstStep) / 16) + 1,1,32);
+  if (bar !== displayedBar) {
+    displayedBar = bar;
+    updateReadout();
+  }
+}
+function tick() {
+  if (state !== 'on' || audio.state !== 'running') return;
+  const realTime = performance.now();
+  recordListening(audio.currentTime * 1000);
+  renderTimer(realTime);
+  if (timerIndex && realTime >= timerDeadline + 8000) {
+    pausePlayback({timerFinished:true});
+    return;
+  }
+  const now = audio.currentTime;
+  const ahead = document.hidden ? 1.5 : .12;
+  updateAudioDisplay(now);
+  if (deferredTrack && !dial) {
+    beginDial(deferredTrack,now + .015,true);
+    deferredTrack = null;
+  }
+  while (scheduledRun && scheduledRun.time - .006 < now + ahead) {
+    const run = scheduledRun;
+    if (run.stepIndex === 512) {
+      beginDial(freshTrack(selectedMood,run.song),Math.max(now + .01,run.time));
+      continue;
+    }
+    scheduleStep(run,now);
+    run.stepIndex++;
+    run.time = clockStep(run,run.stepIndex);
+  }
+  visualEvents = visualEvents.filter(event => {
+    if (event.time > now) return true;
+    if (event.kick && layers[0]) lastKick = event.time;
+    if (event.flicker !== undefined && !reduce.matches) flickerWindows(event.flicker);
+    return false;
+  });
+}
+let resumeBar = 0;
+let resumePitch;
+function pausedPosition(run,now) {
+  if (!run) return {step:0,pitch:undefined};
+  const step = now < run.firstTime ? run.firstStep : Math.min(512,displayedBar * 16);
+  let pitch = run.pitchAtBar.get(step / 16);
+  if (pitch === undefined) {
+    while (run.stepIndex < step) {
+      // These steps are skipped on resume, but their melody and PRNG state still advance.
+      scheduleStep(run,Infinity);
+      run.stepIndex++;
+      run.time = clockStep(run,run.stepIndex);
+    }
+    pitch = run.pitchAtBar.get(step / 16);
+  }
+  return {step,pitch};
+}
+function pausePlayback({timerFinished = false,interrupted = false} = {}) {
+  if (state !== 'on' || demo) return;
+  const now = audio.currentTime;
+  updateAudioDisplay(now);
+  recordListening(now * 1000);
+  playingSince = null;
+  if (dial && now >= dial.at) {
+    track = deferredTrack || dial.run.song;
+    resumeBar = 0;
+    resumePitch = undefined;
+  } else {
+    const position = pausedPosition(audibleRun,now);
+    resumeBar = position.step;
+    resumePitch = position.pitch;
+  }
+  if (deferredTrack) {
+    track = deferredTrack;
+    resumeBar = 0;
+    resumePitch = undefined;
+  }
+  selectedMood = track.mood;
+  deferredTrack = null;
+  scheduledRun = audibleRun = dial = null;
+  dialing = false;
+  visualEvents = [];
+  state = 'paused';
+  if (timerFinished) {
+    clearTimer();
+    showToast('timerDone');
+  } else {
+    clearTimer('timerCleared');
+  }
+  const fade = interrupted || timerFinished ? 0 : .15;
+  ramp(audioGraph.master.gain,0,now,fade);
+  hold(audioGraph.bus.frequency,now);
+  hold(audioGraph.drumFilter.frequency,now);
+  for (const voice of voices) stopVoice(voice,now + fade,interrupted);
+  hiss = null;
+  clearInterval(schedulerId);
+  schedulerId = null;
+  if (!interrupted) {
+    suspendTask = new Promise(resolve => {
+      setTimeout(() => {
+        Promise.resolve(audio.suspend()).catch(() => {}).finally(resolve);
+      },Math.ceil(fade * 1000) + 10);
+    });
+  }
+  renderControls();
+  renderDisplay();
+}
+async function startPlayback(dialTrack) {
+  if (!Audio || transitionInProgress) return;
+  transitionInProgress = true;
+  const wasOff = state === 'off';
+  const focusStart = document.activeElement === startButton;
+  let resumeTimeout;
+  try {
+    if (!audio) {
+      audio = new Audio();
+      buildAudio();
+    }
+    // Call resume in the gesture turn whenever there is no pending suspension.
+    if (audio.state === 'running' && !wasOff) await suspendTask;
+    await Promise.race([
+      audio.resume(),
+      new Promise((_,reject) => { resumeTimeout = setTimeout(reject,1500); })
+    ]);
+    if (audio.state !== 'running') throw new Error();
+    if (wasOff) store('mood',selectedMood);
+    state = 'on';
+    playingSince = audio.currentTime * 1000;
+    const now = audio.currentTime;
+    if (dialTrack || resumeBar >= 512) {
+      resetHiss(now + .005);
+      beginDial(dialTrack || freshTrack(selectedMood,track),now + .02);
+    } else {
+      const run = makeRun(track,now + (wasOff ? .085 : .035),resumeBar,resumePitch);
+      resetHiss(now + .005);
+      configureRun(run);
+      scheduledRun = run;
+      activateRun(run);
+    }
+    resumeBar = 0;
+    resumePitch = undefined;
+    applyVolume(wasOff ? .6 : .05);
+    renderControls();
+    if (focusStart) power.focus();
+    tick();
+    clearInterval(schedulerId);
+    schedulerId = setInterval(tick,25);
+  } catch {
+    state = 'off';
+    playingSince = null;
+    showToast('audioBlocked');
+    renderControls();
+    renderDisplay();
+  } finally {
+    clearTimeout(resumeTimeout);
+    transitionInProgress = false;
+  }
+}
+function togglePlayback() {
+  const now = performance.now();
+  if (demo || transitionInProgress || now - lastToggle < 250) return;
+  lastToggle = now;
+  if (state === 'on') pausePlayback();
+  else startPlayback();
+}
+function skipTrack() {
+  if (state === 'off' || demo || dial || transitionInProgress || performance.now() < nextAllowed) return;
+  if (state === 'paused') {
+    startPlayback(freshTrack(selectedMood,track));
+    return;
+  }
+  beginDial(freshTrack(selectedMood,track),audio.currentTime + .015,true);
+  tick();
+}
+function prepareTrack(next) {
+  track = next;
+  displayedBar = 0;
+  resumeBar = 0;
+  resumePitch = undefined;
+  renderControls();
+  renderDisplay();
+}
+function chooseMood(mood) {
+  if (selectedMood === mood || transitionInProgress || demo) return;
+  selectedMood = mood;
+  store('mood',mood);
+  const next = freshTrack(mood,dial?.run.song || track);
+  if (state === 'paused') {
+    prepareTrack(next);
+    return;
+  }
+  if (dial) deferredTrack = next;
+  else beginDial(next,audio.currentTime + .015,true);
+  renderControls();
+  tick();
+}
+function playFavorite(favorite) {
+  if (demo || transitionInProgress) return;
+  setDrawer(false);
+  selectedMood = favorite.mood;
+  store('mood',selectedMood);
+  if (state === 'paused') {
+    startPlayback(favorite);
+    return;
+  }
+  if (dial) deferredTrack = favorite;
+  else beginDial(favorite,audio.currentTime + .015,true);
+  renderControls();
+  tick();
+}
+const paint = canvas.getContext('2d');
+const background = document.createElement('canvas');
+const scenery = background.getContext('2d');
+const layoutSeed = randomSeed();
+const windowLights = [];
+const snow = [];
+let dimensions;
+let dpr = 1;
+let animationId = 0;
+let previousFrame = null;
+let sceneTime = 0;
+let needle = 0;
+let demoFlickerAt = 4;
+function rounded(ctx,x,y,w,h,r,color) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function rectangle(ctx,x,y,w,h,color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x,y,w,h);
+}
+function gradient(ctx,x0,y0,x1,y1,stops) {
+  const color = ctx.createLinearGradient(x0,y0,x1,y1);
+  for (const [offset,value] of stops) color.addColorStop(offset,value);
+  return color;
+}
+function ellipse(ctx,x,y,rx,ry,color) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,rx,ry,0,0,Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function pathStroke(ctx,color,width,trace) {
+  ctx.beginPath();
+  trace(ctx);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+function buildScenery() {
+  const {w,h,sill} = dimensions;
+  const rng = mulberry32(layoutSeed);
+  scenery.setTransform(dpr,0,0,dpr,0,0);
+  rectangle(scenery,0,0,w,h,gradient(scenery,0,0,w * .2,h,[[0,'#141a2e'],[1,'#2b2f55']]));
+  const glow = scenery.createRadialGradient(w * .7,sill * .62,0,w * .7,sill * .62,Math.max(w * .52,h * .65));
+  glow.addColorStop(0,'#7570a234');
+  glow.addColorStop(1,'#7570a200');
+  rectangle(scenery,0,0,w,sill,glow);
+  const moon = {x:w * .75,y:sill * .16,r:clamp(sill * .043,7,20)};
+  const halo = scenery.createRadialGradient(moon.x,moon.y,moon.r,moon.x,moon.y,moon.r * 3.5);
+  halo.addColorStop(0,'#dad6ef35');
+  halo.addColorStop(1,'#dad6ef00');
+  ellipse(scenery,moon.x,moon.y,moon.r * 3.5,moon.r * 3.5,halo);
+  ellipse(scenery,moon.x,moon.y,moon.r,moon.r,'#e5dfebcc');
+  for (let i = 0; i < 18; i++) {
+    ellipse(scenery,rng() * w,rng() * sill * .56,.45 + rng() * .55,.55,'#d9ddff63');
+  }
+  const buildings = [
+    {x:.035,w:.26,top:.28,columns:3,rows:4,tone:'#14182a'},
+    {x:.375,w:.26,top:.15,columns:3,rows:5,tone:'#15192d'},
+    {x:.676,w:.30,top:.39,columns:3,rows:3,tone:'#14182b'}
+  ];
+  let index = 0;
+  for (const building of buildings) {
+    const x = w * building.x;
+    const width = w * building.w;
+    const y = sill * (building.top + rng() * .045);
+    const height = sill - y;
+    const trim = Math.max(2,Math.min(5,w / 190));
+    const darkest = '#0f1324';
+    rectangle(scenery,x,y,width,height,gradient(scenery,x,y,x + width,y,[[0,building.tone],[.74,darkest],[1,'#0e1122']]));
+    rectangle(scenery,x + width * .12,y - trim * 2,width * .55,trim * 2,'#181c2f');
+    rectangle(scenery,x - trim,y,width + trim * 2,trim,'#20253b');
+    rectangle(scenery,x - trim,y - 1,width + trim * 2,1,'#a6b4d386');
+    rectangle(scenery,x + width * .81,y + trim,width * .025,height - trim,'#b0b5d10d');
+    const spacing = width / (building.columns + .95);
+    const floor = height / (building.rows + .85);
+    for (let row = 0; row < building.rows; row++) {
+      for (let col = 0; col < building.columns; col++) {
+        const wx = x + spacing * (.65 + col);
+        const wy = y + floor * (.68 + row);
+        const ww = clamp(spacing * .43,6,27);
+        const wh = clamp(floor * .39,4,24);
+        const initiallyLit = rng() > .29;
+        const strength = .25 + rng() * .65;
+        const light = windowLights[index] || {lit:initiallyLit};
+        Object.assign(light,{x:wx,y:wy,w:ww,h:wh,strength});
+        windowLights[index++] = light;
+        rectangle(scenery,wx - 1,wy - 1,ww + 2,wh + 3,'#0b1020');
+        rectangle(scenery,wx,wy,ww,wh,'#20263d');
+        rectangle(scenery,wx - 1,wy + wh + 1,ww + 2,1,'#424755');
+      }
+    }
+  }
+  const haze = gradient(scenery,0,0,0,sill,[[0,'#443a5c00'],[.61,'#443a5c00'],[1,'#66547c48']]);
+  rectangle(scenery,0,0,w,sill,haze);
+}
+function flickerWindows(roll) {
+  if (windowLights.length === 0 || reduce.matches) return;
+  const rng = mulberry32(roll * 4294967296);
+  const count = integer(rng,1,3);
+  const indices = new Set();
+  while (indices.size < count) indices.add(integer(rng,0,windowLights.length - 1));
+  for (const index of indices) windowLights[index].lit = !windowLights[index].lit;
+}
+function resize() {
+  const {width:w,height:h} = canvas.getBoundingClientRect();
+  if (!w || !h) return;
+  dpr = Math.min(devicePixelRatio || 1,2);
+  canvas.width = background.width = Math.round(w * dpr);
+  canvas.height = background.height = Math.round(h * dpr);
+  paint.setTransform(dpr,0,0,dpr,0,0);
+  const sill = h * .82;
+  const u = Math.min(w / 365,h / 222,1.7);
+  const x = (w - 354 * u) / 2;
+  const y = sill + h * .09 - 116 * u;
+  const radio = {x,y,w:277 * u,h:116 * u};
+  const mug = {x:x + 302 * u,y:sill + h * .09 - 53 * u};
+  dimensions = {w,h,sill,u,radio,mug};
+  const area = {left:x + 84 * u,top:y + 11 * u,width:181 * u,height:74 * u};
+  for (const [property,value] of Object.entries(area)) screen.style[property] = value + 'px';
+  screen.style.setProperty('--station-size',clamp(9 * u,9,13) + 'px');
+  buildScenery();
+  updateMarquee();
+  drawScene(0);
+}
+const snowRandom = mulberry32(layoutSeed ^ 0x5c182f67);
+for (let i = 0; i < 70; i++) {
+  snow.push({x:snowRandom(),y:snowRandom(),size:.45 + snowRandom() ** 2 * 1.6,speed:18 + snowRandom() * 22,phase:snowRandom() * 6.28,drift:3 + snowRandom() * 9,alpha:.25 + snowRandom() * .6});
+}
+function drawWindow(delta) {
+  const {w,h,sill,u} = dimensions;
+  paint.drawImage(background,0,0,w,h);
+  const sinceKick = audio && state === 'on' ? audio.currentTime - lastKick : Infinity;
+  const boost = !reduce.matches && sinceKick >= 0 && sinceKick < .18 ? .06 * (1 - sinceKick / .18) : 0;
+  for (const light of windowLights) {
+    if (!light.lit) continue;
+    const {x,y,w:width,h:height,strength} = light;
+    paint.globalAlpha = (strength + boost) * .18;
+    rectangle(paint,x - 1,y - 1,width + 2,height + 2,'#ffb86b');
+    paint.globalAlpha = strength + boost;
+    rectangle(paint,x,y,width,height,'#ffb86b');
+    rectangle(paint,x + width * .58,y,width * .04 + .45,height,'#59403c');
+  }
+  paint.globalAlpha = 1;
+
+  const count = reduce.matches ? 20 : snow.length;
+  const speed = reduce.matches ? .36 : state === 'off' ? .43 : 1;
+  for (let i = 0; i < count; i++) {
+    const flake = snow[i];
+    flake.y = (flake.y + flake.speed * delta * speed / sill) % 1;
+    const x = flake.x * w + Math.sin(sceneTime * (reduce.matches ? .27 : .9) + flake.phase) * flake.drift;
+    paint.globalAlpha = flake.alpha;
+    ellipse(paint,x,flake.y * sill,flake.size,flake.size,'#eef3ff');
+  }
+  paint.globalAlpha = 1;
+  const wood = gradient(paint,0,sill,0,h,[[0,'#776064'],[.06,'#9b7772'],[.12,'#573737'],[.55,'#493135'],[1,'#291f29']]);
+  rectangle(paint,0,sill,w,h - sill,wood);
+  for (const position of [.31,.66]) {
+    const edge = w * position;
+    const width = 8 * u;
+    rectangle(paint,edge - width,0,width * 2,sill,gradient(paint,edge - width,0,edge + width,0,[[0,'#261f2b'],[.22,'#60454a'],[.53,'#3b2934'],[1,'#231d29']]));
+    rectangle(paint,edge - width - 1,0,1,sill,'#a1869a61');
+    rectangle(paint,edge + width + 1,0,3 * u,sill,'#06081453');
+  }
+  rectangle(paint,0,0,5 * u,sill,'#30232c');
+  rectangle(paint,w - 5 * u,0,5 * u,sill,'#30232c');
+  rectangle(paint,0,0,w,7 * u,'#392934');
+  rectangle(paint,0,7 * u,w,1,'#a7838453');
+  rectangle(paint,0,sill,w,2 * u,'#ba958380');
+  for (const [start,height,size] of [[.01,.34,.23],[.33,.48,.48],[.17,.78,.78]]) {
+    rectangle(paint,start * w,sill + (h - sill) * height,w * size,1,'#b383702c');
+  }
+}
+function drawRadio() {
+  const {radio,u} = dimensions;
+  paint.save();
+  paint.translate(radio.x,radio.y);
+  paint.scale(u,u);
+  ellipse(paint,139,115,149,12,'#1c1424a8');
+  rounded(paint,17,109,37,13,4,'#301f25');
+  rounded(paint,221,109,37,13,4,'#301f25');
+  rounded(paint,0,0,277,116,15,gradient(paint,0,0,0,116,[[0,'#fff3dc'],[.16,'#f4ead5'],[.82,'#e8d1aa'],[1,'#aa8065']]));
+  rounded(paint,4,4,269,104,12,gradient(paint,0,0,270,105,[[0,'#fff6e4'],[.55,'#f4ead5'],[1,'#e3caa2']]));
+  rounded(paint,12,12,64,84,9,'#decaab');
+  rounded(paint,13,13,62,82,8,'#c8aa81');
+  for (let row = 0; row < 10; row++) {
+    for (let col = 0; col < 7; col++) {
+      const offset = row % 2 ? 3.7 : 0;
+      const x = 20 + col * 7.5 + offset;
+      const y = 20 + row * 7.35;
+      ellipse(paint,x,y + .55,1.9,1.65,'#f4dfbc');
+      ellipse(paint,x,y,1.65,1.55,'#563d35');
+    }
+  }
+  rectangle(paint,14,99,61,1,'#f8ead0');
+  rectangle(paint,87,96,81,1,'#b29676');
+  for (let i = 0; i < 3; i++) ellipse(paint,92 + i * 10,101,1.6,1.6,i === 0 && state === 'on' ? '#e76e45' : '#93795e');
+  ellipse(paint,243,100,6,6,'#a4866b');
+  ellipse(paint,243,99,4.8,4.8,'#f5e6c8');
+  ellipse(paint,256,100,6,6,'#a4866b');
+  ellipse(paint,256,99,4.8,4.8,'#f5e6c8');
+
+  const cx = 204;
+  const cy = 108;
+  const from = Math.PI * 1.18;
+  const to = Math.PI * 1.82;
+  pathStroke(paint,'#745747',1,ctx => ctx.arc(cx,cy,17,from,to));
+  for (let i = 0; i <= 10; i++) {
+    const theta = from + (to - from) * i / 10;
+    const length = i % 2 ? 1.5 : 3;
+    pathStroke(paint,i > 7 ? '#b34f45' : '#7d6656',.8,ctx => {
+      ctx.moveTo(cx + Math.cos(theta) * 18,cy + Math.sin(theta) * 18);
+      ctx.lineTo(cx + Math.cos(theta) * (18 + length),cy + Math.sin(theta) * (18 + length));
+    });
+  }
+  const angle = from + (to - from) * needle;
+  pathStroke(paint,'#b64838',1.15,ctx => {
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx + Math.cos(angle) * 15.5,cy + Math.sin(angle) * 15.5);
+  });
+  ellipse(paint,cx,cy,1.6,1.6,'#765849');
+  paint.restore();
+}
+function drawMug() {
+  const {mug,u} = dimensions;
+  paint.save();
+  paint.translate(mug.x,mug.y);
+  paint.scale(u,u);
+  ellipse(paint,19,53,33,6,'#1c1424a6');
+  pathStroke(paint,'#743d3c',7,ctx => ctx.ellipse(38,24,11,12,0,0,Math.PI * 2));
+  pathStroke(paint,'#b0615a',3,ctx => ctx.ellipse(39,23,10,10,0,-Math.PI / 2,Math.PI / 2));
+  paint.beginPath();
+  paint.moveTo(-1,9);
+  paint.lineTo(2,43);
+  paint.bezierCurveTo(3,55,35,56,38,43);
+  paint.lineTo(41,9);
+  paint.closePath();
+  paint.fillStyle = gradient(paint,-1,0,43,20,[[0,'#6b393f'],[.22,'#ad615c'],[.68,'#c17a6a'],[1,'#794449']]);
+  paint.fill();
+  ellipse(paint,20,9,21,7,'#dca18a');
+  ellipse(paint,20,9,18,5,'#512e30');
+  ellipse(paint,20,11,15,2.7,'#673d34');
+  pathStroke(paint,'#efd2ad95',1,ctx => ctx.ellipse(20,9,20,6,0,.13,Math.PI - .13));
+  pathStroke(paint,'#edaf9180',1.2,ctx => {
+    ctx.moveTo(7,20); ctx.bezierCurveTo(7,29,7,37,9,42);
+  });
+  for (let i = 0; i < 3; i++) {
+    const motion = reduce.matches ? .5 : (sceneTime * .52 + i * .31) % 1;
+    const sy = 4 - motion * 18;
+    const sx = 9 + i * 10 + Math.sin(motion * 5 + i) * 4;
+    const opacity = Math.sin(motion * Math.PI) * .6;
+    pathStroke(paint,'rgba(245,230,229,' + opacity + ')',1.6,ctx => {
+      ctx.moveTo(sx,sy);
+      ctx.bezierCurveTo(sx - 10,sy - 10,sx + 11,sy - 12,sx + 1,sy - 27);
+    });
+  }
+  paint.restore();
+}
+function drawScene(delta) {
+  if (!dimensions || document.hidden) return;
+  let target = 0;
+  if (demo) target = .46 + Math.sin(sceneTime * Math.PI * 2 * 1.3) * .35;
+  else if (state === 'on' && audioGraph) {
+    audioGraph.analyser.getFloatTimeDomainData(analyserSamples);
+    let squares = 0;
+    for (const sample of analyserSamples) squares += sample * sample;
+    target = clamp(Math.sqrt(squares / analyserSamples.length) * 3.8,0,1);
+  }
+  const sampleSmoothing = reduce.matches ? .95 : .85;
+  needle += (target - needle) * (1 - sampleSmoothing ** (delta * 60));
+  drawWindow(delta);
+  drawRadio();
+  drawMug();
+}
+function frame(now) {
+  animationId = 0;
+  if (document.hidden) return;
+  const delta = previousFrame === null ? 0 : clamp((now - previousFrame) / 1000,0,.05);
+  previousFrame = now;
+  sceneTime += delta;
+  if (demo && sceneTime >= demoFlickerAt) {
+    flickerWindows(snowRandom());
+    demoFlickerAt += 4;
+  }
+  drawScene(delta);
+  animationId = requestAnimationFrame(frame);
+}
+function syncAnimation() {
+  if (document.hidden) {
+    cancelAnimationFrame(animationId);
+    animationId = 0;
+    previousFrame = null;
+  } else if (!animationId) {
+    animationId = requestAnimationFrame(frame);
+  }
+  if (!demo && state === 'on') tick();
+}
+new ResizeObserver(resize).observe(canvas);
+window.addEventListener('resize',resize);
+document.addEventListener('visibilitychange',syncAnimation);
+reduce.addEventListener('change',() => {
+  if (audioGraph) audioGraph.analyser.smoothingTimeConstant = reduce.matches ? .95 : .85;
+  updateMarquee();
+  drawScene(0);
+});
+
+startButton.addEventListener('click',togglePlayback);
+power.addEventListener('click',togglePlayback);
+byId('next').addEventListener('click',skipTrack);
+byId('save').addEventListener('click',toggleFavorite);
+byId('copy').addEventListener('click',copyTrack);
+volumeInput.addEventListener('input',() => setVolume(Number(volumeInput.value)));
+muteButton.addEventListener('click',toggleMute);
+byId('timer-btn').addEventListener('click',cycleTimer);
+byId('list-btn').addEventListener('click',() => setDrawer(!drawerOpen));
+byId('close').addEventListener('click',() => setDrawer(false));
+byId('backdrop').addEventListener('click',() => setDrawer(false));
+let scenePointer;
+canvas.addEventListener('pointerdown',event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  scenePointer = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointercancel',() => { scenePointer = undefined; });
+canvas.addEventListener('pointerup',event => {
+  if (scenePointer?.id !== event.pointerId) return;
+  const distance = Math.hypot(event.clientX - scenePointer.x,event.clientY - scenePointer.y);
+  scenePointer = undefined;
+  if (distance < 18) togglePlayback();
+});
+function trapDrawerFocus(event) {
+  const stops = [...drawer.querySelectorAll('button')];
+  if (!byId('undo').hidden) stops.push(byId('undo'));
+  if (event.shiftKey && (document.activeElement === stops[0] || !stops.includes(document.activeElement))) {
+    event.preventDefault();
+    stops.at(-1).focus();
+  } else if (!event.shiftKey && (document.activeElement === stops.at(-1) || !stops.includes(document.activeElement))) {
+    event.preventDefault();
+    stops[0].focus();
+  }
+}
+document.addEventListener('keydown',event => {
+  if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+  const key = event.key.toLowerCase();
+  if (drawerOpen && key === 'tab') return trapDrawerFocus(event);
+  if (key === 'escape') {
+    event.preventDefault();
+    if (drawerOpen) setDrawer(false);
+    return;
+  }
+  if ((key === ' ' || key === 'enter') && event.target.closest('button,input')) return;
+  if (key.startsWith('arrow') && event.target === volumeInput) return;
+  if (drawerOpen && key !== 'l') return;
+  const shortcuts = {
+    ' ':togglePlayback,k:togglePlayback,n:skipTrack,arrowright:skipTrack,
+    arrowup:() => setVolume(volume + 5),arrowdown:() => setVolume(volume - 5),
+    h:toggleFavorite,c:copyTrack,t:cycleTimer,l:() => setDrawer(!drawerOpen),
+    q:() => chooseMood('cozy'),w:() => chooseMood('sleepy'),e:() => chooseMood('focus'),
+    1:() => toggleLayer(0),2:() => toggleLayer(1),3:() => toggleLayer(2),
+    4:() => toggleLayer(3),5:() => toggleLayer(4)
+  };
+  if (state === 'off' && key === 'enter') {
+    event.preventDefault();
+    if (!event.repeat) togglePlayback();
+    return;
+  }
+  if (!Object.hasOwn(shortcuts,key)) return;
+  event.preventDefault();
+  if (event.repeat && key !== 'arrowup' && key !== 'arrowdown') return;
+  if (state === 'off' && key !== ' ' && key !== 'k') return;
+  shortcuts[key]();
+});
+
+if (demo) {
+  state = 'on';
+  displayedBar = 9;
+}
+renderControls();
+renderDisplay();
+renderListened();
+renderTimer();
+resize();
+syncAnimation();
+</script>
+</body>
+</html>
