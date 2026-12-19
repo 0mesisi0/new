@@ -1,0 +1,41 @@
+{
+  "id": "minWageViolation",
+  "slug": "minimum-wage-violation",
+  "date": "2026-12-11",
+  "sources": [
+    ["최저임금법 제6조 (최저임금의 효력)", "https://korea.legal/wiki/%ec%b5%9c%ec%a0%80%ec%9e%84%ea%b8%88%eb%b2%95-%ec%a0%9c6%ec%a1%b0/"],
+    ["최저임금법 제28조 (벌칙)", "https://korea.legal/wiki/%ec%b5%9c%ec%a0%80%ec%9e%84%ea%b8%88%eb%b2%95-%ec%a0%9c28%ec%a1%b0/"],
+    ["찾기쉬운 생활법령정보: 수습 근로자의 최저임금", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1694/1-2-3-7/parsed/content.view.html"],
+    ["고용노동부 고시 제2018-23호 (단순노무직종 근로자 지정)", "https://korea.legal/wiki/%ea%b3%a0%ec%9a%a9%eb%85%b8%eb%8f%99%eb%b6%80%ea%b3%a0%ec%8b%9c-%ec%a0%9c2018-23%ed%98%b8/"],
+    ["법무법인 청출: 최저임금 산입범위, 상여금·복리후생비, 수습 감액", "https://cheongchul.com/blog/최저임금-산입범위-상여금-복리후생비-수습-감액"],
+    ["뉴시스: 2024년부터 정기상여금·복리후생비 전액 최저임금 산입 (2024-01-06)", "https://www.newsis.com/view/NISX20240106_0002583111"],
+    ["택스넷: 2027년 최저임금 시간급 10,700원, 월 환산액 223만 6,300원", "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4905"],
+    ["고용노동부 고객상담센터 1350 안내", "https://moel.go.kr/agency/org/our/list.do"]
+  ],
+  "ko": {
+    "nav": "최저임금 위반 차액 청구",
+    "title": "최저임금 위반 시 차액 청구와 신고 – 내 시급 확인법, 수습 90% 조건, 진정 방법",
+    "desc": "최저임금보다 적게 받았다면 차액을 청구할 수 있고, 임금 청구권은 3년간 유지됩니다. 2026년 최저시급 10,320원 기준 확인법, 수습 감액이 허용되는 조건, 고용노동부 진정 방법을 정리했습니다.",
+    "h1": "최저임금 위반 시 차액 청구와 신고",
+    "lead": "회사는 최저임금 이상을 줘야 하고, 이보다 적게 정한 계약 부분은 무효입니다(최저임금법 제6조). 덜 받은 차액은 임금 지급일부터 3년 안에 청구할 수 있습니다. 2026년 최저시급은 10,320원(주 40시간 월 2,156,880원)이고 2027년에는 10,700원(월 2,236,300원)입니다. 위반하면 사업주는 3년 이하 징역이나 2천만 원 이하 벌금에 처해질 수 있습니다.",
+    "body": "<h2>내 시급이 최저임금 이상인지 확인하기</h2><ol><li>최저임금에 들어가는 월 임금을 더합니다. 기본급, 매월 정기적으로 받는 상여금과 현금 복리후생비(식대 등)가 들어갑니다. 2024년부터 이 상여금과 복리후생비는 전액 포함됩니다. 식사 제공처럼 현물로 받는 것은 빠집니다.</li><li>월 소정근로시간으로 나눕니다. 주 40시간이고 주휴수당을 받는다면 209시간입니다.</li><li>결과가 10,320원(2026년)보다 낮으면 최저임금 위반입니다.</li></ol><p>예: 월 200만 원, 주 40시간이면 2,000,000 ÷ 209 = 약 9,569원으로 2026년 기준에 못 미칩니다. 매달 약 156,880원이 모자랍니다. 시급과 주휴수당은 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>로, 연도별 금액은 <a href=\"{{minwage}}\">2027년 최저임금</a>에서 확인하세요.</p><h2>수습이라 90%만 준다는 경우</h2><p>수습 기간에 최저임금의 90%(2026년 9,288원)만 줄 수 있는 것은 다음을 모두 충족할 때뿐입니다.</p><ul><li>근로계약 기간이 1년 이상</li><li>수습을 시작한 날부터 3개월 이내</li><li>단순노무직종이 아님(고용노동부 고시, 한국표준직업분류 대분류 9). 직함이 아니라 실제 업무로 판단합니다.</li></ul><p>계약 기간이 1년 미만이거나 단순노무직종 업무라면 수습 중에도 최저임금 전액을 받아야 합니다.</p><h2>차액을 받는 방법</h2><ol><li><strong>증거 모으기:</strong> 근로계약서, 급여명세서, 급여 이체 내역, 출퇴근 기록, 근무 스케줄 사진이나 메시지</li><li><strong>회사에 요구:</strong> 계산한 차액을 문자나 메일로 남겨 요구합니다.</li><li><strong>진정:</strong> 받지 못하면 고용노동부 노동포털에서 온라인으로 진정하거나 사업장 관할 지방고용노동관서를 방문합니다. 먼저 상담하려면 국번 없이 1350으로 전화하세요.</li></ol><p>최저임금은 상시 5인 미만 사업장과 아르바이트에도 적용됩니다. 그만둔 뒤에도 3년 안이면 청구할 수 있습니다.</p>",
+    "faq": [
+      ["근로계약서에 최저임금보다 낮게 적고 서명했으면 못 받나요?", "받을 수 있습니다. 최저임금에 못 미치는 계약 부분은 무효이고, 차액을 청구할 수 있습니다."],
+      ["식대를 포함하면 최저임금이 넘는다는데 맞나요?", "매월 현금으로 받는 식대 같은 복리후생비는 2024년부터 전액 최저임금에 포함됩니다. 회사에서 밥을 주는 것처럼 현물로 받는 것은 포함되지 않습니다."],
+      ["퇴사한 지 1년 됐는데 지금 신고해도 되나요?", "네. 임금 청구권의 소멸시효는 3년이라 그 안이면 진정하고 차액을 청구할 수 있습니다. 급여 이체 내역을 먼저 확보하세요."]
+    ]
+  },
+  "en": {
+    "nav": "Pay below minimum wage",
+    "title": "Paid Below Minimum Wage in Korea? How to Check, Claim the Difference and Report It",
+    "desc": "If you were paid below Korea's minimum wage, you can claim the difference for up to 3 years. How to check your hourly rate against ₩10,320, when probation pay at 90% is legal, and how to report.",
+    "h1": "Paid below minimum wage in Korea",
+    "lead": "Your employer must pay at least the minimum wage, and any part of a contract that sets less is void (Minimum Wage Act, Article 6). You can claim what you were underpaid within 3 years of each payday. The 2026 minimum wage is ₩10,320 an hour (₩2,156,880 a month for a 40-hour week), rising to ₩10,700 (₩2,236,300) in 2027. An employer who breaks the law faces up to 3 years in prison or a fine of up to ₩20 million. This applies to foreign workers as well.",
+    "body": "<h2>Checking your hourly rate</h2><ol><li>Add up the monthly pay that counts: base pay, plus bonuses and cash welfare allowances (such as a meal allowance) paid every month. Since 2024 these count in full. Benefits in kind, such as meals provided, do not count.</li><li>Divide by your monthly contracted hours. For a 40-hour week with paid weekly holiday, that is 209 hours.</li><li>If the result is below ₩10,320 (2026), you are being underpaid.</li></ol><p>Example: ₩2,000,000 a month on a 40-hour week is ₩2,000,000 ÷ 209 ≈ ₩9,569 an hour, below the 2026 rate, so you are short by about ₩156,880 a month. Check your rate with the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a> and the yearly figures in the <a href=\"{{minwage}}\">2027 minimum wage guide</a>.</p><h2>\"You're on probation, so 90%\"</h2><p>Paying 90% of the minimum wage (₩9,288 in 2026) during probation is legal only if all of these apply:</p><ul><li>Your contract is for 1 year or more</li><li>It is within the first 3 months of probation</li><li>The job is not simple manual work (as defined by Ministry notice, major group 9 of the Korean Standard Classification of Occupations). It is judged by what you actually do, not your job title.</li></ul><p>If your contract is under a year, or the work falls under simple manual occupations, you must get the full minimum wage even on probation.</p><h2>Getting the difference</h2><ol><li><strong>Collect evidence:</strong> contract, payslips, bank transfer records, clock-in records, photos of schedules or messages.</li><li><strong>Ask your employer:</strong> send the amount you worked out by text or email so there is a record.</li><li><strong>File a petition:</strong> if you are not paid, file online through the Ministry of Employment and Labor's labor portal or visit the labor office for your workplace's area. For advice first, call 1350.</li></ol><p>The minimum wage also applies at workplaces with fewer than 5 employees and to part-time jobs. You can still claim within 3 years after leaving.</p>",
+    "faq": [
+      ["I signed a contract with a wage below the minimum. Can I still claim?", "Yes. The part of the contract below the minimum wage is void, and you can claim the difference."],
+      ["My employer says my meal allowance brings me up to the minimum. Is that right?", "A meal allowance paid in cash every month has counted in full since 2024. Meals provided in kind do not count."],
+      ["I left a year ago. Is it too late to report?", "No. Wage claims expire after 3 years, so you can still file and claim the difference. Get your bank transfer records first."]
+    ]
+  }
+}

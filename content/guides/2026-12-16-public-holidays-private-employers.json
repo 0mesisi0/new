@@ -1,0 +1,41 @@
+{
+  "id": "publicHolidays",
+  "slug": "public-holidays-private-employers",
+  "date": "2026-12-16",
+  "sources": [
+    ["고용노동부: 관공서 공휴일 민간기업 적용 안내", "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20211200972"],
+    ["법제처 법령해석: 근로기준법 제55조 제2항", "https://www.law.go.kr/expcInfoP.do?expcSeq=333539"],
+    ["대한민국 정책브리핑: 제헌절, 18년 만에 국가공휴일로 재지정", "https://www.korea.kr/news/policyNewsView.do?newsId=148959060"],
+    ["노동절·제헌절, 올해부터 공휴일…대체공휴일 보장 (2026-04-28)", "https://v.daum.net/v/20260428133634613"],
+    ["데일리벳: 5인 미만 사업장도 노동절은 유급휴일", "https://www.dailyvet.co.kr/?p=280918"],
+    ["주간경향: 노동절, 대체휴일 적용 불가…출근 시 임금 최대 2.5배", "https://weekly.khan.co.kr/article/202604161052001"],
+    ["한경비즈니스: 5인 미만 사업장 공휴일 적용 제외", "https://magazine.hankyung.com/business/article/202605212431b"],
+    ["2027년 공휴일과 대체공휴일 (우주항공청 월력요항 기준)", "https://braindetox.kr/posts/holidays_2027_substitute_holidays_korea.html"]
+  ],
+  "ko": {
+    "nav": "공휴일·대체공휴일",
+    "title": "공휴일·대체공휴일 민간기업 적용 – 5인 이상은 유급휴일, 노동절·제헌절, 2027년 달력",
+    "desc": "상시 5인 이상 사업장은 관공서 공휴일과 대체공휴일이 유급휴일입니다. 2026년부터 노동절·제헌절도 공휴일이고, 노동절은 5인 미만도 유급휴일입니다. 2027년 공휴일과 대체공휴일 7일을 정리했습니다.",
+    "h1": "공휴일·대체공휴일 민간기업 적용",
+    "lead": "상시 근로자 5인 이상 사업장은 관공서 공휴일(일요일 제외)과 대체공휴일을 유급휴일로 줘야 합니다(근로기준법 제55조 제2항). 300인 이상은 2020년, 30~299인은 2021년, 5~29인은 2022년부터 적용됐고, 5인 미만은 적용되지 않습니다. 2026년부터 노동절(5월 1일)과 제헌절(7월 17일)도 공휴일이 됐고, 노동절은 5인 미만 사업장에서도 유급휴일입니다.",
+    "body": "<h2>누구에게 적용되나요</h2><div class=\"table-scroll\"><table><thead><tr><th>사업장</th><th>공휴일·대체공휴일</th><th>노동절</th></tr></thead><tbody><tr><td>상시 5인 이상</td><td>유급휴일</td><td>유급휴일</td></tr><tr><td>상시 5인 미만</td><td>법적 의무 없음</td><td>유급휴일</td></tr></tbody></table></div><p>아르바이트와 단시간 근로자도 5인 이상 사업장이고 그날이 원래 일하는 날이라면 유급휴일입니다. 상시 근로자 수 세는 법은 5인 미만 사업장 가이드를 참고하세요.</p><h2>공휴일에 일하면</h2><ul><li>5인 이상 사업장에서 공휴일에 일하면 휴일근로입니다. 유급휴일 임금에 더해 일한 시간의 임금과 가산수당(8시간까지 50%, 8시간 초과분 100%)을 받습니다.</li><li>근로자대표와 서면으로 합의하면 공휴일을 다른 근로일로 바꿀 수 있습니다(휴일 대체). 이 경우 원래 공휴일은 평일이 되고, 바꾼 날에 쉽니다.</li><li>노동절은 휴일 대체가 인정되지 않는다고 설명됩니다. 노동절에 일하면 휴일근로로 계산합니다.</li><li>5인 미만 사업장은 가산수당 의무가 없어 노동절에 일하면 일한 시간의 임금과 유급휴일 임금을 받습니다.</li></ul><p>시급 기준 금액은 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>로 확인하세요. 공휴일 유급휴일 규정을 어기면 2년 이하 징역 또는 2천만 원 이하 벌금 대상이라고 안내됩니다.</p><h2>2027년 공휴일 (일요일 제외)</h2><div class=\"table-scroll\"><table><thead><tr><th>공휴일</th><th>날짜</th><th>대체공휴일</th></tr></thead><tbody><tr><td>신정</td><td>1월 1일(금)</td><td></td></tr><tr><td>설날 연휴</td><td>2월 6일(토)~8일(월)</td><td>2월 9일(화)</td></tr><tr><td>삼일절</td><td>3월 1일(월)</td><td></td></tr><tr><td>노동절</td><td>5월 1일(토)</td><td>5월 3일(월)</td></tr><tr><td>어린이날</td><td>5월 5일(수)</td><td></td></tr><tr><td>부처님오신날</td><td>5월 13일(목)</td><td></td></tr><tr><td>현충일</td><td>6월 6일(일)</td><td>대체 없음</td></tr><tr><td>제헌절</td><td>7월 17일(토)</td><td>7월 19일(월)</td></tr><tr><td>광복절</td><td>8월 15일(일)</td><td>8월 16일(월)</td></tr><tr><td>추석 연휴</td><td>9월 14일(화)~16일(목)</td><td></td></tr><tr><td>개천절</td><td>10월 3일(일)</td><td>10월 4일(월)</td></tr><tr><td>한글날</td><td>10월 9일(토)</td><td>10월 11일(월)</td></tr><tr><td>성탄절</td><td>12월 25일(토)</td><td>12월 27일(월)</td></tr></tbody></table></div><p>2027년 대체공휴일은 7일입니다. 날짜는 우주항공청 2027년 월력요항을 바탕으로 한 보도 기준이며, 임시공휴일은 아직 정해지지 않았습니다. 노동절 대체공휴일(5월 3일)이 민간 사업장에 어떻게 적용되는지는 고용노동부 안내를 함께 확인하세요.</p>",
+    "faq": [
+      ["5인 미만 회사인데 공휴일에 출근해야 하나요?", "관공서 공휴일과 대체공휴일을 유급휴일로 줄 법적 의무는 없어서 회사 규정에 따릅니다. 다만 노동절(5월 1일)은 5인 미만도 유급휴일입니다."],
+      ["알바도 공휴일에 쉬면 돈을 받나요?", "5인 이상 사업장이고 그날이 원래 근무하기로 한 날이라면 유급휴일이라 쉬어도 그날 임금을 받습니다."],
+      ["회사가 공휴일 대신 다른 날 쉬라고 해요.", "근로자대표와 서면 합의가 있으면 가능합니다. 합의 없이 일방적으로 바꾸면 위법이고, 노동절은 휴일 대체가 인정되지 않는다고 설명됩니다."]
+    ]
+  },
+  "en": {
+    "nav": "Public holidays",
+    "title": "Public Holidays for Private-Sector Workers in Korea, With 2027 Dates",
+    "desc": "At workplaces with 5 or more employees, Korea's public and substitute holidays are paid days off. Labor Day and Constitution Day became public holidays in 2026. Rules and the 2027 holiday dates.",
+    "h1": "Public holidays for private-sector workers in Korea",
+    "lead": "At workplaces with 5 or more regular employees, public holidays (other than Sundays) and substitute holidays are paid days off (Labor Standards Act, Article 55(2)). The rule reached all such workplaces in stages: 300+ in 2020, 30–299 in 2021, 5–29 in 2022. Workplaces with fewer than 5 are not covered. From 2026, Labor Day (1 May) and Constitution Day (17 July) are public holidays too, and Labor Day is a paid holiday even at workplaces with fewer than 5. This applies to foreign workers as well.",
+    "body": "<h2>Who is covered</h2><div class=\"table-scroll\"><table><thead><tr><th>Workplace</th><th>Public and substitute holidays</th><th>Labor Day</th></tr></thead><tbody><tr><td>5 or more regular employees</td><td>Paid holiday</td><td>Paid holiday</td></tr><tr><td>Fewer than 5</td><td>No legal requirement</td><td>Paid holiday</td></tr></tbody></table></div><p>Part-timers at a workplace of 5 or more get the holiday paid if it falls on a day they normally work.</p><h2>If you work on a public holiday</h2><ul><li>At a workplace of 5 or more, it is holiday work: on top of the paid holiday you get pay for the hours worked plus a premium of 50% for up to 8 hours and 100% beyond 8.</li><li>With a written agreement with a workers' representative, the employer can swap the holiday for another working day. The holiday becomes a normal day and you rest on the swapped day.</li><li>Labor Day is explained not to be swappable. Work on Labor Day counts as holiday work.</li><li>Workplaces with fewer than 5 owe no premium, so working on Labor Day earns pay for the hours plus the paid holiday.</li></ul><p>Check your hourly rate with the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a>. Breaking the paid holiday rule is reported to carry up to 2 years in prison or a fine of up to ₩20 million.</p><h2>2027 public holidays (excluding Sundays)</h2><div class=\"table-scroll\"><table><thead><tr><th>Holiday</th><th>Date</th><th>Substitute holiday</th></tr></thead><tbody><tr><td>New Year's Day</td><td>Fri 1 Jan</td><td></td></tr><tr><td>Seollal (Lunar New Year)</td><td>Sat 6 – Mon 8 Feb</td><td>Tue 9 Feb</td></tr><tr><td>Independence Movement Day</td><td>Mon 1 Mar</td><td></td></tr><tr><td>Labor Day</td><td>Sat 1 May</td><td>Mon 3 May</td></tr><tr><td>Children's Day</td><td>Wed 5 May</td><td></td></tr><tr><td>Buddha's Birthday</td><td>Thu 13 May</td><td></td></tr><tr><td>Memorial Day</td><td>Sun 6 Jun</td><td>None</td></tr><tr><td>Constitution Day</td><td>Sat 17 Jul</td><td>Mon 19 Jul</td></tr><tr><td>Liberation Day</td><td>Sun 15 Aug</td><td>Mon 16 Aug</td></tr><tr><td>Chuseok</td><td>Tue 14 – Thu 16 Sep</td><td></td></tr><tr><td>National Foundation Day</td><td>Sun 3 Oct</td><td>Mon 4 Oct</td></tr><tr><td>Hangul Day</td><td>Sat 9 Oct</td><td>Mon 11 Oct</td></tr><tr><td>Christmas</td><td>Sat 25 Dec</td><td>Mon 27 Dec</td></tr></tbody></table></div><p>There are 7 substitute holidays in 2027. Dates follow reports of the official 2027 calendar, and no temporary holidays have been set yet. Check Ministry guidance on how the Labor Day substitute (3 May) applies to private workplaces.</p>",
+    "faq": [
+      ["I work at a company with fewer than 5 people. Do I get public holidays off?", "There is no legal requirement to give public or substitute holidays as paid days off; it depends on your employer's rules. Labor Day (1 May) is a paid holiday regardless of size."],
+      ["Do part-timers get paid for public holidays?", "Yes at a workplace of 5 or more, if the holiday falls on a day you would normally work."],
+      ["My employer wants me to work the holiday and rest another day.", "That needs a written agreement with a workers' representative. A one-sided swap is unlawful, and Labor Day is explained not to be swappable."]
+    ]
+  }
+}

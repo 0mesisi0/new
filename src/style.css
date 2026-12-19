@@ -52,6 +52,26 @@ h3 { font-size: 1.02rem; margin: 22px 0 6px; }
 .calc-result .total dd { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
 .calc-result .sub dt, .calc-result .sub dd { font-weight: 600; color: var(--ink); }
 .note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .92rem; margin: 12px 0 0; }
+.rank-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; max-width: 320px; margin: 18px auto 6px; }
+.rank-dots span { aspect-ratio: 1; border-radius: 50%; background: var(--line); }
+.rank-dots .above { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); opacity: .55; }
+.rank-dots .you { background: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
+.rank-legend { text-align: center; font-size: .85rem; color: var(--muted); margin: 0 0 18px; }
+.rank-legend .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+.rank-legend .key.above { background: var(--soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.rank-legend .key.you { background: var(--accent); margin-left: 8px; }
+.rank-bars { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 6px; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.rank-bars li { display: grid; grid-template-columns: 7.6em 1fr 3.4em; align-items: center; gap: 8px; color: var(--muted); }
+.rank-bars .bar { height: 12px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+.rank-bars .fill { display: block; height: 100%; background: var(--line); border-radius: 6px; }
+.rank-bars .pct { text-align: right; }
+.rank-bars .mine { color: var(--ink); font-weight: 700; }
+.rank-bars .mine .fill { background: var(--accent); }
+.rank-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.rank-share { font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 10px; padding: 11px 18px; min-height: 46px; cursor: pointer; }
+.rank-share:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.rank-status { font-size: .9rem; color: var(--muted); word-break: break-all; }
+.rank-next { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 0; margin: 0; list-style: none; }
 .grid a { display: block; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--ink); }
 .grid a:hover { border-color: var(--accent); }

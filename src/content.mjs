@@ -105,6 +105,82 @@ export const pages = [
     },
   },
   {
+    id: 'rank', slug: 'salary-rank', type: 'calc',
+    sources: [
+      ['뉴시스: 임금근로자 62%, 월보수 350만원 안돼 (국가데이터처 2024년 임금근로일자리 소득 결과, 2026-02-23)', 'https://www.newsis.com/view/NISX20260223_0003523081'],
+      ['세계일보: 재작년 임금근로 소득 3.3%↑, 평균 375만 원·중위 288만 원 (2026-02-23)', 'https://www.segye.com/newsView/20260223512282'],
+      ['택스워치: 2024년 총급여 1억 원 초과~2억 원 134만 5,815명, 2억 원 초과 19만 8,436명 (2026-09-02)', 'https://www.taxwatch.co.kr/article/tax/2026/09/02/0004'],
+    ],
+    ko: {
+      nav: '내 월급 순위', card: '세전 월급이 대한민국 상위 몇 %인지 확인',
+      title: '내 월급 상위 몇 %? 연봉 순위 계산기 – 2024년 국가데이터처 소득 분포',
+      desc: '세전 월급이나 연봉을 넣으면 대한민국 임금근로자 중 상위 몇 %인지 보여 줍니다. 2026년 2월 발표된 국가데이터처 2024년 소득 분포(평균 375만 원, 중위 288만 원) 기준.',
+      h1: '내 월급, 대한민국 상위 몇 %?',
+      lead: '세전 월급을 넣으면 2024년 12월 기준 임금근로자 소득 분포에서 내 위치를 보여 줍니다. 평균은 375만 원, 중위는 288만 원이고, 10명 중 6명은 월 350만 원 미만입니다.',
+      body: `
+<h2>2024년 월급 분포</h2>
+<p>국가데이터처가 2026년 2월 23일 발표한 「2024년 임금근로일자리 소득(보수) 결과」의 월평균 소득(세전) 구간별 비중입니다.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>월 소득</th><th>비중</th><th>누적</th></tr></thead>
+<tbody>
+<tr><td>0 ~ 85만 원 미만</td><td>12.2%</td><td>12.2%</td></tr>
+<tr><td>85만 ~ 150만 원</td><td>8.4%</td><td>20.6%</td></tr>
+<tr><td>150만 ~ 250만 원</td><td>20.9%</td><td>41.5%</td></tr>
+<tr><td>250만 ~ 350만 원</td><td>20.1%</td><td>61.6%</td></tr>
+<tr><td>350만 ~ 450만 원</td><td>11.7%</td><td>73.3%</td></tr>
+<tr><td>450만 ~ 550만 원</td><td>7.8%</td><td>81.1%</td></tr>
+<tr><td>550만 ~ 650만 원</td><td>5.3%</td><td>86.4%</td></tr>
+<tr><td>650만 ~ 800만 원</td><td>5.6%</td><td>92.0%</td></tr>
+<tr><td>800만 ~ 1,000만 원</td><td>3.7%</td><td>95.7%</td></tr>
+<tr><td>1,000만 원 이상</td><td>4.3%</td><td>100.0%</td></tr>
+</tbody></table></div>
+<h2>평균과 중위의 차이</h2>
+<p>평균(375만 원)은 고소득자 때문에 높게 나옵니다. 한가운데 사람의 월급인 중위값(288만 원)이 "보통" 월급에 더 가깝습니다. 150만~250만 원 구간이 20.9%로 가장 많습니다.</p>
+<h2>계산 방법</h2>
+<p>입력한 금액이 속한 구간을 찾고, 구간 안에서는 사람들이 고르게 분포한다고 가정해 비율을 계산한 추정치입니다. 월 1,000만 원 이상은 세부 자료가 없어 "상위 4.3% 이내"로만 표시합니다. 통계가 세전 기준이므로 세전 금액을 넣고, 연봉을 고르면 12로 나눠 계산합니다. 입력한 금액은 브라우저 안에서만 계산되고 어디에도 전송되지 않습니다.</p>
+<p>실수령액이 궁금하면 <a href="{{salary}}">연봉 실수령액 계산기</a>로 확인해 보세요.</p>`,
+      faq: [
+        ['월급 300만 원이면 상위 몇 %인가요?', '2024년 분포로 계산하면 상위 약 48%입니다. 중위 월급 288만 원보다 조금 높은 수준입니다.'],
+        ['연봉 1억 원이면 상위 몇 %인가요?', '월 약 833만 원으로 이 분포에서 상위 약 7.4%입니다. 국세청 연말정산 통계에서도 총급여 1억 원 초과는 신고자의 약 7.3%입니다.'],
+        ['세후 실수령액을 넣어도 되나요?', '통계가 세전 기준이라 세전 금액을 넣어야 정확합니다. 세전과 세후 차이는 연봉 실수령액 계산기로 확인해 보세요.'],
+      ],
+    },
+    en: {
+      nav: 'Salary rank', card: 'See what percentile your pay is in Korea',
+      title: 'Salary Rank in Korea: What Percentile Is Your Pay? (2024 Official Data)',
+      desc: 'Enter your monthly or annual pay before tax to see where it ranks among wage workers in Korea, using the 2024 official income distribution: average ₩3.75m, median ₩2.88m a month.',
+      h1: 'Where does your pay rank in Korea?',
+      lead: 'Enter your monthly pay before tax to see where you stand among Korea\'s wage workers in December 2024. The average was ₩3.75 million a month, the median ₩2.88 million, and 6 in 10 earned under ₩3.5 million. The data covers everyone in wage jobs in Korea, foreign workers included.',
+      body: `
+<h2>Monthly pay in Korea, 2024</h2>
+<p>Share of wage workers by average monthly pay before tax, from the National Data Office (formerly Statistics Korea) release of 23 February 2026.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Monthly pay</th><th>Share</th><th>Cumulative</th></tr></thead>
+<tbody>
+<tr><td>Under ₩0.85m</td><td>12.2%</td><td>12.2%</td></tr>
+<tr><td>₩0.85m – 1.5m</td><td>8.4%</td><td>20.6%</td></tr>
+<tr><td>₩1.5m – 2.5m</td><td>20.9%</td><td>41.5%</td></tr>
+<tr><td>₩2.5m – 3.5m</td><td>20.1%</td><td>61.6%</td></tr>
+<tr><td>₩3.5m – 4.5m</td><td>11.7%</td><td>73.3%</td></tr>
+<tr><td>₩4.5m – 5.5m</td><td>7.8%</td><td>81.1%</td></tr>
+<tr><td>₩5.5m – 6.5m</td><td>5.3%</td><td>86.4%</td></tr>
+<tr><td>₩6.5m – 8m</td><td>5.6%</td><td>92.0%</td></tr>
+<tr><td>₩8m – 10m</td><td>3.7%</td><td>95.7%</td></tr>
+<tr><td>₩10m or more</td><td>4.3%</td><td>100.0%</td></tr>
+</tbody></table></div>
+<h2>Average vs. median</h2>
+<p>The average (₩3.75 million) is pulled up by high earners. The median (₩2.88 million), the pay of the person in the middle, is closer to a typical salary. The largest group, 20.9%, earned ₩1.5–2.5 million.</p>
+<h2>How it is calculated</h2>
+<p>The calculator finds your bracket and assumes people are spread evenly within it, so the result is an estimate. Above ₩10 million a month there is no finer data, so it shows as "top 4.3%". The data is before tax, so enter your gross pay; an annual figure is divided by 12. Everything runs in your browser and nothing you type is sent anywhere.</p>
+<p>To go from gross to take-home pay, use the <a href="{{salary}}">net salary calculator</a>.</p>`,
+      faq: [
+        ['Is ₩3 million a month a good salary in Korea?', 'It is in roughly the top 48%, a little above the median of ₩2.88 million.'],
+        ['What percentile is ₩100 million a year?', 'About ₩8.33 million a month, roughly the top 7.4% on this distribution. Tax data agrees: about 7.3% of year-end tax filers earned over ₩100 million.'],
+        ['Should I enter my take-home pay?', 'No. The data is before tax, so enter your gross pay. Use the net salary calculator to go from gross to take-home.'],
+      ],
+    },
+  },
+  {
     id: 'severance', slug: 'severance-pay-calculator', type: 'calc',
     ko: {
       nav: '퇴직금', card: '입사일·퇴사일·급여로 예상 퇴직금 계산',

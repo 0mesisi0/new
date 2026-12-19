@@ -1,0 +1,41 @@
+{
+  "id": "pensionTypes",
+  "slug": "retirement-pension-db-dc-irp",
+  "date": "2026-12-12",
+  "sources": [
+    ["고용노동부: 퇴직연금제도 안내", "https://www.moel.go.kr/retirementpay.do"],
+    ["미래에셋투자와연금센터: DB형 vs DC형, 무엇이 다른가요?", "https://investpension.miraeasset.com/contents/view.do?idx=23295"],
+    ["KB자산운용: 내 퇴직연금은 DB형과 DC형 중 어느 것이 유리할까?", "https://kbam.co.kr/pension/guide/db-vs-dc-retirement-pension-guide"],
+    ["근로자퇴직급여 보장법 제9조 (퇴직금의 지급 등)", "https://korea.legal/wiki/근로자퇴직급여-보장법-제9조/"],
+    ["미래에셋투자와연금센터: 퇴직급여 수령과 세금 납부", "https://investpension.miraeasset.com/contents/view.do?idx=13932"],
+    ["KB자산운용: IRP·연금저축으로 최대 148만 원 환급받는 방법", "https://kbam.co.kr/insights/year-end-tax-settlement-pension-account-tax-deduction-guide"],
+    ["대한민국 정책브리핑: 퇴직급여 사외적립 단계적 의무화", "https://www.korea.kr/news/policyNewsView.do?newsId=148974546"],
+    ["법률신문: 퇴직급여 사외적립 의무화 및 기금형 퇴직연금 확대 추진", "https://www.lawtimes.co.kr/news/articleView.html?idxno=229276"]
+  ],
+  "ko": {
+    "nav": "퇴직연금 DB·DC·IRP",
+    "title": "퇴직연금 DB형·DC형·IRP 차이 – 누가 운용하나, 어떤 게 유리한가, 세액공제 900만 원",
+    "desc": "DB형은 회사가 운용하고 퇴직금처럼 받고, DC형은 회사가 매년 임금의 12분의 1 이상을 넣고 내가 운용합니다. IRP는 퇴직금을 옮기고 세액공제를 받는 개인 계좌입니다. 차이와 선택 기준을 정리했습니다.",
+    "h1": "퇴직연금 DB형·DC형·IRP 차이",
+    "lead": "DB형(확정급여형)은 회사가 적립금을 운용하고, 퇴직할 때 퇴직 직전 평균임금과 근속연수로 정해진 금액을 받습니다. DC형(확정기여형)은 회사가 매년 연간 임금총액의 12분의 1 이상을 넣어 주고 근로자가 직접 운용하므로 수익률에 따라 금액이 달라집니다. IRP(개인형 퇴직연금)는 퇴직금을 옮겨 받고 추가로 납입해 세액공제도 받는 개인 계좌입니다.",
+    "body": "<h2>한눈에 비교</h2><div class=\"table-scroll\"><table><thead><tr><th></th><th>DB형</th><th>DC형</th><th>IRP</th></tr></thead><tbody><tr><td>운용</td><td>회사</td><td>근로자</td><td>본인</td></tr><tr><td>받는 돈</td><td>퇴직 직전 평균임금 × 근속연수 기준으로 확정</td><td>회사 납입금(연 임금총액의 1/12 이상) + 운용 수익</td><td>옮긴 퇴직금과 본인 납입금 + 운용 수익</td></tr><tr><td>중도인출</td><td>불가</td><td>주택 구입, 6개월 이상 요양, 파산 등 법정 사유만</td><td>법정 사유 외에는 해지만 가능</td></tr><tr><td>유리한 경우</td><td>임금이 꾸준히 오를 때</td><td>기대 수익률이 임금 상승률보다 높을 때</td><td>퇴직금 수령, 세액공제</td></tr></tbody></table></div><p>DB형으로 받는 금액은 일반 퇴직금과 같은 방식이라 <a href=\"{{severance}}\">퇴직금 계산기</a>로 미리 볼 수 있습니다. DC형은 계좌의 적립금과 운용 상품을 직접 확인해야 합니다.</p><h2>퇴직할 때: IRP로 받습니다</h2><p>55세 전에 퇴직하면 퇴직급여는 원칙적으로 본인 명의의 IRP 계좌로 이전됩니다(근로자퇴직급여 보장법 제9조, 2022년 4월 14일 시행). 55세 이후 퇴직하거나 퇴직급여가 300만 원 이하인 경우 등은 예외입니다.</p><ul><li>IRP에 있는 동안은 퇴직소득세를 바로 내지 않습니다.</li><li>55세 이후 연금으로 나눠 받으면 일시금보다 퇴직소득세가 약 30% 줄어든다고 안내됩니다.</li><li>중간에 해지해 일시금으로 찾으면 그때 퇴직소득세를 냅니다.</li></ul><h2>세액공제: 연금저축과 합쳐 연 900만 원</h2><p>IRP에 직접 넣은 돈은 연금저축과 합쳐 연 900만 원까지 세액공제 대상입니다. 연금저축만으로는 600만 원까지라 흔히 연금저축 600만 원, IRP 300만 원으로 채웁니다.</p><div class=\"table-scroll\"><table><thead><tr><th>총급여</th><th>공제율</th><th>900만 원 납입 시 최대 환급</th></tr></thead><tbody><tr><td>5,500만 원 이하</td><td>16.5%</td><td>148만 5,000원</td></tr><tr><td>5,500만 원 초과</td><td>13.2%</td><td>118만 8,000원</td></tr></tbody></table></div><p>환급은 연말정산 때 받습니다. 내 연봉 기준 실수령액은 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>로 확인하세요.</p><h2>앞으로 바뀔 수 있는 점</h2><p>정부는 2026년 10월 퇴직급여를 회사 밖 금융기관에 쌓도록 의무화하는 방안을 발표했습니다. 법이 개정되면 2028년 100인 이상, 2029년 10~99인, 2030년 10인 미만 사업장 순으로 적용할 계획입니다. 이 글을 쓰는 시점에 국회 통과는 확인되지 않았습니다.</p>",
+    "faq": [
+      ["DB형과 DC형 중 무엇이 유리한가요?", "임금 상승률이 높고 오래 다닐 계획이면 DB형, 직접 운용해 임금 상승률보다 높은 수익을 낼 자신이 있으면 DC형이 유리하다는 것이 일반적인 설명입니다. 회사 규약에 따라 선택이나 전환 조건이 다르니 인사팀에 확인하세요."],
+      ["퇴사하면 퇴직금을 꼭 IRP로 받아야 하나요?", "55세 전에 퇴직하면 원칙적으로 IRP로 이전됩니다. 55세 이후 퇴직이나 퇴직급여 300만 원 이하 등은 예외입니다. IRP에서 해지하면 일시금으로 찾을 수 있지만 그때 퇴직소득세를 냅니다."],
+      ["IRP에 얼마를 넣어야 세액공제를 다 받나요?", "연금저축과 합쳐 연 900만 원까지입니다. 연금저축이 없다면 IRP에만 900만 원을 넣어도 됩니다. 총급여 5,500만 원 이하면 16.5%, 초과하면 13.2%를 돌려받습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Retirement pension types",
+    "title": "Korea's Retirement Pensions Explained: DB, DC and IRP",
+    "desc": "In a DB plan your employer invests and you get severance-style pay; in a DC plan it pays in at least 1/12 of your yearly wages and you invest. An IRP holds your payout. The differences explained.",
+    "h1": "DB, DC and IRP retirement pensions in Korea",
+    "lead": "Under a defined benefit (DB) plan your employer invests the money and you receive a set amount based on your average wage before leaving and years of service, like severance pay. Under a defined contribution (DC) plan your employer pays in at least one twelfth of your yearly wages and you choose the investments, so the result depends on returns. An IRP (individual retirement pension) is a personal account that receives your payout when you leave and can earn a tax credit on extra contributions. These plans cover foreign workers as well.",
+    "body": "<h2>At a glance</h2><div class=\"table-scroll\"><table><thead><tr><th></th><th>DB</th><th>DC</th><th>IRP</th></tr></thead><tbody><tr><td>Who invests</td><td>Employer</td><td>You</td><td>You</td></tr><tr><td>What you get</td><td>Fixed by average wage before leaving × years of service</td><td>Employer contributions (at least 1/12 of yearly wages) plus returns</td><td>Transferred payout and your own contributions plus returns</td></tr><tr><td>Early withdrawal</td><td>Not allowed</td><td>Only for set reasons such as buying a home, 6+ months of medical care, or bankruptcy</td><td>Otherwise only by closing the account</td></tr><tr><td>Better when</td><td>Your pay keeps rising</td><td>You expect returns above your pay growth</td><td>Receiving your payout; tax credit</td></tr></tbody></table></div><p>A DB payout works like ordinary severance, so you can estimate it with the <a href=\"{{severance}}\">severance pay calculator</a>. For DC, check the balance and investments in your account.</p><h2>When you leave: the IRP</h2><p>If you leave before 55, your retirement payout generally goes into an IRP in your name (Employee Retirement Benefit Security Act, Article 9, from 14 April 2022). Leaving at 55 or older, or a payout of ₩3 million or less, are among the exceptions. A foreign worker leaving Korea is also reported to be an exception; check with your pension provider before you go.</p><ul><li>Retirement income tax is deferred while the money stays in the IRP.</li><li>Taking it as a pension from age 55 is explained to cut the retirement income tax by about 30% compared with a lump sum.</li><li>Closing the IRP to take a lump sum means paying the tax then.</li></ul><h2>Tax credit: up to ₩9 million a year with a pension savings account</h2><p>Money you pay into an IRP yourself counts towards a tax credit of up to ₩9 million a year, combined with a pension savings account (which alone is capped at ₩6 million).</p><div class=\"table-scroll\"><table><thead><tr><th>Gross pay</th><th>Credit rate</th><th>Maximum refund on ₩9 million</th></tr></thead><tbody><tr><td>₩55 million or less</td><td>16.5%</td><td>₩1,485,000</td></tr><tr><td>Over ₩55 million</td><td>13.2%</td><td>₩1,188,000</td></tr></tbody></table></div><p>The refund comes through the year-end tax settlement. Note that foreign workers who elect the 19% flat tax give up tax credits. Check your take-home pay with the <a href=\"{{salary}}\">net salary calculator</a>.</p><h2>A change that may come</h2><p>In October 2026 the government announced a plan to require all employers to hold retirement benefits with outside financial institutions, starting in 2028 with workplaces of 100 or more and reaching those under 10 in 2030 if the law is amended. We could not confirm that it had passed when this was written.</p>",
+    "faq": [
+      ["Which is better, DB or DC?", "The usual advice: DB if your pay is rising fast and you plan to stay, DC if you can earn more than your pay growth by investing. Your company's plan rules set what you can choose or switch, so ask HR."],
+      ["Do I have to take my payout into an IRP when I quit?", "If you leave before 55, generally yes. Leaving at 55 or older, or a payout of ₩3 million or less, are exceptions. You can close the IRP to take the money, but you pay the retirement income tax then."],
+      ["How much should I put in an IRP for the full tax credit?", "Up to ₩9 million a year combined with a pension savings account. With no pension savings account, you can put the full ₩9 million in the IRP. The credit is 16.5% at ₩55 million gross pay or less and 13.2% above that."]
+    ]
+  }
+}

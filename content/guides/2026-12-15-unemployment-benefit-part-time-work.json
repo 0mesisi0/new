@@ -1,0 +1,40 @@
+{
+  "id": "ubPartTime",
+  "slug": "unemployment-benefit-part-time-work",
+  "date": "2026-12-15",
+  "sources": [
+    ["고용보험 부정수급의 지급 제한과 반환·추가징수", "https://korea.legal/wiki/%ea%b3%a0%ec%9a%a9%eb%b3%b4%ed%97%98-%eb%b6%80%ec%a0%95%ec%88%98%ea%b8%89%ec%9d%98-%ec%a7%80%ea%b8%89-%ec%a0%9c%ed%95%9c%ea%b3%bc-%eb%b0%98%ed%99%98%c2%b7%ec%b6%94%ea%b0%80/"],
+    ["법률신문: 실업급여 부정수급 행정처분과 형사처분의 기준", "https://www.lawtimes.co.kr/news/articleView.html?idxno=222211"],
+    ["고용노동부: 고용보험 부정수급 자진신고 집중신고기간", "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20213"],
+    ["헤럴드경제: 고용보험 부정수급 자진신고하면 5배 추징 면제", "https://www.heraldk.com/article/2026033119000042187"],
+    ["뉴시스: 고용보험 기준, 시간→소득으로…월 80만원 이상 적용 (2026-07-10)", "https://www.newsis.com/view/NISX20260710_0003703799"],
+    ["대한민국 정책브리핑: 고용보험 소득 기준 적용", "https://www.korea.kr/news/policyNewsView.do?newsId=148945572"],
+    ["실업급여 수급 중 아르바이트 신고 방법 정리", "https://jab-guyver.co.kr/5887"]
+  ],
+  "ko": {
+    "nav": "실업급여 중 알바",
+    "title": "실업급여 받으면서 알바해도 될까 – 신고 방법, 주 15시간 기준, 안 하면 생기는 일",
+    "desc": "실업급여를 받는 중에도 아르바이트는 할 수 있지만 일한 사실은 반드시 실업인정일에 신고해야 합니다. 월 60시간(주 15시간) 이상이면 취업으로 봅니다. 미신고 시 반환과 최대 5배 추가징수를 정리했습니다.",
+    "h1": "실업급여 받으면서 아르바이트하기",
+    "lead": "실업급여(구직급여)를 받는 중에도 아르바이트를 할 수 있습니다. 다만 하루라도 일했다면 실업인정일에 그 사실을 신고해야 합니다. 한 달 소정근로시간이 60시간 이상(주 15시간 이상)이면 취업한 것으로 보아 실업급여가 끝나고, 그보다 짧으면 일한 날만 빼고 계속 받는 것이 일반적인 처리입니다. 신고하지 않으면 부정수급으로 받은 돈을 돌려주고 최대 5배까지 추가로 낼 수 있습니다.",
+    "body": "<h2>언제 취업으로 보나요</h2><p>고용보험법 시행규칙 제92조는 실업인정 기간 중 다음 경우를 취업으로 봅니다.</p><ul><li>1개월 소정근로시간 60시간 이상(주 15시간 이상으로 정한 경우 포함)</li><li>3개월 이상 계속 일하는 경우</li><li>일용근로를 한 경우(그 날)</li><li>구직급여 하루치 이상의 보수를 받은 경우 등</li></ul><p>주말에 토·일 각 8시간씩 매주 일하기로 했다면 주 16시간이라 취업으로 볼 수 있습니다. 취업으로 보지 않는 짧은 근무라도 일한 날에는 그날 구직급여가 나오지 않는다고 안내됩니다.</p><h2>신고하는 방법</h2><ol><li>일한 날짜, 시간, 받은 돈을 기록해 둡니다.</li><li>실업인정일에 고용24에서 실업인정을 신청할 때 근로 사실을 함께 신고합니다.</li><li>다음 실업인정일 전에 주 15시간 이상 일하게 되면 바로 고용센터에 알리세요.</li></ol><p>내가 받는 실업급여 하루치와 총액은 <a href=\"{{unemployment}}\">실업급여 계산기</a>로 확인할 수 있습니다.</p><h2>신고하지 않으면</h2><ul><li><strong>지급 제한과 반환:</strong> 일한 사실을 숨긴 것은 대표적인 부정수급입니다. 대법원은 4일 일하고 신고하지 않은 수급자에게 그 기간 구직급여 전액을 돌려받게 한 처분을 적법하다고 봤습니다(2020두31323).</li><li><strong>추가징수:</strong> 받은 돈을 돌려주는 것에 더해 최대 5배까지 추가로 징수될 수 있습니다.</li><li><strong>형사처벌:</strong> 3년 이하 징역 또는 3천만 원 이하 벌금 대상이 될 수 있다고 보도됩니다.</li></ul><p>이미 신고하지 않았다면 조사 전에 자진신고하세요. 자진신고하면 추가징수가 면제될 수 있고, 2026년 하반기 집중신고기간은 11월 9일부터 12월 31일까지입니다. 사업주와 공모했거나 최근 3년 안에 부정수급 처분을 받았다면 혜택이 제한됩니다.</p><h2>2027년부터 바뀔 수 있는 점</h2><p>고용보험 적용 기준을 근로시간에서 보수로 바꾸는 고용보험법 개정이 2027년 1월 1일 시행됩니다. 고용노동부는 2026년 7월 실업인정 중 취업으로 보는 기준도 '월 60시간 이상'에서 '월 보수 80만 원 이상'으로 바꾸는 시행규칙 개정안을 입법예고했습니다. 확정 내용은 시행 전에 고용24에서 확인하세요.</p>",
+    "faq": [
+      ["하루 몇 시간 알바도 신고해야 하나요?", "네. 근무 시간이나 금액과 관계없이 일한 사실은 실업인정일에 신고해야 합니다. 짧은 근무라 취업으로 보지 않더라도 신고하지 않으면 부정수급이 됩니다."],
+      ["3.3% 떼는 프리랜서 일도 신고하나요?", "근로나 노무를 제공하고 돈을 받았다면 신고 대상입니다. 형태가 애매하면 실업인정 전에 고용센터에 물어보고 기록을 남겨 두세요."],
+      ["신고를 깜빡했는데 어떻게 하나요?", "조사가 시작되기 전에 고용센터에 자진신고하세요. 받은 돈은 반환해야 하지만 추가징수(최대 5배)는 면제받을 수 있습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Part-time work on unemployment benefit",
+    "title": "Working Part-Time While on Unemployment Benefit in Korea: What to Report",
+    "desc": "You can work part-time while on unemployment benefit in Korea, but must report every day worked on your recognition day. 60+ hours a month counts as a job. What happens if you do not report.",
+    "h1": "Part-time work while on unemployment benefit in Korea",
+    "lead": "You can take part-time work while receiving unemployment benefit (job-seeking allowance), but you must report any day you work on your unemployment recognition day. If your contracted hours are 60 or more a month (15 or more a week), you are treated as re-employed and the benefit stops; below that, you usually keep receiving it except for the days you worked. Not reporting is benefit fraud: you repay what you got and can be charged up to five times more. This applies to foreign workers on unemployment benefit as well.",
+    "body": "<h2>When you count as employed</h2><p>Article 92 of the Employment Insurance Act's enforcement rules treats you as employed during the benefit period if:</p><ul><li>your contracted hours are 60 or more a month (including 15 or more a week)</li><li>you work continuously for 3 months or more</li><li>you do daily work (for that day)</li><li>you are paid at least one day's benefit amount, among other cases</li></ul><p>Working 8 hours every Saturday and Sunday makes 16 hours a week, which can count as employment. Even for short work that does not count as a job, no benefit is paid for the days you worked.</p><h2>How to report</h2><ol><li>Record the dates, hours and pay.</li><li>Report the work when you apply for unemployment recognition on Work24 (고용24) on your recognition day.</li><li>If you start working 15 or more hours a week before your next recognition day, tell the job center straight away.</li></ol><p>Check your daily and total benefit with the <a href=\"{{unemployment}}\">unemployment benefit calculator</a>.</p><h2>If you do not report</h2><ul><li><strong>Repayment:</strong> hiding work is a typical form of benefit fraud. The Supreme Court upheld an order to repay all benefit for the period against someone who worked 4 days without reporting (2020Du31323).</li><li><strong>Extra charge:</strong> on top of repayment, up to five times the amount can be collected.</li><li><strong>Criminal penalty:</strong> reported to be up to 3 years in prison or a fine of up to ₩30 million.</li></ul><p>If you did not report, come forward before an investigation starts: self-reporting can waive the extra charge. The second-half 2026 self-reporting period runs from 9 November to 31 December. The benefit is limited if you colluded with an employer or had a fraud ruling in the last 3 years.</p><h2>Changes from 2027</h2><p>An Employment Insurance Act amendment switching coverage from hours to pay takes effect on 1 January 2027. In July 2026 the Ministry proposed changing the employment test during the benefit period from 60 hours a month to pay of ₩800,000 or more a month. Check the final rules on Work24 before then.</p>",
+    "faq": [
+      ["Do I need to report even a few hours of work?", "Yes. Any work must be reported on your recognition day, whatever the hours or pay. Short work that does not count as a job is still fraud if not reported."],
+      ["What about freelance work with 3.3% withheld?", "If you were paid for work or services, report it. If you are unsure how it counts, ask the job center before your recognition day and keep a record."],
+      ["I forgot to report. What now?", "Self-report to the job center before any investigation. You will have to repay the benefit, but the extra charge of up to five times can be waived."]
+    ]
+  }
+}
