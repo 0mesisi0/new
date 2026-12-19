@@ -1,0 +1,21 @@
+{
+  "slug": "black-ice-commute",
+  "date": "2026-11-27",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "빙판길 출근",
+    "desc": "꽁꽁 언 출근길, 버스가 떠나기 전에 정류장까지! 꾹 누르면 걷고 빙판에선 미끄러져요. 서두르면 꽈당, 며칠 연속 지각 없이 버틸까요?",
+    "howto": "화면을 꾹 누르고 있으면(스페이스바도 돼요) 걷고, 떼면 멈춰요. 빙판(파란 반짝이)에선 빨리 걸을수록 몸이 휘청거려요. 머리 위 게이지가 빨개지면 손을 떼서 균형을 잡으세요. 모래 뿌린 구간에선 금방 균형이 돌아와요. 버스가 떠나기 전에 정류장에 닿으면 다음 날로 넘어가요.",
+    "about": "사흘째부터는 거의 안 보이는 블랙아이스가 섞여 나와요. 진짜 빙판길에선 주머니에서 손을 빼고 보폭을 줄여 천천히 걸어요.",
+    "tags": ["빙판길", "출근"]
+  },
+  "en": {
+    "title": "Black Ice Commute",
+    "desc": "Hold to walk the frozen sidewalk and catch your bus. Rush on the ice and you slip. How many days in a row can you make it on time?",
+    "howto": "Hold anywhere (or Space) to walk and let go to stop. On ice (blue shine), the faster you go the more you wobble. When the gauge over your head turns red, let go to steady yourself. Sanded patches restore balance fast. Reach the stop before the bus leaves to move on to the next day.",
+    "about": "From day 3, nearly invisible black ice appears. On a real icy sidewalk, take your hands out of your pockets and walk slowly with short steps.",
+    "tags": ["black ice", "commute"]
+  }
+}

@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #f4f7fb; background: #1b2a4a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+  #game { position: relative; isolation: isolate; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: none; }
+  button:focus-visible, #over-title:focus { outline: 3px solid #fff0ad; outline-offset: 4px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #mute { position: absolute; z-index: 5; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 14px; background: #13233deb; box-shadow: inset 0 0 0 1px #b2d3ff45; font-size: 19px; }
+  #hud { position: absolute; z-index: 1; top: 14px; left: 14px; right: 65px; max-width: 580px; padding: 10px 13px; border: 1px solid #b2d3ff42; border-radius: 16px; background: #12223beF; font-size: 16px; pointer-events: none; font-weight: 720; }
+  .hud-line, .route { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #timer { flex: none; font-variant-numeric: tabular-nums; color: #ffdf9a; }
+  #timer.urgent { color: #ff8584; animation: pulse .7s ease-in-out infinite alternate; }
+  #day-short { display: none; }
+  @media (max-width: 385px) { #day-full { display: none; } #day-short { display: inline; } #hud { padding-inline: 9px; } }
+  .route { margin-top: 5px; gap: 6px; font-size: 13px; }
+  #progress { flex: 1; height: 6px; background: #486080; border-radius: 5px; overflow: hidden; }
+  #progress > span { display: block; height: 100%; width: 0; border-radius: inherit; background: #8de0c0; }
+  #falls { margin-left: 3px; color: #d0e2f8; white-space: nowrap; font-size: 12px; }
+  .screen { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; text-align: center; }
+  #start { grid-template-rows: auto 1fr auto; padding: clamp(44px, 9.5vh, 108px) 20px clamp(18px, 4.5vh, 56px); }
+  .hero { align-self: start; width: min(100%, 700px); filter: drop-shadow(0 4px 12px #14243d88); }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(40px, min(11vw, 9vh), 92px); font-weight: 950; line-height: .99; letter-spacing: -.075em; text-wrap: balance; }
+  h1 em { font-style: normal; color: #b9e2ff; }
+  .hero p { margin: 14px auto 0; max-width: 370px; color: #e2edfc; font-size: clamp(14px, 2.15vh, 18px); line-height: 1.45; font-weight: 620; text-wrap: balance; }
+  .controls { grid-row: 3; display: grid; gap: 9px; width: min(100%, 350px); }
+  .primary { pointer-events: auto; width: 100%; min-height: 56px; padding: 10px 18px; border-radius: 17px; color: #132e34; font-size: 18px; font-weight: 880; background: #a7eacb; box-shadow: 0 4px 0 #4d9b86, 0 9px 23px #13233d62, inset 0 1px #e3fff3; }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #4d9b86; }
+  .best-pill { justify-self: center; border-radius: 30px; background: #12223bed; padding: 5px 13px; font-size: 14px; font-weight: 740; }
+  #message { align-items: start; padding: clamp(106px, 25vh, 255px) 16px 0; }
+  .card { border-radius: 24px; border: 1px solid #b4d8ff55; background: #142640f5; box-shadow: 0 15px 44px #0b142a65, inset 0 1px #c2deff22; }
+  #message .card { padding: 17px 20px; max-width: min(100%, 470px); animation: pop .22s ease-out; }
+  #message h2 { font-size: clamp(22px, 5vw, 32px); line-height: 1.15; letter-spacing: -.04em; text-wrap: balance; }
+  #message p { color: #bed5ef; font-size: 14px; line-height: 1.45; }
+  #message p:not([hidden]) { margin-top: 5px; }
+  #message .week { color: #ffda91; font-weight: 800; }
+  #toast { position: absolute; z-index: 2; top: 100px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 24px; color: #ffebbf; background: #182740f5; font-size: 14px; font-weight: 800; white-space: nowrap; pointer-events: none; }
+  #over { background: #0d1d39b5; padding: 18px; }
+  #over .card { width: min(100%, 390px); padding: clamp(16px, 4vh, 30px); animation: pop .26s ease-out; }
+  #over h2 { font-size: 25px; letter-spacing: -.035em; }
+  #score { font-size: clamp(54px, 13vh, 98px); font-variant-numeric: tabular-nums; line-height: .99; color: #bce7ff; font-weight: 950; }
+  #over-days { margin-top: 3px; color: #dcecff; font-size: 15px; }
+  #rank { margin-top: 11px; font-weight: 850; color: #ffe2a2; }
+  .results-best { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 9px; margin-top: 8px; font-size: 14px; }
+  #record { color: #142640; background: #ffdc91; border-radius: 20px; padding: 3px 8px; font-weight: 850; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 14px; margin: 12px 0 16px; padding-top: 10px; border-top: 1px solid #b4d8ff40; color: #d3e5fa; font-size: 13px; }
+  #resume { z-index: 6; background: #102039a8; }
+  #resume p { padding: 12px 24px; font-size: 24px; font-weight: 850; }
+  @keyframes pop { from { opacity: .5; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { to { text-shadow: 0 0 9px #ff8584a6; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<main id="game">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="hud" hidden>
+    <div class="hud-line"><span id="day-full"></span><span id="day-short"></span><span id="timer"></span></div>
+    <div class="route"><span aria-hidden="true">🚶</span><div id="progress" role="progressbar"><span></span></div><span aria-hidden="true">🚏</span><span id="falls"></span></div>
+  </div>
+  <p id="surface-cue" class="visually-hidden" role="status"></p>
+  <p id="balance-cue" class="visually-hidden" aria-live="assertive" aria-atomic="true"></p>
+  <button id="mute" type="button"></button>
+  <section id="start" class="screen">
+    <div class="hero"><h1 id="title"></h1><p id="start-sub"></p></div>
+    <div class="controls"><button id="start-btn" class="primary" type="button"></button><p id="start-best" class="best-pill"></p></div>
+  </section>
+  <section id="message" class="screen" aria-live="polite" hidden>
+    <div class="card"><p id="week" class="week"></p><h2 id="message-title"></h2><p id="message-detail"></p></div>
+  </section>
+  <p id="toast" role="status" hidden></p>
+  <section id="over" class="screen" hidden>
+    <div class="card">
+      <h2 id="over-title" tabindex="-1"></h2><div id="score" aria-hidden="true"></div><p id="over-days"></p><p id="rank"></p>
+      <div class="results-best"><span id="over-best"></span><strong id="record"></strong></div>
+      <div class="stats"><span id="total-falls"></span><span id="total-distance"></span></div>
+      <button id="retry" class="primary" type="button"></button>
+    </div>
+  </section>
+  <div id="resume" class="screen" role="status" hidden><p class="card"></p></div>
+</main>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '빙판길 출근', titleLead: '빙판길', titleTail: '출근',
+    startSub: '꾹 누르면 걷고, 떼면 멈춰요. 빙판에서 서두르면 꽈당!', startBtn: '꾹 눌러서 출발', best: '최고 기록: {n}일',
+    days: ['월요일', '화요일', '수요일', '목요일', '금요일'], daysShort: ['월', '화', '수', '목', '금'],
+    dayIntro: '{day} 출근', dayInfo: '{n}일째 · {d}m · 버스까지 {t}초', weekday: 'D{n} {day}', weekLabel: '{w}주차', weekend: '주말 휴식! ☕',
+    busTimer: '🚌 {t}초', fallsHud: '꽈당 {n}', wobble: '휘청!', fall: '꽈당!', blackIce: '블랙아이스 주의!', sand: '모래 구간',
+    surfaces: { dry: '마른 길', ice: '빙판', black: '블랙아이스' }, releaseCue: '휘청! 손을 떼서 균형을 잡으세요.',
+    stopSign: '출근 정류장', boarded: '탑승 성공!', spare: '+{t}초 여유', missed: '버스가 떠났어요…',
+    overTitle: '지각입니다', overDays: '{n}일 연속 정시 출근', newBest: '신기록!', statFalls: '총 꽈당 {n}번', statDist: '걸은 거리 {d}m',
+    retry: '다시 출근하기', soundOn: '소리 켜기', soundOff: '소리 끄기', resume: '계속', busBrand: '하루', progress: '정류장까지 진행률',
+    rank0: '이불 밖은 위험해', rank1: '빙판 새내기', rank2: '펭귄 걸음 수련생', rank3: '정시 출근 장인', rank4: '블랙아이스 마스터', rankHidden: '미끄럼 면역',
+  },
+  en: {
+    appTitle: 'Black Ice Commute', titleLead: 'Black Ice', titleTail: 'Commute',
+    startSub: 'Hold to walk, release to stop. Rush on ice and you slip!', startBtn: 'Hold to start', best: 'Best: {n} days',
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], daysShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+    dayIntro: '{day} commute', dayInfo: 'Day {n} · {d} m · bus in {t} s', weekday: 'D{n} {day}', weekLabel: 'Week {w}', weekend: 'Weekend break! ☕',
+    busTimer: '🚌 {t}s', fallsHud: 'Falls {n}', wobble: 'Whoa!', fall: 'Oops!', blackIce: 'Watch for black ice!', sand: 'Sanded',
+    surfaces: { dry: 'Dry pavement', ice: 'Ice', black: 'Black ice' }, releaseCue: 'Wobbling! Release to steady yourself.',
+    stopSign: 'Work Stop', boarded: 'Made it!', spare: '+{t}s to spare', missed: 'The bus left without you…',
+    overTitle: "You're late", overDays: '{n} days on time in a row', newBest: 'New best!', statFalls: 'Total falls: {n}', statDist: 'Distance walked: {d} m',
+    retry: 'Commute again', soundOn: 'Sound on', soundOff: 'Sound off', resume: 'Continue', progress: 'Progress toward the bus stop',
+    rank0: 'Blanket Is Safer', rank1: 'Ice Rookie', rank2: 'Penguin-Walk Trainee', rank3: 'On-Time Artisan', rank4: 'Black Ice Master', rankHidden: 'Slip-Proof',
+  },
+};
+
+const params = new URLSearchParams(location.search);
+const requested = params.get('lang');
+const lang = requested === 'ko' || requested === 'en' ? requested : navigator.language.startsWith('ko') ? 'ko' : 'en';
+const copy = strings[lang];
+const t = (key, values = {}) => copy[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+const $ = id => document.getElementById(id);
+const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
+document.documentElement.lang = lang;
+document.title = copy.appTitle;
+const titleTail = document.createElement('em');
+titleTail.textContent = copy.titleTail;
+$('title').append(copy.titleLead, ' ', titleTail);
+for (const [id, key] of Object.entries({
+  'start-sub': 'startSub', 'start-btn': 'startBtn', 'over-title': 'overTitle', record: 'newBest', retry: 'retry', toast: 'blackIce',
+})) put(id, copy[key]);
+$('resume').firstElementChild.textContent = copy.resume;
+$('progress').setAttribute('aria-label', copy.progress);
+
+const read = (key, fallback) => {
+  try { return localStorage.getItem('bic:' + key) ?? fallback; } catch { return fallback; }
+};
+function save(key, value) {
+  try { localStorage.setItem('bic:' + key, String(value)); } catch {}
+}
+const nonnegative = value => Math.max(0, parseInt(value, 10) || 0);
+let best = nonnegative(read('best', 0));
+let plays = nonnegative(read('plays', 0));
+let sound = read('sound', '1') !== '0';
+put('start-best', t('best', { n: best }));
+
+let audio, volume, noise, slideGain;
+function unlockSound() {
+  if (!sound || document.hidden) return;
+  try {
+    if (!audio) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audio = new Audio();
+      volume = audio.createGain();
+      volume.connect(audio.destination);
+      noise = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      const slide = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      slideGain = audio.createGain();
+      slide.buffer = noise;
+      slide.loop = true;
+      filter.type = 'bandpass';
+      filter.frequency.value = 3000;
+      slideGain.gain.value = 0;
+      slide.connect(filter).connect(slideGain).connect(volume);
+      slide.start();
+    }
+    volume.gain.value = 1;
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+  } catch {}
+}
+function stepSound() {
+  if (!sound || !noise) return;
+  const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+  const now = audio.currentTime;
+  source.buffer = noise;
+  filter.type = 'lowpass';
+  filter.frequency.value = 800;
+  gain.gain.setValueAtTime(.05, now);
+  gain.gain.linearRampToValueAtTime(0, now + .03);
+  source.connect(filter).connect(gain).connect(volume);
+  source.start(now, Math.random() * .9, .03);
+}
+function tone(from, to, length, level, delay = 0) {
+  if (!sound || !audio) return;
+  const osc = audio.createOscillator(), gain = audio.createGain(), now = audio.currentTime + delay;
+  osc.frequency.setValueAtTime(from, now);
+  osc.frequency.exponentialRampToValueAtTime(to, now + length);
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(level, now + .007);
+  gain.gain.exponentialRampToValueAtTime(.001, now + length);
+  osc.connect(gain).connect(volume);
+  osc.start(now);
+  osc.stop(now + length);
+}
+function updateMute() {
+  put('mute', sound ? '🔊' : '🔇');
+  $('mute').setAttribute('aria-label', sound ? copy.soundOff : copy.soundOn);
+  $('mute').setAttribute('title', sound ? copy.soundOff : copy.soundOn);
+}
+function toggleSound() {
+  sound = !sound;
+  save('sound', sound ? 1 : 0);
+  if (volume) volume.gain.value = Number(sound && !document.hidden);
+  if (sound) unlockSound();
+  updateMute();
+}
+updateMute();
+
+const canvas = $('scene'), ctx = canvas.getContext('2d');
+const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const demo = location.hash === '#demo' || params.get('thumb') === '1';
+const clamp = (number, low, high) => Math.max(low, Math.min(number, high));
+const approach = (value, target, amount) => value + clamp(target - value, -amount, amount);
+const ease = value => 1 - (1 - clamp(value, 0, 1)) ** 3;
+const tau = Math.PI * 2;
+const noiseAt = (n, salt = 0) => {
+  const f = Math.sin(n * 127.1 + salt * 311.7) * 43758.5453123;
+  return f - Math.floor(f);
+};
+function seededRandom(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+let width, height, pxPerM, curb, ground, actorScale, dpr;
+function resize() {
+  width = $('game').clientWidth;
+  height = $('game').clientHeight;
+  pxPerM = height / 14;
+  curb = height * .55;
+  ground = height * .725;
+  actorScale = pxPerM / 48;
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+}
+resize();
+window.addEventListener('resize', resize);
+
+const movement = {
+  dry: { accel: 2.6, brake: 7, max: 4, steady: 2.5 },
+  ice: { accel: 1.4, brake: .7, max: 4 },
+  black: { accel: 1.4, brake: .7, max: 4 },
+  sand: { accel: 2.6, brake: 7, max: 3.2, steady: 4.5 },
+};
+const isIce = surface => surface === 'ice' || surface === 'black';
+const cautionLean = .4, wobbleLean = .6;
+
+function makeTrack(day, distance, random) {
+  const target = distance * Math.min(.20 + .05 * (day - 1), .60);
+  const count = clamp(Math.round(target / 5.9 + random() - .5), Math.ceil(target / 9), Math.floor(target / 3));
+  const gaps = Array.from({ length: count + 1 }, () => .15 + random());
+  const gapWeight = gaps.reduce((sum, gap) => sum + gap, 0);
+  const spare = distance - 11 - target - (count - 1) * 1.5;
+  const blackChance = day < 3 ? 0 : Math.min(.15 + .07 * (day - 3), .5);
+  const ice = [];
+  let start = 6 + spare * gaps[0] / gapWeight, remaining = target;
+  for (let i = 0; i < count; i++) {
+    const after = count - i - 1;
+    const low = Math.max(3, remaining - after * 9);
+    const high = Math.min(9, remaining - after * 3);
+    const length = low + (high - low) * random();
+    ice.push({ start, end: start + length, type: random() < blackChance ? 'black' : 'ice' });
+    remaining -= length;
+    start += length + 1.5 + spare * gaps[i + 1] / gapWeight;
+  }
+  const islands = [];
+  const candidates = ice.filter(patch => patch.end - patch.start > 5);
+  const desired = Math.min(candidates.length, Math.round(distance / 25));
+  for (let i = 0; i < desired; i++) {
+    const targetCenter = (i + .5) * distance / desired;
+    const nearby = candidates.map((patch, index) => ({
+      index, cost: Math.abs((patch.start + patch.end) / 2 - targetCenter) + 14 * random(),
+    })).sort((a, b) => a.cost - b.cost);
+    const [patch] = candidates.splice(nearby[0].index, 1);
+    const center = (patch.start + patch.end) / 2;
+    islands.push({ start: center - 1, end: center + 1, type: 'sand' });
+  }
+  return { ice, sand: [...islands, { start: distance - 5, end: distance + 3.25, type: 'sand' }] };
+}
+
+const pointers = new Set(), keys = new Set();
+const held = () => pointers.size > 0 || keys.size > 0;
+let needRelease = false;
+let state = 'start', phase = 0, pause = 0, ambient = 0, oldFrame = null, request = 0, accumulator = 0;
+let day = 1, distance, time, track, completed = 0, totalDistance = 0, fallsToday, fallsTotal = 0;
+let x, missedX, speed, lean, surface, down, stepPhase, bubble, wobbleCooldown, shake, spareTime, toastTime, particles = [];
+let announcingWobble = false;
+
+function setDay(number, random = Math.random) {
+  day = number;
+  distance = Math.min(60 + 10 * (day - 1), 130);
+  time = distance / Math.min(2.3 + .07 * (day - 1), 3) + 1.5;
+  track = makeTrack(day, distance, random);
+  x = speed = lean = down = stepPhase = wobbleCooldown = shake = toastTime = fallsToday = 0;
+  surface = 'dry';
+  bubble = null;
+  particles = [];
+}
+function dayName(short = false) {
+  return copy[short ? 'daysShort' : 'days'][(day - 1) % 5];
+}
+function showMessage(title, detail = '', week = '') {
+  put('message-title', title);
+  put('message-detail', detail);
+  put('week', week);
+  $('message-detail').hidden = !detail;
+  $('week').hidden = !week;
+  $('message').hidden = !title;
+}
+function setState(next) {
+  state = next;
+  phase = 0;
+  $('start').hidden = next !== 'start';
+  $('over').hidden = next !== 'over';
+  $('hud').hidden = !['play', 'arrive', 'missed'].includes(next);
+  showMessage('');
+}
+function intro(number) {
+  setDay(number);
+  setState('intro');
+  showMessage(t('dayIntro', { day: dayName() }), t('dayInfo', { n: day, d: distance, t: time.toFixed(1) }), t('weekLabel', { w: Math.ceil(day / 5) }));
+}
+function begin() {
+  if (pause || (state !== 'start' && (state !== 'over' || phase < .4))) return;
+  unlockSound();
+  needRelease = held();
+  completed = totalDistance = fallsTotal = 0;
+  plays++;
+  save('plays', plays);
+  intro(1);
+}
+function board() {
+  x = distance;
+  spareTime = time;
+  completed++;
+  totalDistance += distance;
+  setState('arrive');
+  tone(660, 660, .12, .08);
+  tone(880, 880, .12, .08, .12);
+}
+function miss() {
+  time = 0;
+  totalDistance += x;
+  missedX = x;
+  setState('missed');
+  showMessage(copy.missed);
+  tone(440, 220, .6, .06);
+}
+function finish() {
+  const record = completed > best;
+  if (record) {
+    best = completed;
+    save('best', best);
+  }
+  const rank = completed >= 5 && !fallsTotal ? 'rankHidden' :
+    completed >= 10 ? 'rank4' : completed >= 5 ? 'rank3' : completed >= 3 ? 'rank2' : completed ? 'rank1' : 'rank0';
+  const icons = { rank0: '🛏️', rank1: '🧊', rank2: '🐧', rank3: '⏰', rank4: '🏆', rankHidden: '🌟' };
+  put('score', String(completed));
+  put('over-days', t('overDays', { n: completed }));
+  put('rank', icons[rank] + ' ' + copy[rank]);
+  put('over-best', t('best', { n: best }));
+  put('total-falls', t('statFalls', { n: fallsTotal }));
+  put('total-distance', t('statDist', { d: Math.floor(totalDistance) }));
+  $('record').hidden = !record;
+  setState('over');
+  $('over-title').focus();
+}
+function surfaceAt(position) {
+  if (track.sand.some(patch => position >= patch.start && position < patch.end)) return 'sand';
+  return track.ice.find(patch => position >= patch.start && position < patch.end)?.type ?? 'dry';
+}
+function addParticle(kind, position, y, vx, vy, life, size) {
+  particles.push({ kind, position, y, vx, vy, life, full: life, size });
+}
+function fall() {
+  speed = lean = 0;
+  down = 1.4;
+  fallsToday++;
+  fallsTotal++;
+  shake = .15;
+  bubble = { text: copy.fall, life: .92, fall: true };
+  for (let i = 0; i < 5; i++) addParticle('star', x, -1.45, (i - 2) * .72, -2.8 - Math.random() * 1.6, .62, .14);
+  try { navigator.vibrate?.(40); } catch {}
+  tone(110, 60, .08, .15);
+}
+function walk(dt) {
+  if (down > 0) {
+    down = Math.max(0, down - dt);
+    return;
+  }
+  surface = surfaceAt(x);
+  const rules = movement[surface];
+  const pushing = held() && !needRelease && state === 'play';
+  speed = pushing ? Math.min(rules.max, speed + rules.accel * dt) : Math.max(0, Math.min(rules.max, speed - rules.brake * dt));
+  x = Math.min(distance, x + speed * dt);
+  if (isIce(surface)) {
+    const kick = (Math.random() * 2 - 1) * 1.1 * speed * dt;
+    if (pushing) {
+      // From the red warning to a fall, leave about 1.6 seconds to react.
+      const limit = Math.max(wobbleLean, Math.abs(lean) + .25 * dt);
+      lean = clamp(lean + kick + 1.7 * speed * lean * dt, -limit, limit);
+    } else {
+      lean = approach(lean + kick * .15, 0, .95 * dt);
+    }
+    if (speed < .6) lean = approach(lean, 0, dt);
+  } else {
+    lean = approach(lean, 0, rules.steady * dt);
+  }
+  if (Math.abs(lean) >= 1) {
+    fall();
+    return;
+  }
+  if (Math.abs(lean) >= wobbleLean && wobbleCooldown <= 0) {
+    wobbleCooldown = 1.5;
+    bubble = { text: copy.wobble, life: .7, fall: false };
+    tone(600, 900, .09, .04);
+  }
+  const lastStep = Math.floor(stepPhase);
+  stepPhase += dt * speed * 1.52;
+  if (Math.floor(stepPhase) !== lastStep && !isIce(surface)) {
+    stepSound();
+    for (let i = 0; i < 3; i++) addParticle('puff', x - .36 - Math.random() * .22, -.09, -.6 - Math.random() * .7, -.6, .32, .07 + Math.random() * .09);
+  }
+}
+function update(dt) {
+  phase += dt;
+  if (state === 'intro' && phase >= .9) {
+    setState('play');
+    if (day === 3) toastTime = 2.15;
+  } else if (state === 'weekend' && phase >= .9) {
+    intro(day + 1);
+  } else if (state === 'arrive') {
+    if (phase >= .42 && $('message').hidden) showMessage(copy.boarded, t('spare', { t: spareTime.toFixed(1) }));
+    if (phase >= 1.2) {
+      if (day % 5 === 0) {
+        setState('weekend');
+        showMessage(copy.weekend);
+      } else intro(day + 1);
+    }
+  } else if (state === 'missed') {
+    if (phase >= 1) finish();
+    else if (down > 0) down = Math.max(0, down - dt);
+    else {
+      speed = Math.max(0, speed - dt * .7);
+      missedX = Math.min(distance, missedX + speed * dt);
+      stepPhase += dt * speed * 1.52;
+    }
+  } else if (state === 'play' && !demo) {
+    time = Math.max(0, time - dt);
+    if (time <= 0) miss();
+    else {
+      walk(dt);
+      if (x >= distance) board();
+    }
+  }
+  shake = Math.max(0, shake - dt);
+  toastTime = Math.max(0, toastTime - dt);
+  wobbleCooldown = Math.max(0, wobbleCooldown - dt);
+  if (bubble) {
+    bubble.life -= dt;
+    if (bubble.life <= 0) bubble = null;
+  }
+  for (const particle of particles) {
+    particle.life -= dt;
+    particle.position += particle.vx * dt;
+    particle.y += particle.vy * dt;
+    particle.vy += dt * (particle.kind === 'star' ? 9 : .3);
+  }
+  particles = particles.filter(particle => particle.life > 0);
+}
+
+function rounded(x, y, w, h, r, color) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function oval(x, y, rx, ry, color) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, tau);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function line(points, color, weight) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (const [x, y] of points.slice(1)) ctx.lineTo(x, y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = weight;
+  ctx.stroke();
+}
+function polygon(points, color) {
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], points[0][1]);
+  for (const [x, y] of points.slice(1)) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function textAt(text, x, y, size, color, weight = 750) {
+  ctx.fillStyle = color;
+  ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y);
+}
+function star(x, y, r, rotation = 0) {
+  const points = [];
+  for (let i = 0; i < 10; i++) {
+    const angle = rotation - Math.PI / 2 + i * Math.PI / 5;
+    const size = i % 2 ? r * .42 : r;
+    points.push([x + Math.cos(angle) * size, y + Math.sin(angle) * size]);
+  }
+  polygon(points, '#ffe08c');
+}
+function sky(camera) {
+  const skyFill = ctx.createLinearGradient(0, 0, 0, curb);
+  skyFill.addColorStop(0, '#1b2a4a');
+  skyFill.addColorStop(.68, '#395781');
+  skyFill.addColorStop(1, '#4a6a9a');
+  ctx.fillStyle = skyFill;
+  ctx.fillRect(0, 0, width, curb + 1);
+
+  const moonX = width * .78, moonY = height * .15, moonR = height * .041;
+  const halo = ctx.createRadialGradient(moonX, moonY, moonR * .3, moonX, moonY, moonR * 3.3);
+  halo.addColorStop(0, '#b5d9ff58');
+  halo.addColorStop(1, '#a8cfff00');
+  oval(moonX, moonY, moonR * 3.3, moonR * 3.3, halo);
+  oval(moonX, moonY, moonR, moonR, '#cce4ffd6');
+  oval(moonX - moonR * .28, moonY + moonR * .16, moonR * .23, moonR * .18, '#b4d2ed80');
+
+  for (let i = 0; i < 29; i++) {
+    oval(noiseAt(i, 5) * width, noiseAt(i, 6) * curb * .88, i % 6 ? .7 : 1.25, i % 6 ? .7 : 1.25, '#c5e2ff70');
+  }
+  buildings(camera, true);
+  buildings(camera, false);
+  streetlights(camera);
+}
+function buildings(camera, distant) {
+  const spacing = pxPerM * (distant ? 1.62 : 2.05);
+  const shift = reducedQuery.matches ? 0 : camera * pxPerM * .2;
+  const salt = distant ? 8 : 13;
+  const base = curb - pxPerM * (distant ? .27 : 0);
+  for (let i = Math.floor(shift / spacing) - 1; i <= Math.ceil((width + shift) / spacing) + 1; i++) {
+    const left = i * spacing - shift;
+    const w = spacing * (.66 + noiseAt(i, salt) * .39);
+    const h = pxPerM * ((distant ? 1.8 : 1.05) + noiseAt(i, salt + 1) * 1.75);
+    const top = base - h;
+    const color = distant ? '#273f64' : '#142038';
+    ctx.fillStyle = color;
+    ctx.fillRect(left, top, w, h);
+    ctx.fillRect(left + w * .17, top - pxPerM * .18, w * .26, pxPerM * .2);
+    if (i % 3 === 1) line([[left + w * .28, top], [left + w * .28, top - pxPerM * .46]], color, 2);
+    ctx.fillStyle = distant ? '#527096' : '#304968';
+    ctx.fillRect(left + 1, top, w - 2, Math.max(1, pxPerM * .03));
+    for (let column = 0; column < 4; column++) {
+      for (let row = 0; row < Math.floor(h / (pxPerM * .30)); row++) {
+        const lit = noiseAt(i * 17 + column, row + salt) > (distant ? .83 : .73);
+        ctx.fillStyle = lit ? (distant ? '#c4a572a9' : '#ffd27a') : (distant ? '#314d72' : '#253755');
+        ctx.fillRect(left + w * (.12 + .2 * column), top + pxPerM * (.19 + .3 * row), w * .08, pxPerM * .105);
+      }
+    }
+  }
+}
+function streetlights(camera) {
+  const spacing = 7.7 * pxPerM, shift = reducedQuery.matches ? 0 : camera * pxPerM * .5;
+  const base = curb + pxPerM * .13;
+  for (let index = Math.floor(shift / spacing) - 1; index <= Math.ceil((width + shift) / spacing) + 1; index++) {
+    const x = index * spacing + width * .72 - shift;
+    const y = base - pxPerM * 2.5, lamp = x - pxPerM * .58;
+    const halo = ctx.createRadialGradient(lamp, y, 1, lamp, y, pxPerM * 1.48);
+    halo.addColorStop(0, '#ffcf7885');
+    halo.addColorStop(.37, '#ffce6f25');
+    halo.addColorStop(1, '#ffce6f00');
+    oval(lamp, y, pxPerM * 1.48, pxPerM * 1.48, halo);
+    line([[x, base], [x, y + pxPerM * .24], [x - pxPerM * .19, y - pxPerM * .07], [lamp, y - pxPerM * .07]], '#182945', pxPerM * .085);
+    rounded(lamp - pxPerM * .26, y - pxPerM * .11, pxPerM * .54, pxPerM * .19, pxPerM * .07, '#34415c');
+    oval(lamp, y + pxPerM * .06, pxPerM * .23, pxPerM * .07, '#ffe0a1');
+  }
+}
+function pavement(camera) {
+  const scale = pxPerM, seam = ground + .48 * scale;
+  const road = ctx.createLinearGradient(0, seam, 0, height);
+  road.addColorStop(0, '#52647e');
+  road.addColorStop(1, '#2b3c59');
+  ctx.fillStyle = road;
+  ctx.fillRect(0, seam, width, height - seam);
+  const walkFill = ctx.createLinearGradient(0, curb, 0, seam);
+  walkFill.addColorStop(0, '#a1b0c4');
+  walkFill.addColorStop(.49, '#c9d2dc');
+  walkFill.addColorStop(1, '#b6c5d6');
+  ctx.fillStyle = walkFill;
+  ctx.fillRect(0, curb, width, seam - curb);
+  ctx.fillStyle = '#8794a3';
+  ctx.fillRect(0, seam, width, scale * .23);
+  ctx.fillStyle = '#e2ebf5';
+  ctx.fillRect(0, seam - scale * .05, width, scale * .075);
+  const first = Math.floor(camera) - 2, last = Math.ceil(camera + width / scale) + 2;
+  for (let i = first; i <= last; i++) {
+    const left = (i - camera) * scale;
+    if (i % 2 === 0) {
+      line([[left + .36 * scale, curb], [left, seam]], '#6c829142', 1);
+      line([[left, seam], [left, seam + scale * .23]], '#52677f85', 1);
+    }
+    const drift = noiseAt(i, 19);
+    oval(left, curb + scale * .05, scale * (.65 + drift * .34), scale * (.15 + drift * .16), '#dbe6f1');
+    oval(left - .18 * scale, curb - scale * (.04 + drift * .04), scale * (.59 + drift * .31), scale * (.14 + drift * .17), '#f4f7fb');
+    oval(left + scale * .54, curb + scale * (.38 + noiseAt(i, 3) * 1.52), 1.25, .75, '#8497ac80');
+    if (i % 4 === 0) rounded(left, seam + (height - seam) * .48, scale * 1.5, scale * .045, 1, '#c0cbda65');
+  }
+  line([[0, curb + .84 * scale], [width, curb + .84 * scale]], '#e3edf47f', 1);
+}
+function patchArt(patch, camera, decorative) {
+  const s = pxPerM, left = (patch.start - camera) * s, right = (patch.end - camera) * s;
+  if (right < -s || left > width + s) return;
+  const sand = patch.type === 'sand', black = patch.type === 'black';
+  const top = ground - s * (sand ? 1.25 : 1.36), bottom = ground + s * .29;
+  const edge = Math.min(s * .45, (right - left) * .22);
+  const outline = [[left + edge, top], [right - edge * .85, top + s * .09], [right, top + s * .55],
+    [right - edge * .33, bottom - s * .25], [right - edge * 1.25, bottom], [left + edge * .55, bottom - s * .04],
+    [left, bottom - s * .35], [left + edge * .15, top + s * .43]];
+  ctx.save();
+  polygon(outline, sand ? '#c9a46b83' : black ? '#9fd8ff2e' : '#9fd8ff8c');
+  ctx.clip();
+  if (sand) {
+    for (let i = 0; i < (patch.end - patch.start) * 26; i++) {
+      const x = left + noiseAt(i, 41) * (right - left), y = top + noiseAt(i, 43) * (bottom - top);
+      oval(x, y, s * (.013 + noiseAt(i, 7) * .025), s * .015, i % 3 ? '#a9814e' : '#f5dfb1');
+    }
+    if (!decorative && patch.start < distance) textAt(copy.sand, (left + right) / 2, bottom - .13 * s, Math.max(9, .22 * s), '#604b38');
+  } else {
+    const shine = black ? Math.max(0, 1 - (ambient % 2) / .27) * .23 : 1;
+    ctx.globalAlpha = shine;
+    line([[left + edge, bottom - .12 * s], [right - edge * 1.4, bottom - .14 * s]], '#eafeffcb', Math.max(1, .035 * s));
+    line([[left + edge, top + .17 * s], [right - edge, top + .19 * s]], '#e2f8ffe8', Math.max(1, .044 * s));
+    for (let i = 0; i < (patch.end - patch.start) * 1.8; i++) {
+      const spot = left + noiseAt(i, 28) * (right - left), y = top + s * (.2 + noiseAt(i, 29) * 1.18);
+      line([[spot - s * .22, y + s * .025], [spot + s * (.11 + noiseAt(i, 30) * .28), y]], '#eafcffb5', Math.max(1, s * .025));
+    }
+  }
+  ctx.restore();
+}
+
+function shelter(x, scale) {
+  if (x < -3 * pxPerM || x > width + 3 * pxPerM) return;
+  ctx.save();
+  ctx.translate(x, ground - pxPerM * .51);
+  ctx.scale(scale, scale);
+  oval(12, 3, 73, 7, '#425b7750');
+  rounded(-47, -99, 108, 91, 4, '#9fbad287');
+  polygon([[-43,-94], [57,-94], [34,-12], [-43,-12]], '#d1eafb4d');
+  line([[-55, 1], [-55,-104], [64,-104], [64, 1]], '#283e5e', 6);
+  line([[8,-99], [8,-20]], '#56708c', 2);
+  rounded(-62,-110,133,10,5,'#233a59');
+  rounded(-63,-114,134,7,3,'#f4f7fb');
+  rounded(-27,-29,69,6,3,'#395775');
+  line([[-21,-26],[-21,-9]], '#395775', 4);
+  line([[34,-26],[34,-9]], '#395775', 4);
+  line([[-75,1],[-75,-129]], '#253c59', 4);
+  rounded(-103,-145,71,23,6,'#182f4d');
+  rounded(-101,-143,67,19,4,'#bfe4ef');
+  textAt(copy.stopSign, -67.5,-133.5,lang === 'ko' ? 10 : 11,'#173650',850);
+  ctx.restore();
+}
+function bus(x, y, scale) {
+  if (x < -6 * pxPerM || x > width + 6 * pxPerM) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  oval(1, -2, 117, 11, '#223c5780');
+  rounded(-113,-92,226,82,15,'#267457');
+  rounded(-113,-99,225,78,16,'#3aa676');
+  rounded(-105,-100,208,10,6,'#a8e2c7');
+  rounded(-101,-84,196,30,6,'#192e49');
+  for (let i = 0; i < 4; i++) {
+    rounded(-97 + 41 * i,-80,36,22,3,'#9acbda');
+    polygon([[-92 + 41 * i,-80],[-72 + 41 * i,-80],[-82 + 41 * i,-58],[-95 + 41 * i,-58]],'#d5edeb68');
+  }
+  rounded(67,-81,29,49,5,'#254a56');
+  rounded(70,-77,10,33,3,'#c1e0dc');
+  rounded(83,-77,10,33,3,'#94c6ca');
+  rounded(-111,-42,172,5,2,'#8fd2a8');
+  rounded(104,-41,10,11,4,'#ffdd8c');
+  rounded(-113,-40,8,9,3,'#f08071');
+  rounded(-115,-24,231,7,3,'#233b54');
+  for (const wheel of [-70, 69]) {
+    oval(wheel,-15,16,16,'#142137');
+    oval(wheel,-15,8,8,'#718ba0');
+    oval(wheel,-15,3,3,'#bac9d7');
+  }
+  if (copy.busBrand) {
+    textAt(copy.busBrand, -10, -28, 13, '#e1f7e9', 900);
+  } else {
+    for (let i = 0; i < 3; i++) {
+      const angle = i * Math.PI / 3;
+      const dx = 6 * Math.cos(angle), dy = 6 * Math.sin(angle);
+      line([[-10 - dx, -28 - dy], [-10 + dx, -28 + dy]], '#e1f7e9', 2);
+    }
+  }
+  ctx.restore();
+}
+function drawWorker(screenX, screenY, scale, startPose, motion) {
+  const wobbling = Math.abs(lean) >= wobbleLean;
+  const onIce = isIce(surface);
+  const gait = demo ? ambient * 3.1 : stepPhase * Math.PI;
+  const stride = onIce ? .35 : speed / 4;
+  const shiver = startPose && !reducedQuery.matches ? Math.sin(ambient * 19) * 1.1 : 0;
+  const sway = Math.sin(ambient * 3) * .75;
+  ctx.save();
+  ctx.translate(screenX, screenY);
+  ctx.scale(scale, scale);
+  oval(down > 0 ? 29 : -1, 2, down > 0 ? 48 : 32, 5.5, '#38516b62');
+  if (onIce && speed > .8 && !down) {
+    for (let i = 0; i < 4; i++) {
+      const jitter = Math.sin(ambient * 14 + i * 3) * 3;
+      line([[-5 - i * 8, -3 - i * 2], [-24 - i * 11 - speed * 3, -4 - i * 4 + jitter]], '#f4ffffd0', 1.6 - i * .2);
+    }
+  }
+  const hop = motion ? -Math.sin(motion * Math.PI) * 36 : 0;
+  ctx.translate(shiver + motion * 69, hop);
+  ctx.save();
+  ctx.translate(0, down ? -18 : -30);
+  ctx.rotate(down ? Math.PI / 2 : lean * 22 * Math.PI / 180);
+  ctx.translate(0, 30);
+  const swing = Math.sin(gait) * 18 * stride;
+  line([[-10,-34],[-12 + swing,-19],[-10 + swing,-6]], '#192840', 10);
+  line([[9,-34],[9 - swing,-19],[11 - swing,-5]], '#26334e', 10);
+  rounded(-17 + swing,-10,18,9,4,'#14243a');
+  rounded(4 - swing,-9,19,9,4,'#15243b');
+  const armWave = Math.sin(ambient * 22) * 8;
+  if (wobbling) line([[-12,-70],[-34,-61 + armWave],[-45,-75 + armWave]], '#253457', 9);
+  rounded(-24,-78,49,52,19,'#1c294c');
+  rounded(-22,-80,45,49,17,'#2d3a6b');
+  rounded(-20,-77,39,15,7,'#405180');
+  line([[-20,-61],[21,-61]], '#52648e', 1.5);
+  line([[-21,-50],[22,-50]], '#243254', 1.4);
+  line([[-18,-39],[18,-39]], '#243254', 1.4);
+  line([[7,-72],[7,-34]], '#7182aa', 1.1);
+  rounded(-34,-53,24,17,5,'#17283d');
+  rounded(-33,-53,22,8,4,'#526481');
+  rounded(-26,-47,4,5,1.5,'#e3b473');
+  line([[-22,-53],[-18,-67],[-9,-77]], '#a0adc179', 2);
+  const flutter = (speed + .8) * 1.65;
+  polygon([[-9,-77],[-20,-78],[-37 - speed * 3,-75 + sway * flutter],[-48 - speed * 3,-70 + sway * flutter],[-45 - speed * 3,-64 + sway * flutter],[-29,-68],[-12,-69]],'#e0453d');
+  line([[-42 - speed * 3,-67 + sway * flutter],[-34 - speed * 2,-70 + sway * flutter]], '#ff8572', 1.5);
+  oval(1,-95 + sway,21,21,'#f6d2b4');
+  oval(15,-91 + sway,6.7,5.9,'#efad9d');
+  oval(-10,-95 + sway,5.1,6.4,'#eba990');
+  oval(-10,-95 + sway,2.8,3.7,'#f7cfaa');
+  oval(20,-98 + sway,3.5,3.6,'#f6d2b4');
+  oval(11,-101 + sway,1.6,2.5,'#342c3d');
+  line([[11,-89 + sway],[16,-89.5 + sway]], '#8b504c', 1.35);
+  oval(-1,-109 + sway,22,10,'#202e51');
+  rounded(-23,-110 + sway,45,9,4,'#3a4b77');
+  oval(-8,-121 + sway,7,6,'#6d86ab');
+  line([[-15,-108+sway], [13,-108+sway]], '#829ac0', 1);
+  rounded(-17,-80,41,10,5,'#e0453d');
+  line([[-7,-73],[17,-73]], '#ff796a', 1.15);
+  if (wobbling) {
+    line([[14,-68],[34,-64 - armWave],[44,-82 - armWave]], '#415480', 10);
+    oval(45,-84 - armWave,5,5,'#f6d2b4');
+  } else {
+    line([[15,-69],[19 + swing * .25,-56],[14 + swing * .38,-48]], '#425481', 10);
+    oval(14 + swing * .38,-46,5,5,'#f6d2b4');
+  }
+  ctx.restore();
+
+  if (!startPose && !down && !motion && (onIce || Math.abs(lean) > .025)) {
+    const amount = Math.abs(lean);
+    const color = amount < cautionLean ? '#8be8b7' : amount < wobbleLean ? '#ffdb78' : '#ff7675';
+    rounded(-34,-155,68,20,10,'#142643f2');
+    ctx.beginPath();
+    ctx.arc(0, -108, 42, Math.PI * 1.26, Math.PI * 1.74);
+    ctx.strokeStyle = '#5a708e';
+    ctx.lineWidth = 4.4;
+    ctx.stroke();
+    if (amount > .012) {
+      ctx.beginPath();
+      ctx.arc(0,-108,42, Math.PI * 1.26, Math.PI * (1.26 + .48 * amount));
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+  }
+  if (down && !reducedQuery.matches) {
+    for (let i = 0; i < 3; i++) {
+      const angle = ambient * 6 + i * tau / 3;
+      star(66 + Math.cos(angle) * 23, -27 + Math.sin(angle) * 9, 5, angle);
+    }
+  }
+  ctx.restore();
+}
+
+function redraw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const startPose = state === 'start';
+  const departing = state === 'missed' || state === 'over';
+  const playerPosition = departing ? missedX : x;
+  let camera = playerPosition - width * .30 / pxPerM;
+  if (startPose) camera = -width * .44 / pxPerM;
+  if (departing) camera += (distance - playerPosition) * (state === 'over' ? 1 : ease(phase / .65));
+  const playerX = (playerPosition - camera) * pxPerM;
+  const dockX = (distance - camera) * pxPerM;
+  const sceneOffset = shake > 0 && !reducedQuery.matches ? 6 * Math.cos(ambient * 105) * (shake / .15) : 0;
+
+  ctx.save();
+  if (sceneOffset) {
+    ctx.translate(sceneOffset - 6, 0);
+    ctx.scale(1 + 12 / width, 1);
+  }
+  sky(camera);
+  pavement(camera);
+  if (startPose) {
+    patchArt({ start: .7, end: 4.8, type: 'ice' }, camera, true);
+    patchArt({ start: -7, end: -3.5, type: 'ice' }, camera, true);
+    shelter(width * .8, actorScale * .76);
+  } else {
+    for (const patch of track.ice) patchArt(patch, camera, false);
+    for (const patch of track.sand) patchArt(patch, camera, false);
+    shelter(dockX + pxPerM * .68, actorScale);
+  }
+  if (state === 'arrive') {
+    const roll = ease(phase / .46);
+    bus(dockX + pxPerM * 1.98 + (1 - roll) * (width + pxPerM * 5), ground + pxPerM * .68, actorScale);
+    if (phase < .67) drawWorker(playerX, ground, actorScale, false, clamp((phase - .36) / .31, 0, 1));
+  } else {
+    if (departing) {
+      const leave = state === 'over' ? 1 : clamp(phase / .93, 0, 1);
+      bus(dockX + pxPerM * 1.98 + leave ** 2 * (width + pxPerM * 6), ground + pxPerM * .65, actorScale);
+    }
+    drawWorker(playerX, ground, actorScale * (startPose ? 1.35 : 1), startPose, 0);
+  }
+
+  for (const particle of particles) {
+    ctx.globalAlpha = clamp(particle.life / particle.full, 0, 1);
+    const screenX = (particle.position - camera) * pxPerM, y = ground + particle.y * pxPerM;
+    const size = particle.size * pxPerM;
+    if (particle.kind === 'star') star(screenX, y, size, particle.life * 6);
+    else oval(screenX, y, size, size * .65, '#f1f9ff');
+  }
+  ctx.globalAlpha = 1;
+  if (bubble && playerX > 0 && playerX < width) {
+    const size = clamp(pxPerM * .28, 12, 17);
+    ctx.font = '850 ' + size + 'px system-ui, sans-serif';
+    const w = ctx.measureText(bubble.text).width + 22;
+    const y = ground - pxPerM * (bubble.fall ? 1.94 : 3.85) - (1 - bubble.life) * 8;
+    const bg = bubble.fall ? '#ffe0a1' : '#f5fbff';
+    rounded(playerX - w / 2, y - 14, w, 28, 11, bg);
+    polygon([[playerX - 4,y + 10],[playerX + 5,y + 10],[playerX + 3,y + 19]], bg);
+    textAt(bubble.text, playerX, y, size, '#233654', 850);
+  }
+  const snowCount = reducedQuery.matches ? 20 : 60;
+  for (let i = 0; i < snowCount; i++) {
+    const depth = noiseAt(i, 37), size = .55 + depth * 1.55;
+    const fall = reducedQuery.matches ? 7 + 9 * depth : 14 + 34 * depth;
+    const y = ((noiseAt(i, 38) * height + ambient * fall) % (height + 12)) - 6;
+    const drift = reducedQuery.matches ? 1 : 7 + depth * 12;
+    const x = ((noiseAt(i, 39) * width + ambient * drift + Math.sin(ambient + i) * 3) % (width + 16) + width + 16) % (width + 16) - 8;
+    ctx.globalAlpha = .22 + .52 * depth;
+    oval(x, y, size, size, '#f1f8ff');
+  }
+  ctx.restore();
+}
+function renderHud() {
+  if (!$('hud').hidden) {
+    put('day-full', t('weekday', { n: day, day: dayName() }));
+    put('day-short', t('weekday', { n: day, day: dayName(true) }));
+    put('timer', t('busTimer', { t: time.toFixed(1) }));
+    $('timer').classList.toggle('urgent', state === 'play' && time < 5);
+    put('falls', t('fallsHud', { n: fallsToday }));
+    const percent = x >= distance ? 100 : Math.min(99.9, Math.floor(1000 * x / distance) / 10);
+    $('progress').setAttribute('aria-valuenow', percent);
+    $('progress').firstElementChild.style.width = percent + '%';
+  }
+  const playing = state === 'play';
+  const currentSurface = playing ? surfaceAt(x) : '';
+  put('surface-cue', currentSurface === 'sand' ? copy.sand : copy.surfaces[currentSurface] ?? '');
+  const amount = Math.abs(lean);
+  announcingWobble = playing && !down && amount >= (announcingWobble ? cautionLean : wobbleLean);
+  put('balance-cue', playing && down ? copy.fall : announcingWobble ? copy.releaseCue : '');
+  $('toast').hidden = toastTime <= 0 || state !== 'play';
+  $('resume').hidden = pause <= 0;
+}
+
+function frame(now) {
+  request = 0;
+  if (document.hidden) return;
+  const dt = oldFrame === null ? 0 : Math.min(.05, (now - oldFrame) / 1000);
+  oldFrame = now;
+  ambient += dt;
+  if (pause > 0) {
+    pause = Math.max(0, pause - dt);
+  } else {
+    // Fixed simulation steps keep random balance kicks consistent at different refresh rates.
+    const tick = 1 / 60;
+    accumulator += dt;
+    while (accumulator + 1e-9 >= tick) {
+      update(tick);
+      accumulator -= tick;
+    }
+  }
+  if (slideGain) {
+    const active = sound && !pause && !demo && state === 'play' && !down && isIce(surface) && speed > .8;
+    slideGain.gain.setTargetAtTime(active ? .03 * (speed / 4) : 0, audio.currentTime, .025);
+  }
+  renderHud();
+  redraw();
+  request = requestAnimationFrame(frame);
+}
+
+function checkRelease() {
+  if (!held()) needRelease = false;
+}
+function releasePointer(event) {
+  pointers.delete(event.pointerId);
+  checkRelease();
+}
+function releaseAll() {
+  pointers.clear();
+  keys.clear();
+  checkRelease();
+}
+$('game').addEventListener('pointerdown', event => {
+  if (event.target.closest('#mute') || event.button !== 0) return;
+  if (event.cancelable) event.preventDefault();
+  if (pause) return;
+  const retry = state === 'over' && phase >= .4 && !held() && event.target.closest('#retry');
+  pointers.add(event.pointerId);
+  unlockSound();
+  if (state === 'start' || retry) begin();
+});
+window.addEventListener('pointerup', releasePointer);
+window.addEventListener('pointercancel', releasePointer);
+$('game').addEventListener('pointerleave', event => {
+  if (event.target === $('game')) releasePointer(event);
+});
+window.addEventListener('pointermove', event => {
+  if (event.clientX < 0 || event.clientX >= width || event.clientY < 0 || event.clientY >= height) releasePointer(event);
+});
+window.addEventListener('blur', releaseAll);
+$('mute').addEventListener('click', toggleSound);
+for (const id of ['start-btn', 'retry']) {
+  $(id).addEventListener('click', event => {
+    if (event.detail === 0 && !held()) begin();
+  });
+}
+const walkKeys = new Set(['Space', 'ArrowRight', 'KeyW']);
+window.addEventListener('keydown', event => {
+  const code = event.code;
+  if (code === 'Space' || code.startsWith('Arrow')) event.preventDefault();
+  if (event.repeat) return;
+  if (code === 'KeyM' || (event.target === $('mute') && code === 'Space')) {
+    toggleSound();
+    return;
+  }
+  if (event.target === $('mute') && code === 'Enter') return;
+  const canStart = (code === 'Enter' || code === 'Space') && (state === 'start' || (state === 'over' && phase >= .4 && !held()));
+  if (walkKeys.has(code) || (canStart && code === 'Enter')) keys.add(code);
+  if (canStart) begin();
+  else if (walkKeys.has(code)) unlockSound();
+});
+window.addEventListener('keyup', event => {
+  keys.delete(event.code);
+  checkRelease();
+});
+
+document.addEventListener('visibilitychange', () => {
+  accumulator = 0;
+  oldFrame = null;
+  if (document.hidden) {
+    releaseAll();
+    if (slideGain) {
+      slideGain.gain.cancelScheduledValues(audio.currentTime);
+      slideGain.gain.value = 0;
+      volume.gain.value = 0;
+    }
+    cancelAnimationFrame(request);
+    request = 0;
+  } else {
+    pause = ['start', 'over'].includes(state) ? 0 : 1;
+    if (volume) volume.gain.value = Number(sound);
+    renderHud();
+    if (!request) request = requestAnimationFrame(frame);
+  }
+});
+
+if (demo) {
+  // This seed puts a patch of ordinary ice at the thumbnail's 22 m mark.
+  setDay(3, seededRandom(27));
+  x = 22;
+  surface = surfaceAt(x);
+  speed = 2.8;
+  lean = .55;
+  time = 9;
+  setState('play');
+} else {
+  setDay(1);
+}
+if (!document.hidden) request = requestAnimationFrame(frame);
+</script>
+</body>
+</html>
