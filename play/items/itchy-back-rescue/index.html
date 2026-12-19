@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 12% 4%, #ffcf8a33, transparent 46%),
+      linear-gradient(150deg, #463a5c, #2b2540 78%);
+    color: #fff8ef;
+    font: 16px/1.35 system-ui, sans-serif;
+    touch-action: none;
+    user-select: none;
+  }
+  #field {
+    position: absolute; inset: 50% auto auto 50%; width: 360px; height: 640px;
+    transform: translate(-50%, -50%) scale(var(--scale, 1)); isolation: isolate;
+  }
+  canvas { display: block; width: 360px; height: 640px; touch-action: none; }
+  [data-mode="play"] canvas { cursor: crosshair; }
+  button {
+    min-width: var(--target, 48px); min-height: var(--target, 48px);
+    border: 1px solid #fff8ef3b; border-radius: 13px; background: #30253e;
+    color: inherit; font: inherit; font-weight: 800; cursor: pointer; touch-action: none;
+  }
+  button:focus-visible { outline: 3px solid #fff8ef; outline-offset: 3px; }
+  button:active { filter: brightness(1.12); }
+  button.primary {
+    border-color: #fff0c0; background: linear-gradient(#ffe5ae, #f4bd76);
+    color: #392637; box-shadow: inset 0 -3px #a5623740, 0 5px 15px #1b132558;
+  }
+  #sound { position: absolute; z-index: 4; top: 6px; right: 10px; font-size: 21px; }
+  #hud {
+    position: absolute; inset: 8px calc(var(--target) + 18px) auto 10px;
+    display: grid; grid-template-columns: minmax(72px, 1.35fr) minmax(60px, .8fr) max-content;
+    gap: 8px; align-items: center; min-height: 45px; padding: 4px 9px;
+    border: 1px solid #fff8ef39; border-radius: 13px; background: #271f36e8;
+    font-size: var(--hud-size, 14px); font-weight: 750; pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-value { display: block; color: #fff8ef; font-size: 1.1em; line-height: 1.08; }
+  #hud .comfort-label { display: flex; justify-content: space-between; gap: 3px; }
+  #field[data-compact] #hud {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px; padding-inline: 7px; line-height: 1.08;
+  }
+  #field[data-compact] .comfort-label { display: grid; justify-content: stretch; gap: 0; }
+  #field[data-compact] #hud > div { overflow-wrap: anywhere; }
+  #field[data-compact] #score { font-size: 1em; }
+  #field[data-compact] #hud:not([hidden]) + #bubble { top: 76px; }
+  #comfort { height: 7px; margin-top: 3px; }
+  .meter { display: block; border-radius: 8px; overflow: hidden; background: #211a2f; }
+  .meter > span { display: block; height: 100%; width: 100%; transform-origin: left; }
+  #comfort > span { background: #75d7ac; }
+  #heat > span { background: linear-gradient(90deg, #f2c14e, #e5484d); }
+  #combo { color: #ffdb99; text-align: center; }
+  #speed-zone {
+    position: absolute; bottom: calc(41px + var(--gauge-radius)); left: 50%;
+    transform: translateX(-50%); padding: 2px 9px; border-radius: 10px;
+    background: #271f36f2; font-size: var(--hud-size, 14px); font-weight: 750;
+    white-space: nowrap; pointer-events: none;
+  }
+  #heat-wrap {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 10px;
+    background: #271f36e8; font-size: 13px; font-weight: 750; pointer-events: none;
+  }
+  #heat { width: 95px; height: 5px; }
+  #bubble {
+    --tail: #fff8ef;
+    position: absolute; top: 66px; left: 50%; transform: translateX(-50%);
+    display: grid; align-content: center; width: max-content; max-width: 280px;
+    padding: 7px 17px; min-height: 36px; border-radius: 16px;
+    background: var(--tail); color: #3c2b42; box-shadow: 0 4px #211a3545;
+    font-size: 18px; font-weight: 850; line-height: 1.16; text-align: center;
+    pointer-events: none;
+  }
+  #bubble::after {
+    content: ""; position: absolute; top: calc(100% - 5px); left: 47%;
+    width: 13px; height: 12px; background: var(--tail); border-radius: 0 0 3px;
+    transform: rotate(42deg);
+  }
+  #bubble.pop { animation: bubble-in 120ms ease-out; }
+  #bubble[data-ouch="true"] { --tail: #ffe2df; color: #8b263b; }
+  @keyframes bubble-in {
+    from { transform: translateX(-50%) scale(.8); }
+    to { transform: translateX(-50%) scale(1); }
+  }
+  .panel { position: absolute; text-align: center; }
+  #intro {
+    inset: auto 0 0; padding: 43px 25px 12px;
+    background: linear-gradient(transparent, #2b2136f7 27%, #241c30 84%, #241c3000);
+  }
+  h1, h2, p { margin: 0; }
+  h1 { color: #fff2d8; font-size: 37px; font-weight: 900; line-height: 1.03; letter-spacing: -.05em; }
+  #intro .sub { margin: 8px auto 14px; max-width: 280px; font-weight: 650; color: #fff0df; }
+  #intro .primary { width: 100%; font-size: 18px; }
+  #intro-best { margin-top: 7px; color: #ffdb99; font-weight: 800; }
+  .hint { color: #f0ddea; font-size: 13px; }
+  #intro-best + .hint { margin-top: 2px; }
+  #pause {
+    inset: 0; padding: 15px; display: grid; place-content: center; background: #211a30b5;
+    z-index: 3;
+  }
+  #pause h2 { margin-bottom: 14px; font-size: 27px; }
+  #pause button { padding-inline: 28px; }
+  #results {
+    inset: auto 15px 10px; padding: 12px 13px 8px; border: 1px solid #fff8ef55;
+    border-radius: 23px; background: rgba(255,255,255,.12); backdrop-filter: blur(16px);
+    box-shadow: 0 11px 30px #140e25a0; color: #fff8ef;
+  }
+  #tier-emoji { display: block; font-size: 56px; line-height: 1; }
+  #results h2 { margin: 3px 0 3px; font-size: 21px; font-weight: 900; line-height: 1.1; }
+  #result-score { font-size: 44px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  #new-best { display: inline-block; padding: 2px 7px; border-radius: 10px; background: #ffdb99; color: #412d38; font-weight: 850; font-size: 12px; }
+  .result-stats { margin: 7px 0; padding: 6px 3px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 11px; border-block: 1px solid #fff8ef32; font-size: 13px; }
+  .result-stats span { white-space: nowrap; }
+  .actions { display: flex; gap: 7px; }
+  .actions button { flex: 1; padding-inline: 5px; }
+  .actions .primary { flex: 1.4; }
+  #copy-status { min-height: 1.35em; color: #ffdb99; font-size: 13px; }
+  .foot { color: #f0ddea; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { #bubble.pop { animation: none; } }
+</style>
+</head>
+<body>
+<main id="field" data-mode="start">
+  <canvas id="scene" width="360" height="640"></canvas>
+  <div id="hud" hidden>
+    <div>
+      <div class="comfort-label"><span data-text="comfort"></span><span id="comfort-value"></span></div>
+      <div id="comfort" class="meter" aria-hidden="true"><span></span></div>
+    </div>
+    <div><span data-text="score"></span><strong id="score" class="hud-value"></strong></div>
+    <div id="combo"></div>
+  </div>
+  <div id="bubble" aria-live="polite"></div>
+  <div id="speed-zone" role="meter" aria-valuemin="0" aria-valuemax="2000" hidden></div>
+  <div id="heat-wrap" hidden>
+    <span data-text="heat"></span><div id="heat" class="meter" role="meter" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+  </div>
+  <section id="intro" class="panel">
+    <h1 data-text="appTitle"></h1>
+    <p class="sub" data-text="startSub"></p>
+    <button type="button" class="primary" id="start" data-text="startBtn"></button>
+    <p id="intro-best"></p>
+    <p class="hint" data-text="tapStart"></p>
+    <p class="hint" data-text="keyHint"></p>
+  </section>
+  <section id="pause" class="panel" hidden>
+    <h2 data-text="paused"></h2>
+    <button type="button" class="primary" id="resume" data-text="resume"></button>
+  </section>
+  <section id="results" class="panel" hidden>
+    <span id="tier-emoji"></span>
+    <h2 id="tier"></h2>
+    <p class="hint" data-text="over"></p>
+    <p><span data-text="score"></span> <strong id="result-score"></strong></p>
+    <p><span id="result-best"></span> <strong id="new-best" data-text="newBest"></strong></p>
+    <div class="result-stats"><span id="cleared"></span><span id="max-combo"></span><span id="lasted"></span></div>
+    <div class="actions">
+      <button type="button" class="primary" id="retry" data-text="retry"></button>
+      <button type="button" id="copy" data-text="copy"></button>
+    </div>
+    <p id="copy-status" role="status"></p>
+    <p class="foot" data-text="footNote"></p>
+  </section>
+  <button type="button" id="sound"></button>
+</main>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '효자손 등 긁기',
+    startSub: '가려운 곳을 딱 좋은 속도로 앞뒤로 긁어 주세요',
+    startBtn: '긁어 주기 시작',
+    tapStart: '아무 곳이나 눌러도 시작해요',
+    keyHint: '방향키 이동 · 스페이스 긁기',
+    best: '최고 점수', score: '점수', comfort: '편안함', combo: '콤보 ×{n}', heat: '열감',
+    speed: '긁는 속도', speedZones: ['너무 느림', '느림', '딱 좋아요', '빠름', '너무 빠름'],
+    paused: '잠깐 쉬는 중', resume: '계속하기', soundOn: '소리 켜기', soundOff: '소리 끄기',
+    bubbleIdle: '등이 너무 가려워…', bubbleSweet: '거기! 거기!', bubbleSlow: '좀 더 박력 있게!',
+    bubbleHot: '살살! 살살!', bubbleOuch: '따가워!', bubbleClear: '아~ 시원하다~',
+    bubbleFull: '으아 거기도 가려워!', bubbleWander: '가려운 데가 도망간다!', bubbleLotion: '촉촉해졌어…',
+    bubbleEndLow: '…그래도 고마워', bubbleEndHigh: '덕분에 오늘 꿀잠 잘게!',
+    over: '등이 다시 근질근질…', cleared: '시원해진 곳 {n}곳', maxCombo: '최대 콤보 {n}', lasted: '버틴 시간 {mm:ss}',
+    newBest: '최고 기록!', retry: '다시 긁기', copy: '결과 복사', copied: '복사했어요', copyFail: '복사하지 못했어요',
+    shareText: '🪵 효자손 등 긁기 {score}점! 칭호: {tier} {emoji} / 최대 콤보 {combo} · 버틴 시간 {mm:ss} / play.mesisi.net',
+    footNote: '실제 피부는 세게 긁지 말고 보습해 주세요',
+    tiers: ['아직 근질근질', '효자손 견습생', '시원함 전문가', '등 긁기 장인', '전설의 효자손'],
+    itch: '근질', relief: '시원',
+  },
+  en: {
+    appTitle: 'Itchy Back Rescue',
+    startSub: 'Scratch the itchy spots back and forth at just the right speed',
+    startBtn: 'Start scratching',
+    tapStart: 'Tap anywhere to start',
+    keyHint: 'Arrows to move · Space to scratch',
+    best: 'Best', score: 'Score', comfort: 'Comfort', combo: 'Combo ×{n}', heat: 'Heat',
+    speed: 'Scratch speed', speedZones: ['Too slow', 'Slow', 'Just right', 'Fast', 'Too fast'],
+    paused: 'Paused', resume: 'Resume', soundOn: 'Sound on', soundOff: 'Sound off',
+    bubbleIdle: 'My back is so itchy…', bubbleSweet: 'Right there! There!', bubbleSlow: 'A little more oomph!',
+    bubbleHot: 'Gently! Gently!', bubbleOuch: 'Ouch, that stings!', bubbleClear: "Ahh, that's the spot~",
+    bubbleFull: "Argh, that one's itchy too!", bubbleWander: 'The itch is running away!', bubbleLotion: 'So much better…',
+    bubbleEndLow: '…thanks anyway', bubbleEndHigh: "Thanks to you, I'll sleep like a baby!",
+    over: 'The itch wins this round…', cleared: 'Spots cleared: {n}', maxCombo: 'Max combo: {n}', lasted: 'Lasted: {mm:ss}',
+    newBest: 'New best!', retry: 'Scratch again', copy: 'Copy result', copied: 'Copied', copyFail: 'Could not copy',
+    shareText: '🪵 Itchy Back Rescue: {score} points! Title: {tier} {emoji} / Max combo {combo} · Lasted {mm:ss} / play.mesisi.net',
+    footNote: 'On real skin, scratch gently and moisturize',
+    tiers: ['Still Itchy', 'Apprentice Scratcher', 'Relief Expert', 'Master of the Itch', 'Legendary Back Scratcher'],
+    itch: 'Itch', relief: 'Relief',
+  },
+};
+const requested = new URLSearchParams(location.search).get('lang') || navigator.language;
+const lang = /^ko\b/i.test(requested) ? 'ko' : 'en';
+const t = strings[lang];
+const fill = (key, values) => t[key].replace(/\{([^}]+)\}/g, (_, name) => values[name]);
+const $ = id => document.getElementById(id);
+const put = (id, value) => {
+  const element = $(id);
+  if (element.textContent !== String(value)) element.textContent = value;
+};
+document.documentElement.lang = lang;
+document.title = t.appTitle;
+for (const element of document.querySelectorAll('[data-text]')) {
+  element.textContent = t[element.dataset.text];
+}
+
+const field = $('field');
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const W = 360;
+const H = 640;
+const TAU = 2 * Math.PI;
+const RADIUS = 28;
+const OUCH_FLASH_SECONDS = .2;
+const clamp = (number, min, max) => Math.min(max, Math.max(min, number));
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clockText = seconds => [Math.floor(seconds / 60), Math.floor(seconds % 60)]
+  .map(part => String(part).padStart(2, '0')).join(':');
+const displayed = points => Math.floor(points + 1e-8);
+const keys = new Set();
+const thumbs = new URLSearchParams(location.search).get('thumb') === '1';
+const demo = location.hash === '#demo' || thumbs;
+let demoFrozen = false;
+let scale = 1;
+let gaugeRadius = 66;
+let lastFrame = 0;
+let sceneTime = 0;
+let mode = 'start';
+let game;
+let stroke = null;
+let result;
+
+function read(key) {
+  try { return localStorage.getItem('ibr:' + key); } catch { return null; }
+}
+
+function save(key, value) {
+  try { localStorage.setItem('ibr:' + key, String(value)); } catch {}
+}
+
+let best = Math.max(0, parseInt(read('best'), 10) || 0);
+let plays = Math.max(0, parseInt(read('plays'), 10) || 0);
+let sound = read('sound') === '1';
+let audio;
+let noiseBuffer;
+let soundBus;
+let audioPrimed = false;
+
+function enableAudio() {
+  audioPrimed = true;
+  if (!sound || demo) return;
+  try {
+    if (!audio) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audio = new Audio();
+      soundBus = audio.createGain();
+      soundBus.connect(audio.destination);
+      noiseBuffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * .04), audio.sampleRate);
+      const samples = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    soundBus.gain.value = 1;
+    if (audio.state === 'suspended') audio.resume().catch(() => {});
+  } catch {}
+}
+
+function tone(from, to, length, volume, delay = 0) {
+  const when = audio.currentTime + delay;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(from, when);
+  oscillator.frequency.exponentialRampToValueAtTime(to, when + length);
+  gain.gain.setValueAtTime(.001, when);
+  gain.gain.linearRampToValueAtTime(volume, when + .008);
+  gain.gain.exponentialRampToValueAtTime(.001, when + length);
+  oscillator.connect(gain).connect(soundBus);
+  oscillator.start(when);
+  oscillator.stop(when + length);
+}
+
+function noise(frequency, volume) {
+  const source = audio.createBufferSource();
+  source.buffer = noiseBuffer;
+  const filter = audio.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = frequency;
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(volume, audio.currentTime);
+  gain.gain.linearRampToValueAtTime(0, audio.currentTime + .04);
+  source.connect(filter).connect(gain).connect(soundBus);
+  source.start();
+}
+
+function playSound(event, frequency) {
+  if (!sound || !audioPrimed || audio?.state !== 'running' || demo || document.hidden) return;
+  if (event === 'scratch') noise(frequency, .05);
+  if (event === 'clear') {
+    tone(660, 660, .12, .06);
+    tone(990, 990, .12, .06, .12);
+  }
+  if (event === 'ouch') {
+    tone(220, 110, .12, .12);
+    noise(3500, .12);
+  }
+  if (event === 'lotion') tone(400, 800, .3, .05);
+  if (event === 'over') [523, 440, 349].forEach((note, i) => tone(note, note, .14, .06, i * .13));
+}
+
+function soundIcon() {
+  put('sound', sound ? '🔊' : '🔇');
+  const label = sound ? t.soundOff : t.soundOn;
+  $('sound').setAttribute('aria-label', label);
+  $('sound').title = label;
+  $('sound').setAttribute('aria-pressed', String(sound));
+}
+
+function toggleSound() {
+  if (demo) return;
+  sound = !sound;
+  save('sound', sound ? 1 : 0);
+  soundIcon();
+  if (sound) enableAudio();
+  else if (soundBus) soundBus.gain.value = 0;
+}
+
+function resize() {
+  if (stroke) resetStroke();
+  scale = Math.min(innerWidth / W, innerHeight / H);
+  gaugeRadius = innerWidth <= 320 ? 55 / scale : 66;
+  field.toggleAttribute('data-compact', scale < 1);
+  field.style.setProperty('--scale', scale);
+  field.style.setProperty('--gauge-radius', gaugeRadius + 'px');
+  field.style.setProperty('--target', Math.max(48, 48 / scale) + 'px');
+  field.style.setProperty('--hud-size', Math.max(14, 14 / scale) + 'px');
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * scale * ratio);
+  canvas.height = Math.round(H * scale * ratio);
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  draw();
+}
+
+// The curved shoulder and waist are shared by the artwork, spawn inset and bounce.
+const back = new Path2D();
+back.moveTo(60, 150);
+back.quadraticCurveTo(111, 138, 147, 147);
+back.quadraticCurveTo(180, 158, 213, 147);
+back.quadraticCurveTo(258, 139, 300, 150);
+back.bezierCurveTo(328, 179, 313, 250, 309, 305);
+back.lineTo(288, 515);
+back.quadraticCurveTo(283, 559, 275, 560);
+back.quadraticCurveTo(180, 581, 85, 560);
+back.quadraticCurveTo(77, 559, 72, 515);
+back.lineTo(51, 305);
+back.bezierCurveTo(47, 250, 32, 179, 60, 150);
+back.closePath();
+
+function insideInset(x, y) {
+  if (!ctx.isPointInPath(back, x * canvas.width / W, y * canvas.height / H)) return false;
+  // The extra fraction covers the gap between adjacent samples on the inset circle.
+  for (let i = 0; i < 24; i++) {
+    const angle = i * TAU / 24;
+    if (!ctx.isPointInPath(back, (x + 30.3 * Math.cos(angle)) * canvas.width / W,
+      (y + 30.3 * Math.sin(angle)) * canvas.height / H)) return false;
+  }
+  return true;
+}
+
+function makeBlotch(x, y, itch = 30, wander = false, heading = 0) {
+  return { x, y, itch, wander, heading, full: itch === 100, phase: Math.random() * TAU };
+}
+
+function newGame() {
+  const x = 180;
+  const y = 329;
+  return {
+    tip: { x, y }, direction: 0, speed: 0, needle: 0, lastSpace: -Infinity,
+    keySpeedUntil: 0, lastScratch: -Infinity,
+    elapsed: 0, endedAt: null, score: 0, heat: 0, comfort: 100, combo: 0, maxCombo: 0, cleared: 0,
+    spots: [makeBlotch(x, y)], nextSpot: 1.5, lotion: null, nextLotion: lotionInterval(),
+    particles: [], wave: null, lockedUntil: 0, ouchAt: -Infinity,
+    bubbleKey: '', bubbleAt: -Infinity, reaction: null, comboAt: -Infinity,
+    demoStroke: 0,
+  };
+}
+
+function lotionInterval() { return 16 + Math.random() * 8; }
+function spotInterval() { return 2.2 - 1.3 * Math.min(1, game.elapsed / 90); }
+
+function spawnSpot() {
+  if (game.spots.length >= 6) return;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const position = { x: 75 + Math.random() * 210, y: 180 + Math.random() * 355 };
+    if (!insideInset(position.x, position.y) || game.spots.some(spot => distance(spot, position) < 60)) continue;
+    const wander = game.elapsed >= 45 && Math.random() < .25;
+    game.spots.push(makeBlotch(position.x, position.y, 30, wander, Math.random() * TAU));
+    if (wander) react('bubbleWander', 2);
+    return;
+  }
+}
+
+function spawnLotion() {
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const x = 82 + Math.random() * 196;
+    const y = 190 + Math.random() * 340;
+    if (!insideInset(x, y)) continue;
+    game.lotion = { x, y, until: game.elapsed + 5 };
+    return;
+  }
+  game.lotion = { x: 180, y: 415, until: game.elapsed + 5 };
+}
+
+function setMode(next) {
+  mode = next;
+  field.dataset.mode = next;
+  $('intro').hidden = next !== 'start';
+  $('hud').hidden = $('heat-wrap').hidden = $('speed-zone').hidden = next !== 'play' && next !== 'paused';
+  $('pause').hidden = next !== 'paused';
+  $('results').hidden = next !== 'over';
+}
+
+function say(key) {
+  if (key === game.bubbleKey && $('bubble').textContent === t[key]) return;
+  game.bubbleKey = key;
+  game.bubbleAt = game.elapsed;
+  put('bubble', t[key]);
+  $('bubble').dataset.ouch = String(key === 'bubbleOuch');
+  $('bubble').classList.remove('pop');
+  void $('bubble').offsetWidth;
+  $('bubble').classList.add('pop');
+}
+
+function react(key, priority = 1) {
+  if (game.bubbleKey === key && !game.reaction) return;
+  if (!game.reaction || priority >= game.reaction.priority) game.reaction = { key, priority };
+  updateReaction();
+}
+
+function updateReaction() {
+  if (game.reaction && game.elapsed - game.bubbleAt >= .8) {
+    const { key } = game.reaction;
+    game.reaction = null;
+    say(key);
+  }
+}
+
+function startGame() {
+  if (!demo) {
+    enableAudio();
+    save('plays', ++plays);
+  }
+  resetControls();
+  game = newGame();
+  result = null;
+  setMode('play');
+  say('bubbleIdle');
+  updateHud();
+  if (document.hidden) pauseGame();
+}
+
+function pauseGame() {
+  if (mode !== 'play' || demo) return;
+  resetControls();
+  setMode('paused');
+  draw();
+  if (!document.hidden) $('resume').focus({ preventScroll: true });
+}
+
+function resumeGame() {
+  if (mode !== 'paused' || document.hidden) return;
+  resetControls();
+  lastFrame = 0;
+  setMode('play');
+}
+
+function updateHud() {
+  const comfort = Math.ceil(clamp(game.comfort, 0, 100));
+  put('comfort-value', comfort);
+  put('score', displayed(game.score));
+  put('combo', fill('combo', { n: game.combo }));
+  $('comfort').firstElementChild.style.transform = 'scaleX(' + comfort / 100 + ')';
+  $('heat').firstElementChild.style.transform = 'scaleX(' + game.heat / 100 + ')';
+  $('heat').setAttribute('aria-valuenow', Math.round(game.heat));
+  const speed = clamp(game.needle, 0, 2000);
+  const zone = speed > 1400 ? 4 : speed > 900 ? 3 : speed >= 300 ? 2 : speed >= 150 ? 1 : 0;
+  const speedMeter = $('speed-zone');
+  put('speed-zone', t.speedZones[zone]);
+  speedMeter.setAttribute('aria-valuenow', Math.round(speed));
+  speedMeter.setAttribute('aria-valuetext', t.speedZones[zone]);
+  $('combo').style.transform = game.elapsed - game.comboAt < .1 && !motion.matches ? 'scale(1.2)' : '';
+}
+
+function finish() {
+  resetControls();
+  const score = displayed(game.score);
+  const record = score > best;
+  if (record) {
+    best = score;
+    save('best', best);
+  }
+  const rank = [1000, 3000, 6000, 10000].filter(threshold => score >= threshold).length;
+  const tier = t.tiers[rank];
+  const emoji = ['😣', '🪵', '😌', '✨', '🏆'][rank];
+  const lasted = clockText(game.endedAt ?? game.elapsed);
+  result = { score, tier, emoji, combo: game.maxCombo, 'mm:ss': lasted };
+  setMode('over');
+  say(rank >= 2 ? 'bubbleEndHigh' : 'bubbleEndLow');
+  put('tier-emoji', emoji);
+  put('tier', tier);
+  put('result-score', score);
+  put('result-best', t.best + ' ' + best);
+  $('new-best').hidden = !record;
+  put('cleared', fill('cleared', { n: game.cleared }));
+  put('max-combo', fill('maxCombo', { n: game.maxCombo }));
+  put('lasted', fill('lasted', { 'mm:ss': lasted }));
+  put('copy-status', '');
+  $('retry').focus({ preventScroll: true });
+  playSound('over');
+  draw();
+}
+
+async function copyResult() {
+  const shown = result;
+  if (!shown) return;
+  const message = fill('shareText', shown);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(message);
+    copied = true;
+  } catch {
+    const selection = document.createElement('textarea');
+    selection.value = message;
+    selection.readOnly = true;
+    selection.style.cssText = 'position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0';
+    const focused = document.activeElement;
+    document.body.append(selection);
+    selection.select();
+    try { copied = document.execCommand('copy'); } catch {}
+    selection.remove();
+    if (mode === 'over') focused?.focus({ preventScroll: true });
+  }
+  if (result === shown) put('copy-status', copied ? t.copied : t.copyFail);
+}
+
+function targetAt(tip) {
+  let target = null;
+  let closest = Infinity;
+  for (const spot of game.spots) {
+    const reach = distance(spot, tip);
+    if (reach > RADIUS + 6) continue;
+    if (!target || spot.itch > target.itch || (spot.itch === target.itch && reach < closest)) {
+      target = spot;
+      closest = reach;
+    }
+  }
+  return target;
+}
+
+function multiplier() { return Math.min(3, 1 + Math.floor(game.combo / 5) * .5); }
+
+function scatter(x, y, kind, count) {
+  const total = motion.matches ? Math.floor(count / 2) : count;
+  for (let i = 0; i < total; i++) {
+    const angle = Math.random() * TAU;
+    const speed = kind === 'spark' ? 30 + Math.random() * 57 : 10 + Math.random() * 37;
+    game.particles.push({
+      x, y, kind, born: game.elapsed, life: .35 + Math.random() * .32,
+      dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed - 19,
+      size: 1.1 + Math.random() * 3, label: kind === 'spark' && i === 0 ? t.relief : '',
+    });
+  }
+}
+
+function sweetPop() {
+  game.particles.push({
+    x: game.tip.x, y: game.tip.y - 17, kind: 'points', born: game.elapsed,
+    life: .54, dx: 0, dy: motion.matches ? 0 : -48, label: '+14',
+  });
+}
+
+function clearSpot(spot) {
+  game.spots.splice(game.spots.indexOf(spot), 1);
+  game.score += 100 * multiplier();
+  game.comfort = Math.min(100, game.comfort + 3);
+  game.cleared++;
+  scatter(spot.x, spot.y, 'spark', 10);
+  react('bubbleClear', 3);
+  playSound('clear');
+}
+
+function addHeat(amount) {
+  game.heat = clamp(game.heat + amount, 0, 100);
+  if (game.heat < 100) return;
+  game.comfort = Math.max(0, game.comfort - 15);
+  if (game.comfort === 0) game.endedAt = game.elapsed;
+  game.heat = 40;
+  game.ouchAt = game.elapsed;
+  game.lockedUntil = game.elapsed + .6;
+  game.reaction = null;
+  say('bubbleOuch');
+  game.bubbleAt = game.elapsed;
+  updateHud();
+  playSound('ouch');
+}
+
+function scratch(speed, keyboardHeat = false) {
+  if (game.elapsed < game.lockedUntil) return;
+  const spot = targetAt(game.tip);
+  if (!spot) return;
+  let relief = 0;
+  let heat = 0;
+  let frequency = 1400;
+  let reaction = 'bubbleSlow';
+  if (speed > 1400) {
+    relief = 2;
+    heat = keyboardHeat ? 18 : 12;
+    frequency = 3500;
+    reaction = 'bubbleHot';
+    game.combo = 0;
+  } else if (speed > 900) {
+    relief = 6;
+    heat = 4;
+    frequency = 3500;
+    reaction = 'bubbleHot';
+  } else if (speed >= 300) {
+    relief = 14;
+    frequency = 2200;
+    reaction = 'bubbleSweet';
+    game.combo++;
+    game.maxCombo = Math.max(game.combo, game.maxCombo);
+    if (game.combo >= 10) game.comboAt = game.elapsed;
+    sweetPop();
+  } else if (speed >= 150) {
+    relief = 6;
+  }
+  if (spot.wander) relief *= .8;
+  game.score += relief * multiplier();
+  spot.itch -= relief;
+  game.lastScratch = game.elapsed;
+  scatter(game.tip.x, game.tip.y, 'lint', 2 + Math.floor(Math.random() * 2));
+  react(reaction);
+  playSound('scratch', frequency);
+  if (spot.itch <= 0) clearSpot(spot);
+  else if (spot.itch < 100) spot.full = false;
+  if (heat) addHeat(heat);
+}
+
+function collectLotion(point, reach) {
+  const lotion = game.lotion;
+  if (!lotion || game.comfort === 0 || distance(lotion, point) > reach) return false;
+  game.lotion = null;
+  game.heat = 0;
+  game.score += 50;
+  for (const spot of [...game.spots]) {
+    spot.itch -= 30;
+    spot.full = false;
+    if (spot.itch <= 0) clearSpot(spot);
+  }
+  game.wave = { x: lotion.x, y: lotion.y, born: game.elapsed };
+  react('bubbleLotion', 4);
+  playSound('lotion');
+  return true;
+}
+
+function resetStroke() {
+  if (stroke) {
+    const { id } = stroke;
+    stroke = null;
+    if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+  }
+  if (game) game.speed = 0;
+}
+
+function resetControls() {
+  resetStroke();
+  keys.clear();
+  if (game) {
+    game.lastSpace = -Infinity;
+    game.keySpeedUntil = 0;
+  }
+}
+
+function pointerPoint(event, offset = 0) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: (event.clientX - rect.left) / scale, y: (event.clientY - rect.top + offset) / scale };
+}
+
+canvas.addEventListener('pointerdown', event => {
+  if (mode !== 'play' || demo || stroke || event.button !== 0) return;
+  event.preventDefault();
+  enableAudio();
+  const point = pointerPoint(event);
+  const offset = event.pointerType === 'touch' ? -40 : 0;
+  const tip = pointerPoint(event, offset);
+  canvas.setPointerCapture(event.pointerId);
+  stroke = {
+    id: event.pointerId, offset, point: tip, time: event.timeStamp,
+    vx: 0, vy: 0, samples: [], axis: '', sign: 0, length: 0, baseline: 0,
+    extreme: { ...tip, time: event.timeStamp, length: 0 },
+  };
+  game.keySpeedUntil = 0;
+  game.tip = tip;
+  game.speed = 0;
+  if (collectLotion(point, Math.max(24, 24 / scale))) stroke.lotionGrab = true;
+});
+
+function trackMove(event) {
+  const raw = pointerPoint(event);
+  if (raw.x < 0 || raw.x > W || raw.y < 0 || raw.y > H) {
+    resetStroke();
+    return;
+  }
+  const point = pointerPoint(event, stroke.offset);
+  const x = point.x - stroke.point.x;
+  const y = point.y - stroke.point.y;
+  const time = event.timeStamp;
+  if (!x && !y) return;
+  const dt = Math.max(.001, (time - stroke.time) / 1000);
+  if (dt > .12) stroke.vx = stroke.vy = 0;
+  stroke.vx += .35 * (x / dt - stroke.vx);
+  stroke.vy += .35 * (y / dt - stroke.vy);
+  stroke.samples.push({ time, x: Math.abs(stroke.vx), y: Math.abs(stroke.vy) });
+  while (time - stroke.samples[0].time > 120) stroke.samples.shift();
+  let averageX = 0;
+  let averageY = 0;
+  for (const sample of stroke.samples) {
+    averageX += sample.x;
+    averageY += sample.y;
+  }
+  const axis = averageX >= averageY ? 'x' : 'y';
+  const sign = Math.sign(axis === 'x' ? stroke.vx : stroke.vy);
+  stroke.length += Math.hypot(x, y);
+  game.tip = point;
+  game.speed = Math.hypot(stroke.vx, stroke.vy);
+  game.direction = clamp(stroke.vx / 1000, -1, 1);
+
+  if (stroke.axis !== axis) {
+    // Start measuring the new axis from the last sample to avoid a false reversal on axis changes.
+    stroke.axis = axis;
+    stroke.sign = sign;
+    stroke.baseline = stroke.length - Math.hypot(x, y);
+    stroke.startTime = stroke.time;
+    stroke.extreme = { ...point, time, length: stroke.length };
+  } else if (sign === stroke.sign) {
+    if ((point[axis] - stroke.extreme[axis]) * sign > 0) {
+      stroke.extreme = { ...point, time, length: stroke.length };
+    }
+  } else if (sign) {
+    const end = stroke.extreme;
+    const length = end.length - stroke.baseline;
+    if (length >= 12 && !stroke.lotionGrab) {
+      scratch(length / Math.max(.001, (end.time - stroke.startTime) / 1000));
+    }
+    stroke.sign = sign;
+    stroke.baseline = end.length;
+    stroke.startTime = end.time;
+    stroke.extreme = { ...point, time, length: stroke.length };
+  }
+  stroke.point = point;
+  stroke.time = time;
+}
+
+canvas.addEventListener('pointermove', event => {
+  if (mode !== 'play' || !stroke || event.pointerId !== stroke.id) return;
+  event.preventDefault();
+  const coalesced = event.getCoalescedEvents?.();
+  for (const sample of coalesced?.length ? coalesced : [event]) {
+    if (!stroke) break;
+    trackMove(sample);
+  }
+});
+
+function pointerEnd(event) {
+  if (stroke?.id === event.pointerId) resetStroke();
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave']) {
+  canvas.addEventListener(type, pointerEnd);
+}
+document.documentElement.addEventListener('pointerleave', pointerEnd);
+window.addEventListener('blur', resetControls);
+
+const arrows = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+const gameKeys = new Set([...arrows, 'Space', 'Enter', 'KeyC', 'KeyM', 'KeyP', 'Escape']);
+function isButtonActivation(event) {
+  return (event.key === 'Enter' || event.key === ' ' || event.code === 'Enter' || event.code === 'Space')
+    && document.activeElement instanceof HTMLButtonElement;
+}
+
+window.addEventListener('keydown', event => {
+  const key = event.code;
+  if (!gameKeys.has(key) || isButtonActivation(event)) return;
+  event.preventDefault();
+  if (demo) return;
+  if (event.isTrusted) enableAudio();
+  if (arrows.has(key)) {
+    if (mode === 'play') keys.add(key);
+    return;
+  }
+  if (event.repeat) return;
+  if (key === 'Enter') {
+    if (mode === 'start' || mode === 'over') startGame();
+    else if (mode === 'paused') resumeGame();
+  }
+  if (key === 'KeyM') toggleSound();
+  if (key === 'KeyC' && mode === 'over') copyResult();
+  if ((key === 'KeyP' || key === 'Escape') && mode === 'play') pauseGame();
+  if (key === 'Space' && mode === 'play' && !stroke) {
+    const hot = event.timeStamp - game.lastSpace < 90;
+    game.lastSpace = event.timeStamp;
+    game.speed = hot ? 1650 : 500;
+    game.keySpeedUntil = game.elapsed + .16;
+    if (!collectLotion(game.tip, 24)) scratch(game.speed, hot);
+  }
+});
+window.addEventListener('keyup', event => {
+  if (!gameKeys.has(event.code) || isButtonActivation(event)) return;
+  event.preventDefault();
+  keys.delete(event.code);
+});
+
+function advanceTip(dt, now) {
+  if (stroke) {
+    if (now - stroke.time > 85) game.speed = 0;
+    return;
+  }
+  const dx = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+  const dy = Number(keys.has('ArrowDown')) - Number(keys.has('ArrowUp'));
+  if (dx || dy) {
+    const step = 320 * dt / Math.hypot(dx, dy);
+    game.tip.x = clamp(game.tip.x + dx * step, 0, W);
+    game.tip.y = clamp(game.tip.y + dy * step, 0, H);
+    game.direction = dx;
+  }
+  if (game.elapsed >= game.keySpeedUntil) game.speed = dx || dy ? 320 : 0;
+}
+
+function advanceSpot(spot, dt, growth) {
+  if (spot.wander) {
+    const dx = Math.cos(spot.heading) * 18 * dt;
+    const dy = Math.sin(spot.heading) * 18 * dt;
+    const x = spot.x + dx;
+    const y = spot.y + dy;
+    if (insideInset(x, y)) {
+      spot.x = x;
+      spot.y = y;
+    } else if (Math.abs(dx) > Math.abs(dy) && insideInset(spot.x - dx, y)) {
+      spot.heading = Math.PI - spot.heading;
+    } else if (insideInset(x, spot.y - dy)) {
+      spot.heading = -spot.heading;
+    } else {
+      spot.heading += Math.PI;
+    }
+  }
+  spot.itch = Math.min(100, spot.itch + growth * dt);
+  if (spot.itch === 100 && !spot.full) {
+    spot.full = true;
+    game.combo = 0;
+    react('bubbleFull', 2);
+  }
+}
+
+function update(dt, now) {
+  game.elapsed += dt;
+  if (game.comfort === 0) {
+    if (game.elapsed - game.ouchAt >= OUCH_FLASH_SECONDS) finish();
+    return;
+  }
+  advanceTip(dt, now);
+  if (game.elapsed >= game.nextSpot) {
+    spawnSpot();
+    game.nextSpot += spotInterval();
+  }
+  if (game.elapsed >= game.nextLotion) {
+    spawnLotion();
+    game.nextLotion += lotionInterval();
+  }
+  if (game.lotion && game.elapsed >= game.lotion.until) game.lotion = null;
+
+  const growth = 8 + 8 * Math.min(1, game.elapsed / 90);
+  let drain = 0;
+  for (const spot of game.spots) {
+    advanceSpot(spot, dt, growth);
+    if (spot.full) drain += 6 * dt;
+  }
+  const heating = stroke && game.speed > 1400 && game.elapsed >= game.lockedUntil
+    && game.spots.some(spot => distance(spot, game.tip) <= RADIUS);
+  addHeat((heating ? 120 : -40) * dt);
+  // Input can clear spots between frames, before any remaining full spots drain comfort.
+  game.comfort = Math.max(0, game.comfort - drain);
+  game.needle += (game.speed - game.needle) * (1 - Math.exp(-dt * 15));
+  game.particles = game.particles.filter(particle => game.elapsed - particle.born < particle.life);
+  updateReaction();
+  updateHud();
+  if (game.comfort === 0) {
+    game.endedAt ??= game.elapsed;
+    if (game.elapsed - game.ouchAt >= OUCH_FLASH_SECONDS) finish();
+  }
+}
+
+function startDemo() {
+  startGame();
+  game.spots = [
+    makeBlotch(112, 244, 40), makeBlotch(181, 328, 60),
+    makeBlotch(248, 416, 80), makeBlotch(132, 480, 100),
+  ];
+  game.combo = game.maxCombo = 7;
+  game.comfort = 72;
+  game.tip = { x: 159, y: 328 };
+  say('bubbleSweet');
+  updateHud();
+}
+
+function updateDemo(dt) {
+  game.elapsed = Math.min(1.5, game.elapsed + dt);
+  // Move 44 units in 88 ms and hold at each end so reversals happen three times a second.
+  const steps = game.elapsed * 3;
+  const leg = Math.floor(steps);
+  const direction = leg % 2 ? -1 : 1;
+  const progress = clamp((steps - leg) / (.088 * 3), 0, 1);
+  game.tip.x = 181 + direction * (progress * 44 - 22);
+  game.direction = direction;
+  game.needle = 500;
+  if (leg > game.demoStroke) {
+    game.demoStroke = leg;
+    const itch = game.spots[1].itch;
+    game.combo = 6;
+    scratch(500);
+    game.spots[1].itch = itch;
+  }
+  game.particles = game.particles.filter(particle => game.elapsed - particle.born < particle.life);
+  updateHud();
+  demoFrozen = game.elapsed === 1.5;
+}
+function rounded(x, y, w, h, radius, fillColor, lineColor, lineWidth = 1) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  if (fillColor) {
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+  }
+  if (lineColor) {
+    ctx.strokeStyle = lineColor;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+}
+
+function ellipse(x, y, rx, ry, color, rotation = 0) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, rotation, 0, TAU);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function line(points, color, width = 1) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+function curve(from, control, to, color, width = 1) {
+  ctx.beginPath();
+  ctx.moveTo(...from);
+  ctx.quadraticCurveTo(...control, ...to);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+}
+
+function gradient(x, y, x2, y2, stops) {
+  const paint = ctx.createLinearGradient(x, y, x2, y2);
+  for (const [position, color] of stops) paint.addColorStop(position, color);
+  return paint;
+}
+
+function glow(x, y, radius, stops) {
+  const paint = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  for (const [position, color] of stops) paint.addColorStop(position, color);
+  return paint;
+}
+
+function star(x, y, size, color) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - size);
+  ctx.lineTo(x + size * .22, y - size * .22);
+  ctx.lineTo(x + size, y);
+  ctx.lineTo(x + size * .22, y + size * .22);
+  ctx.lineTo(x, y + size);
+  ctx.lineTo(x - size * .22, y + size * .22);
+  ctx.lineTo(x - size, y);
+  ctx.lineTo(x - size * .22, y - size * .22);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function drawRoom() {
+  ctx.fillStyle = gradient(0, 0, 320, 590, [[0, '#463a5c'], [.55, '#3c304d'], [1, '#2b2540']]);
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = glow(40, 153, 260, [[0, '#ffcf8a55'], [.4, '#ffcf8a22'], [1, '#ffcf8a00']]);
+  ctx.fillRect(0, 0, W, 425);
+
+  rounded(244, 104, 104, 170, 46, '#241f39', '#aa87917d', 1.5);
+  rounded(251, 111, 90, 153, 40, gradient(251, 111, 251, 264, [[0, '#2a2b4b'], [1, '#504566']]), '#17152c', 2);
+  ellipse(313, 145, 13, 13, '#ffebba');
+  ellipse(318, 140, 12, 12, '#30304f');
+  for (const [x, y, size] of [[277, 138, 2], [324, 169, 2.5], [268, 162, 1.5], [289, 152, 2], [335, 148, 1.5], [315, 190, 1.5], [278, 193, 2]]) {
+    star(x, y, size, '#ead4bbbc');
+  }
+  line([[296, 113], [296, 245]], '#211c36', 3);
+  line([[255, 179], [338, 179]], '#211c36', 3);
+  rounded(238, 252, 117, 10, 4, '#785b6d');
+
+  for (const y of [290, 307, 466]) line([[0, y], [360, y]], '#dcb0b125');
+  for (const x of [17, 40, 320, 343]) line([[x, 312], [x, 463]], '#c39aab18');
+  rounded(0, 277, 94, 10, [0, 5, 5, 0], '#7d555b');
+  rounded(8, 286, 77, 160, [0, 0, 9, 9], '#4b344e', '#976c7b44');
+  rounded(13, 294, 67, 29, 4, '#61435b', '#a273804e');
+  ellipse(46, 308, 5, 3, '#c19379');
+  rounded(36, 192, 6, 82, 3, '#b58261');
+  ellipse(39, 274, 20, 4, '#8a646f');
+  ctx.beginPath();
+  ctx.moveTo(23, 145);
+  ctx.quadraticCurveTo(39, 139, 54, 145);
+  ctx.lineTo(70, 193);
+  ctx.quadraticCurveTo(38, 201, 7, 193);
+  ctx.closePath();
+  ctx.fillStyle = gradient(9, 145, 70, 191, [[0, '#ffdfaa'], [.5, '#e9af7c'], [1, '#956477']]);
+  ctx.fill();
+  for (const x of [18, 29, 41, 52, 62]) line([[39 + .51 * (x - 39), 147], [x, 191]], '#fff2c746');
+  curve([7, 193], [39, 202], [70, 193], '#ffdb9d', 2);
+
+  ctx.fillStyle = gradient(0, 468, 0, 640, [[0, '#392b46'], [1, '#261e37']]);
+  ctx.fillRect(0, 471, W, 169);
+  line([[0, 472], [360, 472]], '#7b5b704d', 2);
+  for (const x of [35, 100, 260, 325]) line([[180 + (x - 180) * .64, 473], [x, 640]], '#b2869f22');
+  ellipse(180, 571, 153, 36, '#7658756d');
+  ellipse(180, 572, 132, 25, '#231b32aa');
+}
+
+function drawHead() {
+  rounded(150, 126, 60, 58, 25, '#db9e83', '#74516a', 2);
+  ellipse(136, 133, 12, 14, '#f3c9a5');
+  ellipse(224, 133, 12, 14, '#f3c9a5');
+  ellipse(136, 134, 6, 7, '#db9e83');
+  ellipse(224, 134, 6, 7, '#db9e83');
+  ellipse(180, 127, 46, 41, '#5a3a57');
+  ellipse(180, 126, 44, 40, gradient(140, 118, 217, 160, [[0, '#f9d7b5'], [.7, '#f3c9a5'], [1, '#d9957f']]));
+  ellipse(181, 78, 15, 14, '#f8eedf');
+  for (const [x, y, r] of [[170, 76, 6], [176, 68, 6], [184, 67, 6], [191, 73, 6], [190, 80, 7]]) {
+    ellipse(x, y, r, r, '#fff8ef');
+  }
+  ctx.beginPath();
+  ctx.moveTo(130, 122);
+  ctx.bezierCurveTo(132, 91, 147, 77, 177, 76);
+  ctx.bezierCurveTo(207, 75, 228, 95, 230, 122);
+  ctx.closePath();
+  ctx.fillStyle = gradient(137, 92, 226, 121, [[0, '#f47868'], [.55, '#d9534f'], [1, '#a03b54']]);
+  ctx.fill();
+  ctx.strokeStyle = '#7f3850';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  for (const x of [140, 148, 158, 170, 181, 193, 205, 216, 223]) {
+    curve([x, 119], [177 + (x - 177) * .83, 96], [177 + (x - 177) * .63, 81 + Math.abs(x - 177) * .25], '#7c324d46', 2);
+  }
+  rounded(129, 112, 102, 21, 9, gradient(130, 114, 230, 133, [[0, '#e97665'], [.6, '#d9534f'], [1, '#bc4959']]), '#873b53', 1.7);
+  for (let x = 138; x <= 224; x += 6) line([[x, 117], [x, 128]], '#89344b5a', 1.4);
+  curve([139, 113], [180, 109], [218, 113], '#ffad9099', 1.5);
+}
+
+function drawShirt() {
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.translate(180, 0);
+    ctx.scale(side, 1);
+    ctx.beginPath();
+    ctx.moveTo(103, 156);
+    ctx.bezierCurveTo(149, 159, 165, 211, 160, 281);
+    ctx.lineTo(151, 388);
+    ctx.quadraticCurveTo(147, 415, 123, 420);
+    ctx.quadraticCurveTo(114, 413, 109, 381);
+    ctx.lineTo(92, 244);
+    ctx.closePath();
+    ctx.fillStyle = gradient(97, 198, 157, 236, [[0, '#ac7e76'], [.7, '#d9b9a0'], [1, '#ead4b7']]);
+    ctx.fill();
+    ctx.strokeStyle = '#8e6374';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    curve([124, 401], [139, 408], [152, 387], '#98747a');
+    ctx.restore();
+  }
+  ctx.fillStyle = gradient(46, 235, 319, 277, [[0, '#d0aa93'], [.21, '#efe2c8'], [.59, '#efe2c8'], [.85, '#e4ccb2'], [1, '#c59e8f']]);
+  ctx.fill(back);
+  ctx.strokeStyle = '#98717b';
+  ctx.lineWidth = 2;
+  ctx.stroke(back);
+
+  ctx.save();
+  ctx.clip(back);
+  for (let x = 49; x <= 315; x += 6) {
+    curve([x, 146], [x, 342], [180 + (x - 180) * .78, 571], '#5d31410f', 1.35);
+  }
+  ctx.fillStyle = gradient(0, 372, 0, 571, [[0, '#975c7010'], [.72, '#a66a7360'], [1, '#714f626c']]);
+  ctx.fillRect(45, 372, 270, 205);
+  curve([132, 145], [179, 187], [228, 145], '#ad7c79', 8);
+  curve([133, 143], [179, 182], [227, 143], '#e2bda2', 5);
+  curve([72, 220], [98, 191], [139, 208], '#b48f884f', 2);
+  curve([288, 220], [262, 191], [221, 208], '#b48f884f', 2);
+  curve([80, 456], [98, 479], [125, 485], '#8f62764d', 2);
+  curve([278, 466], [256, 484], [239, 488], '#8f62764d', 2);
+  curve([65, 534], [180, 562], [295, 534], '#76516a76', 2);
+  curve([67, 540], [180, 569], [293, 540], '#ffe2bd44', 1);
+  ctx.restore();
+}
+
+function drawSpot(spot, time, preview = false) {
+  const wobble = motion.matches ? 0 : Math.sin(time * (spot.full ? 9 : 3.2) + spot.phase);
+  const itch = spot.itch / 100;
+  const radius = RADIUS * (preview ? .84 : .83 + itch * .17) + wobble * 1.7;
+  ctx.save();
+  ctx.translate(spot.x, spot.y);
+  const center = spot.full ? '#e5484d' : '#ff8fa3';
+  const edge = spot.full ? '#de4a6600' : '#ff8fa300';
+  const opacity = .25 + .6 * itch + wobble * .04;
+  ctx.globalAlpha = opacity;
+  const paint = glow(0, 0, radius, [[0, center], [.44, center], [.74, center + 'a6'], [1, edge]]);
+  ellipse(0, 0, radius, radius, paint);
+  ctx.fillStyle = glow(-4, 2, radius * .66, [[0, spot.full ? '#b92e5f8f' : '#df537a96'], [1, '#df537a00']]);
+  ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+  for (const [x, y, size] of [[-10, -8, 2], [6, -11, 1.4], [12, 2, 1.9], [-3, 9, 1.6], [-12, 5, 1.2], [5, 2, 1.25]]) {
+    ellipse(x, y, size, size, '#fff0dd90');
+  }
+  if (spot.wander) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 24, 0, TAU);
+    ctx.globalAlpha = .9;
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = '#973e69';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if (spot.full) {
+    const lift = motion.matches ? 0 : (time * 16 + spot.phase) % 15;
+    ctx.globalAlpha = .87 - lift / 60;
+    ctx.fillStyle = '#8e365d';
+    ctx.font = '850 13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(t.itch, -18, -23 - lift);
+    ctx.fillText(t.itch, 24, -15 - lift);
+    curve([-11, -30 - lift], [-8, -35 - lift], [-3, -30 - lift], '#b45474', 1);
+  }
+  ctx.restore();
+}
+
+function drawLotion(item) {
+  const remaining = item.until - game.elapsed;
+  ctx.save();
+  ctx.translate(item.x, item.y);
+  if (remaining < 1.5 && !motion.matches && Math.floor(remaining * 8) % 2 === 0) ctx.globalAlpha = .45;
+  ellipse(0, 0, 26, 26, glow(0, 0, 26, [[0, '#fcfff5'], [1, '#fcfff500']]));
+  rounded(-12, -9, 24, 28, 7, gradient(-12, -9, 12, 16, [[0, '#fcfff5'], [.63, '#cce8da'], [1, '#84b9b0']]), '#4c777a', 1.5);
+  rounded(-7, -14, 14, 6, 2, '#609887', '#3d676b');
+  line([[0, -15], [0, -20], [10, -20], [10, -17]], '#436d76', 3);
+  ctx.beginPath();
+  ctx.moveTo(0, -5);
+  ctx.bezierCurveTo(16, 13, -16, 13, 0, -5);
+  ctx.fillStyle = '#4c9e89';
+  ctx.fill();
+  star(19, -7, 4, '#fff8ef');
+  ctx.restore();
+}
+
+function drawScratcher(tip, direction, locked, squash) {
+  const baseX = 347;
+  const baseY = 588;
+  const angle = Math.atan2(baseY - tip.y, baseX - tip.x);
+  const length = Math.hypot(baseX - tip.x, baseY - tip.y);
+  const wood = locked ? '#a6a1ad' : '#c9a46a';
+  const pale = locked ? '#d6d0dd' : '#efd19a';
+  const dark = locked ? '#6f687e' : '#8b5b47';
+  ctx.save();
+  ctx.translate(tip.x, tip.y);
+  ctx.rotate(angle);
+  curve([10, 4], [length * .45, 15], [length, 7], '#34254062', 13);
+  rounded(5, -5, Math.max(length + 5, 12), 12, 5, gradient(0, -5, 0, 7, [[0, pale], [.5, wood], [1, dark]]), '#583951', 1.4);
+  for (let node = 30; node < length - 12; node += 51) {
+    curve([node - 1, -4], [node + 3, 0], [node, 6], dark, 2);
+    line([[node + 2, -3], [node + 3, 3]], pale, 1);
+  }
+  if (length > 45) {
+    rounded(length - 24, -5, 29, 12, 4, locked ? '#878092' : '#934d61', '#583951');
+    for (let i = 0; i < 5; i++) line([[length - 21 + i * 5, -4], [length - 19 + i * 5, 5]], '#fff0d163', 1);
+  }
+  ctx.rotate(direction * Math.PI / 18);
+  ctx.translate(squash, 0);
+  ellipse(1, 3, 13, 11, '#8a516866');
+  rounded(-9, -9, 22, 20, 7, wood, '#805146', 1.4);
+  for (let finger = 0; finger < 5; finger++) {
+    const y = -8 + finger * 4.1;
+    const x = -12 - Math.sin(finger * Math.PI / 4) * 3;
+    curve([0, y], [x + 4, y - 2.5], [x, y + 1.4], '#805146', 4.4);
+    curve([0, y - .4], [x + 5, y - 2.7], [x + .6, y + .9], pale, 2.6);
+  }
+  ctx.restore();
+}
+
+function drawEffects() {
+  for (const particle of game.particles) {
+    const age = game.elapsed - particle.born;
+    const x = particle.x + age * particle.dx;
+    const y = particle.y + age * particle.dy;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1 - age / particle.life);
+    if (particle.label) {
+      ctx.font = '900 16px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#422840';
+      ctx.fillStyle = particle.kind === 'points' ? '#83edab' : '#fff8ef';
+      ctx.strokeText(particle.label, x, y);
+      ctx.fillText(particle.label, x, y);
+    } else if (particle.kind === 'spark') {
+      star(x, y, particle.size * 1.6, '#fffdf3');
+    } else {
+      ellipse(x, y, particle.size, particle.size * .56, '#fff8ef', .8);
+    }
+    ctx.restore();
+  }
+}
+
+function drawGauge() {
+  const x = 180;
+  const y = 608;
+  const radius = gaugeRadius;
+  ctx.save();
+  rounded(x - radius - 16, y - radius - 7, radius * 2 + 32, radius + 29, 22, '#251d34f2', '#d0a5a46e');
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(x, y, radius, Math.PI, TAU);
+  ctx.strokeStyle = '#191425';
+  ctx.lineWidth = 13;
+  ctx.stroke();
+  const bands = [
+    [0, 150, '#9891a7'], [150, 300, '#79a9dd'], [300, 900, '#3fbf7f'],
+    [900, 1400, '#f2c14e'], [1400, 2000, '#e5484d'],
+  ];
+  for (const [min, max, color] of bands) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, Math.PI + Math.PI * min / 2000 + .018, Math.PI + Math.PI * max / 2000 - .018);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+  }
+  for (const value of [0, 150, 300, 500, 700, 900, 1150, 1400, 1700, 2000]) {
+    const angle = Math.PI + Math.PI * value / 2000;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    line([[x + cos * (radius - 10), y + sin * (radius - 10)],
+      [x + cos * (radius - 14), y + sin * (radius - 14)]], '#fff8ef66');
+  }
+  const angle = Math.PI + Math.PI * clamp(game.needle / 2000, 0, 1);
+  const end = [x + Math.cos(angle) * (radius - 4), y + Math.sin(angle) * (radius - 4)];
+  line([[x, y], end], '#171222', 6);
+  line([[x, y], end], '#fff4d7', 3);
+  ellipse(x, y, 6, 6, '#ebc78d');
+  ellipse(x, y, 2, 2, '#6b485f');
+  ctx.restore();
+}
+
+function draw() {
+  if (!game) return;
+  ctx.clearRect(0, 0, W, H);
+  drawRoom();
+  const intro = mode === 'start';
+  const over = mode === 'over';
+  const sinceOuch = game.elapsed - game.ouchAt;
+  const shake = !motion.matches && sinceOuch < .15 ? 6 * Math.cos(sinceOuch * 115) : 0;
+  ctx.save();
+  ctx.translate(shake, intro ? 35 : over ? 19 : 0);
+  if (over) {
+    ctx.translate(180, 180);
+    ctx.rotate(-.04);
+    ctx.translate(-180, -180);
+  }
+  drawHead();
+  drawShirt();
+  ctx.save();
+  ctx.clip(back);
+  if (intro) drawSpot(game.spots[0], sceneTime, true);
+  else for (const spot of game.spots) drawSpot(spot, game.elapsed);
+  if (game.wave && game.elapsed - game.wave.born < .55) {
+    const progress = (game.elapsed - game.wave.born) / .55;
+    ctx.beginPath();
+    ctx.arc(game.wave.x, game.wave.y, motion.matches ? 26 : 12 + progress * 330, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,246,' + (1 - progress) * .5 + ')';
+    ctx.lineWidth = 22 * (1 - progress) + 1;
+    ctx.stroke();
+  }
+  if (!over && sinceOuch < OUCH_FLASH_SECONDS && !motion.matches) {
+    ctx.fillStyle = 'rgba(229,72,77,' + (.48 * (1 - sinceOuch / OUCH_FLASH_SECONDS)) + ')';
+    ctx.fillRect(0, 148, W, 430);
+  }
+  ctx.restore();
+  if (!over && sinceOuch < OUCH_FLASH_SECONDS && motion.matches) {
+    ctx.strokeStyle = '#e5484d';
+    ctx.lineWidth = 4;
+    ctx.stroke(back);
+  }
+  ctx.restore();
+  if (intro) {
+    drawScratcher({ x: 210, y: 341 }, -.28, false, 0);
+  } else if (!over) {
+    if (game.lotion) drawLotion(game.lotion);
+    const squash = game.elapsed - game.lastScratch < .07 ? 3 : 0;
+    drawScratcher(game.tip, game.direction, game.elapsed < game.lockedUntil, squash);
+    drawEffects();
+    drawGauge();
+  } else {
+    ctx.fillStyle = gradient(0, 145, 0, 610, [[0, '#21172c00'], [.4, '#241b32d0'], [1, '#241b32']]);
+    ctx.fillRect(0, 145, W, 495);
+  }
+}
+
+function frame(now) {
+  const dt = lastFrame ? clamp((now - lastFrame) / 1000, 0, .05) : 0;
+  lastFrame = now;
+  if (!document.hidden && !demoFrozen) {
+    sceneTime += dt;
+    if (mode === 'play') {
+      if (demo) updateDemo(dt);
+      else update(dt, now);
+    }
+    if (mode === 'start' || mode === 'play') draw();
+  }
+  requestAnimationFrame(frame);
+}
+
+document.addEventListener('visibilitychange', () => {
+  lastFrame = 0;
+  if (document.hidden) pauseGame();
+  else if (mode === 'paused') $('resume').focus({ preventScroll: true });
+});
+window.addEventListener('resize', resize);
+$('start').addEventListener('click', startGame);
+$('retry').addEventListener('click', startGame);
+$('resume').addEventListener('click', resumeGame);
+$('copy').addEventListener('click', copyResult);
+$('sound').addEventListener('click', toggleSound);
+document.body.addEventListener('click', event => {
+  if (mode === 'start' && !demo && !event.target.closest('button')) startGame();
+});
+$('heat').setAttribute('aria-label', t.heat);
+$('speed-zone').setAttribute('aria-label', t.speed);
+put('intro-best', t.best + ' ' + best);
+soundIcon();
+game = newGame();
+game.spots[0].x = 193;
+game.spots[0].y = 252;
+game.spots[0].itch = 21;
+say('bubbleIdle');
+resize();
+if (demo) startDemo();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

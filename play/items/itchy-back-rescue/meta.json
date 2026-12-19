@@ -1,0 +1,21 @@
+{
+  "slug": "itchy-back-rescue",
+  "date": "2026-11-27",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "효자손 등 긁기",
+    "desc": "겨울만 되면 근질근질한 등! 효자손으로 가려운 곳을 시원하게 긁어 주세요. 너무 세게 긁으면 따가워요. 딱 좋은 속도를 찾아 오래 버티세요.",
+    "howto": "가려운 곳(분홍 얼룩) 위에서 드래그해 앞뒤로 문지르세요. 속도 게이지가 초록일 때 가장 시원해요. 빨간 구간에서 오래 긁으면 '따가워!'가 떠요. 로션이 보이면 눌러 보세요. 키보드는 방향키로 이동하고 스페이스를 연타하면 긁어요.",
+    "about": "겨울 실내는 건조해서 등이 자주 가려워요. 게임은 재미로만 즐기고, 실제 피부는 세게 긁지 말고 보습해 주세요. 점수는 이 기기에만 저장돼요.",
+    "tags": ["효자손", "등긁기", "겨울건조"]
+  },
+  "en": {
+    "title": "Itchy Back Rescue",
+    "desc": "Dry winter, itchy back. Use a back scratcher on the itchy spots and find the speed that feels best. Go too fast and it stings.",
+    "howto": "Drag back and forth over the itchy spots (pink blotches). Scratching feels best while the speed gauge is green. Stay in the red too long and it stings. Tap the lotion when it shows up. On a keyboard, move with the arrow keys and tap Space to scratch.",
+    "about": "Winter indoor air is dry, and backs get itchy. This is just for fun. On real skin, scratch gently and moisturize. Scores stay on this device.",
+    "tags": ["back-scratcher", "itch", "winter"]
+  }
+}
