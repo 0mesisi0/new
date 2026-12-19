@@ -1,0 +1,21 @@
+{
+  "slug": "icicle-chimes",
+  "date": "2026-11-27",
+  "category": "cool",
+  "kind": "tool",
+  "aspect": "9/16",
+  "ko": {
+    "title": "고드름 실로폰",
+    "desc": "처마 끝에 매달린 고드름을 톡 치면 맑은 소리가 나요. 물방울에 고드름이 자라면 음이 낮아지고, 꾹 눌러 녹이면 음이 높아져요. 나만의 겨울 풍경을 조율해 보세요.",
+    "howto": "고드름을 톡 치면 소리가 나고, 옆으로 쓸면 연달아 울려요. 꾹 누르고 있으면 고드름이 녹아 짧아지고 음이 올라가요. 가만히 두면 물방울이 떨어져 고드름이 자라고 음이 내려가요. 너무 길어지면 툭 부러져요. 키보드 A S D F G H J로도 칠 수 있어요.",
+    "about": "소리는 모두 브라우저에서 바로 합성해요. 음은 5음계라서 아무렇게나 쳐도 잘 어울려요. 조율한 고드름은 이 기기에만 저장돼요.",
+    "tags": ["고드름", "실로폰", "겨울"]
+  },
+  "en": {
+    "title": "Icicle Chimes",
+    "desc": "Tap the icicles hanging from the eaves to make them ring. Drips grow them lower, and holding melts them higher, so you can tune your own winter chimes.",
+    "howto": "Tap an icicle to ring it, or swipe across to strum. Hold an icicle to melt it shorter and raise its pitch. Left alone, drips make the icicles grow and sound lower, and an icicle that gets too long snaps off. Keys A S D F G H J play the icicles too.",
+    "about": "Every sound is synthesized live in your browser. The notes come from a pentatonic scale, so any order sounds nice. Your tuning is saved on this device only.",
+    "tags": ["icicle", "chimes", "winter"]
+  }
+}

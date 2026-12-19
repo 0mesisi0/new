@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    background: #0f1a2e;
+    color: #eef3fa;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; overflow: hidden; }
+  #play {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: none;
+    user-select: none;
+  }
+  canvas { display: block; position: absolute; inset: 0; }
+  #icicles {
+    position: absolute;
+    top: calc(22% - 56px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 520px);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    pointer-events: none;
+  }
+  .icicle-controls {
+    display: grid;
+    grid-template-rows: 44px auto;
+    align-content: start;
+  }
+  .icicle-controls button {
+    width: 100%;
+    padding: 0;
+    border-radius: 8px;
+    pointer-events: auto;
+  }
+  .icicle-controls button:focus-visible { outline-offset: -2px; }
+  .icicle-controls .ring { grid-row: 2; background: transparent; }
+  .icicle-controls .melt { grid-row: 1; color: #c4e3f9; }
+  .icicle-controls .melt span {
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+    border-radius: 1px 50% 50%;
+    transform: rotate(45deg);
+  }
+  .top {
+    position: absolute;
+    inset: 8px 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .title { margin: 0 10px; font-size: 15px; font-weight: 650; }
+  .controls {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    margin-left: auto;
+    border: 1px solid #829bb04d;
+    border-radius: 28px;
+    background: #101a2dd9;
+    box-shadow: 0 4px 16px #0c15244d;
+    pointer-events: auto;
+  }
+  button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 24px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    touch-action: none;
+  }
+  button:focus-visible { outline: 2px solid #f4f1de; outline-offset: 2px; }
+  .controls button { position: relative; width: 44px; font-size: 18px; }
+  #reset { font-size: 24px; }
+  #grow[aria-pressed="false"] .icon { opacity: .6; }
+  #grow[aria-pressed="false"]::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    transform: rotate(-42deg);
+  }
+  button:hover { background-color: #b8d9f127; }
+  #start {
+    position: absolute;
+    inset: auto 8px max(9%, 26px);
+    text-align: center;
+    pointer-events: none;
+  }
+  #start h1 {
+    margin: 0;
+    font-size: clamp(32px, 7vw, 56px);
+    line-height: 1.06;
+    font-weight: 730;
+    letter-spacing: -.045em;
+    text-shadow: 0 2px 24px #0f1a2e, 0 2px 7px #0f1a2e;
+  }
+  #start p { margin: 9px 0 17px; font-size: 14px; color: #d3e2f4; }
+  #startButton {
+    min-width: 148px;
+    padding: 0 23px;
+    color: #162741;
+    background: #eef3fa;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 0 24px #b1d6fb43, 0 3px 0 #92aaca;
+    pointer-events: auto;
+  }
+  #startButton:hover { background: #fff; }
+  .footer {
+    position: absolute;
+    inset: auto 10px 10px;
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    pointer-events: none;
+    text-align: center;
+    font-size: 12px;
+    color: #dce9f8;
+  }
+  .footer p { margin: 0; }
+  #hint { transition: opacity .35s; }
+  #hint.faded, #toast.quiet { opacity: 0; }
+  #keyHint { color: #bacce3; letter-spacing: .03em; }
+  #snapCount {
+    justify-self: end;
+    color: #b5bfce;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  #toast {
+    max-width: 100%;
+    padding: 7px 13px;
+    border-radius: 18px;
+    background: #101a2deb;
+    border: 1px solid #aecae44d;
+  }
+  @media (max-width: 360px) { .title { display: none; } }
+  @media (max-height: 520px) { .top { top: 0; } }
+  @media (prefers-reduced-motion: reduce) { #hint { transition: none; } }
+</style>
+</head>
+<body>
+<main id="play">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header class="top" id="top" hidden>
+    <p class="title" data-text="appTitle"></p>
+    <div class="controls">
+      <button id="sound" type="button"><span class="icon" aria-hidden="true"></span></button>
+      <button id="grow" type="button"><span class="icon" aria-hidden="true">❄️</span></button>
+      <button id="reset" type="button"><span aria-hidden="true">↺</span></button>
+    </div>
+  </header>
+  <div id="icicles" role="group" hidden></div>
+  <section id="start" aria-labelledby="startTitle">
+    <h1 id="startTitle" data-text="appTitle"></h1>
+    <p data-text="startSub"></p>
+    <button id="startButton" type="button" data-text="startBtn"></button>
+  </section>
+  <footer class="footer" id="footer" hidden>
+    <p id="toast" class="quiet" role="status"></p>
+    <p id="hint" data-text="hint"></p>
+    <p id="keyHint" data-text="keyHint"></p>
+    <p id="snapCount"></p>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+
+  const strings = {
+    ko: {
+      appTitle: '고드름 실로폰',
+      startSub: '처마 끝 고드름을 톡 쳐 보세요',
+      startBtn: '톡 쳐서 시작',
+      hint: '꾹 누르면 녹아요 · 그냥 두면 자라요',
+      keyHint: '키보드 A S D F G H J · Shift와 함께 누르면 녹아요',
+      sound: '소리',
+      growth: '자라기',
+      icicles: '고드름',
+      ringIcicle: '고드름 {n}번 울리기',
+      meltIcicle: '고드름 {n}번 녹이기',
+      soundOn: '소리 켜기',
+      soundOff: '소리 끄기',
+      growOn: '자라기 켜기',
+      growOff: '자라기 끄기',
+      reset: '처음 모양',
+      resetDone: '처음 모양으로 돌아왔어요',
+      snapped: '툭! 고드름이 부러졌어요',
+      tooShort: '더 녹이면 사라져요',
+      snapCount: '부러진 고드름 {n}개',
+    },
+    en: {
+      appTitle: 'Icicle Chimes',
+      startSub: 'Tap the icicles on the eaves',
+      startBtn: 'Tap to start',
+      hint: 'Hold to melt · leave them to grow',
+      keyHint: 'Keys A S D F G H J · Add Shift to melt',
+      sound: 'Sound',
+      growth: 'Growth',
+      icicles: 'Icicles',
+      ringIcicle: 'Ring icicle {n}',
+      meltIcicle: 'Melt icicle {n}',
+      soundOn: 'Sound on',
+      soundOff: 'Sound off',
+      growOn: 'Growing on',
+      growOff: 'Growing off',
+      reset: 'Reset tuning',
+      resetDone: 'Back to the original tuning',
+      snapped: 'Snap! An icicle broke off',
+      tooShort: "Any more and it's gone",
+      snapCount: 'Icicles snapped: {n}',
+    },
+  };
+  const params = new URLSearchParams(location.search);
+  const language = params.get('lang') || navigator.language;
+  const lang = language.toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  const copy = strings[lang];
+  const demo = location.hash === '#demo' || params.get('thumb') === '1';
+  document.documentElement.lang = lang;
+  document.title = copy.appTitle;
+  document.querySelectorAll('[data-text]').forEach(element => {
+    element.textContent = copy[element.dataset.text];
+  });
+
+  const $ = id => document.getElementById(id);
+  const play = $('play');
+  const scene = $('scene');
+  const ctx = scene.getContext('2d');
+  const backdrop = document.createElement('canvas');
+  const still = backdrop.getContext('2d');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const defaults = [3, 4, 5, 6, 5, 4, 3];
+  const notes = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6', 'G6', 'A6'];
+  const pitches = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+  const keys = 'asdfghj';
+  const random = (min, max) => min + Math.random() * (max - min);
+  const nextGrowth = () => random(6, 10);
+  const holds = new Map();
+  const drops = [];
+  const fragments = [];
+  const particles = [];
+  const ripples = [];
+  const labels = [];
+  let snow = [];
+  let width, height, dpr, left, column, eave;
+  let running = demo;
+  let frameId = 0;
+  let lastFrame = null;
+  let time = 0;
+  let playTime = 0;
+  let growthTime = nextGrowth();
+  let toastTime = 0;
+  let shakeTime = 0;
+  let resetTime = 0;
+
+  function read(key) {
+    try { return localStorage.getItem('icc:' + key); } catch { return null; }
+  }
+
+  function save(key, value) {
+    if (demo) return;
+    try { localStorage.setItem('icc:' + key, value); } catch {}
+  }
+
+  function loadLevels() {
+    if (demo) return [2, 4, 6, 8, 6, 4, 2];
+    try {
+      const levels = JSON.parse(read('levels'));
+      if (Array.isArray(levels) && levels.length === 7 &&
+          levels.every(level => Number.isInteger(level) && level >= 1 && level <= 10)) {
+        return levels;
+      }
+    } catch {}
+    return defaults;
+  }
+
+  const ice = loadLevels().map(level => ({ level, length: 0, strike: -Infinity }));
+  let sound = !demo && read('sound') !== '0';
+  let growing = read('grow') !== '0';
+  const storedSnaps = Number(read('snaps'));
+  let snaps = !demo && Number.isSafeInteger(storedSnaps) && storedSnaps >= 0 ? storedSnaps : 0;
+  $('sound').setAttribute('aria-label', copy.sound);
+  $('grow').setAttribute('aria-label', copy.growth);
+  $('reset').title = copy.reset;
+  $('reset').setAttribute('aria-label', copy.reset);
+
+  function updateControls() {
+    $('sound').title = sound ? copy.soundOff : copy.soundOn;
+    $('sound').setAttribute('aria-pressed', String(sound));
+    $('sound').firstElementChild.textContent = sound ? '🔊' : '🔇';
+    $('grow').title = growing ? copy.growOff : copy.growOn;
+    $('grow').setAttribute('aria-pressed', String(growing));
+    $('snapCount').textContent = copy.snapCount.replace('{n}', snaps);
+  }
+
+  function showPlay() {
+    $('start').hidden = true;
+    $('top').hidden = false;
+    $('icicles').hidden = demo;
+    $('footer').hidden = false;
+  }
+
+  function notify(key) {
+    $('toast').textContent = copy[key];
+    $('toast').classList.remove('quiet');
+    toastTime = 1.4;
+  }
+
+  let audio, master, noise;
+  const voices = [];
+
+  function unlock() {
+    if (demo) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audio) {
+      try { audio = new Audio(); } catch { return; }
+      master = audio.createGain();
+      master.gain.value = sound ? .18 : 0;
+      master.connect(audio.destination);
+      noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * .3), audio.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = random(-1, 1);
+    }
+    if (audio.state === 'suspended' || audio.state === 'interrupted') audio.resume().catch(() => {});
+  }
+
+  function begin() {
+    unlock();
+    if (running) return;
+    running = true;
+    showPlay();
+    $('sound').focus();
+  }
+
+  function voice(at, duration, sources) {
+    const now = audio.currentTime;
+    for (let i = voices.length - 1; i >= 0; i--) {
+      if (voices[i].end <= now) voices.splice(i, 1);
+    }
+    if (voices.length >= 16) {
+      for (const source of voices.shift().sources) source.stop(now);
+    }
+    voices.push({ end: at + duration, sources });
+  }
+
+  function envelope(at, attack, duration, volume) {
+    const gain = audio.createGain();
+    gain.gain.setValueAtTime(.0001, at);
+    gain.gain.linearRampToValueAtTime(volume, at + attack);
+    gain.gain.exponentialRampToValueAtTime(.0001, at + duration);
+    gain.connect(master);
+    return gain;
+  }
+
+  function sine(gain, at, duration, frequency, end = frequency) {
+    const oscillator = audio.createOscillator();
+    oscillator.frequency.setValueAtTime(frequency, at);
+    if (end !== frequency) oscillator.frequency.exponentialRampToValueAtTime(end, at + duration);
+    oscillator.connect(gain);
+    oscillator.start(at);
+    oscillator.stop(at + duration);
+    return oscillator;
+  }
+
+  function noiseBurst(at, duration, volume, type, from, to = from) {
+    const source = audio.createBufferSource();
+    source.buffer = noise;
+    const filter = audio.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.setValueAtTime(from, at);
+    if (to !== from) filter.frequency.exponentialRampToValueAtTime(to, at + duration);
+    source.connect(filter).connect(envelope(at, .001, duration, volume));
+    source.start(at, 0, duration);
+    return source;
+  }
+
+  function ring(frequency) {
+    if (!audio || !sound) return;
+    const at = audio.currentTime;
+    voice(at, 1.6, [
+      sine(envelope(at, .005, 1.6, 1), at, 1.6, frequency),
+      sine(envelope(at, .005, 1.6, .3), at, 1.6, frequency * 2.76),
+      noiseBurst(at, .002, .1, 'highpass', 1900),
+    ]);
+  }
+
+  function sizzle(fizzle) {
+    if (!audio || !sound) return;
+    const at = audio.currentTime;
+    const duration = fizzle ? .09 : .3;
+    voice(at, duration, [noiseBurst(at, duration, .05, 'bandpass', 2000, fizzle ? 3200 : 5000)]);
+  }
+
+  function dropSound() {
+    if (!audio || !sound) return;
+    const at = audio.currentTime;
+    voice(at, .06, [sine(envelope(at, .003, .06, .03), at, .06, 1200, 600)]);
+  }
+
+  function crack() {
+    if (!audio || !sound) return;
+    const at = audio.currentTime;
+    voice(at, .04, [noiseBurst(at, .04, .24, 'highpass', 1500)]);
+    for (let i = 0; i < 6; i++) {
+      const start = at + .04 + i * .055 + random(0, .06);
+      voice(start, .3, [sine(envelope(start, .005, .3, .08), start, .3, random(2000, 4000))]);
+    }
+  }
+
+  const center = index => left + (index + .5) * column;
+  const lengthAt = level => height * (.1 + .045 * level);
+
+  function polygon(painter, points, fill) {
+    painter.beginPath();
+    painter.moveTo(...points[0]);
+    for (const point of points.slice(1)) painter.lineTo(...point);
+    painter.closePath();
+    painter.fillStyle = fill;
+    painter.fill();
+  }
+
+  function disk(painter, x, y, radius, fill) {
+    painter.beginPath();
+    painter.arc(x, y, radius, 0, Math.PI * 2);
+    painter.fillStyle = fill;
+    painter.fill();
+  }
+
+  function star(painter, x, y, radius, color) {
+    polygon(painter, [
+      [x, y - radius], [x + 1, y - 1], [x + radius * .67, y],
+      [x + 1, y + 1], [x, y + radius], [x - 1, y + 1],
+      [x - radius * .67, y], [x - 1, y - 1],
+    ], color);
+  }
+
+  function landscape() {
+    let seed = 2711;
+    function detail() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const sky = still.createLinearGradient(0, 0, 0, height);
+    sky.addColorStop(0, '#0f1a2e');
+    sky.addColorStop(1, '#22345a');
+    still.fillStyle = sky;
+    still.fillRect(0, 0, width, height);
+
+    const moonX = Math.min(width - 42, width / 2 + Math.min(width * .34, 350));
+    const moonY = eave * .59;
+    const moonRadius = Math.max(13, Math.min(31, eave * .19));
+    const moonlight = still.createRadialGradient(moonX, moonY, 2, moonX, moonY, height * .63);
+    moonlight.addColorStop(0, '#91b4ee32');
+    moonlight.addColorStop(1, '#91b4ee00');
+    still.fillStyle = moonlight;
+    still.fillRect(0, 0, width, height);
+    for (let i = 0; i < 62; i++) {
+      const x = detail() * width;
+      const y = detail() * height * .78;
+      const alpha = .16 + detail() * .42;
+      if (i % 12 === 0) star(still, x, y, 3.5, `rgba(218,234,255,${alpha})`);
+      else disk(still, x, y, .35 + detail() * .55, `rgba(218,234,255,${alpha})`);
+    }
+    still.save();
+    still.shadowBlur = 30 * dpr;
+    still.shadowColor = '#f4f1de9c';
+    disk(still, moonX, moonY, moonRadius, '#f4f1de');
+    still.restore();
+    disk(still, moonX - moonRadius * .28, moonY + moonRadius * .18, moonRadius * .23, '#d2ccb33d');
+    disk(still, moonX + moonRadius * .21, moonY + moonRadius * .35, moonRadius * .16, '#d2ccb34a');
+    disk(still, moonX + moonRadius * .34, moonY - moonRadius * .32, moonRadius * .12, '#d2ccb33d');
+
+    polygon(still, [
+      [0, height * .78], [width * .16, height * .69], [width * .34, height * .82],
+      [width * .47, height * .75], [width * .66, height * .85], [width * .86, height * .72],
+      [width, height * .79], [width, height], [0, height],
+    ], '#253857');
+
+    for (let i = 0; i < 42; i++) {
+      const x = detail() * width;
+      const y = height * (.88 + .1 * detail());
+      const scale = height * (.038 + .102 * detail());
+      if (x > width * .21 && x < width * .79 && i % 3 !== 0) continue;
+      polygon(still, [
+        [x, y - scale], [x + scale * .13, y - scale * .68],
+        [x + scale * .06, y - scale * .7], [x + scale * .2, y - scale * .35],
+        [x + scale * .11, y - scale * .38], [x + scale * .27, y - scale * .05],
+        [x + scale * .04, y - scale * .09], [x + scale * .04, y],
+        [x - scale * .04, y], [x - scale * .04, y - scale * .09],
+        [x - scale * .27, y - scale * .05], [x - scale * .11, y - scale * .38],
+        [x - scale * .2, y - scale * .35], [x - scale * .06, y - scale * .7],
+        [x - scale * .13, y - scale * .68],
+      ], i % 2 ? '#172a46' : '#1d304e');
+    }
+
+    const ground = still.createLinearGradient(0, height * .88, 0, height);
+    ground.addColorStop(0, '#466180');
+    ground.addColorStop(1, '#233755');
+    still.beginPath();
+    still.moveTo(0, height * .91);
+    still.bezierCurveTo(width * .25, height * .87, width * .31, height * .97, width * .54, height * .935);
+    still.bezierCurveTo(width * .75, height * .9, width * .86, height * .965, width, height * .925);
+    still.lineTo(width, height);
+    still.lineTo(0, height);
+    still.fillStyle = ground;
+    still.fill();
+
+    const roofWidth = Math.min(width, column * 7 + 26);
+    const roofX = (width - roofWidth) / 2;
+    const crown = eave - Math.min(53, height * .09);
+    const roofTop = [
+      [roofX, eave - 17], [roofX + roofWidth * .19, crown],
+      [roofX + roofWidth * .56, crown + 4], [roofX + roofWidth, eave - 17],
+    ];
+    polygon(still, [...roofTop, [roofX + roofWidth, eave], [roofX, eave]], '#2b2f3a');
+    still.fillStyle = '#3d4352';
+    still.fillRect(roofX, eave - 10, roofWidth, 9);
+    still.fillStyle = '#161f2d';
+    still.fillRect(roofX, eave - 2, roofWidth, 2);
+    still.strokeStyle = '#68778a';
+    still.lineWidth = 1;
+    still.beginPath();
+    still.moveTo(roofX, eave - 8.5);
+    still.lineTo(roofX + roofWidth, eave - 8.5);
+    still.stroke();
+    for (let i = 1; i < 15; i++) {
+      const x = roofX + roofWidth * i / 15;
+      still.strokeStyle = '#74809219';
+      still.beginPath();
+      still.moveTo(x - roofWidth * .018, eave - 17 - 18 * Math.sin(Math.PI * i / 15));
+      still.lineTo(x, eave - 10);
+      still.stroke();
+    }
+
+    const snowCap = still.createLinearGradient(0, crown - 5, 0, eave - 12);
+    snowCap.addColorStop(0, '#eef3fa');
+    snowCap.addColorStop(.62, '#d8e6f3');
+    snowCap.addColorStop(1, '#9cb1cc');
+    still.beginPath();
+    still.moveTo(roofX, eave - 20);
+    still.quadraticCurveTo(roofX + roofWidth * .09, crown + 8, roofTop[1][0], crown - 4);
+    still.bezierCurveTo(roofX + roofWidth * .26, crown - 10, roofX + roofWidth * .49, crown - 3, roofTop[2][0], crown);
+    still.quadraticCurveTo(roofX + roofWidth * .75, crown + 1, roofX + roofWidth, eave - 21);
+    still.quadraticCurveTo(roofX + roofWidth + 5, eave - 15, roofX + roofWidth - 1, eave - 13);
+    for (let i = 19; i >= 0; i--) {
+      const x = roofX + roofWidth * i / 20;
+      const ridge = i < 4 ? (crown - eave + 16) * i / 4
+        : i < 11 ? crown - eave + 16 + (i - 4) * .55
+          : (crown - eave + 20) * (20 - i) / 9;
+      still.quadraticCurveTo(x + roofWidth / 40, eave - 9 + ridge + detail() * 3, x, eave - 15 + ridge);
+    }
+    still.closePath();
+    still.fillStyle = snowCap;
+    still.fill();
+
+    for (let i = 0; i < 7; i++) {
+      disk(still, center(i), eave - .5, 3.5, '#9ec0dd');
+      disk(still, center(i) - 1, eave - 1, 1.5, '#e1effb');
+    }
+  }
+
+  function makeSnow() {
+    snow = Array.from({ length: motion.matches ? 15 : 50 }, () => ({
+      x: random(0, width), y: random(0, height), radius: random(.55, 2.1),
+      speed: motion.matches ? random(6, 12) : random(14, 43),
+      phase: random(0, Math.PI * 2), alpha: random(.32, .8),
+    }));
+  }
+
+  function release(id) {
+    holds.delete(id);
+    if (play.hasPointerCapture(id)) play.releasePointerCapture(id);
+  }
+
+  function releaseAll() {
+    for (const id of holds.keys()) release(id);
+  }
+
+  function resize() {
+    releaseAll();
+    width = play.clientWidth;
+    height = play.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    column = Math.min(width, 520) / 7;
+    left = (width - column * 7) / 2;
+    eave = height * .22;
+    scene.style.width = width + 'px';
+    scene.style.height = height + 'px';
+    for (const canvas of [scene, backdrop]) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    for (const painter of [ctx, still]) painter.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const icicle of ice) icicle.length = lengthAt(icicle.level);
+    sizeRingButtons();
+    for (const effects of [drops, fragments, particles, ripples, labels]) effects.length = 0;
+    landscape();
+    makeSnow();
+    render();
+  }
+
+  function pointAt(index, length) {
+    return (index - 3) * .8 + Math.sin(index * 2.7) * length * .012;
+  }
+
+  function drawIce(index, length, bright, sparkle = true) {
+    const half = Math.min(column * .43, Math.max(18, length * .155) / 2);
+    const tip = pointAt(index, length);
+    const glaze = ctx.createLinearGradient(0, 0, tip, length);
+    glaze.addColorStop(0, bright ? '#f5fbff' : 'rgba(220,240,255,.95)');
+    glaze.addColorStop(.38, bright ? '#c5efff' : '#b5d9f2d9');
+    glaze.addColorStop(1, 'rgba(150,200,240,.55)');
+    ctx.beginPath();
+    ctx.moveTo(-half, 0);
+    ctx.quadraticCurveTo(-half * .89, length * .32, -half * .48, length * .59);
+    ctx.quadraticCurveTo(-half * .21, length * .83, tip, length);
+    ctx.quadraticCurveTo(half * .42, length * .78, half * .67, length * .47);
+    ctx.quadraticCurveTo(half * .89, length * .19, half, 0);
+    ctx.quadraticCurveTo(0, -3, -half, 0);
+    ctx.fillStyle = glaze;
+    ctx.fill();
+
+    polygon(ctx, [[0, 0], [half * .86, 1], [half * .41, length * .55], [tip, length]],
+      bright ? '#85cff46b' : '#5b9dce59');
+    polygon(ctx, [[-half * .74, 1], [-half * .22, 1], [tip, length], [-half * .43, length * .51]],
+      '#edfaff46');
+    ctx.beginPath();
+    ctx.moveTo(-half + 1, 2);
+    ctx.quadraticCurveTo(-half * .79, length * .38, -half * .43, length * .63);
+    ctx.strokeStyle = '#ffffffc9';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    for (let i = 1; i <= 3; i++) {
+      const y = length * (.16 + .11 * i) + Math.sin(i + index) * 4;
+      disk(ctx, half * Math.sin(i * 4 + index) * .4, y, i === 1 ? 1.45 : .7, '#f3fbff95');
+    }
+    if (sparkle) star(ctx, tip, length - 1, bright ? 6 : 3, bright ? '#fff' : '#eaf8ffd1');
+  }
+
+  function render() {
+    ctx.drawImage(backdrop, 0, 0, width, height);
+    ctx.save();
+    if (shakeTime > 0 && !motion.matches) {
+      ctx.translate(Math.sin(time * 135) * 3 * shakeTime / .1, 0);
+      ctx.drawImage(backdrop, 0, 0, width, height);
+    }
+    for (const flake of snow) {
+      const drift = Math.sin(time * .7 + flake.phase) * (motion.matches ? 2 : 13);
+      disk(ctx, flake.x + drift, flake.y, flake.radius, `rgba(227,241,255,${flake.alpha})`);
+    }
+    ice.forEach((icicle, index) => {
+      const age = time - icicle.strike;
+      const frozen = demo && index === 3;
+      const swaying = age < .8 && !motion.matches;
+      const angle = frozen && !motion.matches ? .052
+        : swaying ? Math.sin(age * 28) * (1 - age / .8) ** 2 * Math.PI / 42 : 0;
+      ctx.save();
+      const resetOffset = resetTime > 0 && !motion.matches ? Math.sin(time * 150) * 3 * resetTime / .12 : 0;
+      ctx.translate(center(index) + resetOffset, eave);
+      ctx.rotate(angle);
+      drawIce(index, icicle.length, age < .12 || frozen);
+      ctx.restore();
+    });
+    for (const piece of fragments) {
+      ctx.save();
+      ctx.translate(piece.x, piece.y);
+      ctx.rotate(piece.angle);
+      drawIce(piece.index, piece.length, false, false);
+      ctx.restore();
+    }
+    for (const drop of drops) {
+      ctx.save();
+      ctx.translate(drop.x, drop.y);
+      ctx.scale(.72, 1.3);
+      disk(ctx, 0, 0, drop.size, '#a9d8f1c7');
+      disk(ctx, -.6, -.8, .7, '#f7fcff');
+      ctx.restore();
+    }
+    for (const particle of particles) {
+      ctx.globalAlpha = Math.max(0, 1 - particle.age / particle.life);
+      if (particle.shard) {
+        polygon(ctx, [[particle.x, particle.y - particle.size], [particle.x + particle.size, particle.y],
+          [particle.x - 1, particle.y + particle.size]], '#c0e4fb');
+      } else {
+        disk(ctx, particle.x, particle.y, particle.size + 4 * particle.age, '#f2f8ff6e');
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (const ripple of ripples) drawRipple(ripple.x, ripple.y, ripple.age);
+    for (const label of labels) drawNote(label.x, label.y, label.index, label.age);
+    if (demo) {
+      drawRipple(center(3) - 14, eave + ice[3].length * .65, .24);
+      drawNote(center(3), eave - 7, 10 - ice[3].level, .19);
+    }
+    ctx.restore();
+  }
+
+  function drawRipple(x, y, age) {
+    ctx.beginPath();
+    ctx.arc(x, y, 6 + age * 76, 0, Math.PI * 2);
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = `rgba(198,233,255,${.82 * (1 - age / .55)})`;
+    ctx.stroke();
+  }
+
+  function drawNote(x, y, index, age) {
+    ctx.textAlign = 'center';
+    ctx.font = '600 12px system-ui, sans-serif';
+    const fade = 1 - age / .84;
+    ctx.lineWidth = 4;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = `rgba(16,26,46,${fade})`;
+    ctx.fillStyle = `rgba(250,253,255,${.6 * fade})`;
+    ctx.strokeText(notes[index], x, y - age * 23);
+    ctx.fillText(notes[index], x, y - age * 23);
+  }
+
+  function saveLevels() {
+    sizeRingButtons();
+    save('levels', JSON.stringify(ice.map(icicle => icicle.level)));
+  }
+
+  function sizeRingButtons() {
+    ringButtons.forEach((button, index) => {
+      button.style.height = lengthAt(ice[index].level) + 24 + 'px';
+    });
+  }
+
+  function strike(index, x = center(index), y = eave + ice[index].length * .55) {
+    const icicle = ice[index];
+    const note = 10 - icicle.level;
+    icicle.strike = time;
+    ring(pitches[note]);
+    ripples.push({ x, y, age: 0 });
+    if (!motion.matches) {
+      labels.push({ x: center(index), y: eave - 8, index: note, age: 0 });
+    }
+  }
+
+  function drip(index, size = 2.6) {
+    if (motion.matches) return;
+    const { length } = ice[index];
+    drops.push({ x: center(index) + pointAt(index, length), y: eave + length, speed: 20, size });
+  }
+
+  function mist(index, count) {
+    if (motion.matches) return;
+    const { length } = ice[index];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: center(index) + pointAt(index, length) + random(-4, 4), y: eave + length,
+        vx: random(-24, 24), vy: random(-58, -22), size: random(1.8, 3.7),
+        age: 0, life: random(.3, .65), shard: false,
+      });
+    }
+  }
+
+  function melt(index) {
+    const icicle = ice[index];
+    if (icicle.level === 1) {
+      sizzle(true);
+      icicle.strike = time;
+      const length = icicle.length;
+      ripples.push({ x: center(index) + pointAt(index, length), y: eave + length, age: 0 });
+      notify('tooShort');
+      return false;
+    }
+    icicle.level--;
+    sizzle(false);
+    mist(index, 7);
+    drip(index, 1.7);
+    saveLevels();
+    return true;
+  }
+
+  function snap(index) {
+    const icicle = ice[index];
+    if (!motion.matches && fragments.length < 3) {
+      fragments.push({
+        index, x: center(index), y: eave, length: icicle.length,
+        speed: 35, vx: random(-24, 24), angle: 0, spin: random(1.5, 3) * (index % 2 ? 1 : -1),
+      });
+    }
+    icicle.level = 2;
+    icicle.length = lengthAt(2);
+    crack();
+    shakeTime = .1;
+    snaps++;
+    save('snaps', String(snaps));
+    updateControls();
+    notify('snapped');
+  }
+
+  function growIce() {
+    const occupied = new Set(Array.from(holds.values(), hold => hold.index));
+    const available = ice.map((_, index) => index).filter(index => !occupied.has(index));
+    if (!available.length) {
+      growthTime = .2;
+      return;
+    }
+    const index = available[Math.floor(random(0, available.length))];
+    if (ice[index].level === 10) snap(index);
+    else {
+      drip(index);
+      dropSound();
+      ice[index].level++;
+    }
+    saveLevels();
+    growthTime = nextGrowth();
+  }
+
+  function shatter(piece) {
+    const x = piece.x + Math.sin(-piece.angle) * piece.length;
+    for (let i = 0; i < 19; i++) {
+      particles.push({
+        x, y: height - 2, vx: random(-110, 110), vy: random(-160, -28),
+        size: random(1.5, 5), age: 0, life: random(.26, .66), shard: true,
+      });
+    }
+  }
+
+  function advance(list, step) {
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (step(list[i])) list.splice(i, 1);
+    }
+  }
+
+  function update(delta) {
+    time += delta;
+    if (!demo) {
+      for (const flake of snow) {
+        flake.y += flake.speed * delta;
+        if (flake.y > height + 4) {
+          flake.y = -4;
+          flake.x = random(0, width);
+        }
+      }
+    }
+    if (!running || demo) return;
+    if (playTime < 6) {
+      playTime += delta;
+      if (playTime >= 6) $('hint').classList.add('faded');
+    }
+    if (toastTime > 0) {
+      toastTime -= delta;
+      if (toastTime <= 0) {
+        $('toast').classList.add('quiet');
+        $('toast').textContent = '';
+      }
+    }
+    shakeTime -= delta;
+    resetTime -= delta;
+    for (const hold of holds.values()) {
+      if (hold.index < 0 || hold.done) continue;
+      hold.elapsed += delta;
+      if (hold.elapsed + 1e-6 >= .6) {
+        hold.elapsed = Math.max(0, hold.elapsed - .6);
+        hold.done = !melt(hold.index);
+      }
+    }
+    if (growing) {
+      growthTime -= delta;
+      if (growthTime <= 0) growIce();
+    }
+    for (const icicle of ice) {
+      const target = lengthAt(icicle.level);
+      icicle.length = motion.matches ? target : target + (icicle.length - target) * Math.exp(-14 * delta);
+    }
+    advance(drops, drop => {
+      drop.speed += height * 1.65 * delta;
+      drop.y += drop.speed * delta;
+      return drop.y > height + 6;
+    });
+    advance(fragments, piece => {
+      piece.speed += height * 2.6 * delta;
+      piece.x += piece.vx * delta;
+      piece.y += piece.speed * delta;
+      piece.angle += piece.spin * delta;
+      const tip = piece.y + Math.max(0, Math.cos(piece.angle)) * piece.length;
+      if (tip < height) return false;
+      shatter(piece);
+      return true;
+    });
+    advance(particles, particle => {
+      particle.age += delta;
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+      if (particle.shard) particle.vy += 310 * delta;
+      return particle.age >= particle.life || particle.y > height + 5;
+    });
+    advance(ripples, ripple => (ripple.age += delta) >= .55);
+    advance(labels, label => (label.age += delta) >= .84);
+  }
+
+  function frame(now) {
+    frameId = 0;
+    if (document.hidden) return;
+    const delta = lastFrame === null ? 0 : Math.min(.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    update(delta);
+    render();
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function reset() {
+    releaseAll();
+    ice.forEach((icicle, index) => {
+      icicle.level = defaults[index];
+      icicle.length = lengthAt(icicle.level);
+      icicle.strike = -Infinity;
+    });
+    for (const effects of [drops, fragments, particles, ripples, labels]) effects.length = 0;
+    growthTime = nextGrowth();
+    shakeTime = 0;
+    resetTime = .12;
+    saveLevels();
+    notify('resetDone');
+  }
+
+  function toggleSound() {
+    sound = !sound;
+    if (master) master.gain.setValueAtTime(sound ? .18 : 0, audio.currentTime);
+    save('sound', sound ? '1' : '0');
+    updateControls();
+  }
+
+  function toggleGrowth() {
+    growing = !growing;
+    save('grow', growing ? '1' : '0');
+    updateControls();
+  }
+
+  function columnAt(x) {
+    const index = Math.floor((x - left) / column);
+    return index >= 0 && index < ice.length ? index : -1;
+  }
+
+  function hit(x, y) {
+    const index = columnAt(x);
+    if (index < 0 || y < eave - 12 || y > eave + ice[index].length + 12) return -1;
+    return index;
+  }
+
+  play.addEventListener('pointerdown', event => {
+    if (demo || event.button !== 0 || event.target.closest('button:not(.ring)')) return;
+    event.preventDefault();
+    begin();
+    const index = hit(event.clientX, event.clientY);
+    holds.set(event.pointerId, { index, elapsed: 0, done: false });
+    play.setPointerCapture(event.pointerId);
+    if (index >= 0) strike(index, event.clientX, event.clientY);
+  });
+
+  play.addEventListener('pointermove', event => {
+    const hold = holds.get(event.pointerId);
+    if (!hold) {
+      if (event.pointerType === 'mouse') {
+        play.style.cursor = hit(event.clientX, event.clientY) >= 0 ? 'pointer' : '';
+      }
+      return;
+    }
+    event.preventDefault();
+    const previous = hold.index;
+    const index = previous < 0 ? hit(event.clientX, event.clientY) : columnAt(event.clientX);
+    if (index === previous) return;
+    hold.index = index;
+    hold.elapsed = 0;
+    hold.done = false;
+    if (index < 0) return;
+    if (previous >= 0) {
+      const direction = Math.sign(index - previous);
+      for (let crossed = previous + direction; crossed !== index; crossed += direction) strike(crossed);
+    }
+    const y = Math.max(eave, Math.min(event.clientY, eave + ice[index].length));
+    strike(index, event.clientX, y);
+  });
+
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    play.addEventListener(type, event => {
+      if (type === 'pointerup' && holds.has(event.pointerId)) unlock();
+      release(event.pointerId);
+    });
+  }
+
+  function onControl(button, action) {
+    button.addEventListener('click', () => {
+      if (demo) return;
+      begin();
+      action();
+    });
+  }
+
+  const icicles = $('icicles');
+  icicles.setAttribute('aria-label', copy.icicles);
+  const ringButtons = ice.map((_, index) => {
+    const controls = document.createElement('div');
+    controls.className = 'icicle-controls';
+    const ringButton = document.createElement('button');
+    ringButton.type = 'button';
+    ringButton.className = 'ring';
+    ringButton.setAttribute('aria-label', copy.ringIcicle.replace('{n}', index + 1));
+    onControl(ringButton, () => strike(index));
+    const meltButton = document.createElement('button');
+    meltButton.type = 'button';
+    meltButton.className = 'melt';
+    meltButton.title = copy.meltIcicle.replace('{n}', index + 1);
+    meltButton.setAttribute('aria-label', meltButton.title);
+    onControl(meltButton, () => melt(index));
+    const droplet = document.createElement('span');
+    droplet.setAttribute('aria-hidden', 'true');
+    meltButton.append(droplet);
+    controls.append(ringButton, meltButton);
+    icicles.append(controls);
+    return ringButton;
+  });
+
+  $('startButton').addEventListener('click', begin);
+  onControl($('sound'), toggleSound);
+  onControl($('grow'), toggleGrowth);
+  onControl($('reset'), reset);
+
+  document.addEventListener('keydown', event => {
+    if (demo || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) return;
+    const key = /^Key[A-Z]$/.test(event.code) ? event.code.slice(3).toLowerCase() : event.key.toLowerCase();
+    const index = key.length === 1 ? keys.indexOf(key) : -1;
+    const activate = key === ' ' || key === 'enter';
+    const wasRunning = running;
+    if (index >= 0 || key === 'm' || key === 'r' ||
+        (activate && (!wasRunning || !event.target.closest?.('button')))) event.preventDefault();
+    begin();
+    if (event.repeat) return;
+    if (index >= 0) {
+      if (event.shiftKey) melt(index);
+      else strike(index);
+    } else if (key === 'm') toggleSound();
+    else if (key === 'r') reset();
+  });
+
+  window.addEventListener('blur', releaseAll);
+  window.addEventListener('resize', resize);
+  motion.addEventListener('change', resize);
+  document.addEventListener('visibilitychange', () => {
+    lastFrame = null;
+    if (document.hidden) {
+      releaseAll();
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    } else if (!frameId && !demo) {
+      frameId = requestAnimationFrame(frame);
+    }
+  });
+
+  updateControls();
+  if (demo) showPlay();
+  resize();
+  if (!demo && !document.hidden) frameId = requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
