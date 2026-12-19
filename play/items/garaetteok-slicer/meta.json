@@ -1,0 +1,20 @@
+{
+  "slug": "garaetteok-slicer",
+  "date": "2026-11-27",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "tags": { "ko": ["떡국", "가래떡", "새해"], "en": ["rice-cake", "new-year"] },
+  "ko": {
+    "title": "가래떡 썰기",
+    "desc": "밀려오는 가래떡을 딱 맞는 두께로 썰어 떡국 그릇을 채우세요. 너무 두껍거나 얇으면 떡이 망가져요. 몇 그릇 먹고 몇 살 더 먹을 수 있을까요?",
+    "howto": "화면 아무 곳이나 탭하거나 스페이스바를 누르면 칼이 내려와요. 떡이 알맞은 두께만큼 지나갔을 때 썰면 '완벽!'이에요. 너무 두껍거나 얇게 썰면 떡 하나를 잃고, 3개를 다 잃으면 끝나요. 잘 썬 떡 10개가 모이면 떡국 한 그릇이 돼요.",
+    "about": "새해 아침에 떡국을 먹으면 한 살 더 먹는다는 말이 있죠. 게임 속 나이는 재미로만 세어요. 비스듬히 썰면 떡이 동글동글 타원 모양이 돼요."
+  },
+  "en": {
+    "title": "Rice Cake Slice Rush",
+    "desc": "A long rice-cake log slides under your knife. Tap to slice it at just the right thickness and fill bowls of New Year soup. How many years older will you get?",
+    "howto": "Tap anywhere or press Space to bring the knife down. Slice when the log has moved just the right thickness past the blade for a Perfect. A slice that is too thick or too thin costs a life, and the game ends after 3. Every 10 good slices fill one bowl of soup.",
+    "about": "In Korea, people joke that eating a bowl of tteokguk on New Year's morning makes you one year older. The ages here are just for fun. Cutting at a slant is what gives the slices their oval shape."
+  }
+}
