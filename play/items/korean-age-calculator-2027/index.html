@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #fffaf2;
+    --ink: #222831;
+    --muted: #626979;
+    --accent: #ff7a59;
+    --line: #e7ded2;
+    --pill: #f1f3f7;
+    font-family: system-ui, sans-serif;
+    color: var(--ink);
+    background: #1f2a44;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 78% 10%, #ffffff10, transparent 58%),
+                linear-gradient(145deg, #1f2a44, #33406a);
+  }
+  .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .snow i {
+    position: absolute;
+    left: var(--left);
+    top: -6px;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: #fff;
+    opacity: var(--opacity);
+    animation: snowfall var(--time) var(--delay) linear infinite;
+  }
+  @keyframes snowfall { to { transform: translate(38px, calc(100dvh + 10px)); } }
+
+  .card {
+    position: relative;
+    width: min(94vw, 460px);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cfc5b9 transparent;
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 18px 58px #11192c75, 0 1px 0 #ffffffbf inset;
+    padding: 18px 22px 13px;
+  }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .calendar {
+    flex: 0 0 38px;
+    height: 38px;
+    position: relative;
+    border-radius: 11px;
+    background: #ffe6d9;
+    color: #a5422d;
+    display: grid;
+    place-items: center;
+  }
+  .calendar i {
+    position: relative;
+    width: 18px;
+    height: 16px;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    background: linear-gradient(currentColor, currentColor) left 4px / 100% 1px no-repeat;
+  }
+  .calendar i::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 3px;
+    width: 1.5px;
+    height: 5px;
+    border-radius: 1px;
+    background: currentColor;
+    box-shadow: 8px 0 currentColor;
+  }
+  .calendar i::after {
+    content: '';
+    position: absolute;
+    inset: 6px 4px 2px;
+    background: linear-gradient(currentColor, currentColor) center / 6px 1px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1px 6px no-repeat;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.16rem, 4.5vw, 1.53rem);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 810;
+    text-wrap: balance;
+  }
+  .sub { margin: 4px 0 0; font-size: .81rem; color: var(--muted); }
+  .fields { display: grid; grid-template-columns: 1fr 1.12fr; gap: 8px 10px; align-items: start; }
+  .field { min-width: 0; }
+  .field > label { display: block; margin: 0 0 4px 1px; font-size: .76rem; font-weight: 740; }
+  input, button { font: inherit; color: inherit; }
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid #8a8074;
+    background: #fffdfa;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="text"] { letter-spacing: .025em; font-weight: 650; }
+  input::placeholder { color: var(--muted); opacity: 1; font-weight: 450; }
+  input[aria-invalid="true"] { border-color: #bb4a43; }
+  .ref-controls { display: flex; gap: 4px; }
+  #today { flex: 0 0 auto; white-space: nowrap; padding-inline: 8px; }
+  input[type="date"] { padding-inline: 6px; }
+  input[type="date"]::-webkit-calendar-picker-indicator { margin: 0; padding: 0; cursor: pointer; }
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 11px;
+    background: #f0e9de;
+    font-size: .81rem;
+    font-weight: 740;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:hover:not(:disabled) { filter: brightness(.965); }
+  button:active:not(:disabled) { filter: brightness(.92); }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid #405480; outline-offset: 2px; }
+  .helper { margin: 5px 1px 0; color: var(--muted); font-size: .76rem; }
+  .helper:empty { margin: 0; }
+  .helper.error { color: #a62e30; }
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    width: fit-content;
+    padding-inline: 2px 10px;
+    color: var(--muted);
+    font-size: .81rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .remember input { margin: 0; width: 16px; height: 16px; accent-color: #a5422d; }
+
+  .result { display: flex; flex-direction: column; gap: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .result-body { transition: filter 150ms ease; }
+  .result.stale .result-body { filter: grayscale(1); }
+  .result.reveal { animation: reveal 150ms ease both; }
+  @keyframes reveal { from { opacity: 0; } }
+  .hero {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    isolation: isolate;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .hero .chip-line { position: relative; padding-left: 0; }
+  .hero .info-button { position: absolute; left: 100%; }
+  h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    font-size: .94rem;
+    font-weight: 760;
+  }
+  .age-number {
+    display: grid;
+    place-items: center;
+    min-width: 90px;
+    min-height: 90px;
+    padding: 0 8px 4px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 78%, #ffe5d8, #fff6eb 76%);
+    box-shadow: 0 0 0 4px #ff7a591a;
+    font-size: 64px;
+    font-weight: 825;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.075em;
+    line-height: 1;
+  }
+  .info-button {
+    padding: 0;
+    background: transparent;
+    font-size: 1rem;
+    color: #535c73;
+  }
+  .info-button[aria-expanded="true"] { color: #913b28; }
+  .info-button:focus-visible { outline-offset: -4px; }
+  .info-text { margin: 0; padding: 2px 10px 6px; font-size: .76rem; line-height: 1.35; color: #535c73; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+  .chip { min-width: 0; background: var(--pill); border-radius: 22px; }
+  .chip-line { display: flex; align-items: center; justify-content: space-between; gap: 1px; padding-left: 12px; }
+  .chip-line > span { font-size: .81rem; font-weight: 750; }
+
+  .details { display: grid; gap: 6px; }
+  .zodiac { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .animal-icon {
+    flex: 0 0 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: #f6edde;
+    border-radius: 11px;
+    font-size: 1.2rem;
+  }
+  .animal-icon.pop { animation: pop 240ms ease-out; }
+  @keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
+  .zodiac-name, .detail-main { font-size: .83rem; font-weight: 730; }
+  .note { margin: 2px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.35; }
+  .ribbon {
+    justify-self: start;
+    border-radius: 4px 10px 10px 4px;
+    background: #f3e9d2;
+    color: #725628;
+    box-shadow: 3px 0 #8a6d3b inset;
+    padding: 4px 10px;
+    font-size: .76rem;
+    font-weight: 750;
+  }
+  .date-lines { display: grid; gap: 4px; padding: 6px 0 0; border-top: 1px solid var(--line); }
+  .date-lines p { margin: 0; }
+  .date-lines .note { margin-top: 2px; }
+  .new-year {
+    margin-top: 3px;
+    border: 1px solid #e1e4ee;
+    border-radius: 12px;
+    padding: 8px 11px;
+    background: #ecedf6;
+    color: #293652;
+  }
+  .year-head { font-size: .74rem; font-weight: 740; margin: 0; }
+  .year-line { margin: 1px 0 0; font-size: .95rem; font-weight: 800; }
+  .actions { order: 1; display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+  .copy { background: var(--accent); color: #291e1a; }
+  .copy:disabled { background: #e8e2d9; color: #626979; }
+  .reset { padding-inline: 17px; }
+  footer { margin-top: 8px; text-align: center; color: var(--muted); font-size: .72rem; }
+  .lock {
+    position: relative;
+    display: inline-block;
+    width: 9px;
+    height: 7px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    margin-right: 3px;
+  }
+  .lock::before {
+    content: '';
+    position: absolute;
+    inset: -5px 1px 5px;
+    border: 1px solid currentColor;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .confetti i {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 6px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color);
+    animation: burst 1s cubic-bezier(.1,.65,.4,1) both;
+  }
+  @keyframes burst {
+    0% { transform: scale(.4); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--spin)); opacity: 0; }
+  }
+
+  @media (max-width: 390px) {
+    .fields { grid-template-columns: 1fr; gap: 7px; }
+    input[type="date"] { height: 46px; }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      box-sizing: content-box;
+      width: 16px;
+      height: 16px;
+      padding: 14px;
+    }
+  }
+  @media (max-width: 340px) {
+    .card { padding: 14px; }
+    .age-number { font-size: 52px; min-width: 76px; min-height: 76px; }
+    .chips { grid-template-columns: 1fr; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow, .confetti { display: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  html.paused .snow i { animation-play-state: paused; }
+</style>
+</head>
+<body>
+  <div id="snow" class="snow" aria-hidden="true"></div>
+  <main class="card">
+    <header>
+      <span class="calendar" aria-hidden="true"><i></i></span>
+      <div>
+        <h1 data-text="appTitle"></h1>
+        <p class="sub" data-text="sub"></p>
+      </div>
+    </header>
+    <div class="fields">
+      <div class="field">
+        <label for="birth" data-text="birthLabel"></label>
+        <input id="birth" type="text" inputmode="numeric" maxlength="10" autocomplete="off"
+               spellcheck="false" aria-describedby="helper">
+        <p id="helper" class="helper" role="status" hidden></p>
+      </div>
+      <div class="field">
+        <label for="reference" data-text="refLabel"></label>
+        <div class="ref-controls">
+          <input id="reference" type="date" aria-describedby="ref-error">
+          <button id="today" type="button" data-text="today"></button>
+        </div>
+        <p id="ref-error" class="helper error" role="status"></p>
+      </div>
+    </div>
+    <label class="remember">
+      <input id="remember" type="checkbox">
+      <span data-text="remember"></span>
+    </label>
+    <p id="age-status" class="sr-only" role="status"></p>
+    <section id="result" class="result" hidden>
+      <div class="actions">
+        <button id="copy" class="copy" type="button" data-text="copy"></button>
+        <button id="reset" class="reset" type="button" data-text="reset"></button>
+        <span id="copy-status" class="sr-only" role="status"></span>
+      </div>
+      <div class="result-body">
+        <div class="hero">
+          <div id="confetti" class="confetti" aria-hidden="true"></div>
+          <div class="chip-line">
+            <h2 id="man-age"><span id="age-before"></span><span id="age-number" class="age-number"></span><span id="age-after"></span></h2>
+            <button class="info-button" type="button" aria-expanded="false" aria-controls="man-info">ⓘ</button>
+          </div>
+          <p id="man-info" class="info-text" data-text="manInfo" hidden></p>
+        </div>
+        <div class="chips">
+          <div class="chip">
+            <div class="chip-line">
+              <span id="year-age"></span>
+              <button class="info-button" type="button" aria-expanded="false" aria-controls="year-info">ⓘ</button>
+            </div>
+            <p id="year-info" class="info-text" data-text="yearInfo" hidden></p>
+          </div>
+          <div class="chip">
+            <div class="chip-line">
+              <span id="count-age"></span>
+              <button class="info-button" type="button" aria-expanded="false" aria-controls="count-info">ⓘ</button>
+            </div>
+            <p id="count-info" class="info-text" data-text="countInfo" hidden></p>
+          </div>
+        </div>
+        <div class="details">
+          <div class="zodiac">
+            <span id="animal-icon" class="animal-icon" aria-hidden="true"></span>
+            <div>
+              <div id="zodiac-name" class="zodiac-name"></div>
+              <p id="zodiac-note" class="note" data-text="zodiacNote" hidden></p>
+            </div>
+          </div>
+          <div id="sheep" class="ribbon" data-text="sheep" hidden></div>
+          <div class="date-lines">
+            <div>
+              <p id="birthday" class="detail-main"></p>
+              <p id="leap" class="note" data-text="leapNote" hidden></p>
+            </div>
+            <p id="lived" class="detail-main"></p>
+          </div>
+          <div class="new-year">
+            <p id="new-year-head" class="year-head"></p>
+            <p id="new-year-line" class="year-line"></p>
+            <p class="note" data-text="newYearTip"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span class="lock" aria-hidden="true"></span>
+      <span data-text="foot"></span>
+    </footer>
+  </main>
+<script>
+  const strings = {
+    ko: {
+      appTitle: '만 나이 계산기 2027',
+      sub: '생년월일 8자리만 넣으면 끝',
+      birthLabel: '생년월일',
+      birthPh: '19950314',
+      refLabel: '기준일',
+      today: '오늘',
+      remember: '이 기기에 기억하기',
+      manAge: '만 {n}세',
+      yearAge: '연 나이 {n}세',
+      countAge: '세는 나이 {n}세',
+      manInfo: '생일이 지날 때마다 한 살. 법·행정의 기본 기준이에요.',
+      yearInfo: '올해 연도 − 태어난 연도. 술·담배(청소년보호법), 병역 등에 써요.',
+      countInfo: '태어나면 1살, 새해마다 한 살. 예전 일상에서 쓰던 방식이에요.',
+      zodiac: '{gan}{ji}년생 {animal}띠',
+      zodiacNote: '1~2월생은 설날·입춘 기준으로 보면 앞 해 띠일 수 있어요',
+      nextBday: '다음 생일 {date}({wd}) · D-{n}',
+      bdayToday: '오늘 생일이에요! 축하해요 🎂',
+      leapNote: '평년엔 3월 1일에 나이가 바뀌어요',
+      lived: '오늘까지 {n}일째 살고 있어요',
+      bornToday: '오늘 태어났어요! 환영해요 👶',
+      newYearHead: '{y}년 1월 1일 기준',
+      newYearLine: '만 {a}세 · 세는 나이 {b}세',
+      newYearTip: '연 나이와 세는 나이는 1월 1일에 한 살 늘어요. 만 나이는 생일에 한 살 늘어서, 1월 1일생은 새해 첫날에 만 나이도 바뀌어요.',
+      sheep: '2027 정미년 주인공 🐑',
+      copy: '결과 복사',
+      reset: '초기화',
+      copied: '복사했어요',
+      copyFail: '복사하지 못했어요',
+      sixDigitHint: '{yyyy}년으로 계산했어요',
+      errors: {
+        format: '8자리 숫자로 입력해 주세요 (예: 19950314)',
+        date: '없는 날짜예요',
+        future: '기준일보다 뒤의 날짜예요',
+        range: '1900년 이후 날짜를 입력해 주세요'
+      },
+      foot: '계산은 이 기기에서만 해요',
+      shareBirthday: '다음 생일 D-{n}',
+      animals: ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'],
+      stems: [...'갑을병정무기경신임계'],
+      branches: [...'자축인묘진사오미신유술해'],
+      weekdays: [...'일월화수목금토']
+    },
+    en: {
+      appTitle: 'Korean Age Calculator 2027',
+      sub: 'Just type your birth date',
+      birthLabel: 'Date of birth',
+      birthPh: '19950314',
+      refLabel: 'Reference date',
+      today: 'Today',
+      remember: 'Remember on this device',
+      manAge: 'Age {n}',
+      yearAge: 'Year age {n}',
+      countAge: 'Old Korean age {n}',
+      manInfo: '+1 on each birthday. The default in Korean law since 2023.',
+      yearInfo: 'Current year − birth year. Used for alcohol/tobacco rules and military service.',
+      countInfo: '1 at birth, +1 every New Year. The old everyday way.',
+      zodiac: 'Born in a {gan}{ji} year · {animal}',
+      zodiacNote: "Born in Jan–Feb? By Lunar New Year or Ipchun, your sign may be the previous year's.",
+      nextBday: 'Next birthday {date} ({wd}) · D-{n}',
+      bdayToday: "It's your birthday today! 🎂",
+      leapNote: 'In common years your age changes on Mar 1',
+      lived: "You've been alive for {n} days",
+      bornToday: 'Born today! Welcome 👶',
+      newYearHead: 'On Jan 1, {y}',
+      newYearLine: 'Age {a} · Old Korean age {b}',
+      newYearTip: 'Year age and old Korean age both go up on Jan 1. International age goes up on your birthday, so it also rises on New Year’s Day if you were born on Jan 1.',
+      sheep: 'Star of 2027, the Year of the Sheep 🐑',
+      copy: 'Copy result',
+      reset: 'Reset',
+      copied: 'Copied',
+      copyFail: 'Could not copy',
+      sixDigitHint: 'Read as {yyyy}',
+      errors: {
+        format: 'Please enter 8 digits (e.g. 19950314)',
+        date: "That date doesn't exist",
+        future: "That's after the reference date",
+        range: 'Please use a date from 1900 on'
+      },
+      foot: 'Calculated on this device only',
+      shareBirthday: 'Next birthday D-{n}',
+      animals: ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Sheep', 'Monkey', 'Rooster', 'Dog', 'Pig'],
+      stems: ['Gap', 'Eul', 'Byeong', 'Jeong', 'Mu', 'Gi', 'Gyeong', 'Sin', 'Im', 'Gye'],
+      branches: ['ja', 'chuk', 'in', 'myo', 'jin', 'sa', 'o', 'mi', 'sin', 'yu', 'sul', 'hae'],
+      weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    }
+  };
+
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('lang');
+  const lang = requested === 'ko' || requested === 'en'
+    ? requested : navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  const words = strings[lang];
+  const $ = (id) => document.getElementById(id);
+  const fill = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const emoji = [...'🐭🐮🐯🐰🐲🐍🐴🐑🐵🐔🐶🐷'];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const numberFormat = new Intl.NumberFormat(lang);
+  const englishDate = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+  });
+
+  document.documentElement.lang = lang;
+  document.title = words.appTitle;
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = words[node.dataset.text];
+
+  const birthInput = $('birth');
+  const refInput = $('reference');
+  const remember = $('remember');
+  const result = $('result');
+  const helper = $('helper');
+  const copyButton = $('copy');
+  const ageNumber = $('age-number');
+  const [ageBefore, ageAfter] = words.manAge.split('{n}');
+  $('age-before').textContent = ageBefore;
+  $('age-after').textContent = ageAfter;
+  birthInput.placeholder = words.birthPh;
+
+  const dayMs = 86400000;
+  const pad = (n) => String(n).padStart(2, '0');
+  const modulo = (n, size) => ((n % size) + size) % size;
+
+  function dateAt(y, m, d) {
+    return { y, m, d, time: Date.UTC(y, m - 1, d) };
+  }
+
+  function localToday() {
+    const now = new Date();
+    return dateAt(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
+  function iso(date, separator = '-') {
+    return [String(date.y).padStart(4, '0'), pad(date.m), pad(date.d)].join(separator);
+  }
+
+  function daysBetween(first, last) {
+    return (last.time - first.time) / dayMs;
+  }
+
+  function ageAt(birth, ref) {
+    const year = ref.y - birth.y;
+    const beforeBirthday = ref.m * 100 + ref.d < birth.m * 100 + birth.d;
+    return { man: year - Number(beforeBirthday), year, count: year + 1 };
+  }
+
+  function birthdayIn(birth, year) {
+    const date = dateAt(year, birth.m, birth.d);
+    if (birth.m === 2 && birth.d === 29 && new Date(date.time).getUTCMonth() === 2) {
+      return { date: dateAt(year, 3, 1), leap: true };
+    }
+    return { date, leap: false };
+  }
+
+  function calculate(birth, ref) {
+    let next = birthdayIn(birth, ref.y);
+    if (next.date.time < ref.time) next = birthdayIn(birth, ref.y + 1);
+    return {
+      ...ageAt(birth, ref),
+      birth,
+      ref,
+      stem: modulo(birth.y - 4, 10),
+      branch: modulo(birth.y - 4, 12),
+      next,
+      countdown: daysBetween(ref, next.date),
+      lived: daysBetween(birth, ref),
+      newYear: ref.y + 1,
+      newAges: ageAt(birth, dateAt(ref.y + 1, 1, 1))
+    };
+  }
+
+  function parseBirth(digits, ref, currentYear) {
+    const short = digits.length === 6;
+    if (!short && digits.length !== 8) return { error: 'format' };
+    const yy = Number(digits.slice(0, 2));
+    const y = short ? (yy > currentYear % 100 ? 1900 : 2000) + yy : Number(digits.slice(0, 4));
+    const m = Number(digits.slice(-4, -2));
+    const d = Number(digits.slice(-2));
+    if (y < 1900) return { error: 'range' };
+    const birth = dateAt(y, m, d);
+    const roundTrip = new Date(birth.time);
+    if (roundTrip.getUTCFullYear() !== y || roundTrip.getUTCMonth() !== m - 1 || roundTrip.getUTCDate() !== d) {
+      return { error: 'date' };
+    }
+    if (birth.time > ref.time) return { error: 'future' };
+    return { birth, short };
+  }
+
+  function zodiacText(data) {
+    return fill('zodiac', {
+      gan: words.stems[data.stem], ji: words.branches[data.branch], animal: words.animals[data.branch]
+    });
+  }
+
+  function shareText(data) {
+    const ages = [fill('manAge', { n: data.man }), fill('yearAge', { n: data.year }), fill('countAge', { n: data.count })];
+    return [
+      '🎂 ' + ages.join(' · '),
+      zodiacText(data) + ' ' + emoji[data.branch],
+      fill('shareBirthday', { n: data.countdown }),
+      'play.mesisi.net'
+    ].join(' / ');
+  }
+
+  const demo = location.hash === '#demo' || params.get('thumb') === '1';
+  let today = localToday();
+  let useToday = !demo;
+  let currentResult = null;
+  let lastResult = null;
+  let frame = 0;
+  let copyTimer = 0;
+  let copyAttempt = 0;
+
+  function storeBirth(parsed) {
+    try {
+      if (!remember.checked) return;
+      if (parsed.birth) localStorage.setItem('kac:birth', iso(parsed.birth, ''));
+      else if (!birthInput.value) localStorage.removeItem('kac:birth');
+    } catch {}
+  }
+
+  function formatBirth(digits) {
+    const yearLength = digits.length === 6 ? 2 : 4;
+    return [digits.slice(0, yearLength), digits.slice(yearLength, yearLength + 2), digits.slice(yearLength + 2)]
+      .filter(Boolean).join('.');
+  }
+
+  function setBirth(digits) {
+    birthInput.value = formatBirth(digits);
+  }
+
+  function refDate() {
+    if (refInput.validity.badInput) return { error: 'date' };
+    if (!refInput.value) return { date: today };
+    const [y, m, d] = refInput.value.split('-').map(Number);
+    if (y < 1900) return { error: 'range' };
+    // The next birthday can fall anywhere in the following year.
+    if (!Number.isFinite(dateAt(y + 1, 12, 31).time)) return { error: 'date' };
+    return { date: dateAt(y, m, d) };
+  }
+
+  function finishAge() {
+    cancelAnimationFrame(frame);
+    if (lastResult) ageNumber.textContent = lastResult.man;
+  }
+
+  function animateAge(age) {
+    cancelAnimationFrame(frame);
+    ageNumber.textContent = motion.matches || document.hidden ? age : 0;
+    if (motion.matches || document.hidden || age === 0) return;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / 400));
+      ageNumber.textContent = Math.round(age * (1 - (1 - progress) ** 3));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function celebrate() {
+    if (motion.matches || document.hidden) return;
+    const colors = ['#ff7a59', '#e9b94f', '#6f86be', '#78a69b', '#c579a5'];
+    const particles = Array.from({ length: 30 }, (_, index) => {
+      const particle = document.createElement('i');
+      const angle = index * Math.PI * 2 / 30;
+      const radius = 45 + index * 17 % 62;
+      particle.style.setProperty('--x', Math.round(Math.cos(angle) * radius) + 'px');
+      particle.style.setProperty('--y', Math.round(Math.sin(angle) * radius * .55) + 'px');
+      particle.style.setProperty('--spin', (index % 2 ? 1 : -1) * (110 + index * 16) + 'deg');
+      particle.style.setProperty('--color', colors[index % colors.length]);
+      particle.addEventListener('animationend', () => particle.remove(), { once: true });
+      return particle;
+    });
+    $('confetti').replaceChildren(...particles);
+  }
+
+  function render(data) {
+    const wasHidden = result.hidden;
+    const previous = lastResult;
+    const newBirth = !previous || previous.birth.time !== data.birth.time;
+    result.hidden = false;
+    result.classList.toggle('reveal', wasHidden);
+    result.classList.remove('stale');
+    copyButton.disabled = false;
+
+    $('man-age').setAttribute('aria-label', fill('manAge', { n: data.man }));
+    if (newBirth || previous.man !== data.man) animateAge(data.man);
+    else if (motion.matches) ageNumber.textContent = data.man;
+    $('year-age').textContent = fill('yearAge', { n: data.year });
+    $('count-age').textContent = fill('countAge', { n: data.count });
+
+    $('animal-icon').textContent = emoji[data.branch];
+    if (newBirth) {
+      const icon = $('animal-icon');
+      icon.classList.remove('pop');
+      requestAnimationFrame(() => icon.classList.add('pop'));
+    }
+    $('zodiac-name').textContent = zodiacText(data);
+    $('zodiac-note').hidden = data.birth.m > 2;
+    $('sheep').hidden = data.branch !== 7;
+
+    const next = data.next.date;
+    const displayDate = lang === 'ko' ? iso(next, '.') : englishDate.format(next.time);
+    $('birthday').textContent = data.countdown === 0 ? words.bdayToday : fill('nextBday', {
+      date: displayDate, wd: words.weekdays[new Date(next.time).getUTCDay()], n: data.countdown
+    });
+    $('leap').hidden = !data.next.leap;
+    $('lived').textContent = data.lived === 0 ? words.bornToday : fill('lived', { n: numberFormat.format(data.lived) });
+    $('new-year-head').textContent = fill('newYearHead', { y: data.newYear });
+    $('new-year-line').textContent = fill('newYearLine', { a: data.newAges.man, b: data.newAges.count });
+    if (data.countdown === 0 && (newBirth || previous.countdown !== 0 || previous.next.date.time !== next.time)) {
+      celebrate();
+    }
+    lastResult = data;
+  }
+
+  function update({ showEmpty = false, persist = false } = {}) {
+    const digits = birthInput.value.replace(/\D/g, '');
+    const { date: ref, error: refError } = refDate();
+    const refMessage = refError ? words.errors[refError] : '';
+    if ($('ref-error').textContent !== refMessage) $('ref-error').textContent = refMessage;
+    refInput.setAttribute('aria-invalid', String(Boolean(refError)));
+    const parsed = ref ? parseBirth(digits, ref, today.y) : {};
+    const error = (digits || showEmpty) && parsed.error;
+    helper.hidden = !error && !parsed.short;
+    helper.classList.toggle('error', Boolean(error));
+    helper.textContent = error ? words.errors[error] : parsed.short ? fill('sixDigitHint', { yyyy: parsed.birth.y }) : '';
+    birthInput.setAttribute('aria-invalid', String(Boolean(error)));
+    if (persist) storeBirth(parsed);
+    const previous = currentResult;
+    currentResult = parsed.birth ? calculate(parsed.birth, ref) : null;
+    if (currentResult) {
+      render(currentResult);
+      if (!previous || previous.birth.time !== currentResult.birth.time || previous.ref.time !== ref.time) {
+        $('age-status').textContent = fill('manAge', { n: currentResult.man });
+      }
+    } else if (lastResult) {
+      finishAge();
+      result.classList.add('stale');
+      copyButton.disabled = true;
+    }
+    if (!currentResult && $('age-status').textContent) $('age-status').textContent = '';
+  }
+
+  function reformat(digits, caretDigits) {
+    setBirth(digits.slice(0, 8));
+    let caret = 0;
+    let seen = 0;
+    while (caret < birthInput.value.length && seen < caretDigits) {
+      if (birthInput.value[caret] !== '.') seen++;
+      caret++;
+    }
+    birthInput.setSelectionRange(caret, caret);
+    update({ showEmpty: true, persist: true });
+  }
+
+  birthInput.addEventListener('input', () => {
+    const value = birthInput.value;
+    const caretDigits = value.slice(0, birthInput.selectionStart).replace(/\D/g, '').length;
+    reformat(value.replace(/\D/g, ''), caretDigits);
+  });
+
+  birthInput.addEventListener('beforeinput', (event) => {
+    const { selectionStart: start, selectionEnd: end, value } = birthInput;
+    if (start !== end) return;
+    const back = event.inputType === 'deleteContentBackward' && value[start - 1] === '.';
+    const forward = event.inputType === 'deleteContentForward' && value[start] === '.';
+    if (!back && !forward) return;
+    event.preventDefault();
+    const digitIndex = value.slice(0, start).replace(/\D/g, '').length - Number(back);
+    const digits = value.replace(/\D/g, '');
+    reformat(digits.slice(0, digitIndex) + digits.slice(digitIndex + 1), digitIndex);
+  });
+
+  birthInput.addEventListener('paste', (event) => {
+    const pasted = event.clipboardData.getData('text').trim();
+    event.preventDefault();
+    const separated = pasted.match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})$/);
+    if (separated || /^\d{6}(?:\d{2})?$/.test(pasted)) {
+      const digits = separated ? separated[1] + pad(separated[2]) + pad(separated[3]) : pasted;
+      reformat(digits, digits.length);
+    } else if (!currentResult) update({ showEmpty: true });
+  });
+
+  refInput.addEventListener('input', () => {
+    useToday = !refInput.value;
+    update();
+  });
+  $('today').addEventListener('click', () => {
+    useToday = true;
+    refInput.value = iso(today);
+    update();
+  });
+
+  remember.addEventListener('change', () => {
+    try {
+      localStorage.setItem('kac:remember', remember.checked ? '1' : '0');
+      if (!remember.checked) localStorage.removeItem('kac:birth');
+    } catch {}
+    if (remember.checked) update({ persist: true });
+  });
+
+  const infoButtons = [...document.querySelectorAll('.info-button')];
+  for (const button of infoButtons) {
+    const info = $(button.getAttribute('aria-controls'));
+    button.setAttribute('aria-label', info.textContent);
+    button.addEventListener('click', () => {
+      info.hidden = !info.hidden;
+      button.setAttribute('aria-expanded', String(!info.hidden));
+    });
+  }
+
+  async function copyResult() {
+    if (!currentResult) return;
+    const text = shareText(currentResult);
+    const attempt = ++copyAttempt;
+    let label;
+    try {
+      await navigator.clipboard.writeText(text);
+      label = words.copied;
+    } catch {
+      label = words.copyFail;
+    }
+    if (attempt !== copyAttempt) return;
+    clearTimeout(copyTimer);
+    copyButton.textContent = label;
+    $('copy-status').textContent = label;
+    copyTimer = setTimeout(() => {
+      copyButton.textContent = words.copy;
+      $('copy-status').textContent = '';
+    }, 1500);
+  }
+
+  copyButton.addEventListener('click', copyResult);
+  $('reset').addEventListener('click', () => {
+    setBirth('');
+    useToday = true;
+    refInput.value = iso(today);
+    finishAge();
+    lastResult = null;
+    result.hidden = true;
+    $('confetti').replaceChildren();
+    copyAttempt++;
+    clearTimeout(copyTimer);
+    copyButton.textContent = words.copy;
+    $('copy-status').textContent = '';
+    for (const button of infoButtons) {
+      button.setAttribute('aria-expanded', 'false');
+      $(button.getAttribute('aria-controls')).hidden = true;
+    }
+    update({ persist: true });
+    birthInput.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === 'Enter' && event.target === birthInput) {
+      event.preventDefault();
+      birthInput.blur();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      setBirth('');
+      update({ persist: true });
+      birthInput.focus();
+    } else if (event.key.toLowerCase() === 'c' && !event.target.matches?.('input, textarea, select, [contenteditable]')) {
+      copyResult();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    document.documentElement.classList.toggle('paused', document.hidden);
+    if (document.hidden) {
+      finishAge();
+      $('confetti').replaceChildren();
+      return;
+    }
+    today = localToday();
+    if (useToday && refInput.value) refInput.value = iso(today);
+    update();
+  });
+
+  motion.addEventListener('change', () => {
+    if (motion.matches) {
+      finishAge();
+      $('confetti').replaceChildren();
+    }
+  });
+
+  for (let index = 0; index < 30; index++) {
+    const flake = document.createElement('i');
+    flake.style.setProperty('--left', (index * 37 % 101) + '%');
+    flake.style.setProperty('--size', (2 + index % 4) + 'px');
+    flake.style.setProperty('--opacity', (.18 + index % 6 * .09).toFixed(2));
+    flake.style.setProperty('--time', (13 + index * 7 % 18) + 's');
+    flake.style.setProperty('--delay', -(index * 11 % 30) + 's');
+    $('snow').append(flake);
+  }
+
+  refInput.value = demo ? '2026-11-27' : iso(today);
+  if (demo) {
+    setBirth('19950314');
+  } else {
+    try {
+      remember.checked = localStorage.getItem('kac:remember') === '1';
+      const saved = remember.checked ? localStorage.getItem('kac:birth') : '';
+      if (/^\d{8}$/.test(saved)) setBirth(saved);
+    } catch {}
+  }
+  update();
+
+  function selfTest() {
+    const check = (label, passed) => {
+      if (!passed) throw new Error('Self-test failed: ' + label);
+    };
+    const example = calculate(dateAt(1995, 3, 14), dateAt(2026, 11, 27));
+    check('demo ages', example.man === 31 && example.year === 31 && example.count === 32);
+    check('demo zodiac', example.stem === 1 && example.branch === 11);
+    check('demo birthday', iso(example.next.date) === '2027-03-14' && new Date(example.next.date.time).getUTCDay() === 0 && example.countdown === 107);
+    check('demo days lived', example.lived === 11581);
+    check('next New Year', example.newYear === 2027 && example.newAges.man === 31 && example.newAges.count === 33);
+    const leapBirth = dateAt(2000, 2, 29);
+    const beforeLeap = calculate(leapBirth, dateAt(2027, 2, 28));
+    check('before common-year birthday', beforeLeap.man === 26 && beforeLeap.year === 27 && beforeLeap.count === 28 && beforeLeap.next.leap && iso(beforeLeap.next.date) === '2027-03-01');
+    const onLeap = calculate(leapBirth, dateAt(2027, 3, 1));
+    check('on common-year birthday', onLeap.man === 27 && onLeap.year === 27 && onLeap.count === 28 && onLeap.countdown === 0);
+    const winter = calculate(dateAt(2008, 12, 31), dateAt(2027, 1, 1));
+    check('end-of-year birth', winter.man === 18 && winter.year === 19 && winter.count === 20);
+    const sheep = calculate(dateAt(2015, 1, 10), dateAt(2027, 1, 1));
+    check('early-year sheep', sheep.stem === 1 && sheep.branch === 7 && sheep.birth.m <= 2);
+    const newborn = calculate(dateAt(2026, 11, 27), dateAt(2026, 11, 27));
+    check('newborn', newborn.man === 0 && newborn.year === 0 && newborn.count === 1 && newborn.lived === 0);
+    check('input validation', parseBirth('20230231', today, today.y).error === 'date' &&
+      parseBirth('19951301', today, today.y).error === 'date' && parseBirth('18991231', today, today.y).error === 'range');
+    check('short year pivot', parseBirth('950314', dateAt(2027, 1, 1), 2026).birth.y === 1995 &&
+      parseBirth('260314', dateAt(2027, 1, 1), 2026).birth.y === 2026);
+    console.info('Korean Age Calculator: self-tests passed');
+  }
+
+  if (location.hash === '#test') selfTest();
+</script>
+</body>
+</html>

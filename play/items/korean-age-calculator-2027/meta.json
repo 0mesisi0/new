@@ -1,0 +1,21 @@
+{
+  "slug": "korean-age-calculator-2027",
+  "date": "2026-11-27",
+  "category": "tools",
+  "kind": "tool",
+  "aspect": "3/4",
+  "ko": {
+    "title": "만 나이 계산기 2027 · 띠 계산",
+    "desc": "생년월일만 넣으면 만 나이·연 나이·세는 나이와 띠, 다음 생일 D-day를 한 번에 보여 줘요. 2027년 새해에 진짜 몇 살인지도 바로 확인하세요.",
+    "howto": "생년월일 8자리(예: 19950314)를 입력하면 바로 계산돼요. 기준일을 바꾸면 그날 기준 나이를 볼 수 있어요. '결과 복사'로 친구에게 보내 보세요.",
+    "about": "2023년 6월 28일부터 법과 행정에서는 만 나이를 써요. 다만 청소년보호법(술·담배)이나 병역처럼 연 나이를 쓰는 예외도 있어요. 입력한 생년월일은 이 기기 밖으로 나가지 않아요.",
+    "tags": ["만 나이", "나이 계산기", "띠"]
+  },
+  "en": {
+    "title": "Korean Age Calculator 2027",
+    "desc": "Enter your birth date to see your international age, year age and old Korean age, plus your zodiac animal, next-birthday countdown and age on Jan 1, 2027.",
+    "howto": "Type your birth date as 8 digits (e.g. 19950314) and results appear instantly. Change the reference date to see your age on any day. Use \"Copy result\" to share.",
+    "about": "Since June 28, 2023, Korean law and administration use international age. Some rules, such as youth protection (alcohol, tobacco) and military service, still use year age. Your birth date never leaves this device.",
+    "tags": ["korean age", "age calculator", "zodiac"]
+  }
+}
