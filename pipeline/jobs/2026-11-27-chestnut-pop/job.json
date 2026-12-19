@@ -2,11 +2,11 @@
   "id": "2026-11-27-chestnut-pop",
   "site": "play",
   "slug": "chestnut-pop",
-  "status": "queued",
-  "stage": "design",
-  "attempts": 1,
+  "status": "failed",
+  "stage": "review",
+  "attempts": 3,
   "maxAttempts": 3,
-  "owner": "claude",
+  "owner": "codex",
   "pr": null,
   "artifacts": {
     "research": "01-research.md",
@@ -24,6 +24,40 @@
       "stage": "idea",
       "status": "approved",
       "by": "claude-opus"
+    },
+    {
+      "at": "2026-12-19T05:53:18.649Z",
+      "stage": "review",
+      "status": "running",
+      "by": "codex"
+    },
+    {
+      "at": "2026-12-19T05:53:28.522Z",
+      "stage": "review",
+      "status": "retry",
+      "by": "codex",
+      "error": "codex exited with 1: nnerHTML with user input).\n\nReply with ONLY a Markdown document:\n\"# Review 2026-11-27-chestnut-pop\", then \"## Blocking\" (numbered list, or \"None\"), \"## Improvements\" (numbered list), \"## Verdict\" with exactly PASS or CHANGES.\r\n\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM.\ntokens used\n20,139"
+    },
+    {
+      "at": "2026-12-19T05:53:33.257Z",
+      "stage": "review",
+      "status": "retry",
+      "by": "codex",
+      "error": "codex exited with 1: artup still pending; omitted from this turn\"\nhook: SessionStart\nhook: SessionStart\nhook: SessionStart Completed\nhook: SessionStart Failed\nhook: UserPromptSubmit\nhook: UserPromptSubmit\nhook: UserPromptSubmit Completed\nhook: UserPromptSubmit Failed\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM."
+    },
+    {
+      "at": "2026-12-19T05:53:38.088Z",
+      "stage": "review",
+      "status": "retry",
+      "by": "codex",
+      "error": "codex exited with 1: artup still pending; omitted from this turn\"\nhook: SessionStart\nhook: SessionStart\nhook: SessionStart Completed\nhook: SessionStart Failed\nhook: UserPromptSubmit\nhook: UserPromptSubmit\nhook: UserPromptSubmit Completed\nhook: UserPromptSubmit Failed\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM.\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:57 PM."
+    },
+    {
+      "at": "2026-12-19T05:53:38.089Z",
+      "stage": "review",
+      "status": "failed",
+      "by": "codex",
+      "error": "gave up after 3 attempts"
     }
   ],
   "focus": "a useful calculator or converter that Koreans search for (kind tool)"

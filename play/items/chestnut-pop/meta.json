@@ -1,0 +1,21 @@
+{
+  "slug": "chestnut-pop",
+  "date": "2026-11-27",
+  "category": "games",
+  "kind": "game",
+  "aspect": "9/16",
+  "ko": {
+    "title": "군밤 칼집 타이밍",
+    "desc": "뜨거운 군밤 팬에 밤이 계속 올라와요. 터지기 전에 톡 쳐서 칼집을 내고, 노릇노릇할 때 다시 톡 쳐서 봉지에 담으세요. 하나라도 늦으면 탁!",
+    "howto": "생밤을 한 번 누르면 칼집이 나요. 칼집 낸 밤이 노릇해지면(금색 테두리) 한 번 더 눌러 봉지에 담으세요. 칼집 없이 오래 두면 터지고, 너무 오래 구우면 타요. 목숨 3개를 다 잃으면 끝이에요. 키보드는 숫자 1~7로 칸을 고르고, P는 일시정지, M은 소리예요.",
+    "about": "실제로도 군밤은 칼집을 내지 않고 구우면 껍질 속 수증기 때문에 터질 수 있어요. 집에서 구울 땐 꼭 칼집부터! 점수와 기록은 이 기기에만 저장돼요.",
+    "tags": ["군밤", "겨울간식"]
+  },
+  "en": {
+    "title": "Chestnut Pop",
+    "desc": "Chestnuts keep landing on a hot pan. Tap to score each one before it bursts, then tap again when it turns golden to bag it. Too slow and... pop!",
+    "howto": "Tap a raw chestnut once to score it. When a scored chestnut turns golden (gold ring), tap it again to bag it. Uncut nuts burst and overcooked ones burn. Lose all 3 lives and it is over. On a keyboard, keys 1-7 pick a slot, P pauses and M toggles sound.",
+    "about": "Real chestnuts can burst from trapped steam if you roast them without a cut, so always score them first at home. Scores stay on this device.",
+    "tags": ["roasted chestnuts", "timing game"]
+  }
+}

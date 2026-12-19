@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141a2b">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #fff6e8; background: #141a2b; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+  body { position: relative; width: 100vw; height: 100dvh; touch-action: none; user-select: none; }
+  [hidden] { display: none !important; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  button { touch-action: none; min-height: 48px; border: 0; cursor: pointer; color: inherit; font: inherit; font-weight: 800; }
+  button:focus-visible { outline: 3px solid #fff6e8; outline-offset: 4px; }
+  button:disabled { cursor: default; }
+  .controls { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(calc(100% - 28px), max(440px, calc(var(--pan) * 2))); display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none; }
+  .tools, .scoreline { display: flex; align-items: center; gap: 6px; }
+  .tools { margin-left: auto; }
+  .icon { pointer-events: auto; width: 48px; padding: 0; display: grid; place-items: center; background: #201b24; border: 1px solid #f2e6d05c; border-radius: 12px; box-shadow: 0 3px 0 #131319a0; }
+  .icon canvas { position: static; width: 24px; height: 24px; }
+  .hud { min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 4px 9px 4px 11px; border: 1px solid #f2e6d05c; border-radius: 12px; background: #201b24; box-shadow: 0 3px 0 #131319a0; }
+  .scorebox { display: flex; flex-direction: column; align-items: flex-start; }
+  .scorebox span { color: #efcba4; font-size: 14px; line-height: 1; }
+  #score { line-height: 1; font-size: 28px; font-variant-numeric: tabular-nums; }
+  #combo { align-self: flex-end; color: #ffc85e; font-size: 16px; }
+  #lives { position: static; width: 62px; height: 23px; }
+  .heading { position: absolute; top: clamp(76px, 14vh, 146px); left: 50%; transform: translateX(-50%); width: min(calc(100% - 24px), 620px); text-align: center; pointer-events: none; }
+  h1, h2, p { margin: 0; }
+  h1 { color: #ffe0a2; font-weight: 950; font-size: clamp(31px, 8.5vw, 75px); line-height: 1.05; letter-spacing: -.06em; text-shadow: 0 3px #823c22, 0 5px 0 #231922, 0 7px 24px #161527; }
+  .heading p { margin-top: 10px; font-weight: 700; font-size: clamp(14px, 3.5vw, 18px); text-shadow: 0 2px 5px #1b1320, 0 0 12px #1b1320; }
+  .bottom { position: absolute; bottom: max(18px, 5vh); left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 7px; width: min(290px, calc(100% - 32px)); }
+  .best { font-size: 14px; font-weight: 800; }
+  .bottom .best { color: #fff1d4; text-shadow: 0 2px 5px #1b1320; }
+  .primary { width: 100%; padding: 10px 18px; background: linear-gradient(#ffdf8b, #f4af51); color: #341a16; border: 1px solid #ffe3ae; border-radius: 12px; box-shadow: 0 4px 0 #8c3d25, inset 0 0 0 2px #fff3d23d; font-size: 18px; }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #8c3d25; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #111422c7; padding: 14px; }
+  .panel { width: min(100%, 355px); text-align: center; }
+  .pause-panel { display: grid; gap: 13px; padding: 26px; border: 1px solid #9f7553; border-radius: 18px; background: #30232a; box-shadow: 0 18px 55px #0c0c168f; }
+  .secondary { background: #fff6e812; border: 1px solid #fff6e84a; border-radius: 11px; }
+  .result { position: relative; display: grid; justify-items: center; gap: 7px; padding: 19px 23px 9px; color: #3d211a; isolation: isolate; }
+  #result-paper { z-index: -1; }
+  #rank { font-weight: 900; font-size: clamp(17px, 5vw, 22px); }
+  #rank-emoji { font-size: 42px; line-height: 1.15; }
+  #result-score { font-size: 56px; font-weight: 950; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+  #over-title { font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
+  #over-stats { font-weight: 800; font-size: 15px; }
+  #ribbon { position: absolute; top: -18px; right: 12px; padding: 6px 13px; transform: rotate(6deg); border: 1px solid #ffd891; background: #ab3e2d; color: #fff6e8; border-radius: 4px; font-size: 14px; font-weight: 900; }
+  #retry { margin-top: 5px; }
+  #to-title { background: none; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+  @media (max-height: 540px) {
+    .heading { top: 79px; }
+    h1 { font-size: clamp(29px, min(8.5vw, 9vh), 48px); }
+    .bottom { bottom: 14px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .result { animation: bag-in .36s cubic-bezier(.19,.8,.35,1) both; }
+    #rank-emoji, #rank { animation: rank-in .38s .08s both; }
+    #combo.bump { animation: bump .24s ease-out; }
+  }
+  @keyframes bag-in { from { transform: translateY(min(75vh, 470px)); } }
+  @keyframes rank-in { 0% { transform: scale(1.8) rotate(-6deg); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes bump { from { transform: scale(1.4); } }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="controls">
+  <div id="hud" class="hud" hidden>
+    <div class="scoreline"><div class="scorebox"><span id="score-label"></span><strong id="score">0</strong></div><b id="combo" hidden></b></div>
+    <canvas id="lives" role="img"></canvas>
+  </div>
+  <div class="tools">
+    <button id="pause" class="icon" type="button" hidden><canvas aria-hidden="true"></canvas></button>
+    <button id="sound" class="icon" type="button"><canvas aria-hidden="true"></canvas></button>
+  </div>
+</div>
+<section id="heading" class="heading">
+  <h1 id="title"></h1><p id="subtitle"></p>
+</section>
+<div id="start-area" class="bottom">
+  <p id="start-best" class="best" hidden></p>
+  <button id="start" class="primary" type="button"></button>
+</div>
+<section id="pause-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+  <div class="panel pause-panel">
+    <h2 id="pause-title"></h2>
+    <button id="resume" class="primary" type="button"></button>
+    <button id="restart" class="secondary" type="button"></button>
+  </div>
+</section>
+<section id="over-screen" class="overlay" role="dialog" aria-modal="true" aria-labelledby="over-title" hidden>
+  <div class="panel result">
+    <canvas id="result-paper" aria-hidden="true"></canvas>
+    <b id="ribbon" hidden></b>
+    <h2 id="over-title"></h2>
+    <div id="rank-emoji" aria-hidden="true"></div>
+    <p id="rank"></p>
+    <strong id="result-score"></strong>
+    <p id="over-stats"></p>
+    <p id="over-best" class="best"></p>
+    <button id="retry" class="primary" type="button" disabled></button>
+    <button id="to-title" type="button" disabled></button>
+  </div>
+</section>
+<script>
+'use strict';
+
+const strings = {
+  ko: {
+    appTitle: '군밤 칼집 타이밍', startSub: '톡 쳐서 칼집, 노릇할 때 톡 쳐서 봉지에!', startBtn: '톡 눌러 시작',
+    bestLabel: '최고 기록 {n}점', bestUnavailable: '최고 기록 —', tut1: '① 톡! 칼집 내기',
+    tut2: '② 금색 테두리일 때 톡!', score: '점수', bag: '봉지 {n}개', bagName: '군밤', lives: '목숨 {n} / 3',
+    notYet: '아직!', tasty: '맛있게!', perfect: '완벽!', charred: '좀 탔네', pop: '탁!', burnt: '앗 탔다',
+    paused: '일시정지', resume: '계속', restart: '처음부터', overTitle: '장사 끝!',
+    overStats: '봉지 {n}개 · 완벽 {p}개', newBest: '최고 기록!', retry: '다시 굽기', toTitle: '처음 화면',
+    soundOn: '소리 켜기', soundOff: '소리 끄기', pauseBtn: '일시정지',
+    rank_popcorn: '인간 팝콘 기계', rank_apprentice: '군밤 견습생', rank_pro: '골목 군밤 장인',
+    rank_master: '겨울밤 불맛 달인', rank_legend: '전설의 군밤 리어카',
+  },
+  en: {
+    appTitle: 'Chestnut Pop', startSub: 'Tap to score, tap again when golden!', startBtn: 'Tap to start',
+    bestLabel: 'Best: {n}', bestUnavailable: 'Best: —', tut1: '① Tap to score it',
+    tut2: '② Tap when the ring turns gold', score: 'Score', bag: 'Bag: {n}', bagName: 'Chestnuts', lives: 'Lives {n} / 3',
+    notYet: 'Not yet!', tasty: 'Tasty!', perfect: 'Perfect!', charred: 'A bit charred', pop: 'POP!', burnt: 'Burnt!',
+    paused: 'Paused', resume: 'Resume', restart: 'Restart', overTitle: 'Cart closed!',
+    overStats: 'Bagged {n} · Perfect {p}', newBest: 'New best!', retry: 'Roast again', toTitle: 'Title',
+    soundOn: 'Sound on', soundOff: 'Sound off', pauseBtn: 'Pause',
+    rank_popcorn: 'Human Popcorn Machine', rank_apprentice: 'Chestnut Apprentice', rank_pro: 'Alley Chestnut Pro',
+    rank_master: 'Master of the Winter Flame', rank_legend: 'Legendary Chestnut Cart',
+  },
+};
+const requested = new URLSearchParams(location.search);
+const lang = ['ko', 'en'].includes(requested.get('lang')) ? requested.get('lang') : navigator.language.startsWith('ko') ? 'ko' : 'en';
+const words = strings[lang];
+const copy = (key, values = {}) => words[key].replace(/\{([np])\}/g, (_, name) => values[name]);
+const el = (id) => document.getElementById(id);
+document.documentElement.lang = lang;
+document.title = words.appTitle;
+for (const [id, key] of Object.entries({
+  title: 'appTitle', subtitle: 'startSub', start: 'startBtn', 'score-label': 'score',
+  'pause-title': 'paused', resume: 'resume', restart: 'restart', 'over-title': 'overTitle',
+  ribbon: 'newBest', retry: 'retry', 'to-title': 'toTitle',
+})) el(id).textContent = words[key];
+el('pause').ariaLabel = words.pauseBtn;
+
+let storageOK = true;
+function load(key) {
+  try { return localStorage.getItem('chp:' + key); }
+  catch { storageOK = false; return null; }
+}
+function save(key, value) {
+  try { localStorage.setItem('chp:' + key, String(value)); return true; }
+  catch { storageOK = false; return false; }
+}
+let best = Number.parseInt(load('best'), 10) || 0;
+let sound = load('sound') !== '0';
+let plays = Number.parseInt(load('plays'), 10) || 0;
+const bestText = () => storageOK ? copy('bestLabel', { n: best }) : words.bestUnavailable;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const capture = requested.get('thumb') === '1' && !location.hash;
+const tau = Math.PI * 2;
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const lerp = (a, b, t) => a + (b - a) * t;
+const slots = [{ x: 0, y: 0 }, ...Array.from({ length: 6 }, (_, i) => ({
+  x: 0.62 * Math.sin(i * tau / 6), y: -0.62 * Math.cos(i * tau / 6),
+}))];
+const canvas = el('scene');
+const scene = canvas.getContext('2d');
+const backdrop = document.createElement('canvas');
+const scenery = backdrop.getContext('2d');
+let view;
+let mode = 'start';
+let run;
+let frame = 0;
+let previous = null;
+let clock = 0;
+let keyboard = false;
+let audio;
+let noiseBuffer;
+let sizzle;
+let sizzleGain;
+let effectsGain;
+
+function enableAudio() {
+  if (!sound || document.hidden || audio) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try { audio = new Audio(); } catch { return; }
+  noiseBuffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+  const samples = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  sizzle = audio.createBufferSource();
+  sizzle.buffer = noiseBuffer;
+  sizzle.loop = true;
+  const filter = audio.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 950;
+  sizzleGain = audio.createGain();
+  sizzleGain.gain.value = 0;
+  effectsGain = audio.createGain();
+  effectsGain.connect(audio.destination);
+  sizzle.connect(filter).connect(sizzleGain).connect(audio.destination);
+  sizzle.start();
+  syncAudio();
+}
+function syncAudio() {
+  if (!audio) return;
+  const active = sound && !document.hidden && mode !== 'pause';
+  effectsGain.gain.value = active ? 1 : 0;
+  if (active && audio.state === 'suspended') audio.resume().catch(() => {});
+  if (!active && audio.state === 'running') audio.suspend().catch(() => {});
+  const onPan = mode === 'start' || ((mode === 'play' || mode === 'ending') && run.nuts.some(Boolean));
+  sizzleGain.gain.setTargetAtTime(active && onPan ? 0.012 : 0, audio.currentTime, 0.045);
+}
+function voice({ type, start, end = start, duration, volume, delay = 0, filter }) {
+  if (!sound || !audio || audio.state !== 'running' || document.hidden) return;
+  const at = audio.currentTime + delay;
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(volume, at);
+  gain.gain.exponentialRampToValueAtTime(0.001, at + duration);
+  gain.connect(effectsGain);
+  let source;
+  if (filter) {
+    source = audio.createBufferSource();
+    source.buffer = noiseBuffer;
+    const tone = audio.createBiquadFilter();
+    tone.type = filter;
+    tone.frequency.value = start;
+    source.connect(tone).connect(gain);
+  } else {
+    source = audio.createOscillator();
+    source.type = type;
+    source.frequency.setValueAtTime(start, at);
+    source.frequency.exponentialRampToValueAtTime(end, at + duration);
+    source.connect(gain);
+  }
+  source.start(at);
+  source.stop(at + duration);
+}
+function effect(name) {
+  if (name === 'cut') voice({ filter: 'bandpass', start: 3000, duration: 0.06, volume: 0.05 });
+  if (name === 'pop') {
+    voice({ filter: 'highpass', start: 1700, duration: 0.018, volume: 0.14 });
+    voice({ type: 'sine', start: 120, end: 60, duration: 0.12, volume: 0.14 });
+  }
+  if (name === 'burnt') voice({ filter: 'lowpass', start: 400, duration: 0.3, volume: 0.06 });
+  if (name === 'notYet') voice({ type: 'square', start: 220, duration: 0.04, volume: 0.03 });
+  if (name === 'pick' || name === 'perfect') {
+    voice({ type: 'triangle', start: 880, end: 1320, duration: 0.09, volume: 0.06 });
+    if (name === 'perfect') voice({ type: 'triangle', start: 1320, end: 1980, duration: 0.09, volume: 0.06, delay: 0.055 });
+  }
+}
+
+function newRun(tutorial) {
+  return {
+    nuts: Array(7).fill(null), flights: [], particles: [], labels: [], t: 0, next: 0.12, spawned: 0,
+    score: 0, combo: 0, lives: 3, bagged: 0, perfects: 0, pops: 0, burns: 0, tutorial,
+    ending: 0, over: 0, shake: 0, bagKick: 0,
+  };
+}
+function nut(state = 'raw', heat = 0, roast = 0, age = 0) {
+  return { state, heat, roast, age, phase: Math.random() * tau, failed: 0, direction: Math.random() < 0.5 ? -1 : 1 };
+}
+function multiplier() { return Math.min(5, 1 + Math.floor(run.combo / 3)); }
+
+function show(screen) {
+  mode = screen;
+  el('hud').hidden = !['play', 'pause', 'ending'].includes(screen);
+  el('pause').hidden = screen !== 'play';
+  el('heading').hidden = screen !== 'start';
+  el('start-area').hidden = screen !== 'start';
+  el('pause-screen').hidden = screen !== 'pause';
+  el('over-screen').hidden = screen !== 'over';
+  el('sound').hidden = screen === 'pause' || screen === 'over' || screen === 'ending';
+  el('start-best').hidden = storageOK && !best;
+  el('start-best').textContent = bestText();
+  if (!el('hud').hidden) updateHUD();
+  syncAudio();
+}
+function startGame() {
+  run = newRun(load('tut') !== '1');
+  save('plays', ++plays);
+  show('play');
+}
+function pauseGame() {
+  if (mode !== 'play') return;
+  show('pause');
+  el('resume').focus({ preventScroll: true });
+}
+function resumeGame() {
+  show('play');
+  previous = null;
+  el('resume').blur();
+}
+function rank() {
+  if (run.pops >= 3 && run.bagged === 0) return ['🍿', 'rank_popcorn'];
+  if (run.score < 100) return ['🌰', 'rank_apprentice'];
+  if (run.score < 300) return ['🔥', 'rank_pro'];
+  if (run.score < 600) return ['🏮', 'rank_master'];
+  return ['👑', 'rank_legend'];
+}
+function gameOver(demo = false) {
+  let record = false;
+  if (!demo && run.score > best && storageOK && save('best', run.score)) {
+    best = run.score;
+    record = true;
+  }
+  const [emoji, key] = rank();
+  el('rank-emoji').textContent = emoji;
+  el('rank').textContent = words[key];
+  el('over-stats').textContent = copy('overStats', { n: run.bagged, p: run.perfects });
+  el('over-best').textContent = bestText();
+  el('ribbon').hidden = !record;
+  el('retry').disabled = true;
+  el('to-title').disabled = true;
+  el('result-score').textContent = motion.matches ? run.score : 0;
+  show('over');
+  resultPaper();
+}
+function updateHUD() {
+  el('score').textContent = run.score;
+  const badge = el('combo');
+  const mult = multiplier();
+  const label = '×' + mult;
+  if (mult > 1 && badge.textContent !== label) {
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+  badge.textContent = label;
+  badge.hidden = mult === 1;
+  drawLives();
+}
+function setSound() {
+  sound = !sound;
+  save('sound', sound ? '1' : '0');
+  enableAudio();
+  syncAudio();
+  drawIcons();
+}
+function feedback(index, key, color, points = 0) {
+  run.labels = run.labels.filter((label) => label.index !== index);
+  run.labels.push({ index, key, color, points, age: 0 });
+}
+function scatter(index, count, color, style) {
+  if (motion.matches) count = Math.ceil(count / 3);
+  for (let i = 0; i < count; i++) {
+    const angle = -Math.PI * (0.10 + Math.random() * 0.8);
+    const speed = 0.25 + Math.random() * 0.75;
+    run.particles.push({ index, color, style, age: 0, life: 0.30 + Math.random() * 0.25,
+      vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, spin: Math.random() * tau });
+  }
+}
+function spawn() {
+  const empty = slots.map((_, i) => i).filter((i) => !run.nuts[i]);
+  const coachingFull = run.tutorial && run.nuts.filter(Boolean).length >= 2;
+  if (!empty.length || coachingFull) {
+    run.next = run.t + 0.3;
+    return;
+  }
+  const index = empty[Math.floor(Math.random() * empty.length)];
+  run.nuts[index] = nut();
+  run.spawned++;
+  run.next = run.t + (run.spawned < 3 ? 0.6 : Math.max(0.85, 2.2 - run.t * 0.015));
+  syncAudio();
+}
+function act(index) {
+  if (mode !== 'play' || capture) return;
+  const item = run.nuts[index];
+  if (!item || item.age < 0.12) return;
+  if (item.state === 'raw') {
+    item.state = 'cut';
+    scatter(index, 3, '#f3d98a', 'chip');
+    effect('cut');
+    return;
+  }
+  if (item.state !== 'cut') return;
+  const roast = item.roast;
+  if (roast < 0.60) {
+    feedback(index, 'notYet', '#fff0d3');
+    effect('notYet');
+    return;
+  }
+  const mult = multiplier();
+  let points;
+  let verdict;
+  if (roast >= 0.85) {
+    points = 3;
+    verdict = 'charred';
+    run.combo = 0;
+  } else if (roast >= 0.70 && roast < 0.80) {
+    points = 20 * mult;
+    verdict = 'perfect';
+    run.perfects++;
+    run.combo++;
+    scatter(index, 6, '#ffcf4a', 'star');
+  } else {
+    points = 10 * mult;
+    verdict = 'tasty';
+  }
+  run.bagged++;
+  run.score += points;
+  run.flights.push({ index, roast, age: 0 });
+  run.nuts[index] = null;
+  feedback(index, verdict, verdict === 'charred' ? '#ffbc98' : '#ffdc79', points);
+  effect(verdict === 'perfect' ? 'perfect' : 'pick');
+  if (run.tutorial) {
+    run.tutorial = false;
+    save('tut', 1);
+  }
+  updateHUD();
+  syncAudio();
+}
+function lose(index, item, state) {
+  item.state = state;
+  item.failed = 0;
+  if (state === 'pop') {
+    run.pops++;
+    run.shake = 0.15;
+    scatter(index, 8, '#af6637', 'shell');
+  } else run.burns++;
+  run.combo = 0;
+  feedback(index, state, '#ffbc98');
+  effect(state);
+  if (!run.tutorial) run.lives = Math.max(0, run.lives - 1);
+  updateHUD();
+  if (run.lives === 0) show('ending');
+}
+function stepEffects(dt) {
+  run.shake = Math.max(0, run.shake - dt);
+  run.bagKick = Math.max(0, run.bagKick - dt);
+  for (const list of [run.flights, run.particles, run.labels]) {
+    for (const item of list) item.age += dt;
+  }
+  if (run.flights.some((flight) => flight.age >= 0.35)) run.bagKick = 0.22;
+  run.flights = run.flights.filter(({ age }) => age < 0.35);
+  run.particles = run.particles.filter(({ age, life }) => age < life);
+  run.labels = run.labels.filter(({ age }) => age < 0.85);
+}
+function update(dt) {
+  if (mode === 'over') {
+    if (run.over < 0.8) {
+      run.over = Math.min(0.8, run.over + dt);
+      if (run.over >= 0.5) {
+        el('retry').disabled = false;
+        el('to-title').disabled = false;
+      }
+      el('result-score').textContent = motion.matches ? run.score : Math.round(run.score * (1 - (1 - run.over / 0.8) ** 2));
+    }
+    return;
+  }
+  if (mode !== 'play' && mode !== 'ending') return;
+  if (capture && mode === 'play') return;
+  if (mode === 'ending') {
+    run.ending += dt;
+    if (run.ending >= 0.6) { gameOver(); return; }
+  }
+  const animated = dt * (mode === 'ending' && !motion.matches ? 0.3 : 1);
+  const time = dt * (run.tutorial ? 0.4 : 1);
+  if (mode === 'play') run.t += time;
+  const speed = Math.min(1.6, 1 + run.t / 150);
+  for (const [index, item] of run.nuts.entries()) {
+    if (!item) continue;
+    item.age += animated;
+    if (item.state === 'pop' || item.state === 'burnt') {
+      item.failed += animated;
+      if (item.failed >= (item.state === 'pop' ? 0.5 : 0.6)) {
+        run.nuts[index] = null;
+        syncAudio();
+      }
+    } else if (mode === 'play' && item.state === 'raw') {
+      item.heat += time * speed / 3.4;
+      if (item.heat >= 1) lose(index, item, 'pop');
+    } else if (mode === 'play' && item.state === 'cut') {
+      item.roast += time * speed / 6;
+      if (item.roast >= 1) lose(index, item, 'burnt');
+    }
+  }
+  if (mode === 'play' && run.t >= run.next) spawn();
+  stepEffects(animated);
+}
+
+const palette = { ink: '#171722', snow: '#e8edf6', wood: '#6b3f22', red: '#c8462f', cream: '#f2e6d0' };
+function pill(ctx, x, y, w, h, radius, color) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function oval(ctx, x, y, rx, ry, color) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, tau);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function polygon(ctx, points, color) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+function line(ctx, points, color, width = 1) {
+  ctx.beginPath();
+  ctx.moveTo(...points[0]);
+  for (const point of points.slice(1)) ctx.lineTo(...point);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+function gradient(ctx, x0, y0, x1, y1, stops) {
+  const fill = ctx.createLinearGradient(x0, y0, x1, y1);
+  for (const [offset, color] of stops) fill.addColorStop(offset, color);
+  return fill;
+}
+function glow(ctx, x, y, radius, inner, outer) {
+  const fill = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  fill.addColorStop(0, inner);
+  fill.addColorStop(1, outer);
+  oval(ctx, x, y, radius, radius, fill);
+}
+function canvasSize(target, w, h) {
+  target.width = Math.max(1, Math.round(w * view.dpr));
+  target.height = Math.max(1, Math.round(h * view.dpr));
+  const ctx = target.getContext('2d');
+  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  return ctx;
+}
+function resize() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const r = Math.min(w * 0.42, h * 0.30, w / 2 - 16);
+  view = { w, h, r, x: w / 2, y: h * 0.56, dpr: Math.min(devicePixelRatio || 1, 2),
+    nut: r * 0.19, hit: Math.max(r * 0.19 * 1.25, 26), bagY: h - clamp(h * 0.092, 39, 80),
+    stall: Math.min(w - 12, Math.max(r * 2.55, 450)),
+  };
+  document.body.style.setProperty('--pan', r + 'px');
+  canvasSize(canvas, w, h);
+  canvasSize(backdrop, w, h);
+  drawBackdrop();
+  drawIcons();
+  if (run) drawLives();
+  if (mode === 'over') resultPaper();
+  render();
+}
+function slotPoint(index) {
+  return { x: view.x + slots[index].x * view.r, y: view.y + slots[index].y * view.r };
+}
+function sackMouth() {
+  return { x: view.x - view.r * .71, y: view.y - view.r * .94 };
+}
+
+function drawBackdrop() {
+  const { w, h, x, y, r, stall } = view;
+  const ctx = scenery;
+  const left = x - stall / 2;
+  const edge = x + stall / 2;
+  const awning = clamp(h * 0.105, 47, 95);
+  ctx.fillStyle = gradient(ctx, 0, 0, 0, h, [[0, '#141a2b'], [1, '#24304a']]);
+  ctx.fillRect(0, 0, w, h);
+  // Snow caps and warm windows pick out the alley silhouettes.
+  const block = Math.max(65, r * 0.62);
+  for (let i = 0; i < Math.ceil(w / block); i++) {
+    const bx = i * block;
+    const top = h * (0.28 + (i * 29 % 7) * 0.024);
+    const roof = 9 + i % 3 * 8;
+    polygon(ctx, [[bx, top], [bx + block * .53, top - roof], [bx + block, top + 3], [bx + block, h], [bx, h]], i % 2 ? '#192337' : '#1c283e');
+    line(ctx, [[bx, top], [bx + block * .53, top - roof], [bx + block - 3, top + 2]], '#4b5973', 3);
+    for (let j = 0; j < 2; j++) {
+      const wx = bx + block * (0.2 + j * 0.41);
+      const wy = top + 20 + (i % 2) * 9;
+      pill(ctx, wx, wy, 11, 19, 2, (i + j) % 3 ? '#303a4f' : '#a27058');
+      line(ctx, [[wx + 5.5, wy + 1], [wx + 5.5, wy + 18]], '#202637', 1);
+    }
+  }
+  glow(ctx, x, y - r * .94, Math.max(stall * .68, h * .37), '#ffb35759', '#ffb35700');
+  const base = y + r * .60;
+  const post = Math.min(14, stall * .035);
+  for (const px of [left + post / 2, edge - post * 1.5]) {
+    pill(ctx, px - 2, awning * .72, post + 4, h, 4, '#251e26');
+    pill(ctx, px, awning * .72, post, h, 4, palette.wood);
+    line(ctx, [[px + 2, awning], [px + 2, h]], '#b0744859', 1.5);
+  }
+  // The plank counter and two tiers of wood grain sit underneath the brazier.
+  polygon(ctx, [[left + 13, base], [edge - 13, base], [edge + 19, h], [left - 19, h]], gradient(ctx, 0, base, 0, h, [[0, '#6b3f22'], [.6, '#55301f'], [1, '#352124']]));
+  const board = Math.max(20, (h - base) * .21);
+  for (let k = 1; base + board * k < h; k++) {
+    const by = base + board * k;
+    line(ctx, [[left + 8, by], [edge - 8, by]], '#2f2023', 2);
+    line(ctx, [[left + 10, by + 3], [edge - 10, by + 3]], '#a2673c6a');
+    for (const bx of [left + 18, edge - 18]) oval(ctx, bx, by - 7, 2, 2, '#d29661');
+    oval(ctx, x + stall * (k % 2 ? -.29 : .23), by - board * .46, stall * .07, 2, '#b0784b40');
+  }
+  line(ctx, [[left + 4, base], [edge - 4, base]], '#b0774e', 3);
+  // Fabric folds are picked out where each stripe meets the scalloped valance.
+  const stripe = stall / 9;
+  pill(ctx, left - 3, 0, stall + 6, awning * .83, 6, '#8c3d35');
+  for (let i = 0; i < 9; i++) {
+    const sx = left + i * stripe;
+    const color = i % 2 ? palette.cream : palette.red;
+    const shadow = i % 2 ? '#c3a991' : '#912e38';
+    ctx.beginPath();
+    ctx.moveTo(sx + (x - sx) * .045, -3);
+    ctx.lineTo(sx + stripe + (x - sx - stripe) * .045, -3);
+    ctx.lineTo(sx + stripe, awning * .76);
+    ctx.quadraticCurveTo(sx + stripe * .93, awning, sx + stripe / 2, awning);
+    ctx.quadraticCurveTo(sx + stripe * .07, awning, sx, awning * .76);
+    ctx.closePath();
+    ctx.fillStyle = gradient(ctx, 0, 0, 0, awning, [[0, '#936772'], [.35, color], [.7, color], [.74, shadow], [1, color]]);
+    ctx.fill();
+    ctx.strokeStyle = '#542d3770';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  line(ctx, [[left + 4, awning * .69], [edge - 4, awning * .69]], '#fff2d862', 1);
+  for (const direction of [-1, 1]) {
+    const lx = x + direction * (stall * .5 - 31);
+    const ly = awning + 27;
+    glow(ctx, lx, ly + 4, 59, '#ffb35759', '#ffb35700');
+    line(ctx, [[lx, awning - 3], [lx, ly - 12]], '#6b3f22', 2);
+    pill(ctx, lx - 10, ly - 11, 20, 24, 5, '#754640');
+    pill(ctx, lx - 7, ly - 8, 14, 18, 4, gradient(ctx, lx - 7, ly, lx + 7, ly, [[0, '#d87842'], [.5, '#ffe0a2'], [1, '#d87842']]));
+    line(ctx, [[lx, ly + 13], [lx, ly + 18]], '#b86b43', 2);
+  }
+}
+
+// Normalized seeds keep the snowfall and fuel bed stable when the iframe resizes.
+function scatterSeeds(count, salt) {
+  const random = (n) => { const v = Math.sin(n * 137.51 + salt) * 43758.5453; return v - Math.floor(v); };
+  return Array.from({ length: count }, (_, i) => [random(i * 3 + 1), random(i * 3 + 2), random(i * 3 + 3)]);
+}
+const snow = scatterSeeds(40, 2);
+const coals = scatterSeeds(44, 17);
+const flecks = scatterSeeds(125, 40);
+function drawSnow(ctx) {
+  const { w, h } = view;
+  const count = motion.matches ? 15 : 40;
+  for (let i = 0; i < count; i++) {
+    const [sx, sy, size] = snow[i];
+    const x = ((sx * w + Math.sin(clock * .63 + i) * 9) % w + w) % w;
+    const y = (sy * h + clock * (13 + size * 24)) % h;
+    ctx.globalAlpha = .3 + size * .46;
+    oval(ctx, x, y, .65 + size * 1.36, .65 + size * 1.36, palette.snow);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawSack(ctx) {
+  const { x, y } = sackMouth();
+  const size = view.r * .33;
+  ctx.save();
+  ctx.translate(x - size * .40, y + size * .12);
+  ctx.rotate(-.25);
+  ctx.scale(size, size);
+  ctx.beginPath();
+  ctx.moveTo(-.11, -.62);
+  ctx.quadraticCurveTo(-.22, -.25, -.60, -.10);
+  ctx.quadraticCurveTo(-1.02, .38, -.66, .67);
+  ctx.quadraticCurveTo(-.31, .90, .40, .73);
+  ctx.quadraticCurveTo(.84, .56, .64, .18);
+  ctx.quadraticCurveTo(.50, -.12, .43, -.50);
+  ctx.closePath();
+  ctx.fillStyle = gradient(ctx, -.61, -.51, .66, .62, [[0, '#d6ac74'], [.51, '#96704f'], [1, '#523733']]);
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  for (let i = -8; i <= 8; i++) {
+    const n = i * .105;
+    line(ctx, [[-.9, n], [.85, n + .18]], '#ffe1a94a', .013);
+    line(ctx, [[n, -.68], [n + .11, .94]], '#482f2f6b', .014);
+  }
+  ctx.restore();
+  oval(ctx, .17, -.52, .34, .13, '#d7ae79');
+  oval(ctx, .18, -.55, .26, .081, '#503432');
+  for (const [nx, ny] of [[.04, -.56], [.21, -.59], [.33, -.54]]) drawNut(ctx, nx, ny, .105, 'raw', 0);
+  line(ctx, [[-.15, -.40], [.11, -.33], [.47, -.38]], '#633c35', .053);
+  line(ctx, [[.31, -.35], [.51, -.22], [.60, -.24]], '#d2a674', .035);
+  ctx.restore();
+}
+function drawBrazier(ctx) {
+  const { x, y, r, w } = view;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(r, r);
+  oval(ctx, 0, .97, 1.10, .23, '#1d1822aa');
+  oval(ctx, 0, .77, .89, .40, '#322227');
+  oval(ctx, 0, .80, .85, .31, '#552a27');
+  oval(ctx, 0, .79, .78, .25, '#221b22');
+  glow(ctx, 0, .91, .46, '#ff6a2b78', '#ff6a2b00');
+  for (const [sx, sy, size] of coals) {
+    const cx = (sx - .50) * 1.5;
+    const cy = .82 + (sy - .5) * .49 * Math.sqrt(1 - (cx / .8) ** 2);
+    const flicker = .5 + Math.sin(clock * (2 + size * 5) + sx * 31) * .5;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(sy * 3);
+    const c = .018 + size * .039;
+    polygon(ctx, [[-c, -c * .2], [-c * .4, -c * .7], [c * .8, -c * .5], [c, c * .4], [0, c * .75]],
+      flicker > .7 ? '#ffd36b' : flicker > .3 ? '#ff913d' : '#ab472d');
+    ctx.restore();
+  }
+  const handle = Math.min(.14, (w * .5 - 5) / r - .92);
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    pill(ctx, .9, -.12, handle, .24, .055, '#191923');
+    pill(ctx, .92, -.084, handle - .038, .16, .04, '#676169');
+    ctx.restore();
+  }
+  oval(ctx, 0, .064, 1, 1, '#181820');
+  oval(ctx, 0, 0, 1, 1, gradient(ctx, 0, -1, 0, 1, [[0, '#73717a'], [.18, '#45454b'], [.71, '#5a5254'], [1, '#2b272c']]));
+  oval(ctx, 0, 0, .958, .958, '#201f27');
+  oval(ctx, 0, 0, .915, .915, gradient(ctx, -.58, -.87, .68, .85, [[0, '#48434a'], [.46, '#2a2a2e'], [1, '#392d2c']]));
+  ctx.beginPath();
+  ctx.arc(0, 0, .979, Math.PI * 1.08, Math.PI * 1.65);
+  ctx.lineWidth = .011;
+  ctx.strokeStyle = '#bfa694a6';
+  ctx.stroke();
+  for (const [fx, fy, size] of flecks) {
+    const lx = (fx - .5) * 1.81;
+    const ly = (fy - .5) * 1.81;
+    if (lx * lx + ly * ly > .82) continue;
+    oval(ctx, lx, ly, .0016 + size * .004, .0016 + size * .004, size > .48 ? '#cfaf8f2c' : '#15182060');
+  }
+  for (let row = -2; row <= 2; row++) {
+    for (let col = -2; col <= 2; col++) {
+      const px = col * .268 + (row % 2 ? .035 : 0);
+      const py = row * .265;
+      oval(ctx, px, py + .009, .035, .027, '#8e63573f');
+      oval(ctx, px, py, .033, .024, '#18171e');
+      oval(ctx, px, py + .008, .018, .007, '#72382e70');
+    }
+  }
+  for (const slot of slots) {
+    oval(ctx, slot.x, slot.y + .008, .232, .219, '#75616872');
+    oval(ctx, slot.x, slot.y, .222, .215, gradient(ctx, 0, slot.y - .22, 0, slot.y + .22, [[0, '#1f1e25'], [.79, '#29242a'], [1, '#463539']]));
+    oval(ctx, slot.x, slot.y + .136, .064, .011, '#b15a3a58');
+  }
+  ctx.restore();
+}
+
+function paper(ctx, x, y, w, h) {
+  const left = x - w / 2;
+  const top = y - h / 2;
+  const right = left + w;
+  const bottom = top + h;
+  polygon(ctx, [[left + w * .035, top], [right - w * .035, top], [right, bottom - 4], [right - 8, bottom], [left + 8, bottom], [left, bottom - 4]],
+    gradient(ctx, left, top, right, bottom, [[0, '#e6c388'], [.43, '#dfba7e'], [.83, '#c9a46a'], [1, '#ac7e4e']]));
+  polygon(ctx, [[left + w * .035, top], [left + w * .115, top + 9], [left + w * .087, bottom - 3], [left, bottom - 4]], '#986b46a3');
+  polygon(ctx, [[right - w * .035, top], [right - w * .085, top + 9], [right - w * .071, bottom - 4], [right, bottom - 4]], '#a4764c92');
+  polygon(ctx, [[left + w * .035, top], [right - w * .035, top], [right - w * .027, top + h * .11], [left + w * .027, top + h * .15]], '#a5754f94');
+  line(ctx, [[left + w * .06, top + h * .15], [right - w * .06, top + h * .11]], '#ffe1a98c');
+  line(ctx, [[left + w * .08, bottom - 6], [right - w * .08, bottom - 6]], '#885a4480');
+  for (const [fx, fy, size] of flecks) {
+    oval(ctx, left + w * (.08 + .84 * fx), top + h * fy, .35 + size * .36, .32, '#65432835');
+  }
+}
+function drawBag(ctx) {
+  const { x, bagY, r } = view;
+  const width = clamp(r * .78, 104, 153);
+  const height = clamp(r * .49, 58, 84);
+  const kick = motion.matches ? 0 : Math.sin(run.bagKick / .22 * Math.PI) * .075;
+  ctx.save();
+  ctx.translate(x, bagY);
+  ctx.scale(1 + kick, 1 - kick);
+  oval(ctx, 0, height * .46, width * .55, height * .15, '#1c172397');
+  paper(ctx, 0, 0, width, height);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#7d3429';
+  ctx.font = '900 19px system-ui';
+  ctx.fillText(words.bagName, 0, -3);
+  ctx.fillStyle = '#40231d';
+  ctx.font = '800 14px system-ui';
+  ctx.fillText(copy('bag', { n: run.bagged }), 0, 15, width - 21);
+  ctx.restore();
+}
+function resultPaper() {
+  const target = el('result-paper');
+  const { width, height } = target.getBoundingClientRect();
+  const ctx = canvasSize(target, width, height);
+  ctx.shadowBlur = 26;
+  ctx.shadowColor = '#100d19a0';
+  ctx.shadowOffsetY = 11;
+  polygon(ctx, [[9, 2], [width - 9, 2], [width - 1, height - 3], [1, height - 3]], '#47281e');
+  ctx.shadowColor = 'transparent';
+  paper(ctx, width / 2, height / 2, width - 2, height - 2);
+}
+
+function nutPath(ctx) {
+  ctx.beginPath();
+  ctx.moveTo(0, -1);
+  ctx.quadraticCurveTo(.10, -.76, .55, -.61);
+  ctx.quadraticCurveTo(1.04, -.40, .99, .16);
+  ctx.quadraticCurveTo(.94, .86, .17, .91);
+  ctx.quadraticCurveTo(-.68, 1.01, -.94, .44);
+  ctx.quadraticCurveTo(-1.20, -.15, -.61, -.56);
+  ctx.quadraticCurveTo(-.15, -.77, 0, -1);
+  ctx.closePath();
+}
+function roastColor(roast) {
+  const end = roast <= .85 ? [58, 29, 13] : [27, 21, 18];
+  const start = roast <= .85 ? [107, 58, 29] : [58, 29, 13];
+  const t = roast <= .85 ? roast / .85 : clamp((roast - .85) / .15, 0, 1);
+  return 'rgb(' + start.map((value, i) => Math.round(lerp(value, end[i], t))).join(',') + ')';
+}
+function drawNut(ctx, x, y, r, state, roast, angle = 0, squash = 1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.scale(r / Math.sqrt(squash), r * squash);
+  const cooked = state === 'cut';
+  const burnt = state === 'burnt';
+  const shell = burnt ? '#1b1512' : cooked ? roastColor(roast) : '#5a2e17';
+  const light = burnt ? '#484040' : cooked ? (roast >= .85 ? '#814a31' : '#b7773d') : '#8a4a25';
+  const fill = ctx.createRadialGradient(-.36, -.37, .04, -.12, -.06, 1.18);
+  fill.addColorStop(0, light);
+  fill.addColorStop(.62, shell);
+  fill.addColorStop(1, burnt ? '#121016' : '#29191b');
+  nutPath(ctx);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = .047;
+  ctx.strokeStyle = '#25161b';
+  ctx.stroke();
+  ctx.save();
+  ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(-1, .54);
+  ctx.quadraticCurveTo(-.30, .87, .98, .44);
+  ctx.lineTo(1.14, 1.07);
+  ctx.lineTo(-1.13, 1.1);
+  ctx.fillStyle = gradient(ctx, 0, .52, 0, .96, [[0, burnt ? '#50433b' : '#be8151'], [1, burnt ? '#2c2727' : '#805135']]);
+  ctx.fill();
+  for (let i = 0; i < 9; i++) {
+    const xx = -.80 + i * .19;
+    line(ctx, [[xx, .79 - i * .008], [xx + .026, .85 - i * .009]], burnt ? '#695750' : '#dfac72', .023);
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.moveTo(-.71, -.15);
+  ctx.quadraticCurveTo(-.58, -.43, -.33, -.49);
+  ctx.lineWidth = .062;
+  ctx.strokeStyle = burnt ? '#6f68634d' : '#ffca8c88';
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  if (cooked || burnt) {
+    const first = [[-.35, -.37], [-.09, -.15], [.09, .04], [.36, .25]];
+    const second = [[.37, -.36], [.14, -.25], [-.08, .03], [-.31, .27]];
+    for (const crack of [first, second]) {
+      line(ctx, crack, burnt ? '#151216' : '#492615', .20);
+      line(ctx, crack, burnt ? '#64605a' : '#f3d98a', .105);
+    }
+  }
+  ctx.restore();
+}
+function steam(ctx, x, y, size, phase, smoke = false) {
+  const puffs = smoke ? 4 : 2;
+  for (let i = 0; i < puffs; i++) {
+    const progress = (phase + i / puffs) % 1;
+    const px = x + Math.sin(progress * 6 + i * .81) * size * (.15 + progress * .25);
+    const py = y - size * (progress * (smoke ? 2.35 : 1.55) + .42);
+    ctx.globalAlpha = (1 - progress) * (smoke ? .67 : .34);
+    if (smoke) {
+      oval(ctx, px, py, size * (.24 + .52 * progress), size * (.19 + .34 * progress), '#a3a0a7');
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(px - size * .10, py + size * .22);
+      ctx.bezierCurveTo(px + size * .37, py, px - size * .36, py - size * .10, px + size * .04, py - size * .34);
+      ctx.lineWidth = Math.max(1.3, size * .075);
+      ctx.strokeStyle = '#fff0d7';
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function drawRing(ctx, x, y, r, perfect) {
+  const pulse = perfect && !motion.matches ? Math.sin(clock * 14) * .06 : 0;
+  ctx.save();
+  ctx.lineWidth = perfect ? 3.5 : 2.5;
+  ctx.shadowColor = '#ffb330';
+  ctx.shadowBlur = perfect ? 13 : 7;
+  ctx.strokeStyle = perfect ? '#ffe68c' : '#ffcf4a';
+  ctx.beginPath();
+  ctx.arc(x, y, r * (1.25 + pulse), 0, tau);
+  ctx.stroke();
+  if (perfect) {
+    for (let i = 0; i < 4; i++) {
+      const angle = Math.PI * (.25 + i * .5);
+      const dx = Math.cos(angle);
+      const dy = Math.sin(angle);
+      line(ctx, [[x + dx * r * 1.42, y + dy * r * 1.42], [x + dx * r * 1.56, y + dy * r * 1.56]], '#ffcf4a', 2);
+    }
+  }
+  ctx.restore();
+}
+function nutPosition(index, item) {
+  const pos = slotPoint(index);
+  if (!motion.matches && item.age < .20 && item.state === 'raw') {
+    const p = item.age / .20;
+    if (p < .68) {
+      const from = sackMouth();
+      const fall = p / .68;
+      pos.x = lerp(from.x, pos.x, fall);
+      pos.y = lerp(from.y, pos.y, fall * fall) - Math.sin(fall * Math.PI) * view.nut * 1.6;
+    } else pos.y -= Math.sin((p - .68) / .32 * Math.PI) * view.nut * .22;
+  }
+  return pos;
+}
+function drawSlot(ctx, index, item) {
+  const base = slotPoint(index);
+  const { x, y } = nutPosition(index, item);
+  const r = view.nut;
+  if (item.state === 'pop') {
+    const p = item.failed / .5;
+    if (p < .38) glow(ctx, base.x, base.y, r * 2.1, 'rgba(255,139,56,' + (.8 * (1 - p / .38)) + ')', '#ff7f3000');
+    const hop = 4 * p * (1 - p);
+    ctx.globalAlpha = 1 - p * .87;
+    drawNut(ctx, x + item.direction * r * 2.8 * p, y - (motion.matches ? 0 : r * 3.4 * hop), r * (1 - p * .28), 'raw', 0, motion.matches ? 0 : p * 4 * item.direction);
+    ctx.globalAlpha = 1;
+    return;
+  }
+  const raw = item.state === 'raw';
+  const amber = item.state === 'cut' && item.roast >= .60 && item.roast < .85;
+  const danger = raw && item.heat >= .60;
+  const turn = motion.matches ? 0 : danger ? Math.sin(clock * 30 + item.phase) * (item.heat - .55) * .63 : Math.sin(item.phase) * .09;
+  const landing = item.age >= .20 || motion.matches ? 1 : item.age < .136 ? 1.13 : 1 - .18 * Math.sin((item.age - .136) / .064 * Math.PI);
+  oval(ctx, base.x, base.y + r * .59, r * .88, r * .32, '#0e1016a0');
+  if (amber) drawRing(ctx, x, y, r, item.roast >= .70 && item.roast < .80);
+  drawNut(ctx, x, y, r, item.state, item.roast, turn, landing);
+  if (item.state !== 'raw' || item.heat > .8) steam(ctx, x, y - r * .46, r, clock * .79 + item.phase, item.state === 'burnt' || item.roast >= .85);
+  if (danger && motion.matches) {
+    oval(ctx, x + r * .83, y - r * .73, 8, 8, '#bd3738');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff6e8';
+    ctx.font = '900 13px system-ui';
+    ctx.fillText('!', x + r * .83, y - r * .73);
+  }
+  if (keyboard && mode !== 'start' && item.state !== 'burnt') {
+    const ny = y + r * 1.05;
+    pill(ctx, x - 9, ny - 7, 18, 16, 5, '#1d1925');
+    ctx.fillStyle = '#fff6e8';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 12px system-ui';
+    ctx.fillText(String(index + 1), x, ny + 1);
+  }
+}
+
+function artText(ctx, message, x, y, color, size, outline = true) {
+  ctx.font = '900 ' + size + 'px system-ui';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  if (outline) {
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#261923';
+    ctx.strokeText(message, x, y);
+  }
+  ctx.fillStyle = color;
+  ctx.fillText(message, x, y);
+}
+function star(ctx, x, y, r, color) {
+  polygon(ctx, [[x, y - r], [x + r * .23, y - r * .22], [x + r, y], [x + r * .23, y + r * .22],
+    [x, y + r], [x - r * .23, y + r * .22], [x - r, y], [x - r * .23, y - r * .22]], color);
+}
+function drawEffects(ctx) {
+  const { r, nut: size, bagY, w } = view;
+  for (const flight of run.flights) {
+    const from = slotPoint(flight.index);
+    const p = flight.age / .35;
+    const lift = motion.matches ? 0 : Math.sin(p * Math.PI) * r * .54;
+    drawNut(ctx, lerp(from.x, view.x, p), lerp(from.y, bagY - size, p) - lift, size * (1 - p * .62),
+      'cut', flight.roast, motion.matches ? 0 : p * 2.5);
+  }
+  for (const bit of run.particles) {
+    const from = slotPoint(bit.index);
+    const px = from.x + bit.vx * bit.age * r;
+    const py = from.y + (bit.vy * bit.age + 1.5 * bit.age ** 2) * r;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.globalAlpha = 1 - bit.age / bit.life;
+    ctx.rotate(bit.spin + bit.age * 6);
+    if (bit.style === 'star') star(ctx, 0, 0, size * .32, bit.color);
+    else {
+      const s = bit.style === 'chip' ? size * .19 : size * .28;
+      polygon(ctx, [[-s, -s * .45], [s * .59, -s], [s * .70, s * .65], [-s * .24, s * .48]], bit.color);
+      line(ctx, [[-s * .59, -s * .46], [s * .53, -s]], '#ffca8c', 1);
+    }
+    ctx.restore();
+  }
+  for (const label of run.labels) {
+    const from = slotPoint(label.index);
+    const py = from.y - size * 1.28 - (motion.matches ? 0 : label.age * 23);
+    ctx.font = '900 15px system-ui';
+    const half = ctx.measureText(words[label.key]).width / 2 + 10;
+    const px = clamp(from.x, half + 3, w - half - 3);
+    ctx.globalAlpha = Math.min(1, (0.85 - label.age) * 5);
+    if (label.points) artText(ctx, '+' + label.points, px, py - 19, label.color, 19);
+    pill(ctx, px - half, py - 10, half * 2, 22, 8, '#271b25f2');
+    artText(ctx, words[label.key], px, py + 1, label.color, 15, false);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawCoach(ctx) {
+  let index = run.nuts.findIndex((item) => item?.state === 'cut');
+  const hasCut = index >= 0;
+  if (!hasCut) index = run.nuts.findIndex((item) => item?.state === 'raw');
+  if (index < 0) return;
+  const target = slotPoint(index);
+  const message = words[hasCut ? 'tut2' : 'tut1'];
+  const { x, w, y, r, nut: size } = view;
+  const bubbleY = Math.max(86, y - r - 18);
+  const font = w <= 340 ? 15 : 16;
+  ctx.font = '900 ' + font + 'px system-ui';
+  const width = ctx.measureText(message).width + 30;
+  const bx = clamp(target.x, Math.max(width / 2 + 9, x - r * .6), Math.min(w - width / 2 - 9, x + r * .6));
+  polygon(ctx, [[bx - 7, bubbleY + 12], [bx + 7, bubbleY + 12], [bx, bubbleY + 22]], '#ffe7ac');
+  pill(ctx, bx - width / 2, bubbleY - 17, width, 34, 12, '#ffe7ac');
+  artText(ctx, message, bx, bubbleY + 1, '#48281e', font, false);
+  if (!hasCut) {
+    const pulse = motion.matches ? 0 : (1 + Math.sin(clock * 8)) * 4;
+    artText(ctx, '👆', target.x + size * .7, target.y + size * .9 + pulse, '#fff6e8', 24, false);
+  }
+}
+const idle = [nut('cut', 0, .41, 1), nut('raw', .14, 0, 1), nut('cut', 0, .74, 1)];
+function drawIdle(ctx) {
+  [0, 2, 5].forEach((index, i) => drawSlot(ctx, index, idle[i]));
+  const { x, y, r } = view;
+  star(ctx, x + r * .7, y - r * .63, 6, '#f9c374');
+  star(ctx, x - r * .74, y + r * .50, 4, '#f9c374');
+}
+function render() {
+  if (!view) return;
+  const ctx = scene;
+  const { w, h } = view;
+  ctx.drawImage(backdrop, 0, 0, w, h);
+  drawSnow(ctx);
+  ctx.save();
+  if (run?.shake > 0 && !motion.matches) {
+    const scale = run.shake / .15 * 6;
+    ctx.translate(Math.sin(clock * 101) * scale, Math.cos(clock * 87) * scale * .45);
+  }
+  drawSack(ctx);
+  drawBrazier(ctx);
+  if (mode === 'start') drawIdle(ctx);
+  else {
+    drawBag(ctx);
+    run.nuts.forEach((item, index) => { if (item) drawSlot(ctx, index, item); });
+    drawEffects(ctx);
+    if ((mode === 'play' || mode === 'pause') && run.tutorial) drawCoach(ctx);
+  }
+  ctx.restore();
+}
+function drawLives() {
+  const target = el('lives');
+  const ctx = canvasSize(target, 62, 23);
+  target.ariaLabel = copy('lives', { n: run.lives });
+  for (let i = 0; i < 3; i++) {
+    const full = i < run.lives;
+    ctx.save();
+    ctx.translate(11 + i * 20, 11.5);
+    ctx.scale(8, 8);
+    nutPath(ctx);
+    ctx.fillStyle = full ? '#a95431' : '#2b232c';
+    ctx.fill();
+    ctx.strokeStyle = full ? '#ffcf8c' : '#aa7c78';
+    ctx.lineWidth = .14;
+    ctx.stroke();
+    if (!full) line(ctx, [[.10, -.72], [-.22, -.12], [.18, .02], [-.14, .77]], '#d49c91', .15);
+    else line(ctx, [[-.55, .38], [-.12, .57], [.53, .34]], '#ef9f63', .15);
+    ctx.restore();
+  }
+}
+function drawIcons() {
+  for (const id of ['pause', 'sound']) {
+    const button = el(id);
+    const ctx = canvasSize(button.querySelector('canvas'), 24, 24);
+    if (id === 'pause') {
+      pill(ctx, 6, 4, 4, 16, 1, '#ffe5b8');
+      pill(ctx, 14, 4, 4, 16, 1, '#ffe5b8');
+    } else {
+      const label = sound ? words.soundOff : words.soundOn;
+      button.ariaLabel = label;
+      button.title = label;
+      polygon(ctx, [[3, 9], [7, 9], [12, 5], [12, 19], [7, 15], [3, 15]], '#ffe5b8');
+      if (sound) {
+        for (const r of [4, 8]) {
+          ctx.beginPath();
+          ctx.arc(12, 12, r, -.72, .72);
+          ctx.lineWidth = 1.7;
+          ctx.strokeStyle = '#ffe5b8';
+          ctx.stroke();
+        }
+      } else {
+        line(ctx, [[15, 9], [21, 15]], '#eeb09b', 1.7);
+        line(ctx, [[21, 9], [15, 15]], '#eeb09b', 1.7);
+      }
+    }
+  }
+}
+function tick(now) {
+  frame = 0;
+  if (document.hidden || mode === 'pause') return;
+  const dt = previous === null ? 0 : clamp((now - previous) / 1000, 0, .05);
+  previous = now;
+  if (mode !== 'over') clock += dt * (mode === 'ending' && !motion.matches ? .3 : 1);
+  update(dt);
+  render();
+  requestFrame();
+}
+function requestFrame() {
+  if (!frame && !document.hidden && mode !== 'pause') frame = requestAnimationFrame(tick);
+}
+function suspendFrame() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  previous = null;
+}
+function interact(action) {
+  enableAudio();
+  if (audio && sound && mode !== 'pause') syncAudio();
+  action();
+  if (mode === 'pause') { suspendFrame(); render(); }
+  else requestFrame();
+}
+function titleScreen() {
+  run = undefined;
+  show('start');
+}
+function replay() {
+  if (mode === 'over' && run.over >= .5) startGame();
+}
+
+for (const [id, action] of Object.entries({
+  start: startGame, sound: setSound, pause: pauseGame, resume: resumeGame, restart: startGame,
+  retry: replay, 'to-title': () => { if (run.over >= .5) titleScreen(); },
+})) {
+  const button = el(id);
+  button.addEventListener('click', (event) => {
+    if (event.detail > 0) { keyboard = false; button.blur(); }
+    interact(action);
+  });
+}
+canvas.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  keyboard = false;
+  if (event.pointerType === 'mouse' && event.button !== 0) return;
+  interact(() => {
+    if (mode === 'start') { startGame(); return; }
+    if (mode !== 'play') return;
+    const bounds = canvas.getBoundingClientRect();
+    const px = event.clientX - bounds.left;
+    const py = event.clientY - bounds.top;
+    let nearest = -1;
+    let closest = view.hit;
+    run.nuts.forEach((item, index) => {
+      if (!item || !['raw', 'cut'].includes(item.state)) return;
+      const pos = nutPosition(index, item);
+      const distance = Math.hypot(px - pos.x, py - pos.y);
+      if (distance <= closest) { closest = distance; nearest = index; }
+    });
+    if (nearest >= 0) act(nearest);
+  });
+});
+document.addEventListener('touchmove', (event) => event.preventDefault(), { passive: false });
+document.addEventListener('keydown', (event) => {
+  keyboard = true;
+  const key = event.key.toLowerCase();
+  const accept = key === 'enter' || key === ' ';
+  const slotKey = /^[1-7]$/.test(key);
+  if (!accept && !slotKey && !['escape', 'm', 'p', 'r'].includes(key)) return;
+  event.preventDefault();
+  if (event.repeat) return;
+  interact(() => {
+    if (mode === 'ending' || (mode === 'over' && run.over < .5)) return;
+    if (key === 'm') { setSound(); return; }
+    if (accept && event.target instanceof HTMLButtonElement && !event.target.disabled) {
+      event.target.click();
+      return;
+    }
+    if (mode === 'start' && accept) startGame();
+    else if (mode === 'play' && slotKey) act(Number(key) - 1);
+    else if (mode === 'play' && (key === 'p' || key === 'escape')) pauseGame();
+    else if (mode === 'pause' && key === 'enter') resumeGame();
+    else if (mode === 'over' && (accept || key === 'r')) replay();
+  });
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (mode === 'play') pauseGame();
+    suspendFrame();
+    if (mode === 'pause') render();
+  } else requestFrame();
+  syncAudio();
+});
+window.addEventListener('resize', resize);
+motion.addEventListener('change', render);
+
+resize();
+if (location.hash === '#demo' || capture) {
+  run = newRun(false);
+  run.nuts = [nut('cut', 0, .75, 1), nut('raw', .17, 0, 1), nut('cut', 0, .31, 1),
+    nut('burnt', 0, 1, 1), nut('raw', .69, 0, 1), nut('cut', 0, .48, 1), null];
+  Object.assign(run, { score: 240, combo: 3, lives: 2, next: 3, spawned: 6 });
+  show('play');
+} else if (location.hash === '#demo-over') {
+  run = newRun(false);
+  Object.assign(run, { score: 320, bagged: 18, perfects: 7 });
+  gameOver(true);
+} else show('start');
+render();
+requestFrame();
+</script>
+</body>
+</html>
