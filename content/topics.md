@@ -35,7 +35,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 주휴수당 지급 조건과 계산 / Weekly holiday allowance in Korea
 - [x] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
 - [x] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
-- [ ] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
+- [x] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
 - [ ] 임금명세서 필수 기재사항 / Payslip rules in Korea
 - [ ] 계약직 2년 제한과 무기계약 전환 / Fixed-term contracts and the 2-year rule
 - [ ] 출퇴근 재해 산재 인정 / Commuting accidents and workers' compensation
