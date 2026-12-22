@@ -36,7 +36,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 퇴사 후 건강보험 임의계속가입 / Keeping workplace health insurance rates after leaving
 - [x] 권고사직과 실업급여 / Being asked to resign and unemployment benefits
 - [x] 외국인 건강보험 지역가입 / National Health Insurance for foreign residents without an employer
-- [ ] 임금명세서 필수 기재사항 / Payslip rules in Korea
+- [x] 임금명세서 필수 기재사항 / Payslip rules in Korea
 - [ ] 계약직 2년 제한과 무기계약 전환 / Fixed-term contracts and the 2-year rule
 - [ ] 출퇴근 재해 산재 인정 / Commuting accidents and workers' compensation
 - [ ] 임금체불 신고 방법 / What to do about unpaid wages in Korea (검증 실패 2026-11-27: 처벌 수위·반의사불벌 개정, 대지급금 한도가 출처마다 다름. 법령 원문 확인 후 재시도)
