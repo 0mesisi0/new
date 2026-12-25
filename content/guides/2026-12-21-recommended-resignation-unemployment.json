@@ -1,0 +1,42 @@
+{
+  "id": "recommendedResignation",
+  "slug": "recommended-resignation-unemployment",
+  "date": "2026-12-21",
+  "sources": [
+    ["대한민국 정책브리핑: 권고사직했어요, 어떻게 하죠?", "https://www.korea.kr/news/customizedNewsView.do?newsId=148917641"],
+    ["잡플래닛: 권고사직서에 서명하면 생기는 일", "https://www.jobplanet.co.kr/contents/news-862"],
+    ["로톡: 권고사직서에 서명하면 실업급여와 부당해고가 어떻게 달라지나", "https://www.lawtalk.co.kr/posts/160439"],
+    ["아시아탑: 권고사직 실업급여 조건, 180일과 58조에서 갈립니다", "https://asiatop.co.kr/unemployment/recommended-resignation-benefit-requirement-check/"],
+    ["아시아탑: 권고사직 vs 자진퇴사, 실업급여 자격이 갈리는 기준 (2026)", "https://asiatop.co.kr/unemployment/recommended-resignation-unemployment-eligibility/"],
+    ["찾아라노무사: 권고사직 상실사유 코드 정정 상담 사례", "https://www.findsemusa.com/labor/consult/consultView.do?qidx=11489"],
+    ["뉴스앤넷: 2027년 최저임금 1만700원, 구직급여도 오른다", "https://www.newsnnet.com/news/articleView.html?idxno=31361"],
+    ["로시컴: 실업급여 하한액, 1월 1일 이후 퇴사하면 달라진다", "https://www.lawsee.com/blog/%EC%8B%A4%EC%97%85%EA%B8%89%EC%97%AC-%ED%95%98%ED%95%9C%EC%95%A1-2027%EB%85%84-%ED%87%B4%EC%82%AC%EC%9D%BC-%EC%83%81%ED%95%9C%EC%95%A1-%EC%97%AD%EC%A0%84"],
+    ["노동OK: 외국인(F-5·E-7) 고용보험·실업급여 상담", "https://www.nodong.kr/qna/836639"]
+  ],
+  "ko": {
+    "nav": "권고사직과 실업급여",
+    "title": "권고사직 실업급여 – 받을 수 있는 조건, 상실사유 코드, 서명 전 확인할 것",
+    "desc": "회사 사정으로 권고사직하면 비자발적 이직이라 실업급여를 받을 수 있습니다. 퇴사 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 하고, 회사가 상실사유를 권고사직으로 신고했는지가 중요합니다.",
+    "h1": "권고사직과 실업급여",
+    "lead": "회사가 경영상 이유로 퇴사를 권유하고 받아들인 권고사직은 비자발적 이직이라 실업급여(구직급여)를 받을 수 있습니다. 퇴사 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 하고, 회사가 고용보험 상실신고와 이직확인서에 사유를 '경영상 필요에 의한 권고사직'으로 적어야 심사가 수월합니다. 사직서에 '개인 사정'이라고 쓰면 자발적 퇴사로 처리될 수 있으니 서명 전에 사유란을 확인하세요.",
+    "body": "<h2>실업급여를 받는 조건</h2><ol><li><strong>180일</strong>: 퇴사일 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 합니다. 권고사직이어도 이 요건은 따로 봅니다.</li><li><strong>이직 사유</strong>: 경영상 필요나 회사 불황에 따른 권고사직은 비자발적 이직으로 인정됩니다. 중대한 잘못으로 해고된 경우는 고용보험법 제58조에 따라 수급이 제한됩니다.</li><li><strong>재취업 활동</strong>: 일할 의사와 능력이 있고 구직 활동을 해야 합니다.</li></ol><p>예상 금액은 <a href=\"{{unemployment}}\">실업급여 계산기</a>로 확인하세요.</p><h2>상실사유 코드가 중요합니다</h2><p>고용센터는 회사가 신고한 고용보험 상실사유와 이직확인서를 먼저 봅니다. 경영상 필요·회사 불황에 따른 인원 감축(권고사직 포함)은 코드 23으로 신고됩니다. 회사가 '개인 사정 자진퇴사'로 잘못 신고했다면 권고 문서, 면담 기록, 문자나 메일 같은 자료를 갖고 고용센터에 상실사유 정정을 요청할 수 있습니다.</p><p>반대로 실제로는 스스로 그만뒀는데 권고사직으로 꾸며 신고하면 부정수급으로 처벌받고 받은 돈을 돌려줘야 합니다.</p><h2>해고와 무엇이 다른가요</h2><div class=\"table-scroll\"><table><thead><tr><th></th><th>권고사직</th><th>해고</th></tr></thead><tbody><tr><td>성격</td><td>회사 권유에 근로자가 동의한 합의 퇴사</td><td>회사의 일방적 통보</td></tr><tr><td>실업급여</td><td>받을 수 있음</td><td>받을 수 있음 (중대한 잘못에 의한 해고는 제한)</td></tr><tr><td>해고예고수당</td><td>없음</td><td>30일 전 예고가 없으면 30일분 통상임금</td></tr><tr><td>부당해고 구제신청</td><td>합의라 다투기 어려움</td><td>3개월 안에 노동위원회에 신청 (5인 이상 사업장)</td></tr></tbody></table></div><h2>서명 전에 확인할 것</h2><ul><li>사직서 사유란에 '권고사직' 또는 '회사 경영상 사유'가 적혀 있는지 확인하세요.</li><li>퇴직 날짜, 위로금, 남은 연차수당과 퇴직금 지급일을 서면으로 받아 두세요. 퇴직금은 <a href=\"{{severance}}\">퇴직금 계산기</a>로 미리 볼 수 있습니다.</li><li>징계나 불이익을 앞세워 서명을 강요받았다면 바로 서명하지 말고 면담 내용을 기록해 두세요. 강요가 입증되면 해고로 다툴 여지가 있습니다.</li></ul><h2>2027년 1월 이후 퇴사하면</h2><p>구직급여 하한액은 최저임금의 80%로 정해져서, 2027년 1월 1일 이후 퇴사자는 최저임금 10,700원 기준 1일 68,480원(하루 8시간)이 됩니다. 현재 상한액 68,100원보다 높아져 정부가 상한액 개정을 추진 중이며, 최종 금액은 고용노동부 발표를 확인하세요.</p>",
+    "faq": [
+      ["권고사직인데 회사가 자진퇴사로 신고했어요.", "권고 문서, 면담 기록, 메시지 등으로 회사 권유가 있었다는 것을 보여 주고 고용센터에 상실사유 정정을 요청하세요. 회사가 정정해 주지 않아도 근로자가 자료를 내고 다툴 수 있습니다."],
+      ["입사 5개월 만에 권고사직을 당했어요. 실업급여를 받을 수 있나요?", "퇴사 전 18개월 동안 피보험단위기간이 180일 이상이어야 합니다. 이전 직장에서 고용보험에 가입한 기간도 18개월 안이면 합산되니 고용24에서 확인하세요."],
+      ["권고사직서에 서명하면 부당해고를 다툴 수 없나요?", "합의 퇴사로 보기 때문에 다투기 어려워집니다. 다만 징계 위협 등으로 강요받아 서명했다는 증거가 있으면 해고로 다툴 여지가 있습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Asked to resign",
+    "title": "Asked to Resign in Korea? Unemployment Benefits and What to Check First",
+    "desc": "If your employer asks you to resign for business reasons, it counts as involuntary and you can claim unemployment benefits, if you have 180 insured days and the reason is reported correctly.",
+    "h1": "Asked to resign in Korea: unemployment benefits",
+    "lead": "Being asked to resign (권고사직) for the company's business reasons counts as involuntary separation in Korea, so you can claim unemployment benefits. You need at least 180 insured days of employment insurance in the 18 months before leaving, and your employer should report the reason as a business-related recommended resignation. If the resignation letter says \"personal reasons\", it may be treated as quitting voluntarily, so check the wording before you sign.",
+    "body": "<h2>Conditions</h2><ol><li><strong>180 days</strong>: at least 180 insured days in the 18 months before you leave.</li><li><strong>Reason</strong>: a recommended resignation for business reasons or downsizing counts as involuntary. Dismissal for serious misconduct limits benefits under Article 58 of the Employment Insurance Act.</li><li><strong>Job search</strong>: you must be willing and able to work and look for a job.</li></ol><p>Estimate the amount with the <a href=\"{{unemployment}}\">unemployment benefit calculator</a>.</p><h2>The reason code matters</h2><p>The job center looks first at the reason your employer reports when your insurance ends. Downsizing for business reasons, including recommended resignations, is code 23. If your employer reported \"personal reasons\" instead, you can ask the job center to correct it with evidence: the employer's written proposal, meeting notes, texts or emails. Reporting a voluntary resignation as a recommended one to get benefits is fraud.</p><h2>Recommended resignation vs. dismissal</h2><div class=\"table-scroll\"><table><thead><tr><th></th><th>Asked to resign</th><th>Dismissed</th></tr></thead><tbody><tr><td>What it is</td><td>You agree to leave at the employer's request</td><td>The employer ends the job on its own</td></tr><tr><td>Unemployment benefits</td><td>Yes</td><td>Yes, unless for serious misconduct</td></tr><tr><td>Notice pay</td><td>No</td><td>30 days' ordinary wages without 30 days' notice</td></tr><tr><td>Unfair dismissal claim</td><td>Hard, because you agreed</td><td>Within 3 months to the Labor Relations Commission (5+ employees)</td></tr></tbody></table></div><h2>Before you sign</h2><ul><li>Make sure the letter says recommended resignation or business reasons, not personal reasons.</li><li>Get the last day, any severance package, unused leave pay and the severance payment date in writing. Estimate severance with the <a href=\"{{severance}}\">severance pay calculator</a>.</li><li>If you are pressured with threats of discipline, do not sign on the spot and keep notes. Proven coercion can let you challenge it as a dismissal.</li></ul><h2>Foreign workers</h2><p>You can claim only if you are enrolled in employment insurance; check your payslip for an employment insurance (고용보험) deduction. F-2, F-5 and F-6 residents are covered like Korean workers; for other visas, enrollment can depend on the visa type, so confirm with the job center. Benefits stop if your visa expires while you are being paid.</p><h2>Leaving from January 2027</h2><p>The daily minimum benefit is 80% of the minimum wage, so for people who leave on or after 1 January 2027 it becomes ₩68,480 for an 8-hour day. That is above the current daily cap of ₩68,100, and the government is changing the cap; check the Ministry of Employment and Labor for the final figure.</p>",
+    "faq": [
+      ["My employer asked me to resign but reported it as voluntary. What can I do?", "Ask the job center to correct the reason, with evidence such as the written proposal, meeting notes or messages. You can do this even if the employer refuses."],
+      ["I was asked to resign after 5 months. Can I claim?", "You need 180 insured days within the 18 months before leaving. Insured days at an earlier job within that window count too."],
+      ["If I sign, can I still claim unfair dismissal?", "It becomes hard, because signing means you agreed. If you can show you were forced to sign, for example under threat of discipline, you may still challenge it."]
+    ]
+  }
+}

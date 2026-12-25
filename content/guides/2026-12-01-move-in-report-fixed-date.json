@@ -1,0 +1,79 @@
+{
+  "id": "moveInFixedDate",
+  "slug": "move-in-report-fixed-date",
+  "date": "2026-12-01",
+  "sources": [
+    [
+      "주택임대차보호법 제3조 (대항력 등)",
+      "https://korea.legal/wiki/주택임대차보호법-제3조/"
+    ],
+    [
+      "대항력",
+      "https://korea.legal/wiki/대항력/"
+    ],
+    [
+      "비즈폼: 임대차계약서 대항력은 정확히 언제부터 생기나요",
+      "https://www.bizforms.co.kr/guide/list/lease/lease022.asp"
+    ],
+    [
+      "로톡: 전입신고와 근저당이 같은 날이면 대항력은 다음 날 0시부터 인정된다",
+      "https://www.lawtalk.co.kr/posts/180699"
+    ],
+    [
+      "법률신문: 외국인등록·체류지 변경 신고는 주민등록과 같은 법적효력 인정",
+      "https://www.lawtimes.co.kr/Content/Article?serial=152267"
+    ],
+    [
+      "유가크루: 인터넷등기소 온라인 확정일자",
+      "https://www.yugacrew.com/crewletter/fixed-date-online-internet-registry"
+    ],
+    [
+      "법무부: 확정일자 안내",
+      "https://www.moj.go.kr/bbs/moj/164/205168/download.do"
+    ]
+  ],
+  "ko": {
+    "nav": "전입신고와 확정일자",
+    "title": "전입신고와 확정일자 – 대항력은 다음 날 0시부터, 보증금 지키는 순서",
+    "desc": "집을 인도받고 전입신고를 하면 다음 날 0시부터 대항력이 생기고, 확정일자를 받으면 경매 때 보증금을 먼저 배당받는 우선변제권이 생깁니다. 이사 당일 해야 할 일을 정리했습니다.",
+    "h1": "전입신고와 확정일자",
+    "lead": "세입자는 주택을 넘겨받고 전입신고를 하면 그 다음 날 0시부터 집주인이 바뀌어도 계속 살 수 있는 대항력이 생깁니다. 여기에 확정일자까지 받으면 집이 경매에 넘어가도 보증금을 후순위보다 먼저 돌려받는 우선변제권이 생깁니다. 이사하는 날 바로 둘 다 하는 것이 안전합니다.",
+    "body": "<h2>대항력과 우선변제권</h2><div class=\"table-scroll\"><table><thead><tr><th>권리</th><th>필요한 것</th><th>효과</th></tr></thead><tbody><tr><td>대항력</td><td>주택 인도(실제 거주) + 전입신고</td><td>집이 팔리거나 집주인이 바뀌어도 새 집주인에게 임차권을 주장할 수 있음</td></tr><tr><td>우선변제권</td><td>대항력 + 확정일자</td><td>경매에서 후순위 채권자보다 먼저 보증금을 배당받음</td></tr></tbody></table></div><h2>효력은 다음 날 0시부터</h2><p>주택임대차보호법 제3조에 따라 대항력은 주택 인도와 주민등록(전입신고)을 모두 마친 <strong>다음 날부터</strong> 생기고, 판례는 다음 날 오전 0시부터로 봅니다. 예를 들어 5월 1일에 입주하고 5월 4일에 전입신고를 했다면 5월 5일부터 대항력이 생깁니다.</p><p>그래서 집주인이 같은 날 근저당을 설정하면 세입자의 순위가 밀릴 수 있습니다. 잔금을 치르고 열쇠를 받는 날 바로 전입신고를 하세요.</p><h2>이사 당일 순서</h2><ol><li>잔금을 치르고 열쇠를 받아 집을 인도받습니다.</li><li>그날 바로 주민센터나 정부24에서 전입신고를 합니다.</li><li>같은 날 확정일자를 받습니다. 주민센터나 등기소를 방문하거나 인터넷등기소에서 온라인으로 받을 수 있고, 기관별 효력 차이는 없습니다. 수수료는 방문 600원, 온라인 500원으로 안내됩니다.</li></ol><h2>주의할 점</h2><ul><li><strong>전입신고만으로는 부족합니다.</strong> 실제로 살고 있어야 하고, 전입만 해 두고 점유하지 않으면 요건을 갖추지 못합니다.</li><li><strong>요건은 계속 유지해야 합니다.</strong> 이사를 나가거나 전출하면 대항력과 우선변제권을 잃을 수 있습니다. 배당요구 종기까지 인도와 주민등록을 유지해야 합니다.</li><li><strong>확정일자와 전입신고는 같은 날 받는 것이 안전합니다.</strong> 우선변제권의 순위는 대항력과 확정일자 가운데 늦은 날을 기준으로 정해집니다.</li></ul><p>보증금과 월세를 서로 바꿔 계산해 보려면 <a href=\"{{jeonse}}\">전월세 전환 계산기</a>를 쓰세요.</p>",
+    "faq": [
+      [
+        "이사하기 전에 전입신고를 해도 되나요?",
+        "전입신고만으로는 대항력이 생기지 않고, 주택을 인도받은 날과 전입신고 중 늦은 날의 다음 날부터 생깁니다. 이사 당일에 하는 것이 가장 안전합니다."
+      ],
+      [
+        "확정일자는 임대차계약서만 있으면 받을 수 있나요?",
+        "네. 계약서를 가지고 주민센터, 등기소를 방문하거나 인터넷등기소에서 온라인으로 신청할 수 있습니다. 법적 효력은 기관마다 같습니다."
+      ],
+      [
+        "외국인도 전입신고를 해야 하나요?",
+        "외국인은 외국인등록이나 체류지 변경 신고를 하며, 이 신고가 주민등록과 같은 법적 효력을 가진다는 판단이 보도되어 있습니다. 구체적인 절차는 출입국·외국인관서나 주민센터에서 확인하세요."
+      ]
+    ]
+  },
+  "en": {
+    "nav": "Move-in report and fixed date",
+    "title": "Move-in Report and Fixed Date in Korea: Protecting Your Rental Deposit",
+    "desc": "In Korea, taking over the home and filing a move-in report protects your tenancy from the next day at 00:00. A fixed date puts your deposit ahead of later creditors in an auction.",
+    "h1": "Move-in report and fixed date",
+    "lead": "Once you have taken over the home and filed your move-in report, your tenancy is protected against a new owner from 00:00 the next day. Adding a fixed date (확정일자) also puts your deposit ahead of later creditors if the home goes to auction. Do both on moving day.",
+    "body": "<h2>The two rights</h2><div class=\"table-scroll\"><table><thead><tr><th>Right</th><th>What you need</th><th>What it does</th></tr></thead><tbody><tr><td>Protection against a new owner (대항력)</td><td>Possession of the home + move-in report</td><td>You can keep your tenancy even if the home is sold or the owner changes</td></tr><tr><td>Priority for your deposit (우선변제권)</td><td>The above + a fixed date</td><td>You are paid from an auction ahead of later creditors</td></tr></tbody></table></div><h2>It starts at 00:00 the next day</h2><p>Under Article 3 of the Housing Lease Protection Act, protection starts the day <strong>after</strong> you have both taken possession and filed your move-in report, and courts count it from 00:00 that day. If you move in on 1 May and file on 4 May, protection starts on 5 May.</p><p>That is why a mortgage registered on the same day can rank ahead of you. File your move-in report on the day you pay the balance and get the keys.</p><h2>Moving-day order</h2><ol><li>Pay the balance and take over the home.</li><li>File your move-in report the same day at the community center or on Government24.</li><li>Get the fixed date the same day, at a community center or registry office or online at the Internet Registry. All offices have the same legal effect. Fees are given as ₩600 in person and ₩500 online.</li></ol><h2>Watch out for</h2><ul><li><strong>The report alone is not enough.</strong> You must actually live there. Filing without taking possession does not meet the requirement.</li><li><strong>You must keep it up.</strong> Moving out or moving your registration away can cost you both rights. Possession and registration must continue until the deadline to claim in an auction.</li><li><strong>Get the fixed date the same day.</strong> Your priority ranks from the later of the two dates.</li></ul><p>To convert between deposit and monthly rent, use the <a href=\"{{jeonse}}\">jeonse to wolse calculator</a>.</p>",
+    "faq": [
+      [
+        "Can I file the move-in report before I move in?",
+        "Filing alone does not give protection. It starts the day after the later of taking possession and filing, so doing it on moving day is safest."
+      ],
+      [
+        "Do I need anything besides the lease to get a fixed date?",
+        "No. Take the lease to a community center or registry office, or apply online at the Internet Registry. The legal effect is the same."
+      ],
+      [
+        "Do foreigners need to file a move-in report?",
+        "Foreign residents report their alien registration or change of address, and a ruling has been reported that this counts the same as a resident registration. Confirm the procedure at the immigration office or the community center."
+      ]
+    ]
+  }
+}

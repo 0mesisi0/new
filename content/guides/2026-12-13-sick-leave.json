@@ -1,0 +1,41 @@
+{
+  "id": "sickLeave",
+  "slug": "sick-leave",
+  "date": "2026-12-13",
+  "sources": [
+    ["법률신문: 병가의 노동법적 쟁점", "https://www.lawtimes.co.kr/news/articleView.html?idxno=230312"],
+    ["뉴시스: 병가 지급 및 유·무급 여부, 회사 규정 따라 처리 (2022-08-11)", "https://mobile.newsis.com/view/NISX20220811_0001975896"],
+    ["뉴시스: 수술하는데 병가 없으니 나가라는 회사…부당해고? (2024-11-29)", "https://www.newsis.com/view/NISX20241129_0002978624"],
+    ["잡플래닛: 아파서 휴직하는데 급여 수당 받을 방법 없나요", "https://www.jobplanet.co.kr/contents/news-5566/아파서-휴직하는데-급여-수당-받을-방법-없나요"],
+    ["로톡: 산재요양 중 절대적 해고금지", "https://www.lawtalk.co.kr/posts/103120"],
+    ["알법: 산재 휴업급여 칼럼", "https://albup.co.kr/page/column_detail.php?content_id=2682"],
+    ["보건복지부: 상병수당 시범사업 안내", "https://www.mohw.go.kr/menu.es?mid=a10705020300"],
+    ["SBS Biz: 상병수당 내년 하반기 도입", "https://biz.sbs.co.kr/amp/article/20000321940"]
+  ],
+  "ko": {
+    "nav": "병가·질병휴직",
+    "title": "병가와 질병휴직 – 법정 유급 병가는 없다, 회사 규정·연차·산재·상병수당 정리",
+    "desc": "근로기준법에는 병가 규정이 없어 유급 병가는 회사 규정에 따라 다릅니다. 업무 때문에 다쳤다면 산재 휴업급여(평균임금 70%), 아니라면 상병수당 시범사업을 확인하세요. 해고 제한까지 정리했습니다.",
+    "h1": "병가와 질병휴직",
+    "lead": "근로기준법에는 병가 규정이 없습니다. 그래서 병가를 줄지, 유급인지 무급인지는 취업규칙이나 단체협약 같은 회사 규정에 따라 정해집니다. 회사 규정이 없다면 연차휴가를 쓰거나 무급으로 쉬게 됩니다. 업무 때문에 다치거나 병이 났다면 산재보험 휴업급여(평균임금의 70%)를 받을 수 있고, 업무와 관계없는 병이라면 상병수당 시범사업 지역인지 확인하세요.",
+    "body": "<h2>먼저 회사 규정을 확인하세요</h2><ul><li>취업규칙, 단체협약, 근로계약서에 병가 일수와 유급 여부가 적혀 있다면 그대로 적용됩니다.</li><li>규정이 없다면 병가를 당연히 쓸 수 있는 권리는 없습니다. 연차휴가를 쓰거나 회사와 협의해 무급으로 쉽니다.</li><li>병가 제도가 있는데도 근로자가 신청하지 않은 다음 해 연차를 병가 대신 미리 쓰게 강제하는 것은 근로기준법 위반 소지가 있다는 것이 고용노동부 해석입니다.</li></ul><h2>질병휴직과 연차</h2><p>회사 규정에 근거하거나 회사의 승인을 받은 질병휴직 기간은 결근이 아닙니다. 2021년 고용노동부 해석에 따라 연차를 계산할 때 소정근로일수에서 빼고 계산합니다.</p><h2>업무 때문에 아프거나 다쳤다면: 산재 휴업급여</h2><ul><li>업무와 부상·질병 사이의 인과관계가 인정되면 산재보험에서 일하지 못한 기간에 대해 <strong>평균임금의 70%</strong>를 휴업급여로 받습니다.</li><li>평균임금은 사고 전 3개월 임금 총액을 그 기간 일수로 나눈 금액입니다. <a href=\"{{severance}}\">퇴직금 계산기</a>에서 평균임금을 확인할 수 있습니다.</li><li>업무상 부상이나 질병으로 요양하는 기간과 그 후 30일 동안은 회사가 해고할 수 없습니다(근로기준법 제23조 제2항). 일시보상을 했거나 사업을 계속할 수 없게 된 경우는 예외입니다.</li></ul><p>산재보험은 사업장 규모와 근무시간에 관계없이 적용됩니다. 보험 요율은 <a href=\"{{insurance}}\">2027년 4대보험 요율</a>에서 볼 수 있습니다.</p><h2>업무와 관계없는 병이라면: 상병수당</h2><p>상병수당은 업무 밖의 질병이나 부상으로 일하지 못하는 동안 소득 일부를 지원하는 제도입니다. 지금은 일부 지역에서만 시범사업으로 운영되고, 정부는 2027년 하반기 전국 시행을 목표로 하고 있습니다. 지급액과 대기기간은 단계와 지역에 따라 달라 보도마다 다르게 나오므로, 신청 전 국민건강보험공단에 확인하세요.</p><h2>아파서 결근했다고 해고할 수 있나요</h2><p>질병을 이유로 한 해고도 정당한 이유가 있어야 합니다. 상시 5인 이상 사업장이라면 부당해고 구제신청을 할 수 있습니다. 진단서, 병가 신청 기록, 회사의 답변을 남겨 두세요.</p>",
+    "faq": [
+      ["회사에 병가 제도가 없으면 아파도 연차를 써야 하나요?", "법정 병가가 없어서 회사 규정이 없다면 연차를 쓰거나 회사와 협의해 무급으로 쉬는 것이 일반적입니다. 연차 사용은 근로자의 선택이고, 아직 생기지 않은 다음 해 연차를 강제로 당겨 쓰게 할 수는 없습니다."],
+      ["병가 기간에도 월급이 나오나요?", "취업규칙이나 단체협약에 유급으로 정해져 있으면 나옵니다. 정해져 있지 않으면 무급이 원칙입니다. 업무상 질병이면 산재보험 휴업급여를 신청할 수 있습니다."],
+      ["산재로 치료받는 중에 해고 통보를 받았어요.", "업무상 부상·질병으로 요양하는 기간과 그 후 30일 동안은 원칙적으로 해고할 수 없습니다. 해고 통지서를 보관하고 고용노동지청이나 노동위원회에 상담하세요."]
+    ]
+  },
+  "en": {
+    "nav": "Sick leave",
+    "title": "Sick Leave in Korea: No Statutory Paid Sick Days, and What You Can Claim Instead",
+    "desc": "Korean labor law has no statutory sick leave, so paid sick days depend on your company's rules. Work injuries are covered at 70% of average wage; non-work illness may get the pilot sickness benefit.",
+    "h1": "Sick leave in Korea",
+    "lead": "Korea's Labor Standards Act does not provide sick leave. Whether you get sick days, and whether they are paid, depends on your company's work rules or collective agreement. Without such rules you use annual leave or take unpaid time off. If the illness or injury was caused by work, industrial accident insurance pays 70% of your average wage while you cannot work. For illness unrelated to work, a pilot sickness benefit runs in some areas. This applies to foreign workers as well.",
+    "body": "<h2>Check your company's rules first</h2><ul><li>If your work rules, collective agreement or contract set sick days and pay, those apply.</li><li>If there are none, you have no automatic right to sick leave. You can use annual leave or agree unpaid leave with your employer.</li><li>The Ministry of Employment and Labor's view is that forcing you to use next year's leave in advance for sickness, when you did not ask to, may break the Labor Standards Act.</li></ul><h2>Sick leave of absence and annual leave</h2><p>An illness-related leave of absence based on company rules or approved by your employer is not counted as absence. Under a 2021 Ministry interpretation it is taken out of the working days when your annual leave is calculated.</p><h2>If work made you ill or injured: industrial accident insurance</h2><ul><li>If the link between your work and the injury or illness is accepted, the insurance pays <strong>70% of your average wage</strong> for the time you cannot work.</li><li>Average wage is your total pay for the 3 months before the accident divided by the number of days. The <a href=\"{{severance}}\">severance pay calculator</a> shows your average wage.</li><li>Your employer cannot dismiss you while you are on medical leave for a work injury or illness, or for 30 days afterwards (Labor Standards Act, Article 23(2)). The exceptions are a lump-sum compensation payment or the business becoming impossible to continue.</li></ul><p>This insurance covers every workplace regardless of size or hours. Rates are on the <a href=\"{{insurance}}\">2027 social insurance rates</a> page.</p><h2>If the illness is not work-related: sickness benefit</h2><p>The sickness benefit (상병수당) replaces part of your income while you cannot work because of an illness or injury outside work. It currently runs only as a pilot in some areas, and the government aims to roll it out nationally in the second half of 2027. Amounts and waiting periods differ by phase and area and are reported inconsistently, so check with the National Health Insurance Service before applying.</p><h2>Can I be fired for being off sick?</h2><p>A dismissal for illness still needs a justifiable reason. At a workplace with 5 or more regular employees you can bring an unfair dismissal claim. Keep your medical certificates, leave requests and your employer's replies.</p>",
+    "faq": [
+      ["My company has no sick leave. Do I have to use annual leave?", "With no statutory sick leave and no company rule, using annual leave or agreeing unpaid leave is the usual route. Using annual leave is your choice, and you cannot be forced to take next year's leave early."],
+      ["Am I paid while on sick leave?", "Only if your work rules or collective agreement say so; otherwise it is unpaid. For a work-related illness, claim from industrial accident insurance."],
+      ["I was told I'm fired while being treated for a work injury.", "Dismissal is generally banned during medical leave for a work injury and for 30 days after. Keep the notice and talk to the labor office or the Labor Relations Commission."]
+    ]
+  }
+}

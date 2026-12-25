@@ -1,0 +1,41 @@
+{
+  "id": "breakTime",
+  "slug": "break-time",
+  "date": "2026-12-07",
+  "sources": [
+    ["근로기준법 제54조 (휴게)", "https://korea.legal/wiki/근로기준법-제54조"],
+    ["휴게시간", "https://korea.legal/wiki/휴게시간/"],
+    ["뉴시스: 4시간만 근무 단시간 근로자, 휴게시간 30분 부여해야 (2023-04-11)", "https://mobile.newsis.com/view/NISX20230411_0002262606"],
+    ["로톡: 휴게시간과 근로시간 판단 대법원 판례", "https://www.lawtalk.co.kr/posts/108075"],
+    ["로톡: 휴게 시간이 근로 시간에 포함되는지에 대한 대법원 판결", "https://www.lawtalk.co.kr/posts/34906"],
+    ["법률신문: 근로기준법 개정, 4시간 근무 시 휴게시간 선택권 및 시간 단위 연차휴가 도입", "https://www.lawtimes.co.kr/news/articleView.html?idxno=221899"],
+    ["시프티: 휴게시간 기준과 근로시간 계산", "https://shiftee.io/ko/blog/article/break-time-standards-working-hours-calculation"],
+    ["알법: 근로시간·휴가·포괄임금제 칼럼", "https://albup.co.kr/page/column_detail.php?content_id=1343"]
+  ],
+  "ko": {
+    "nav": "휴게시간 규정",
+    "title": "휴게시간 규정 – 4시간 30분, 8시간 1시간 그리고 대기시간은 근로시간",
+    "desc": "근로시간이 4시간이면 30분, 8시간이면 1시간 이상의 휴게시간을 근무 도중에 줘야 합니다. 자유롭게 쉴 수 없었던 대기시간은 근로시간으로 인정될 수 있습니다. 기준과 예외를 정리했습니다.",
+    "h1": "휴게시간 규정",
+    "lead": "근로시간이 4시간이면 30분 이상, 8시간이면 1시간 이상의 휴게시간을 근무 도중에 줘야 합니다(근로기준법 제54조). 휴게시간은 회사의 지시를 받지 않고 자유롭게 쓸 수 있는 시간이어야 합니다. 이름만 휴게일 뿐 호출 대기처럼 실제로 쉴 수 없었다면 근로시간으로 인정될 수 있습니다.",
+    "body": "<h2>기본 기준</h2><div class=\"table-scroll\"><table><thead><tr><th>근로시간</th><th>휴게시간</th></tr></thead><tbody><tr><td>4시간</td><td>30분 이상</td></tr><tr><td>4시간 이상 8시간 미만</td><td>30분 이상</td></tr><tr><td>8시간</td><td>1시간 이상</td></tr></tbody></table></div><p>법 조문은 4시간과 8시간만 적고 있지만, 법제처는 4시간 이상 8시간 미만인 날에도 30분 이상을 주어야 한다고 봅니다. 8시간을 넘겨 일하는 날에는 4시간마다 30분 이상 주는 것이 같은 취지로 안내됩니다. 하루 4시간만 일하는 아르바이트도 휴게 30분이 필요합니다.</p><h2>휴게시간의 조건</h2><ul><li><strong>근로시간 도중에:</strong> 출근 전이나 퇴근 후에 몰아서 주는 것은 휴게로 인정되기 어렵습니다.</li><li><strong>자유롭게 이용:</strong> 회사의 지휘·감독에서 벗어나 마음대로 쓸 수 있어야 합니다.</li><li><strong>나눠서 주는 것:</strong> 30분씩 나누는 것은 가능하다고 설명되지만, 쉴 수 없을 정도로 잘게 쪼개면 안 됩니다.</li></ul><h2>휴게시간인데 일했다면</h2><p>대법원은 휴게시간으로 정해 두었어도 실제로 회사의 지휘·감독을 받았다면 근로시간으로 봅니다. 근로계약과 취업규칙, 업무 방식, 회사의 간섭이나 감독이 있었는지를 종합해 판단합니다. 호출이나 업무 지시를 받으며 대기한 시간이 대표적입니다. 이런 시간은 근로시간이라서 임금과 연장근로수당의 대상이 될 수 있습니다.</p><p>휴게 중에 호출이나 업무 지시를 받았다면 날짜와 내용을 메모해 두세요. 임금 청구권의 소멸시효는 3년입니다. 시급과 주휴수당은 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>로 확인할 수 있습니다.</p><h2>5인 미만 사업장도 적용됩니다</h2><p>휴게시간 규정은 상시 4명 이하 사업장에도 적용됩니다. 연차나 가산수당과 달리 사업장 규모와 관계없이 지켜야 합니다.</p><h2>곧 바뀌는 점</h2><p>근로시간이 정확히 4시간일 때 근로자가 명시적으로 요청하면 휴게시간을 주지 않을 수 있게 하는 근로기준법 개정이 있습니다. 보도에 따르면 시행일은 2026년 12월 10일입니다. 시행 전까지는 지금처럼 30분을 줘야 하고, 세부 요건은 시행령과 고용노동부 안내를 확인하세요.</p>",
+    "faq": [
+      ["하루 4시간만 일하는데도 휴게시간을 줘야 하나요?", "네. 4시간 근무에는 30분 이상의 휴게가 필요합니다. 근로자가 요청하면 휴게를 생략할 수 있게 하는 개정이 예정되어 있지만, 시행 전에는 현재 기준이 적용됩니다."],
+      ["점심시간에 전화를 받으라고 하면 근로시간인가요?", "자유롭게 쉴 수 없고 회사의 지시나 호출에 대기해야 했다면 근로시간으로 인정될 가능성이 큽니다. 호출을 받은 날짜와 내용을 기록해 두세요."],
+      ["휴게시간을 출근 시간에 붙여서 일찍 퇴근시켜도 되나요?", "휴게는 근로시간 도중에 주어야 합니다. 근무 시작이나 끝에 붙여서 일찍 보내는 방식은 휴게로 인정되기 어렵습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Break time",
+    "title": "Break Time Rules in Korea: 30 Minutes at 4 Hours, 1 Hour at 8, and Standby Time",
+    "desc": "Korean law requires a break of at least 30 minutes for 4 hours of work and 1 hour for 8, during the working day. Time when you cannot rest freely, such as being on call, can count as work.",
+    "h1": "Break time rules in Korea",
+    "lead": "Your employer must give you a break of at least 30 minutes for 4 hours of work and at least 1 hour for 8 hours, in the middle of your working time (Labor Standards Act, Article 54). A break must be time you can use freely, outside your employer's orders. If you were on call or could not really rest, that time can count as work. These rules apply to foreign workers as well.",
+    "body": "<h2>The basic rule</h2><div class=\"table-scroll\"><table><thead><tr><th>Working hours</th><th>Break</th></tr></thead><tbody><tr><td>4 hours</td><td>At least 30 minutes</td></tr><tr><td>4 to under 8 hours</td><td>At least 30 minutes</td></tr><tr><td>8 hours</td><td>At least 1 hour</td></tr></tbody></table></div><p>The Act names only 4 and 8 hours, but the Ministry of Government Legislation reads it as requiring at least 30 minutes on days between 4 and 8 hours. Beyond 8 hours, 30 minutes for every further 4 hours is the guidance. A part-timer who works only 4 hours a day still needs a 30-minute break.</p><h2>What counts as a break</h2><ul><li><strong>During working time:</strong> a break tacked on before you start or after you finish is unlikely to count.</li><li><strong>Free to use:</strong> you must be free of your employer's direction and supervision.</li><li><strong>Split breaks:</strong> splitting into 30-minute pieces is possible, but not into pieces too small to rest in.</li></ul><h2>If you worked during your break</h2><p>The Supreme Court treats a scheduled break as working time if you were in fact under your employer's direction. It looks at your contract and work rules, how the job is done, and whether your employer interfered or supervised. Waiting on call or being given tasks are the typical cases. That time is working time and can be owed pay and overtime.</p><p>If you were called or given tasks during a break, note the date and what happened. Wage claims expire after 3 years. Check your pay with the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a>.</p><h2>Small workplaces are covered</h2><p>The break rule also applies at workplaces with 4 or fewer regular employees. Unlike annual leave or overtime premiums, it does not depend on size.</p><h2>A change coming</h2><p>An amendment lets you skip the break when you work exactly 4 hours and expressly ask not to take it. It is reported to take effect on 10 December 2026. Until then the 30-minute rule applies, and the details depend on the enforcement decree and Ministry guidance.</p>",
+    "faq": [
+      ["Do I get a break if I work only 4 hours a day?", "Yes, at least 30 minutes. An amendment will let a worker ask to skip it, but until it takes effect the current rule applies."],
+      ["Is lunch work-time if my boss makes me answer the phone?", "If you could not rest freely and had to be on call or follow instructions, it is likely to count as working time. Record the dates and what happened."],
+      ["Can my employer attach the break to the end of the day and let me leave early?", "A break must be given during working time. A break placed at the start or end of the day is unlikely to count."]
+    ]
+  }
+}

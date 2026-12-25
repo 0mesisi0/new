@@ -1,0 +1,41 @@
+{
+  "id": "foreignerHealth",
+  "slug": "foreigner-health-insurance",
+  "date": "2026-12-22",
+  "sources": [
+    ["국민건강보험공단: 장기체류 재외국민 및 외국인에 대한 건강보험 적용기준", "https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=41"],
+    ["국민건강보험공단 2026년도 보험료율 안내 (외국인 지역가입자 평균보험료 158,630원, 게시 사본)", "https://www.suwonudc.co.kr/swjjc/base/board/read?boardManagementNo=1&boardNo=1916&menuLevel=2&menuNo=16"],
+    ["성신여자대학교: 2026년 외국인 유학생 건강보험료 변경 안내 (월 79,320원)", "https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do"],
+    ["이코리아월드: 외국인 건강보험 45년, 가입 확대에서 관리 강화로", "https://www.ekw.co.kr/news/articleView.html?idxno=21053"],
+    ["Korea Times: Long-term foreign residents must subscribe to national health insurance (2019-07-09)", "https://www.koreatimes.co.kr/southkorea/globalcommunity/20190709/long-term-foreign-residents-must-subscribe-to-national-health-insurance-from-july-16"],
+    ["연세대학교: Guide to the collection system of NHIS (체납 시 법무부 정보 제공, 급여 제한 해제)", "https://hnid.yonsei.ac.kr/_res/graduate/etc/04.Guide_to_the_collection_system_of_NHIS.pdf"],
+    ["출입국·외국인정책본부: 체납 외국인 비자 연장 제한 안내", "https://immigration.go.kr/moj/188/subview.do"],
+    ["디지털데일리: 2027년 건강보험료율 7.19% 동결, 재산보험료 점수당 금액 유지", "https://www.ddaily.co.kr/page/view/2026090814390305108"]
+  ],
+  "ko": {
+    "nav": "외국인 건강보험 지역가입",
+    "title": "외국인 건강보험 지역가입 – 6개월 체류 시 의무, 2026년 최소 월 158,630원",
+    "desc": "외국인등록 후 6개월 이상 체류하는 외국인은 직장가입자나 피부양자가 아니면 건강보험 지역가입자로 자동 가입됩니다. 2026년 보험료는 최소 월 158,630원이고 유학생은 50% 경감됩니다. 체납하면 비자 연장이 제한됩니다.",
+    "h1": "외국인 건강보험 지역가입",
+    "lead": "외국인등록이나 국내거소신고를 하고 6개월 이상 체류하는 외국인은 회사에서 건강보험에 가입돼 있지 않으면 지역가입자로 자동 가입됩니다(2019년 7월 시행). 보험료는 소득과 재산으로 계산하지만 그 금액이 적더라도 평균보험료 이상을 내는 것이 원칙이라, 2026년에는 월 158,630원(장기요양보험료 포함)입니다. 유학(D-2)·일반연수(D-4) 학생은 50% 경감돼 월 약 79,320원입니다.",
+    "body": "<h2>누가 지역가입자가 되나요</h2><ul><li>외국인등록 또는 국내거소신고를 하고 6개월 이상 체류했거나 체류할 예정인 사람</li><li>회사의 직장가입자도, 가족의 피부양자도 아닌 사람 (프리랜서, 자영업자, 퇴사한 사람, 학생 등)</li></ul><p>회사에 다니며 월급에서 건강보험료가 빠진다면 직장가입자이므로 해당하지 않습니다. 직장가입자 보험료는 <a href=\"{{insurance}}\">2027년 4대보험 요율</a>에서 볼 수 있습니다.</p><h2>보험료는 얼마인가요 (2026년)</h2><div class=\"table-scroll\"><table><thead><tr><th>구분</th><th>월 보험료</th></tr></thead><tbody><tr><td>외국인 지역가입자 최소 (평균보험료)</td><td>158,630원</td></tr><tr><td>건강보험료 / 장기요양보험료</td><td>140,210원 / 18,420원</td></tr><tr><td>유학(D-2)·일반연수(D-4) 학생 (50% 경감)</td><td>약 79,320원</td></tr></tbody></table></div><p>소득과 재산으로 계산한 보험료가 평균보험료보다 많으면 그 금액을 냅니다. 평균보험료는 해마다 바뀌므로 2027년 금액은 공단 고지서를 확인하세요. 2027년 건강보험료율은 7.19%로 동결됐습니다.</p><h2>체납하면 생기는 일</h2><ul><li><strong>병원비</strong>: 보험료를 내지 않으면 건강보험 혜택이 제한되어 진료비를 전부 내야 할 수 있습니다. 밀린 보험료를 모두 내면 그날부터 다시 적용됩니다.</li><li><strong>비자</strong>: 체납 정보가 법무부에 넘어가 체류기간 연장이 제한됩니다. 체납액을 모두 내면 정상적으로 연장할 수 있고, 내지 않으면 짧은 기간만 허가될 수 있습니다.</li></ul><h2>가입하지 않아도 되는 경우</h2><p>본국 법령이나 외국 보험으로 국내 의료비를 보장받는다면 가입 제외를 신청할 수 있고, 신청한 날부터 자격이 없어집니다. 회사에 취업하면 직장가입자로 바뀌고 보험료의 절반은 회사가 냅니다.</p>",
+    "faq": [
+      ["외국인 프리랜서인데 소득이 적어도 15만 원이 넘게 나오나요?", "네. 계산한 보험료가 적더라도 평균보험료 이상을 내는 것이 원칙이라 2026년 기준 월 158,630원입니다. 유학·연수 비자 학생은 50% 경감됩니다."],
+      ["회사를 그만두면 건강보험은 어떻게 되나요?", "계속 한국에 머문다면 지역가입자로 바뀌어 지역보험료가 고지됩니다. 비자 연장 때 체납이 문제가 되니 고지서를 확인하세요."],
+      ["보험료를 몇 달 못 냈어요.", "밀린 보험료를 모두 내면 그날부터 건강보험 혜택이 다시 적용되고 비자 연장도 정상적으로 할 수 있습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Health insurance without an employer",
+    "title": "Korea Health Insurance for Foreigners Without an Employer: Rules and 2026 Premiums",
+    "desc": "Foreigners staying 6+ months are enrolled in national health insurance automatically. Without an employer, you pay at least ₩158,630 a month in 2026; D-2 and D-4 students pay about ₩79,320.",
+    "h1": "National Health Insurance for foreigners without an employer",
+    "lead": "If you have alien registration (or a domestic residence report) and have stayed in Korea for 6 months or more, you are automatically enrolled in National Health Insurance as a regional subscriber unless you are covered through an employer or as a dependent. This has applied since July 2019. Your premium is calculated from your income and assets, but foreign regional subscribers generally pay at least the national average premium: ₩158,630 a month in 2026, including long-term care insurance. D-2 and D-4 students get 50% off, about ₩79,320.",
+    "body": "<h2>Who becomes a regional subscriber</h2><ul><li>Foreign residents with alien registration or a domestic residence report who have stayed, or will stay, 6 months or more</li><li>…who are not employee subscribers and not dependents: freelancers, self-employed people, people between jobs, students</li></ul><p>If health insurance is deducted from your salary, you are an employee subscriber and this does not apply. See employee rates on the <a href=\"{{insurance}}\">2027 insurance rates</a> page and your deductions in the <a href=\"{{salary}}\">net salary calculator</a>.</p><h2>Premiums in 2026</h2><div class=\"table-scroll\"><table><thead><tr><th>Who</th><th>Monthly premium</th></tr></thead><tbody><tr><td>Foreign regional subscriber, minimum (average premium)</td><td>₩158,630</td></tr><tr><td>Health / long-term care part</td><td>₩140,210 / ₩18,420</td></tr><tr><td>D-2 and D-4 students (50% off)</td><td>about ₩79,320</td></tr></tbody></table></div><p>If your premium calculated from income and assets is higher, you pay that instead. The average premium is reset every year, so check your NHIS bill for the 2027 amount. The 2027 health insurance rate stays at 7.19%.</p><h2>If you don't pay</h2><ul><li><strong>Medical costs</strong>: unpaid premiums can suspend your coverage, so you may pay the full hospital bill. Coverage returns on the day you pay all arrears.</li><li><strong>Visa</strong>: arrears are shared with the Ministry of Justice and can limit your visa extension. Pay everything and you can extend as normal; otherwise you may get only a short extension.</li></ul><h2>When you can opt out</h2><p>If your home country's law or a foreign insurance policy covers your medical costs in Korea, you can apply to be excluded; coverage ends on the day you apply. If you start a job, you become an employee subscriber and your employer pays half.</p><p>NHIS call center: 1577-1000.</p>",
+    "faq": [
+      ["I'm a freelancer with low income. Do I really pay over ₩150,000?", "Generally yes. Foreign regional subscribers pay at least the average premium, ₩158,630 a month in 2026, even if the calculated amount is lower. D-2 and D-4 students pay half."],
+      ["What happens to my health insurance when I quit my job?", "If you stay in Korea, you move to regional coverage and get a regional bill. Keep paying it, because arrears can block a visa extension."],
+      ["I missed a few months of premiums.", "Pay all the arrears. Coverage returns from the day you pay in full, and your visa extension can go ahead as normal."]
+    ]
+  }
+}
