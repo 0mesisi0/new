@@ -1,0 +1,40 @@
+{
+  "id": "pensionRefund",
+  "slug": "national-pension-refund-foreigners",
+  "date": "2026-12-27",
+  "sources": [
+    ["국민연금공단: 외국인 가입자의 연금급여와 반환일시금 (E-8 계절근로 제외, 공항지급)", "https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0084M0.do"],
+    ["국민연금공단: 반환일시금 안내 (이자율, 청구 방법)", "https://nps.or.kr/pnsinfo/ntpsklg/getOHAF0079M0.do"],
+    ["National Pension Service: Lump-sum refund for foreigners (E-8, E-9, H-2)", "https://www.nps.or.kr/jsppage/english/process/process.jsp"],
+    ["National Pension Service: 2018 guide for foreigners (claim within 5 years)", "https://nps.or.kr/html/download/nps_2018guide_english.pdf"],
+    ["코리아리걸: 국민연금 반환일시금 청구 (소멸시효, 해외 청구)", "https://korea.legal/wiki/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88-%EB%B0%98%ED%99%98%EC%9D%BC%EC%8B%9C%EA%B8%88-%EC%B2%AD%EA%B5%AC/"],
+    ["서울스타트: 국민연금 반환일시금 가이드", "https://seoulstart.com/ko/guides/korea-pension-refund-guide"],
+    ["Korea Times: What is the lump-sum refund system? (2016-04-26)", "https://www.koreatimes.co.kr/business/companies/20160426/what-is-lump-sum-refund-system"]
+  ],
+  "ko": {
+    "nav": "외국인 국민연금 반환일시금",
+    "title": "외국인 국민연금 반환일시금 – 받는 조건, 금액, 출국 전후 신청법",
+    "desc": "외국인 근로자는 본국과 협정이 있거나 상호주의 국가이거나 E-8·E-9·H-2로 가입했다면 한국을 떠날 때 낸 국민연금을 돌려받습니다. 회사 부담분과 이자도 포함되고, 출국 후 5년 안에 청구하면 됩니다.",
+    "h1": "외국인 국민연금 반환일시금",
+    "lead": "외국인 근로자가 한국을 떠날 때 그동안 낸 국민연금을 한 번에 돌려받는 것이 반환일시금입니다. 본국과 반환일시금 지급에 관한 사회보장협정이 있거나, 본국이 한국인에게도 같은 혜택을 주는 상호주의 국가이거나, E-8(계절근로 제외)·E-9·H-2 체류자격으로 가입했다면 받을 수 있습니다. 회사가 낸 몫과 이자도 포함되며, 출국 1개월 전부터 미리 신청해 인천공항에서 받거나 출국 후 5년 안에 청구할 수 있습니다.",
+    "body": "<h2>받을 수 있는 사람</h2><div class=\"table-scroll\"><table><thead><tr><th>경로</th><th>조건</th></tr></thead><tbody><tr><td>사회보장협정</td><td>본국과 반환일시금 지급에 관한 협정이 있는 경우</td></tr><tr><td>상호주의</td><td>본국 법이 한국인에게도 일시금을 지급하는 경우</td></tr><tr><td>체류자격</td><td>E-8, E-9, H-2로 가입한 기간(국적과 무관). 2019년 12월 24일 이후 생긴 E-8(계절근로)은 제외</td></tr></tbody></table></div><p>체류자격이 여러 번 바뀌었다면 체류자격 경로로는 해당 체류자격으로 가입한 기간분만 돌려받습니다. 지급 대상 국가 목록은 국민연금공단 홈페이지에서 확인할 수 있습니다. 반환일시금 대상이 아니어도 요건을 채우면 외국인도 노령·장애·유족연금을 받을 수 있습니다.</p><h2>얼마를 받나요</h2><p>본인이 낸 보험료와 회사가 낸 부담금을 합친 연금보험료에 이자(3년 만기 정기예금 이자율)를 더한 금액입니다. 2027년 국민연금 보험료율은 10%(근로자 5%, 회사 5%)라서, 월 소득 300만 원이면 한 달에 30만 원씩 쌓입니다. 월급에서 빠지는 금액은 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>, 요율은 <a href=\"{{insurance}}\">2027년 4대보험 요율</a>에서 볼 수 있습니다.</p><h2>신청 방법</h2><h3>출국 전 (출국 예정 1개월 이내)</h3><ol><li>국민연금공단 지사나 상담센터에서 반환일시금을 청구하고 공항지급을 신청해 접수증을 받습니다.</li><li>서류: 반환일시금 지급청구서, 1개월 안에 출국한다는 항공권 자료(e-ticket 등), 외국인등록증. 해외 계좌로 받으려면 영문 예금주와 계좌번호가 나온 서류</li><li>출국 당일 인천공항 국민연금 상담센터(09~18시)에 여권과 접수증을 내고 지급지시서를 받아 공항 환전소에서 외화로 받습니다.</li></ol><h3>출국 후</h3><p>국내 대리인을 통하거나 우편으로 청구할 수 있습니다. 외국인은 전화·팩스로 청구할 수 없습니다. 출국 등 지급사유가 생긴 날부터 5년이 지나면 청구권이 없어지니 미루지 마세요(10년 시효는 가입기간 10년 미만으로 60세가 된 경우에만 적용됩니다).</p><p>문의: 국민연금공단 고객센터 1355</p>",
+    "faq": [
+      ["회사가 낸 국민연금도 돌려받나요?", "네. 반환일시금은 본인 몫과 회사 부담금을 합친 연금보험료에 이자를 더해 지급합니다."],
+      ["E-7 비자로 일했는데 받을 수 있나요?", "E-7은 체류자격 경로에 해당하지 않습니다. 본국이 반환일시금 지급 협정국이거나 상호주의 국가라면 받을 수 있으니 공단 국가 목록을 확인하세요."],
+      ["이미 출국했는데 지금 신청해도 되나요?", "출국 후 5년 안이면 국내 대리인이나 우편으로 청구할 수 있습니다. 전화·팩스 청구는 안 됩니다."]
+    ]
+  },
+  "en": {
+    "nav": "National Pension refund",
+    "title": "National Pension Lump-Sum Refund for Foreigners Leaving Korea",
+    "desc": "Leaving Korea? You can get your National Pension contributions back if your country qualifies or you were insured on an E-8, E-9 or H-2 visa. Who qualifies, how much, and how to claim.",
+    "h1": "National Pension lump-sum refund for foreigners",
+    "lead": "When you leave Korea for good, you can get back the National Pension contributions paid for you as a lump-sum refund (반환일시금) if any one of these applies: your country has a social security agreement with Korea that covers refunds, your country gives Koreans the same refund (reciprocity), or you were insured on an E-8, E-9 or H-2 visa. The refund includes your employer's share plus interest. You can apply up to a month before you fly and collect it at Incheon Airport, or claim from abroad within 5 years.",
+    "body": "<h2>Who qualifies</h2><ul><li><strong>Agreement countries</strong>: a social security agreement with Korea that provides for lump-sum refunds</li><li><strong>Reciprocity countries</strong>: your country's law pays a lump sum to Koreans too</li><li><strong>Visa route</strong>: time insured on E-8, E-9 or H-2 status, whatever your nationality. The seasonal-work E-8 status created on 24 December 2019 is excluded, and only the time on these statuses counts.</li></ul><p>The current country lists are on the NPS website. If you don't qualify for a refund, you may still get a Korean old-age, disability or survivor pension later once you meet the conditions.</p><h2>How much</h2><p>All contributions paid for you, your share and your employer's, plus interest at the 3-year term deposit rate. In 2027 the contribution rate is 10% of monthly income (5% you, 5% your employer), so ₩3 million a month builds ₩300,000 a month toward your refund. See your monthly deduction in the <a href=\"{{salary}}\">net salary calculator</a>.</p><h2>How to claim</h2><h3>Before you leave (within a month of departure)</h3><ol><li>Apply at an NPS branch or counselling center and ask for airport payment. Bring the claim form, your flight booking showing departure within a month (e-ticket or receipt) and your residence card; for a foreign bank account, a document showing the account holder's name in English and the account number.</li><li>On departure day, go to the NPS counter at Incheon Airport (09:00–18:00) with your passport and receipt, get a payment order, and collect the money in foreign currency at the airport exchange counter.</li></ol><h3>After you leave</h3><p>Claim by post or through an agent in Korea. Phone and fax claims are not accepted from foreigners. The right expires 5 years after it arises (for example, your departure), so don't wait.</p><p>NPS call center: 1355.</p>",
+    "faq": [
+      ["Do I get my employer's contributions back too?", "Yes. The refund is everything paid for you, including the employer's share, plus interest."],
+      ["I worked on an E-7 visa. Can I get a refund?", "Not through the visa route, which covers only E-8, E-9 and H-2. You can still get one if your country is an agreement or reciprocity country on the NPS list."],
+      ["I've already left Korea. Is it too late?", "Not if it's within 5 years. Claim by post or through an agent in Korea; phone and fax claims aren't accepted."]
+    ]
+  }
+}
