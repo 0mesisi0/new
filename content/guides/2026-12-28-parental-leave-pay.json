@@ -1,0 +1,42 @@
+{
+  "id": "parentalLeave",
+  "slug": "parental-leave-pay",
+  "date": "2026-12-28",
+  "sources": [
+    ["복지로(고용노동부 자료): 육아휴직 급여 인상, 월 최대 250만 원", "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1307310_1114.html"],
+    ["고용노동부 카드뉴스: 2025년 육아휴직 급여 (1~3개월 250만, 4~6개월 200만, 7개월~ 160만, 사후지급 폐지)", "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20250100172"],
+    ["뉴시스: 올해 육아휴직 개시해도 내년엔 월 최대 250만원…사후지급금도 폐지 (2024-10-08)", "https://www.newsis.com/view/NISX20241008_0002912654"],
+    ["아시아경제: 4~6개월차 월 최대 200만원, 7개월 이후 80% (2025-05-26)", "https://view.asiae.co.kr/article/2025052617351444086"],
+    ["정책브리핑: 부모 각각 3개월 이상 쓰면 육아휴직 1년 6개월 (2025-02-23 시행)", "https://m.korea.kr/news/policyNewsView.do?newsId=148921085"],
+    ["세계일보: 6+6 부모육아휴직제 상한 월 최대 450만 원", "https://www.segye.com/newsView/20231006516347"],
+    ["고용노동부 보도자료: 단기 육아휴직 신설 (2026-08-20 시행)", "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19768"],
+    ["이지로(법제처): 육아휴직 급여 대상 (피보험단위기간 180일, 30일 이상 휴직)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1380/2-1-2-15/parsed/content.view.html"],
+    ["코리아리걸: 육아휴직 급여 신청 (휴직 종료 후 12개월 이내)", "https://korea.legal/wiki/%EC%9C%A1%EC%95%84%ED%9C%B4%EC%A7%81-%EA%B8%89%EC%97%AC-%EC%8B%A0%EC%B2%AD/"]
+  ],
+  "ko": {
+    "nav": "육아휴직 급여 계산",
+    "title": "육아휴직 급여 계산 – 월 최대 250만 원, 기간별 상한과 신청 기한",
+    "desc": "육아휴직 급여는 1~6개월은 통상임금 100%(상한 1~3개월 250만, 4~6개월 200만 원), 7개월부터는 80%(상한 160만 원)입니다. 사후지급금 없이 휴직 중 전액 받고, 휴직 종료 후 12개월 안에 신청해야 합니다.",
+    "h1": "육아휴직 급여 계산",
+    "lead": "육아휴직 급여는 휴직 1~6개월에는 월 통상임금의 100%를, 7개월째부터는 80%를 받습니다. 다만 월 상한이 있어 1~3개월은 250만 원, 4~6개월은 200만 원, 7개월부터는 160만 원까지만 나옵니다(2025년 1월 1일 시행). 예전처럼 25%를 복귀 후에 주는 사후지급금은 없어져 휴직 기간에 전액을 받고, 부모가 각각 3개월 이상 쓰면 한 사람당 1년 6개월까지 쓸 수 있습니다.",
+    "body": "<h2>얼마를 받나요</h2><div class=\"table-scroll\"><table><thead><tr><th>기간</th><th>지급률</th><th>월 상한</th></tr></thead><tbody><tr><td>1~3개월</td><td>통상임금 100%</td><td>250만 원</td></tr><tr><td>4~6개월</td><td>통상임금 100%</td><td>200만 원</td></tr><tr><td>7개월~</td><td>통상임금 80%</td><td>160만 원</td></tr></tbody></table></div><p>하한은 월 70만 원입니다. 월 통상임금이 300만 원이면 1~3개월 250만 원, 4~6개월 200만 원, 7~12개월 160만 원(300만 원의 80%인 240만 원이 상한에 걸림)을 받아 12개월 합계 2,310만 원입니다. 월 150만 원이면 1~6개월 150만 원, 7개월부터 120만 원입니다.</p><p>통상임금은 기본급과 정기적·일률적으로 주는 수당 등을 합친 세전 금액입니다. 휴직 전 실수령액과 비교하려면 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>를 쓰세요.</p><h2>부부가 함께 쓰면: 6+6 부모육아휴직제</h2><p>생후 18개월 안의 자녀를 두고 부모가 함께 또는 차례로 육아휴직을 쓰면, 첫 6개월은 부모 각각 통상임금 100%를 받고 상한도 첫 달 250만 원에서 6개월째 450만 원까지 단계적으로 올라갑니다.</p><h2>받을 수 있는 조건</h2><ul><li>만 8세 이하 또는 초등학교 2학년 이하 자녀를 위해 30일 이상 육아휴직</li><li>휴직 시작 전 고용보험 피보험단위기간 합계 180일 이상(이전 직장 포함)</li></ul><h2>기간과 단기 육아휴직</h2><ul><li>한 사람당 1년, 부모가 각각 3개월 이상 쓰면 1년 6개월(2025년 2월 23일부터). 한부모와 중증 장애아동 부모는 조건 없이 1년 6개월</li><li>단기 육아휴직(2026년 8월 20일부터): 방학·휴원이나 자녀 입원 등으로 돌봄이 필요할 때 연 1회 1주 또는 2주. 전체 기간에서는 빠지지만 분할 횟수에는 들어가지 않고, 급여도 나옵니다.</li></ul><h2>신청 방법</h2><p>회사가 고용24에 육아휴직 확인서를 등록하면 본인이 고용24나 고용센터에서 신청합니다. 휴직 시작 1개월 뒤부터 신청할 수 있고, 휴직이 끝난 날부터 12개월이 지나면 받을 수 없습니다.</p>",
+    "faq": [
+      ["월급이 400만 원인데 첫 달에 400만 원을 받나요?", "아니요. 1~3개월은 상한이 250만 원이라 250만 원을 받습니다. 4~6개월은 200만 원, 7개월부터는 160만 원입니다."],
+      ["복귀해야 나머지 25%를 받나요?", "2025년부터 사후지급금이 없어져 휴직 기간에 전액을 받습니다. 복귀 여부와 관계없습니다."],
+      ["육아휴직이 끝난 지 1년이 넘었어요. 지금 신청해도 되나요?", "휴직 종료 후 12개월이 지나면 육아휴직 급여를 받을 수 없습니다. 기한 안이라면 고용24에서 바로 신청하세요."]
+    ]
+  },
+  "en": {
+    "nav": "Parental leave pay",
+    "title": "Parental Leave Pay in Korea: How Much You Get Each Month and How to Apply",
+    "desc": "Korean parental leave pay is 100% of ordinary wages for months 1–6 (capped at ₩2.5m, then ₩2m) and 80% from month 7 (capped at ₩1.6m), paid in full during leave. Who qualifies and how to apply.",
+    "h1": "Parental leave pay in Korea",
+    "lead": "On parental leave in Korea you get 100% of your monthly ordinary wage for months 1–6 and 80% from month 7, from employment insurance. Monthly caps apply: ₩2.5 million for months 1–3, ₩2 million for months 4–6 and ₩1.6 million from month 7 (since 1 January 2025). It is all paid during the leave; the old rule holding back 25% until you return was abolished. Each parent can take up to 1 year, or 1 year 6 months if both parents take at least 3 months.",
+    "body": "<h2>Monthly amounts</h2><div class=\"table-scroll\"><table><thead><tr><th>Months</th><th>Rate</th><th>Cap</th></tr></thead><tbody><tr><td>1–3</td><td>100% of ordinary wage</td><td>₩2,500,000</td></tr><tr><td>4–6</td><td>100% of ordinary wage</td><td>₩2,000,000</td></tr><tr><td>7 onward</td><td>80% of ordinary wage</td><td>₩1,600,000</td></tr></tbody></table></div><p>The minimum is ₩700,000 a month. Example: with an ordinary wage of ₩3 million a month you receive ₩2.5m for months 1–3, ₩2m for months 4–6 and ₩1.6m for months 7–12, ₩23.1 million over a year. Ordinary wage means your regular pay before tax: basic pay plus allowances paid regularly and uniformly; compare it with your usual take-home pay in the <a href=\"{{salary}}\">net salary calculator</a>.</p><h2>Both parents: the 6+6 scheme</h2><p>If both parents take leave for a child under 18 months, each gets 100% of their ordinary wage for the first 6 months, with caps rising from ₩2.5m in the first month to ₩4.5m in the sixth.</p><h2>Who qualifies</h2><ul><li>Leave of 30 days or more for a child aged 8 or under, or in 2nd grade of elementary school or below</li><li>At least 180 insured days in employment insurance before the leave starts (earlier jobs count)</li></ul><p>Foreign workers qualify on the same terms if they are enrolled in employment insurance. F-2, F-5 and F-6 holders are enrolled like Korean workers; for other visas it depends on enrollment, so check your insurance history on Work24 (고용24).</p><h2>Short-term leave</h2><p>Since 20 August 2026 you can also take 1 or 2 weeks of short-term parental leave once a year when school or daycare is closed or your child is in hospital. It counts toward your total leave but not toward the limit on how many times you split it, and it is paid.</p><h2>How to apply</h2><p>Your employer registers a leave confirmation on Work24, then you apply online or at an employment center. You can apply from one month after the leave starts. The deadline is 12 months after the leave ends.</p>",
+    "faq": [
+      ["My salary is ₩4 million. Do I get ₩4 million in the first month?", "No. Months 1–3 are capped at ₩2.5 million, months 4–6 at ₩2 million and later months at ₩1.6 million."],
+      ["I'm a foreign worker. Can I get parental leave pay?", "Yes, if you are enrolled in employment insurance and have 180 insured days before the leave. Check your enrollment on Work24."],
+      ["When is the deadline to apply?", "Within 12 months after your leave ends. You can start applying one month after the leave begins."]
+    ]
+  }
+}

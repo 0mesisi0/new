@@ -41,7 +41,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 출퇴근 재해 산재 인정 / Commuting accidents and workers' compensation
 - [x] 임금체불 신고 방법 / What to do about unpaid wages in Korea (2026-12-26 재검증 후 작성)
 - [x] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (2026-12-27 재검증 후 작성)
-- [ ] 육아휴직 급여 계산 / Parental leave pay in Korea (검증 실패 2026-11-30: 월 상한액 구간(250/200/160만 원), 사후지급금 폐지, 1년 6개월 사용기간 시행 시점이 출처마다 다름. 고용24 원문 확인 후 재시도)
+- [x] 육아휴직 급여 계산 / Parental leave pay in Korea (2026-12-28 재검증 후 작성)
 - [ ] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (검증 실패 2026-12-01: 보증 가능 비율(주택가격 90% vs 공시가격 126%)과 보증료율이 출처마다 다름. HUG 상품안내 원문 확인 후 재시도)
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs (검증 실패 2026-12-04: 청년도약계좌 신규 종료 후 청년미래적금으로 대체, 12월 모집 일정·조건이 출처에서 확인되지 않음. 금융위원회 공식 자료 확인 후 재시도)
 - [ ] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea (검증 실패 2026-12-04: 재산 요건, 최대 지급액, 맞벌이 소득 기준, 기한 후 신청 감액률이 출처마다 다름. 국세청 원문 확인 후 재시도)
