@@ -42,7 +42,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 임금체불 신고 방법 / What to do about unpaid wages in Korea (2026-12-26 재검증 후 작성)
 - [x] 국민연금 반환일시금 (외국인) / National Pension lump-sum refund for foreigners (2026-12-27 재검증 후 작성)
 - [x] 육아휴직 급여 계산 / Parental leave pay in Korea (2026-12-28 재검증 후 작성)
-- [ ] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (검증 실패 2026-12-01: 보증 가능 비율(주택가격 90% vs 공시가격 126%)과 보증료율이 출처마다 다름. HUG 상품안내 원문 확인 후 재시도)
+- [x] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (2026-12-29 재검증 후 작성)
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs (검증 실패 2026-12-04: 청년도약계좌 신규 종료 후 청년미래적금으로 대체, 12월 모집 일정·조건이 출처에서 확인되지 않음. 금융위원회 공식 자료 확인 후 재시도)
 - [ ] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea (검증 실패 2026-12-04: 재산 요건, 최대 지급액, 맞벌이 소득 기준, 기한 후 신청 감액률이 출처마다 다름. 국세청 원문 확인 후 재시도)
 - [ ] E-2 비자 원어민 강사 권리 / Rights of E-2 English teachers (검증 실패 2026-12-05: 근무처 변경 신고 기한(14일/15일), 이적동의서 법적 필요 여부가 출처마다 다르고 법무부 공식 자료가 없음. 하이코리아·출입국 원문 확인 후 재시도)

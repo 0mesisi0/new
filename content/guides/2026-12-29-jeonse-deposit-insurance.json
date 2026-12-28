@@ -1,0 +1,41 @@
+{
+  "id": "jeonseInsurance",
+  "slug": "jeonse-deposit-insurance",
+  "date": "2026-12-29",
+  "sources": [
+    ["서울시 주거정보: 전세보증금반환보증 (수도권 7억·그 외 5억, 계약기간 1/2 경과 전)", "https://housing.seoul.go.kr/site/main/content/sh01_060400"],
+    ["정책브리핑: 전세사기 예방, 전세보증 가입 기준 전세가율 90%로 강화", "https://www.korea.kr/news/policyNewsView.do?newsId=148911232"],
+    ["머니투데이: 집값 90% 이하 전세금만 보증보험 가입된다 (2023-02-02)", "https://www.mt.co.kr/estate/2023/02/02/2023020212552920197"],
+    ["비즈워치: 전세가율 90%, 공시가격 140% 적용 시 126% (2023-03-08)", "https://news.bizwatch.co.kr/article/real_estate/2023/03/08/0027"],
+    ["이코노미스트: HUG 보증료율 연 0.115~0.154% → 0.097~0.211% 개편 (2025-01-23)", "https://economist.co.kr/article/view/ecn202501230081"],
+    ["파이낸셜뉴스: 전세보증 보증료 개편 3월 31일 시행 (2025-03-26)", "https://www.fnnews.com/news/202503261512583954"],
+    ["비즈워치: 전세가율 단계적 80% 하향 계획, 시한 미정 (2026-10-15)", "https://news.bizwatch.co.kr/article/real_estate/2026/10/15/0035"],
+    ["Seoul Start: Jeonse loans and deposit protection for foreigners (2026)", "https://seoulstart.com/ko/guides/korea-jeonse-loan-guide"]
+  ],
+  "ko": {
+    "nav": "전세보증보험 가입 조건",
+    "title": "전세보증보험 가입 조건 – 전세가율 90%, 공시가격 126% 계산법과 보증료",
+    "desc": "HUG 전세보증보험은 보증금과 선순위 대출의 합이 집값의 90% 이하여야 가입됩니다. 빌라처럼 공시가격으로 집값을 따지면 공시가격의 126%가 한도이고, 수도권 7억 원·그 외 5억 원 이하, 계약기간 절반 전에 신청해야 합니다.",
+    "h1": "전세보증보험 가입 조건",
+    "lead": "HUG 전세보증금반환보증(전세보증보험)은 전세보증금과 선순위 채권(근저당 등)을 합한 금액이 주택가격의 90% 이하일 때만 가입할 수 있습니다. 시세가 없는 빌라·다세대는 공시가격의 140%를 주택가격으로 보기 때문에, 대출이 없으면 보증금이 공시가격의 126%(140%×90%)를 넘으면 가입이 안 됩니다. 보증금은 수도권 7억 원, 그 외 지역 5억 원 이하여야 하고, 계약기간의 절반이 지나기 전에 신청해야 합니다.",
+    "body": "<h2>가입 조건 한눈에</h2><div class=\"table-scroll\"><table><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>전세가율</td><td>보증금 + 선순위 채권 ≤ 주택가격의 90%</td></tr><tr><td>주택가격(시세 없는 빌라 등)</td><td>공시가격의 140%</td></tr><tr><td>보증금 한도</td><td>수도권 7억 원, 그 외 지역 5억 원 이하</td></tr><tr><td>신청 시기</td><td>신규 계약은 계약기간의 1/2이 지나기 전</td></tr><tr><td>기본 요건</td><td>전입신고와 확정일자를 갖춘 임차인</td></tr></tbody></table></div><p>이 기준은 2023년 5월 1일부터 적용됐고(이전에는 전세가율 100%, 공시가격 150%), 주택금융공사(HF)와 서울보증보험(SGI)도 전세가율 90%를 똑같이 적용합니다.</p><h2>내 집이 되는지 계산해 보기</h2><p>공시가격 2억 원인 빌라라면 주택가격은 2억 × 140% = 2억 8천만 원, 그 90%는 2억 5,200만 원입니다. 근저당이 없다면 보증금 2억 5,200만 원까지 가입할 수 있고, 근저당 5천만 원이 잡혀 있다면 보증금은 2억 200만 원까지만 됩니다. 공시가격은 계약 전에 부동산 공시가격 알리미에서 확인하세요. 아파트처럼 시세가 있는 주택은 시세를 기준으로 봅니다.</p><h2>보증료는 얼마인가요</h2><p>보증료는 보증금 × 보증료율 × 보증기간으로 계산합니다. HUG 개인 임차인 보증료율은 2025년 3월 31일부터 연 0.097~0.211%이고, 전세가율이 높을수록 요율이 올라갑니다. 예를 들어 보증금 3억 원에 연 0.15%가 적용되면 2년 보증료는 약 90만 원입니다. 정확한 금액은 HUG(1566-9009)나 가입 은행·앱에서 산정해 줍니다.</p><p>월세와 섞인 반전세라면 <a href=\"{{jeonse}}\">전월세 전환 계산기</a>로 보증금과 월세를 비교해 보세요.</p><h2>알아둘 점</h2><ul><li>가입이 거절되는 집은 보증금을 돌려받지 못할 위험이 큰 집이라는 신호입니다. 계약 전에 가입 가능 여부부터 확인하세요.</li><li>정부가 전세가율 기준을 단계적으로 80%까지 낮추겠다고 밝혔지만 시행 시기는 아직 정해지지 않았습니다(2026년 12월 기준).</li><li>지자체가 청년·신혼부부 등에게 보증료를 지원하는 경우가 있으니 사는 곳의 주거 지원 사업을 확인하세요.</li></ul>",
+    "faq": [
+      ["공시가격 126%는 무슨 뜻인가요?", "시세가 없는 빌라는 공시가격의 140%를 집값으로 보고, 그 90%까지만 보증하기 때문에 공시가격의 126%가 사실상 한도입니다. 선순위 대출이 있으면 그만큼 줄어듭니다."],
+      ["계약하고 1년이 지났는데 지금 가입해도 되나요?", "2년 계약이면 1년이 지나기 전까지 신청할 수 있습니다. 계약기간의 절반이 지나면 신규 가입이 안 됩니다."],
+      ["근저당이 있는 집도 가입할 수 있나요?", "보증금과 선순위 채권을 합친 금액이 주택가격의 90% 이하면 가능합니다. 공시가격 2억 원 빌라에 근저당 5천만 원이 있으면 보증금 2억 200만 원까지 됩니다."]
+    ]
+  },
+  "en": {
+    "nav": "Jeonse deposit insurance",
+    "title": "Jeonse Deposit Insurance in Korea: Who Can Get It and What It Costs",
+    "desc": "HUG jeonse deposit insurance covers your deposit only if deposit plus prior loans are at most 90% of the home's price, or 126% of the official price for villas. Limits, deadline and cost.",
+    "h1": "Jeonse deposit insurance in Korea",
+    "lead": "Jeonse deposit insurance (전세보증금반환보증) from HUG pays your deposit back if your landlord can't, but you can only get it if your deposit plus any earlier loans on the home add up to no more than 90% of the home's price. For villas and multi-unit houses without a market price, the home's price is taken as 140% of the official assessed price, so with no loan on the home the most you can insure is 126% of that official price. Deposits must be ₩700 million or less in the Seoul metropolitan area and ₩500 million elsewhere, and you must apply before half of your lease term has passed.",
+    "body": "<h2>The conditions</h2><ul><li><strong>Ratio</strong>: deposit + earlier loans (mortgages registered before you) ≤ 90% of the home's price</li><li><strong>Home's price</strong>: market price where there is one (most apartments); otherwise 140% of the official assessed price (공시가격)</li><li><strong>Deposit limit</strong>: ₩700 million in Seoul, Incheon and Gyeonggi; ₩500 million elsewhere</li><li><strong>Deadline</strong>: before half the lease term has passed (within the first year of a 2-year lease)</li><li><strong>Your side</strong>: move-in report and fixed date (확정일자) on your lease</li></ul><p>These rules have applied since 1 May 2023, and the other two guarantors, HF and SGI, use the same 90% ratio.</p><h2>Example</h2><p>A villa with an official price of ₩200 million is valued at ₩280 million (140%). 90% of that is ₩252 million, so with no mortgage you can insure a deposit up to ₩252 million; with a ₩50 million mortgage ahead of you, only up to ₩202 million. Ask the agent for the official price before you sign. If the home fails this test, treat it as a warning sign, not a paperwork problem.</p><h2>Cost</h2><p>The fee is deposit × rate × term. Since 31 March 2025 HUG's rates for individual tenants run from 0.097% to 0.211% a year, higher for homes with a higher deposit-to-price ratio. At 0.15%, a ₩300 million deposit costs about ₩900,000 for 2 years. HUG (1566-9009) or the bank or app you apply through calculates the exact amount.</p><h2>For foreign tenants</h2><p>Foreign residents can apply with a residence card, on the same housing conditions as Koreans. Your residence (address) report on your residence card counts as the move-in report, so file it and get the fixed date as soon as you move in. Online sign-up through apps can fail at identity verification for foreigners; a HUG branch or partner bank is often quicker. If your registration number changes with a visa change, update your lease and tell HUG.</p><p>Comparing a deposit with monthly rent? Use the <a href=\"{{jeonse}}\">jeonse–wolse conversion calculator</a>.</p>",
+    "faq": [
+      ["What does the 126% rule mean?", "For homes valued by official price, the price counts as 140% of the official price and only 90% of that can be insured, so the cap is 126% of the official price, minus any earlier loans."],
+      ["Can foreigners get jeonse deposit insurance?", "Yes, with a residence card, an address report at the home and a fixed date on the lease. Applying at a HUG branch or partner bank avoids app verification problems."],
+      ["I signed my lease 8 months ago. Is it too late?", "Not on a 2-year lease: you can apply until 12 months have passed. After half the term, new applications aren't accepted."]
+    ]
+  }
+}
