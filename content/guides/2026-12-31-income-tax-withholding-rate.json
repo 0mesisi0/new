@@ -1,0 +1,67 @@
+{
+  "id": "withholdingRate",
+  "slug": "income-tax-withholding-rate",
+  "date": "2026-12-31",
+  "sources": [
+    [
+      "국세청: 근로자를 위한 신고 안내 리플릿 2024년판 (원천징수 비율 80·100·120% 선택)",
+      "https://jincci.korcham.net/file/dext5uploaddata/2025/%5B%EA%B5%AD%EC%84%B8%EC%B2%AD%5D%202024%EB%85%84%20%EA%B7%BC%EB%A1%9C%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%8B%A0%EA%B3%A0%20%EC%95%88%EB%82%B4%28%EB%A6%AC%ED%94%8C%EB%A6%BF%29.pdf"
+    ],
+    [
+      "국세청: 원천징수의무자를 위한 신고 안내 리플릿 2024년판",
+      "https://jincci.korcham.net/file/dext5uploaddata/2025/%5B%EA%B5%AD%EC%84%B8%EC%B2%AD%5D%202024%EB%85%84%20%EC%9B%90%EC%B2%9C%EC%A7%95%EC%88%98%EC%9D%98%EB%AC%B4%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EC%8B%A0%EA%B3%A0%20%EC%95%88%EB%82%B4%28%EB%A6%AC%ED%94%8C%EB%A6%BF%29.pdf"
+    ],
+    [
+      "택스메디센터: 원천징수 비율을 낮추면 연말정산 때 더 내나요?",
+      "https://guide.taxmedicenter.com/withholding-rate-80-120-choice/"
+    ],
+    [
+      "글래스월렛: 원천징수 비율 80% vs 100% vs 120% 선택 가이드",
+      "https://glasswallet.com/calculate/withholding-tax/rate-selection/"
+    ]
+  ],
+  "ko": {
+    "nav": "원천징수 비율 80·120%",
+    "title": "원천징수 비율 80% 100% 120% 선택 – 실수령액과 연말정산 차이",
+    "desc": "근로자는 월급에서 떼는 소득세를 간이세액표의 80%, 100%, 120% 중에서 고를 수 있습니다. 80%면 매달 실수령액이 늘고 연말정산 환급이 줄며, 1년 세금 총액은 같습니다. 신청 방법과 고르는 기준을 정리했습니다.",
+    "h1": "원천징수 비율 80·100·120% 선택",
+    "lead": "회사가 월급에서 떼는 소득세는 국세청 간이세액표 금액의 80%, 100%, 120% 중에서 근로자가 고를 수 있고, 아무것도 내지 않으면 100%가 적용됩니다. 80%를 고르면 매달 실수령액이 늘지만 연말정산 때 덜 돌려받거나 더 내고, 120%는 그 반대입니다. 1년 동안 내는 소득세 총액은 연말정산에서 정해지므로 어느 비율을 골라도 같습니다. 바꾸려면 회사에 소득세 원천징수세액 조정신청서를 내면 됩니다.",
+    "body": "<h2>비율별 차이</h2><div class=\"table-scroll\"><table><thead><tr><th>비율</th><th>매달 실수령액</th><th>연말정산</th><th>이런 사람에게</th></tr></thead><tbody><tr><td>80%</td><td>늘어남</td><td>환급 감소, 추가 납부 가능성 증가</td><td>매달 현금 흐름이 중요한 사람</td></tr><tr><td>100%(기본)</td><td>기준</td><td>기준</td><td>특별한 이유가 없는 사람</td></tr><tr><td>120%</td><td>줄어듦</td><td>환급 증가</td><td>연말정산에서 자주 토해내던 사람</td></tr></tbody></table></div><p>예를 들어 간이세액표상 소득세가 월 10만 원이면 80%는 8만 원, 120%는 12만 원을 뗍니다. 지방소득세는 원천징수 소득세의 10%라 함께 바뀝니다. 내 월급의 예상 소득세는 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>에서 볼 수 있습니다.</p><h2>신청 방법</h2><ol><li>회사에 「소득세 원천징수세액 조정신청서」를 냅니다. 연말정산 때 내는 「소득·세액 공제신고서」에 비율을 적어도 됩니다.</li><li>신청한 뒤 지급되는 월급부터 바뀐 비율이 적용되고, 그해 12월 31일까지 유지됩니다.</li></ol><h2>고르는 기준</h2><ul><li>연말정산에서 매년 추가로 냈다면 120%로 올리면 2월 월급에서 한꺼번에 빠지는 부담을 줄일 수 있습니다.</li><li>공제가 많아 매년 크게 환급받았다면 80%로 낮춰 그 돈을 매달 미리 받는 셈이 됩니다.</li><li>이자가 붙지 않으므로 120%로 더 떼는 것은 무이자로 국가에 맡기는 것과 같습니다.</li></ul>",
+    "faq": [
+      [
+        "80%로 하면 세금이 20% 줄어드나요?",
+        "아니요. 매달 미리 떼는 금액만 줄어듭니다. 1년 세금은 연말정산에서 확정되므로 덜 뗀 만큼 연말정산 때 덜 돌려받거나 더 냅니다."
+      ],
+      [
+        "중간에 바꿀 수 있나요?",
+        "네. 회사에 조정신청서를 내면 그 뒤 지급되는 월급부터 새 비율이 적용되고 그해 12월 31일까지 유지됩니다."
+      ],
+      [
+        "회사가 신청을 거절할 수 있나요?",
+        "비율은 근로자가 선택하는 것이라 회사는 신청한 비율로 원천징수합니다. 선택하지 않으면 100%가 적용됩니다."
+      ]
+    ]
+  },
+  "en": {
+    "nav": "Withholding rate 80/120%",
+    "title": "Choosing Your Korean Income Tax Withholding Rate: 80%, 100% or 120%",
+    "desc": "In Korea you can have 80%, 100% or 120% of the standard withholding taken from your pay. It changes your monthly take-home and year-end refund, not your yearly tax. How to choose and apply.",
+    "h1": "Choosing your income tax withholding rate (80%, 100%, 120%)",
+    "lead": "Your employer withholds income tax each month using the National Tax Service's simplified withholding table, and you can choose to have 80%, 100% or 120% of that amount withheld. If you don't choose, it's 100%. At 80% your monthly take-home pay goes up, but your year-end tax settlement refund shrinks or you may owe tax; at 120% it's the reverse. Your total tax for the year doesn't change, because it's settled at year-end. To switch, give your employer a withholding adjustment application.",
+    "body": "<h2>What each rate does</h2><ul><li><strong>80%</strong>: more take-home pay each month; smaller refund or a bill in February</li><li><strong>100%</strong>: the default</li><li><strong>120%</strong>: less take-home pay each month; bigger refund in February</li></ul><p>If the table says ₩100,000 a month, 80% withholds ₩80,000 and 120% withholds ₩120,000. Local income tax (10% of the income tax withheld) moves with it. See your estimated monthly tax in the <a href=\"{{salary}}\">net salary calculator</a>.</p><h2>How to apply</h2><p>Ask your payroll or HR team for the income tax withholding adjustment application (소득세 원천징수세액 조정신청서), or mark the rate on the deduction form you submit at year-end settlement. The new rate applies from the next payday through 31 December.</p><h2>Which to choose</h2><ul><li><strong>You owed tax last February</strong>: 120% spreads that bill across the year.</li><li><strong>You always get a big refund</strong> (for example, with dependents or large deductions): 80% gives you that money monthly instead.</li></ul><p>This choice applies to the standard progressive rates. If you elected the flat rate for foreign employees, your employer withholds at that rate instead.</p>",
+    "faq": [
+      [
+        "Does 80% mean I pay 20% less tax?",
+        "No. Only the monthly prepayment is lower. Your tax for the year is settled at year-end, so you get a smaller refund or pay the difference then."
+      ],
+      [
+        "Can my employer refuse?",
+        "No. Choosing 80%, 100% or 120% is the employee's choice, and your employer withholds at the rate you chose. Without a choice, 100% applies."
+      ],
+      [
+        "Can I change it mid-year?",
+        "Yes. Hand in the application and the new rate applies from the next payday until 31 December."
+      ]
+    ]
+  }
+}

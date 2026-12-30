@@ -44,6 +44,16 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 육아휴직 급여 계산 / Parental leave pay in Korea (2026-12-28 재검증 후 작성)
 - [x] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (2026-12-29 재검증 후 작성)
 - [x] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea (2026-12-30 재검증 후 작성)
-- [ ] E-2 비자 원어민 강사 권리 / Rights of E-2 English teachers (검증 실패 2026-12-05: 근무처 변경 신고 기한(14일/15일), 이적동의서 법적 필요 여부가 출처마다 다르고 법무부 공식 자료가 없음. 하이코리아·출입국 원문 확인 후 재시도)
-- [ ] 중소기업 취업 청년 소득세 감면 / Income tax reduction for young employees at SMEs (검증 실패 2026-12-18: 현행 감면은 2026년 12월 31일 취업분까지이고, 2027년 이후 취업자 연장·지역별 감면기간(수도권 5년~우대지역 10년)·한도는 정부안과 의원안이 달라 최종 통과 내용을 확인하지 못함. 개정 조특법·시행령 공포 후 재시도)
+- [x] 원천징수 비율 80·100·120% 선택 / Choosing your income tax withholding rate (80/100/120%) (2026-12-31 작성)
+- [ ] 퇴직금 중간정산 사유 / When you can get severance pay early in Korea
+- [ ] 퇴직연금 중도인출 사유 (DC·IRP) / Early withdrawal from a retirement pension
+- [ ] 자진 퇴사해도 실업급여 받는 정당한 이직 사유 / Quitting and still getting unemployment benefits
+- [ ] 건강보험료 연말정산 (4월 정산) / Why your health insurance premium changes in April
+- [ ] 육아기 근로시간 단축과 급여 / Reduced working hours for childcare and its pay
+- [ ] 외국인 근로자 출국만기보험 / Departure guarantee insurance for E-9 workers
+- [ ] E-9 사업장 변경 사유와 횟수 / Changing workplace on an E-9 visa
+- [ ] 산재 신청 방법 (업무상 사고·질병) / How to claim workers' compensation in Korea
+- [ ] 연말정산 간소화 서비스 이용 방법 / Using Hometax for year-end tax settlement
 - [ ] 청년도약계좌·청년 지원 제도 / Youth savings and support programs (검증 실패 2026-12-30: 3차 모집(2027년 1분기)은 가입대상 확대·우대형 비율 상향 등 새 조건으로 열리는데 세부 조건이 아직 공고되지 않음. 외국인 가입 가능 여부도 확인되지 않음. 3차 모집 공고 후 재시도)
+- [ ] E-2 비자 원어민 강사 권리 / Rights of E-2 English teachers (검증 실패 2026-12-31: 15일 신고 대상에 E-2가 포함되는지(시행령 제26조의2)와 중도 이직 시 이적동의서 요구가 상업 안내문과 노조 보도에만 있고 법무부 원문이 없음. 체류자격별 안내매뉴얼 확인 후 재시도)
+- [ ] 중소기업 취업 청년 소득세 감면 / Income tax reduction for young employees at SMEs (검증 실패 2026-12-31: 2029년 말까지 연장안은 12월 2일 국회를 통과했지만 국회 수정 후 권역별 감면기간 최종안을 확인하지 못함. 개정 조특법 공포본 확인 후 재시도)
