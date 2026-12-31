@@ -45,7 +45,7 @@ Add new ideas at the bottom. Prefer questions people search for, tied to a calcu
 - [x] 전세보증보험 가입 조건 / Jeonse deposit insurance explained (2026-12-29 재검증 후 작성)
 - [x] 근로장려금 신청 조건 / Earned income tax credit (EITC) in Korea (2026-12-30 재검증 후 작성)
 - [x] 원천징수 비율 80·100·120% 선택 / Choosing your income tax withholding rate (80/100/120%) (2026-12-31 작성)
-- [ ] 퇴직금 중간정산 사유 / When you can get severance pay early in Korea
+- [x] 퇴직금 중간정산 사유 / When you can get severance pay early in Korea (2027-01-01 작성)
 - [ ] 퇴직연금 중도인출 사유 (DC·IRP) / Early withdrawal from a retirement pension
 - [ ] 자진 퇴사해도 실업급여 받는 정당한 이직 사유 / Quitting and still getting unemployment benefits
 - [ ] 건강보험료 연말정산 (4월 정산) / Why your health insurance premium changes in April

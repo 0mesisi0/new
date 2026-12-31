@@ -1,0 +1,38 @@
+{
+  "id": "severanceInterim",
+  "slug": "severance-interim-settlement",
+  "date": "2027-01-01",
+  "sources": [
+    ["고용노동부 FAQ: 퇴직금 중간정산은 원칙적으로 금지, 시행령 제3조 사유만 가능", "https://www.moel.go.kr/faq/faqView.do?seqRepeat=111"],
+    ["이지로(법제처): 퇴직금제도 중간정산 (사유, 의료비 1천분의 125, 증명서류 보존)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/999/2-1-1-9/parsed/content.view.html"],
+    ["노동OK: 퇴직금 중간정산 관련 행정해석", "https://www.nodong.kr/interpretation/2145055"],
+    ["서울신문: 임금피크제·근로시간 단축 시 퇴직금 중간정산 허용 (2015-12-09)", "https://m.go.seoul.co.kr/news/2015/12/09/20151209012020"],
+    ["택스넷: 퇴직금 중간정산 사유 9가지", "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=3754"]
+  ],
+  "ko": {
+    "nav": "퇴직금 중간정산 사유",
+    "title": "퇴직금 중간정산 사유 9가지 – 주택 구입, 전세, 의료비, 회생까지",
+    "desc": "퇴직금 중간정산은 원칙적으로 금지이고 법령에 정한 사유만 가능합니다. 무주택자 주택 구입, 전세금, 6개월 이상 요양 의료비, 파산·회생, 임금피크제, 근로시간 단축, 재난이 해당하며 회사가 승낙해야 받습니다.",
+    "h1": "퇴직금 중간정산 사유",
+    "lead": "퇴직금은 원칙적으로 퇴직할 때만 받을 수 있고, 근로자퇴직급여 보장법 시행령 제3조에 정한 사유가 있을 때만 미리 정산할 수 있습니다. 무주택자의 본인 명의 주택 구입, 무주택자의 전세금·보증금(한 직장에서 1회), 6개월 이상 요양 의료비가 연간 임금총액의 12.5% 초과, 최근 5년 안의 파산선고·개인회생 개시, 임금피크제나 근로시간 단축으로 임금이 줄어드는 경우, 재난 피해가 해당합니다. 사유가 있어도 근로자가 요구하고 회사가 승낙해야 지급됩니다.",
+    "body": "<h2>중간정산 사유</h2><div class=\"table-scroll\"><table><thead><tr><th>사유</th><th>조건</th></tr></thead><tbody><tr><td>주택 구입</td><td>무주택자인 근로자가 본인 명의로 주택을 구입</td></tr><tr><td>전세금·보증금</td><td>무주택자인 근로자가 주거 목적으로 부담. 한 사업장에서 1회만</td></tr><tr><td>의료비</td><td>본인·배우자·부양가족이 6개월 이상 요양하고, 근로자가 낸 의료비가 연간 임금총액의 12.5% 초과</td></tr><tr><td>파산·회생</td><td>신청일부터 거꾸로 5년 안에 파산선고 또는 개인회생절차 개시 결정</td></tr><tr><td>임금피크제</td><td>임금피크제 실시로 임금이 줄어드는 경우</td></tr><tr><td>소정근로시간 단축</td><td>합의로 1일 1시간 또는 1주 5시간 이상 줄이고 3개월 이상 계속 근로하기로 한 경우</td></tr><tr><td>법정 근로시간 단축</td><td>주 52시간제 시행으로 근로시간이 줄어 퇴직금이 감소하는 경우</td></tr><tr><td>재난</td><td>고용노동부 장관이 정하는 재난으로 피해를 입은 경우(주거 파손, 15일 이상 입원 등)</td></tr></tbody></table></div><p>예를 들어 연간 임금총액이 4,000만 원이면 의료비가 500만 원을 넘어야 합니다. 요양 기간에는 입원뿐 아니라 통원·약물치료 기간도 들어갑니다.</p><h2>받는 방법과 알아둘 점</h2><ul><li>근로자가 사유를 증명하는 서류(매매계약서, 전세계약서, 진단서·영수증, 법원 결정문 등)와 함께 요청하고, 회사가 승낙해야 합니다. 회사가 근로자 요청 없이 임의로 정산한 것은 유효한 중간정산이 아닙니다.</li><li>정산 후 퇴직금은 정산한 날부터 근속기간을 새로 계산합니다. 금액은 <a href=\"{{severance}}\">퇴직금 계산기</a>로 미리 확인할 수 있습니다.</li><li>중간정산 퇴직금에도 퇴직소득세가 원천징수됩니다.</li><li>회사는 근로자가 퇴직한 뒤 5년까지 증명서류를 보관해야 합니다.</li></ul>",
+    "faq": [
+      ["생활비가 급한데 중간정산 받을 수 있나요?", "아니요. 생활비, 대출 상환, 투자 등 법령에 없는 사유로는 중간정산할 수 없습니다. 사유는 시행령 제3조에 정한 것뿐입니다."],
+      ["사유가 있으면 회사가 꼭 줘야 하나요?", "아니요. 중간정산은 근로자가 요구하고 회사가 승낙해야 이뤄집니다. 회사가 거절할 수 있습니다."],
+      ["중간정산을 받으면 나중에 퇴직금이 줄어드나요?", "정산한 날부터 근속기간을 새로 계산하므로, 퇴직할 때는 정산 이후 기간분만 받습니다. 이미 받은 몫이 빠지는 것이라 전체 금액은 임금 변동에 따라 달라집니다."]
+    ]
+  },
+  "en": {
+    "nav": "Early severance pay",
+    "title": "Can I Get My Severance Pay Early in Korea? Interim Settlement Rules",
+    "desc": "Korean law allows an early severance payout only for listed reasons: buying a first home, a jeonse deposit, big medical bills, bankruptcy or rehabilitation, wage-peak or reduced hours, or a disaster.",
+    "lead": "Usually not. Korean law lets you receive severance pay before you leave only for the reasons listed in the Enforcement Decree of the Employee Retirement Benefit Security Act. These are buying a home in your own name when you own none, paying a jeonse or rent deposit when you own no home (once per employer), medical costs above 12.5% of your annual wages for 6 months or more of treatment, bankruptcy or personal rehabilitation in the last 5 years, a pay cut from a wage-peak system or reduced hours, and a disaster. Even then, you must request it and your employer must agree.",
+    "h1": "Getting your severance pay early (interim settlement)",
+    "body": "<h2>Accepted reasons</h2><ul><li><strong>Buying a home</strong> in your name, if you don't own one</li><li><strong>Jeonse or rent deposit</strong> for your own housing, if you don't own a home; once per employer</li><li><strong>Medical costs</strong>: you, your spouse or a dependant needs 6+ months of treatment (outpatient and medication count) and you pay more than 12.5% of your annual wages, for example over ₩5 million on ₩40 million</li><li><strong>Bankruptcy or personal rehabilitation</strong> declared or opened within 5 years before you apply</li><li><strong>Pay cut</strong> from a wage-peak system, from cutting your contracted hours by 1 hour a day or 5 hours a week for at least 3 months, or from the 52-hour week</li><li><strong>Disaster</strong> damage as defined by the labor ministry (home destroyed, 15+ days in hospital and similar)</li></ul><p>Anything else, such as living costs, paying off loans or moving abroad, doesn't qualify. If you are leaving Korea, you get severance when the job ends instead.</p><h2>How it works</h2><ul><li>Ask your employer in writing with proof (sale or jeonse contract, medical certificates and receipts, court decision). Your employer may say no.</li><li>After the payout, your length of service for severance restarts from the settlement date.</li><li>Retirement income tax is withheld, as on normal severance.</li><li>These rules apply to foreign employees the same way.</li></ul><p>Estimate the amount with the <a href=\"{{severance}}\">severance pay calculator</a>.</p>",
+    "faq": [
+      ["Is an early payout taxed?", "Yes. It is retirement income, so your employer withholds retirement income tax just as it would when you leave."],
+      ["Can I get it early to move back to my home country?", "No, leaving Korea isn't a listed reason. Severance is paid within 14 days after your job ends."],
+      ["Does my employer have to agree?", "Yes. Even with a listed reason, the employer can refuse. It happens only at your request and with their agreement."]
+    ]
+  }
+}
