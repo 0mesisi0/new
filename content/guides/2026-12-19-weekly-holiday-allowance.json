@@ -1,0 +1,42 @@
+{
+  "id": "weeklyHolidayPay",
+  "slug": "weekly-holiday-allowance",
+  "date": "2026-12-19",
+  "sources": [
+    ["복지로: 단시간 근로자도 주휴수당을 받을 수 있나요?", "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307833_1118.html"],
+    ["시프티: 아르바이트 주휴수당 지급 기준 (소정근로시간 기준, 개근 요건)", "https://shiftee.io/ko/blog/article/weekly-holiday-pay-standard-for-part-time-workers"],
+    ["위키독스: 주휴수당 계산 방법과 지급 조건 (5인 미만 사업장 포함)", "https://wikidocs.net/blog/@mythos/21366/"],
+    ["고용노동부: 주휴수당·연차휴가 산정방법 행정해석 변경 (2021-08-04)", "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20210802167"],
+    ["뉴시스: 고용부, 주휴수당 행정해석 변경지침 시달 (2021-08-10)", "https://www.newsis.com/view/NISX20210810_0001544263"],
+    ["한국경제: 격일제 근로 주휴수당, 주 5일의 절반만 줘라 (대법원 2022다291153)", "https://www.hankyung.com/article/2025100997091"],
+    ["법률신문: 격일제 근무 근로자의 주휴수당 산정 방식에 관한 대법원 판결", "https://www.lawtimes.co.kr/news/articleView.html?idxno=212155"],
+    ["거제시 비정규직노동자지원센터: 주 5일 미만 근무자 주휴수당은 1주 근로시간÷5일", "https://www.gjcwc.org/news/?bmode=view&idx=168181259"],
+    ["Taxnet: 2027년 최저임금 시간급 10,700원", "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=4905"]
+  ],
+  "ko": {
+    "nav": "주휴수당",
+    "title": "주휴수당 지급 조건과 계산 – 주 15시간·개근, 1주 소정근로시간 ÷ 5",
+    "desc": "1주 소정근로시간이 15시간 이상이고 그 주 소정근로일을 모두 출근하면 사업장 규모와 관계없이 주휴수당을 받습니다. 주휴시간은 1주 소정근로시간 ÷ 5(최대 8시간)이고, 2027년 최저시급 기준 주 40시간이면 85,600원입니다.",
+    "h1": "주휴수당 지급 조건과 계산",
+    "lead": "1주 소정근로시간(계약상 근무시간)이 15시간 이상이고 그 주에 정해진 근무일을 모두 출근했다면 주휴수당을 받습니다. 5인 미만 사업장과 아르바이트도 똑같습니다. 금액은 1주 소정근로시간 ÷ 40 × 8(= ÷ 5, 최대 8시간) × 시급이라서, 2027년 최저시급 10,700원으로 주 40시간이면 85,600원, 주 15시간이면 32,100원입니다.",
+    "body": "<h2>받는 조건 두 가지</h2><ol><li><strong>1주 소정근로시간 15시간 이상</strong>: 실제로 일한 시간이 아니라 근로계약에서 정한 시간으로 봅니다. 주마다 다르면 4주 평균으로 판단합니다. 15시간 미만인 초단시간 근로자는 주휴수당이 없습니다.</li><li><strong>소정근로일 개근</strong>: 그 주에 일하기로 한 날을 모두 출근해야 합니다. 결근한 주에는 그 주 주휴수당이 생기지 않지만 다음 주에 개근하면 다시 받습니다.</li></ol><p>사업장 규모, 국적, 정규직·아르바이트 여부와 관계없이 적용됩니다.</p><h2>계산 방법</h2><p>주휴시간 = 1주 소정근로시간 ÷ 40 × 8 (1주 소정근로시간 ÷ 5와 같고, 최대 8시간). 주휴수당 = 주휴시간 × 시급.</p><div class=\"table-scroll\"><table><thead><tr><th>근무 형태</th><th>1주 소정근로시간</th><th>주휴시간</th><th>주휴수당 (2027년 10,700원)</th></tr></thead><tbody><tr><td>주 5일 × 8시간</td><td>40시간</td><td>8시간</td><td>85,600원</td></tr><tr><td>주 3일 × 12시간</td><td>36시간</td><td>7.2시간</td><td>77,040원</td></tr><tr><td>주 4일 × 6시간</td><td>24시간</td><td>4.8시간</td><td>51,360원</td></tr><tr><td>주 3일 × 5시간</td><td>15시간</td><td>3시간</td><td>32,100원</td></tr><tr><td>주 2일 × 7시간</td><td>14시간</td><td>없음</td><td>0원</td></tr></tbody></table></div><p>내 시급과 근무시간을 넣으면 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>가 주휴수당과 한 달 급여를 계산합니다. 최저시급은 <a href=\"{{minwage}}\">2027년 최저임금</a>에서 확인하세요.</p><h2>주 5일 미만 근무자: 2025년 대법원 판결</h2><p>대법원은 2025년 8월 격일제 택시기사 사건(2022다291153)에서, 소정근로일이 주 5일 미만이면 1주 소정근로시간을 5일로 나눠 주휴시간을 정해야 한다고 판단했습니다. 하루 근무시간이 길어도 근무일이 적으면 주휴시간이 8시간보다 적어질 수 있습니다. 위 표의 계산식이 이 방식과 같습니다.</p><h2>월급제는 이미 포함</h2><p>월급을 받는 근로자는 월급에 주휴수당이 들어 있습니다. 최저임금 월 환산액의 기준인 209시간은 주 40시간에 주휴 8시간을 더해 한 달로 환산한 시간으로, 2027년 최저 월급은 2,236,300원입니다.</p><h2>퇴사하는 주</h2><p>2021년 8월 고용노동부 해석 변경으로, 그 주 동안 근로관계가 유지되고 소정근로일을 개근했다면 다음 주에 일할 예정이 없어도 주휴수당이 생깁니다. 근로관계가 1주 동안 이어져야 하므로 퇴사일이 언제로 처리되는지 확인하세요.</p><p>주휴수당을 받지 못했다면 임금체불이므로 고용노동부에 진정할 수 있습니다. 근무표와 근로계약서, 입금 내역을 남겨 두세요.</p>",
+    "faq": [
+      ["5인 미만 가게 알바도 주휴수당을 받나요?", "받습니다. 주휴수당은 사업장 규모와 관계없이 1주 소정근로시간 15시간 이상, 소정근로일 개근이면 생깁니다."],
+      ["계약은 주 14시간인데 실제로는 16시간 일했어요.", "주휴수당은 계약상 소정근로시간으로 판단해서 원칙적으로 대상이 아닙니다. 계약과 달리 매주 15시간 이상 일하고 있다면 근무 기록을 남겨 고용노동부 고객상담센터(1350)에 상담하세요."],
+      ["하루 결근하면 주휴수당이 어떻게 되나요?", "결근한 주에는 그 주 주휴수당이 생기지 않습니다. 다음 주에 개근하면 다시 받습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Weekly holiday pay",
+    "title": "Weekly Holiday Allowance (주휴수당) in Korea: Who Gets It and How to Calculate It",
+    "desc": "Contracted for 15+ hours a week and worked every scheduled day? You get weekly holiday pay at any workplace. It is weekly hours ÷ 5 (max 8) × your hourly wage: ₩85,600 at 40 hours in 2027.",
+    "h1": "Weekly holiday allowance (주휴수당) in Korea",
+    "lead": "If your contract sets 15 or more hours a week and you worked every scheduled day that week, you are owed weekly holiday pay (주휴수당): one paid day off a week. It applies at workplaces of any size, to part-timers and to foreign workers. The amount is your weekly contracted hours ÷ 40 × 8 (the same as ÷ 5, up to 8 hours) × your hourly wage. At the 2027 minimum wage of ₩10,700, that is ₩85,600 for a 40-hour week and ₩32,100 for a 15-hour week.",
+    "body": "<h2>Two conditions</h2><ol><li><strong>15 or more contracted hours a week</strong>: it goes by the hours in your contract, not the hours you actually worked. If they vary, the 4-week average counts. Under 15 hours, there is no weekly holiday pay.</li><li><strong>Full attendance</strong>: you worked every day you were scheduled to that week. Miss a scheduled day and you lose that week's allowance, but it comes back the next full week.</li></ol><p>Nationality and visa type do not matter. Students on D-2 visas with part-time work permission, E-9 workers and everyone else are covered the same way.</p><h2>How to calculate it</h2><p>Holiday hours = weekly contracted hours ÷ 40 × 8 (equal to weekly hours ÷ 5, up to 8). Allowance = holiday hours × hourly wage.</p><div class=\"table-scroll\"><table><thead><tr><th>Schedule</th><th>Weekly hours</th><th>Holiday hours</th><th>Allowance at ₩10,700</th></tr></thead><tbody><tr><td>5 days × 8 hours</td><td>40</td><td>8</td><td>₩85,600</td></tr><tr><td>3 days × 12 hours</td><td>36</td><td>7.2</td><td>₩77,040</td></tr><tr><td>4 days × 6 hours</td><td>24</td><td>4.8</td><td>₩51,360</td></tr><tr><td>3 days × 5 hours</td><td>15</td><td>3</td><td>₩32,100</td></tr><tr><td>2 days × 7 hours</td><td>14</td><td>0</td><td>₩0</td></tr></tbody></table></div><p>Enter your wage and hours in the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a> to see the allowance and your monthly pay. The current rate is on the <a href=\"{{minwage}}\">2027 minimum wage</a> page.</p><h2>Fewer than 5 working days a week</h2><p>In August 2025 the Supreme Court ruled (case 2022Da291153, alternate-day taxi drivers) that when you are scheduled for fewer than 5 days a week, holiday hours are your weekly hours divided by 5. Long shifts on few days can therefore give fewer than 8 holiday hours. The formula above already works this way.</p><h2>Monthly salaries already include it</h2><p>If you are paid monthly, the allowance is built in. The 209-hour month used for the monthly minimum wage is 40 hours plus 8 holiday hours a week, converted to a month: ₩2,236,300 in 2027.</p><h2>Your last week</h2><p>Since a Ministry of Employment and Labor reinterpretation in August 2021, if your employment lasts through the week and you worked every scheduled day, you get that week's allowance even if no work is scheduled the next week. Check which date your employer records as your last day.</p><p>Unpaid weekly holiday pay is unpaid wages. You can file a complaint with the Ministry of Employment and Labor; keep your schedule, contract and pay records. The Ministry's call center number is 1350.</p>",
+    "faq": [
+      ["I work part-time on a D-2 student visa. Do I get weekly holiday pay?", "Yes, if your contract sets 15 or more hours a week and you work every scheduled day. Visa type does not change it."],
+      ["I work three 12-hour shifts a week. Do I get 8 holiday hours?", "No. With fewer than 5 working days, holiday hours are weekly hours ÷ 5: 36 ÷ 5 = 7.2 hours, or ₩77,040 at ₩10,700."],
+      ["I missed one shift. Do I lose holiday pay?", "You lose it for that week only. If you work every scheduled day the next week, you get it again."]
+    ]
+  }
+}

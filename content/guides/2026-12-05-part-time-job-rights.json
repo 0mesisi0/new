@@ -1,0 +1,41 @@
+{
+  "id": "partTimeRights",
+  "slug": "part-time-job-rights",
+  "date": "2026-12-05",
+  "sources": [
+    ["복지로: 단시간 근로자도 주휴수당을 받을 수 있나요?", "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307833_1118.html"],
+    ["토스플레이스: 알바도 종류가 있다? 통상근로자, 단시간근로자, 초단시간근로자 구분하는 법", "https://tossplace.com/story/worker_type_comparison"],
+    ["비즈폼: 아르바이트·단시간 근로자 퇴직금", "https://www.bizforms.co.kr/guide/list/severance/severance013.asp"],
+    ["시프티: 단시간 근로자 보험·계약 가이드", "https://www.shoplworks.com/blog-insight/short-time-worker-insurance-contract-guide"],
+    ["비즈폼: 18세 미만을 고용할 때 필요한 서류", "https://www.bizforms.co.kr/guide/list/labor/labor073.asp"],
+    ["로톡: 연소근로자의 근로시간 및 보호제도", "https://www.lawtalk.co.kr/posts/68510"],
+    ["뉴시스: 주 35시간 근로가 원칙, 합의시 5시간 연장 가능", "https://mobile.newsis.com/view/NISX20220805_0001969552"],
+    ["찾기쉬운 생활법령정보: 일할 수 있는 청소년의 연령", "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/5-1-2-6/parsed/content.view.html"]
+  ],
+  "ko": {
+    "nav": "아르바이트 근로기준법",
+    "title": "아르바이트도 근로기준법 적용 – 주 15시간, 근로계약서, 미성년자 알바 권리 정리",
+    "desc": "아르바이트도 근로계약서와 최저임금을 받을 권리가 있고, 주 15시간 이상이면 주휴수당과 연차가 생깁니다. 15~17세는 서류와 근로시간 제한이 따로 있습니다. 확인할 점을 정리했습니다.",
+    "h1": "아르바이트 근로기준법",
+    "lead": "아르바이트도 근로자라서 근로계약서를 받을 권리와 최저임금을 받을 권리가 있습니다. 4주 평균 주 15시간 이상 일하면 주휴수당과 연차가 생기고, 1년 이상 일하면 퇴직금도 받을 수 있습니다. 만 15세 이상 18세 미만은 하루 7시간, 주 35시간까지만 일할 수 있고 서류도 필요합니다.",
+    "body": "<h2>주 15시간이 기준입니다</h2><div class=\"table-scroll\"><table><thead><tr><th>권리</th><th>주 15시간 이상</th><th>주 15시간 미만 (초단시간)</th></tr></thead><tbody><tr><td>근로계약서</td><td>받을 권리</td><td>받을 권리</td></tr><tr><td>최저임금</td><td>적용</td><td>적용</td></tr><tr><td>주휴수당</td><td>적용</td><td>적용 안 됨</td></tr><tr><td>연차휴가</td><td>적용</td><td>적용 안 됨</td></tr><tr><td>퇴직금 (1년 이상)</td><td>적용</td><td>적용 안 됨</td></tr></tbody></table></div><p>4주 평균 1주 소정근로시간으로 판단합니다. 2026년 최저시급은 10,320원이고 2027년에는 10,700원입니다(<a href=\"{{minwage}}\">2027년 최저임금</a>). 내 시급과 주휴수당을 합친 월급은 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>로 계산해 보세요.</p><h2>근로계약서는 꼭 받으세요</h2><p>근무시간이 짧아도 사업주는 임금, 근로시간, 휴일 등을 적은 근로계약서를 줘야 합니다. 시급, 근무 요일과 시간, 주휴수당 포함 여부를 확인하고 사본을 받아 두세요.</p><h2>4대보험</h2><ul><li>산재보험은 근무시간과 관계없이 적용됩니다.</li><li>국민연금과 건강보험은 월 60시간 미만이면 보통 가입 대상에서 빠집니다.</li><li>고용보험은 일정 기간 이상 계속 일하면 가입 대상이 될 수 있습니다.</li></ul><p>가입 여부는 사업장과 근무 형태에 따라 달라지므로 계약서에 적혀 있는지 확인하세요.</p><h2>만 15~17세 미성년자 알바</h2><ul><li><strong>서류:</strong> 사업주는 나이를 확인하는 서류(가족관계증명서 등)와 친권자나 후견인의 동의서를 갖춰야 하고, 갖추지 않으면 500만 원 이하 과태료 대상입니다.</li><li><strong>계약 당사자:</strong> 부모가 대신 계약할 수 없고 본인이 계약합니다.</li><li><strong>근로시간:</strong> 하루 7시간, 주 35시간이 한도입니다. 합의하면 하루 1시간, 주 5시간까지 늘릴 수 있습니다.</li><li><strong>야간·휴일 근무:</strong> 오후 10시 이후 야간과 휴일 근무는 원칙적으로 금지이고, 본인 동의와 고용노동부 인가가 모두 있어야 합니다.</li><li><strong>유해·위험한 일:</strong> 시킬 수 없습니다.</li></ul><p>중학교에 다니는 만 15세 이상 청소년은 취직인허증이 따로 필요합니다.</p>",
+    "faq": [
+      ["주 14시간 일하는 알바는 주휴수당을 못 받나요?", "4주 평균 주 15시간 미만이면 주휴수당과 연차가 적용되지 않습니다. 다만 최저임금과 근로계약서는 적용됩니다. 근무시간이 한 주마다 달라지면 4주 평균으로 계산합니다."],
+      ["사장이 근로계약서를 안 써 주면 어떻게 하나요?", "서면으로 요청하고, 받지 못하면 관할 고용노동지청에 신고할 수 있습니다. 근무일지, 급여 이체 내역 등 일한 증거를 남겨 두세요."],
+      ["고등학생인데 부모님 동의서가 꼭 필요한가요?", "네. 만 15세 이상 18세 미만은 친권자나 후견인의 동의서와 나이를 확인하는 서류를 사업주가 갖춰 두어야 합니다."]
+    ]
+  },
+  "en": {
+    "nav": "Part-time job rights",
+    "title": "Part-Time Job Rights in Korea: The 15-Hour Rule, Contracts and Minors",
+    "desc": "Part-timers in Korea are covered by labor law: a written contract and minimum wage from day one, weekly holiday pay and leave from 15 hours a week. Special rules apply to ages 15 to 17.",
+    "h1": "Part-time job rights in Korea",
+    "lead": "A part-time job is still employment, so you are entitled to a written contract and the minimum wage. If you work 15 or more hours a week on a four-week average, you also get weekly holiday pay and annual leave, and severance after a year. Workers aged 15 to 17 may work at most 7 hours a day and 35 a week and need extra paperwork. These rules apply to foreign workers as well.",
+    "body": "<h2>The 15-hour line</h2><div class=\"table-scroll\"><table><thead><tr><th>Right</th><th>15+ hours a week</th><th>Under 15 hours a week</th></tr></thead><tbody><tr><td>Written contract</td><td>Yes</td><td>Yes</td></tr><tr><td>Minimum wage</td><td>Yes</td><td>Yes</td></tr><tr><td>Weekly holiday pay</td><td>Yes</td><td>No</td></tr><tr><td>Annual leave</td><td>Yes</td><td>No</td></tr><tr><td>Severance (after 1 year)</td><td>Yes</td><td>No</td></tr></tbody></table></div><p>It is judged on your contracted hours averaged over four weeks. The 2026 minimum wage is ₩10,320 an hour and rises to ₩10,700 in 2027 (see the <a href=\"{{minwage}}\">2027 minimum wage guide</a>). Work out your monthly pay including weekly holiday pay with the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a>.</p><h2>Get a written contract</h2><p>However few hours you work, your employer must give you a contract stating pay, hours and holidays. Check the hourly wage, your days and hours, and whether weekly holiday pay is included, and keep a copy.</p><h2>Social insurance</h2><ul><li>Industrial accident insurance covers you whatever your hours.</li><li>National Pension and health insurance usually do not apply below 60 hours a month.</li><li>Employment insurance can apply once you have worked continuously for a certain period.</li></ul><p>Coverage depends on the workplace and how you work, so check that your contract says what applies.</p><h2>Workers aged 15 to 17</h2><ul><li><strong>Paperwork:</strong> the employer must keep proof of age (for example a family relation certificate) and written consent from a parent or guardian, or face a fine of up to ₩5 million.</li><li><strong>Who signs:</strong> a parent cannot sign the contract for you. You sign it yourself.</li><li><strong>Hours:</strong> at most 7 hours a day and 35 a week. By agreement it can be extended by 1 hour a day and 5 hours a week.</li><li><strong>Night and holiday work:</strong> generally banned after 10 pm and on holidays. It needs both your consent and approval from the Ministry of Employment and Labor.</li><li><strong>Hazardous work:</strong> not allowed.</li></ul><p>A 15-year-old who is still in middle school needs a separate employment permit.</p>",
+    "faq": [
+      ["I work 14 hours a week. Do I get weekly holiday pay?", "No. Under 15 hours on a four-week average, weekly holiday pay and annual leave do not apply, but the minimum wage and a written contract do."],
+      ["What if my boss will not give me a contract?", "Ask in writing. If you still do not get one, you can report it to the local labor office. Keep records of your hours and pay transfers."],
+      ["Do high school students need a parent's consent form?", "Yes. For ages 15 to 17 the employer must keep a parent or guardian's consent and proof of age."]
+    ]
+  }
+}

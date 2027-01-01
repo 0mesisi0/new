@@ -1,0 +1,38 @@
+{
+  "id": "payslip",
+  "slug": "payslip-rules",
+  "date": "2026-12-23",
+  "sources": [
+    ["고용노동부 서울서부지청: 임금명세서 교부 의무 안내 (2021-11)", "https://www.moel.go.kr/local/seoulseobu/news/notice/noticeView.do?bbs_seq=20211101223"],
+    ["뉴시스: 임금명세서 오늘부터 의무화…안주면 과태료 500만원 (2021-11-18)", "https://www.newsis.com/view/NISX20211118_0001656507"],
+    ["노컷뉴스: 5인 미만 사업장 포함 임금명세서 교부 의무", "https://nocutnews.co.kr/news/5657530"],
+    ["아시아경제: Mandatory issuance of wage statements, amounts and calculation methods for each item (2021-11-16)", "https://www.asiae.co.kr/en/article/2021111616300772244"],
+    ["Crowe Korea: wage statements may be issued by email, text message or KakaoTalk", "https://www.crowe.com/kr/en-us/news/news20260721_en"]
+  ],
+  "ko": {
+    "nav": "임금명세서 필수 기재사항",
+    "title": "임금명세서 필수 기재사항 6가지와 안 줄 때 대처법",
+    "desc": "회사는 임금을 줄 때마다 임금명세서를 줘야 하고 5인 미만 사업장도 예외가 아닙니다. 근로자 정보, 지급일, 총액, 항목별 금액, 계산방법, 공제내역 6가지가 빠지면 500만 원 이하 과태료 대상입니다.",
+    "h1": "임금명세서 필수 기재사항",
+    "lead": "회사는 2021년 11월 19일부터 임금을 줄 때마다 임금명세서를 줘야 합니다. 5인 미만 사업장도 마찬가지이고, 종이 대신 이메일·문자·메신저로 보내도 됩니다. 명세서에는 근로자 정보, 임금지급일, 임금 총액, 항목별 금액, 계산방법, 공제내역 6가지가 들어가야 하며, 주지 않거나 일부를 빠뜨리면 500만 원 이하 과태료 대상입니다(근로기준법 제48조 제2항, 제116조 제2항).",
+    "body": "<h2>꼭 들어가야 하는 6가지</h2><div class=\"table-scroll\"><table><thead><tr><th>항목</th><th>적는 내용</th></tr></thead><tbody><tr><td>1. 근로자 정보</td><td>성명, 생년월일, 사원번호 등 누구의 명세서인지 알 수 있는 정보</td></tr><tr><td>2. 임금지급일</td><td>실제로 임금을 주는 날</td></tr><tr><td>3. 임금 총액</td><td>공제하기 전 금액</td></tr><tr><td>4. 항목별 금액</td><td>기본급, 각종 수당, 상여금, 성과금 등. 현물로 준 것은 품명·수량·평가총액</td></tr><tr><td>5. 계산방법</td><td>출근일수나 시간에 따라 금액이 달라지는 항목만. 연장·야간·휴일근로는 시간 수 포함</td></tr><tr><td>6. 공제내역</td><td>4대보험, 소득세 등 공제 항목별 금액과 공제 총액</td></tr></tbody></table></div><p>근로기준법 시행령 제27조의2가 정한 항목입니다.</p><h2>계산방법은 이렇게 적습니다</h2><p>통상시급이 10,700원인 사람이 연장근로를 10시간 했다면 \"연장근로수당: 10시간 × 10,700원 × 1.5 = 160,500원\"처럼 시간 수와 계산식을 적습니다. 매달 같은 금액으로 나오는 기본급 같은 항목은 계산방법을 적지 않아도 됩니다.</p><p>5인 미만 사업장은 연장·야간·휴일 가산수당 규정이 적용되지 않으므로, 가산수당 항목은 적을 필요가 없습니다.</p><h2>명세서를 받으면 확인할 것</h2><ul><li>시급으로 바꿔도 최저임금 이상인지: <a href=\"{{minwage}}\">2027년 최저임금</a></li><li>주 15시간 이상 일했다면 주휴수당이 들어갔는지: <a href=\"{{weekly}}\">주휴수당 계산기</a></li><li>4대보험·소득세 공제액이 맞는지: <a href=\"{{salary}}\">연봉 실수령액 계산기</a>, <a href=\"{{insurance}}\">2027년 4대보험 요율</a></li></ul><h2>회사가 명세서를 안 주면</h2><p>먼저 회사에 요청하고, 그래도 주지 않거나 항목이 빠져 있으면 관할 지방고용노동관서에 신고할 수 있습니다. 상담은 고용노동부 고객상담센터 1350에서 받을 수 있습니다. 받은 명세서는 나중에 임금이 덜 들어왔을 때 증거가 되니 보관해 두세요.</p>",
+    "faq": [
+      ["5인 미만 가게에서 아르바이트를 해도 임금명세서를 받나요?", "네. 사업장 규모와 관계없이 임금을 줄 때마다 줘야 합니다. 문자나 메신저로 받아도 됩니다."],
+      ["총액만 적힌 명세서도 괜찮나요?", "아니요. 6가지가 모두 있어야 하고, 시간에 따라 달라지는 수당은 시간 수와 계산방법까지 적어야 합니다. 빠뜨리면 과태료 대상입니다."],
+      ["임금명세서를 안 주면 회사는 어떻게 되나요?", "500만 원 이하 과태료 대상입니다. 회사에 요청해도 주지 않으면 관할 지방고용노동관서에 신고할 수 있습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Payslip rules",
+    "title": "Payslips in Korea: What Your Employer Must Include and What to Do If You Get None",
+    "desc": "Every employer in Korea must give you a payslip each time you are paid, even with fewer than five staff. It must list six items, and employers who skip it face a fine of up to ₩5 million.",
+    "h1": "Payslip rules in Korea",
+    "lead": "Since 19 November 2021, every employer in Korea must give you a payslip (임금명세서) each time you are paid, including workplaces with fewer than five employees. It can be on paper or sent by email, text message or a messenger app such as KakaoTalk. It must show six things: who you are, the pay date, the total, the amount of each pay item, how variable items were calculated, and the deductions. An employer who gives no payslip or leaves items out faces a fine of up to ₩5 million.",
+    "body": "<h2>The six required items</h2><div class=\"table-scroll\"><table><thead><tr><th>Item</th><th>What it shows</th></tr></thead><tbody><tr><td>1. Your details</td><td>Name, date of birth, employee number or similar</td></tr><tr><td>2. Pay date</td><td>The day you are paid</td></tr><tr><td>3. Total pay</td><td>Gross amount before deductions</td></tr><tr><td>4. Each pay item</td><td>Basic pay, allowances, bonuses; anything paid in kind with its value</td></tr><tr><td>5. Calculation method</td><td>Only for items that depend on days or hours worked, with the hours for overtime, night and holiday work</td></tr><tr><td>6. Deductions</td><td>Each deduction (social insurance, income tax) and the total</td></tr></tbody></table></div><p>Example of item 5: 10 hours of overtime at an ordinary hourly wage of ₩10,700 is written as 10 h × ₩10,700 × 1.5 = ₩160,500. At workplaces with fewer than five employees the overtime, night and holiday premiums don't apply, so those lines are not required.</p><h2>Reading a Korean payslip</h2><div class=\"table-scroll\"><table><thead><tr><th>Korean</th><th>Meaning</th></tr></thead><tbody><tr><td>기본급</td><td>Basic pay</td></tr><tr><td>연장근로수당 / 야간근로수당 / 휴일근로수당</td><td>Overtime / night work / holiday work pay</td></tr><tr><td>주휴수당</td><td>Weekly holiday allowance</td></tr><tr><td>상여금</td><td>Bonus</td></tr><tr><td>국민연금</td><td>National Pension</td></tr><tr><td>건강보험 / 장기요양보험</td><td>Health insurance / long-term care insurance</td></tr><tr><td>고용보험</td><td>Employment insurance</td></tr><tr><td>소득세 / 지방소득세</td><td>Income tax / local income tax</td></tr><tr><td>실지급액</td><td>Net pay</td></tr></tbody></table></div><p>Check your deductions with the <a href=\"{{salary}}\">net salary calculator</a>, your hourly pay against the <a href=\"{{minwage}}\">2027 minimum wage</a>, and your <a href=\"{{weekly}}\">weekly holiday allowance</a> if you work 15+ hours a week.</p><h2>If you don't get one</h2><p>Ask your employer first. If you still get nothing, or items are missing, you can report it to your local labor office of the Ministry of Employment and Labor; the ministry's call center is 1350. Keep every payslip: it is your record if your pay is ever short.</p>",
+    "faq": [
+      ["I work part-time at a small shop. Do I get a payslip?", "Yes. The rule covers every workplace, whatever its size, and a payslip sent by text message or KakaoTalk counts."],
+      ["My payslip only shows the total. Is that enough?", "No. It must list each pay item and the deductions, and show hours and the calculation for overtime and other variable pay."],
+      ["What happens if my employer never gives payslips?", "The employer can be fined up to ₩5 million. Ask first, then report it to the local labor office if nothing changes."]
+    ]
+  }
+}

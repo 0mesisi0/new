@@ -184,6 +184,29 @@ export function rentToDeposit({ monthly, rate }) {
   return { amount: rate > 0 ? Math.round(monthly * 12 / (rate / 100)) : 0 };
 }
 
+// Monthly pay distribution of wage workers, December 2024 (National Data Office,
+// "2024 wage job income", released 2026-02-23). Edges and averages in 만원.
+export const RANK_DIST = {
+  edges: [0, 85, 150, 250, 350, 450, 550, 650, 800, 1000],
+  shares: [12.2, 8.4, 20.9, 20.1, 11.7, 7.8, 5.3, 5.6, 3.7, 4.3],
+  mean: 375, median: 288,
+};
+
+/** Where a monthly gross pay ranks, by linear interpolation within each bracket. */
+export function salaryRank(monthly) {
+  if (!Number.isFinite(monthly) || monthly <= 0) return null;
+  const { edges, shares } = RANK_DIST;
+  const m = monthly / M;
+  const last = shares.length - 1;
+  if (m >= edges[last]) return { below: 100 - shares[last], top: shares[last], topCapped: true, rankOf100: Math.ceil(shares[last]), bracket: last };
+  let cum = 0;
+  let i = 0;
+  while (m >= edges[i + 1]) cum += shares[i++];
+  const below = cum + shares[i] * (m - edges[i]) / (edges[i + 1] - edges[i]);
+  const top = Math.round((100 - below) * 10 + 1e-9) / 10;
+  return { below, top, topCapped: false, rankOf100: Math.max(1, Math.ceil(top)), bracket: i };
+}
+
 /** International age, Korean (counting) age and year age. */
 export function koreanAge({ birth, ref }) {
   const [by, bm, bd] = birth.split('-').map(Number);

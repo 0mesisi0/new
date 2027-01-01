@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { salary, severance, weeklyPay, unemployment, depositToRent, rentToDeposit, koreanAge } from '../src/calc.mjs';
+import { salary, severance, weeklyPay, unemployment, depositToRent, rentToDeposit, koreanAge, salaryRank, RANK_DIST } from '../src/calc.mjs';
 
 test('salary: 50M KRW, 2026, single', () => {
   const r = salary({ annual: 50000000, nontax: 200000, dependents: 1, year: 2026 });
@@ -73,4 +73,26 @@ test('korean age', () => {
   assert.equal(a.daysToBirthday, 42);
   assert.equal(koreanAge({ birth: '1990-11-13', ref: '2026-11-13' }).international, 36);
   assert.equal(koreanAge({ birth: '2030-01-01', ref: '2026-01-01' }).error, 'range');
+});
+
+test('salaryRank: interpolates the 2024 distribution', () => {
+  const cases = [[500000, 92.8], [2500000, 58.5], [3500000, 38.4], [5000000, 22.8], [8333333, 7.4]];
+  for (const [monthly, top] of cases) {
+    const r = salaryRank(monthly);
+    assert.equal(r.top, top, `${monthly}`);
+    assert.equal(r.topCapped, false);
+  }
+  assert.equal(salaryRank(3500000).rankOf100, 39);
+  assert.equal(salaryRank(3500000).bracket, 4);
+});
+
+test('salaryRank: caps at the top bracket and rejects bad input', () => {
+  for (const monthly of [10000000, 20000000]) {
+    const r = salaryRank(monthly);
+    assert.equal(r.top, 4.3);
+    assert.equal(r.topCapped, true);
+    assert.equal(r.rankOf100, 5);
+  }
+  for (const bad of [0, -1, NaN, Infinity]) assert.equal(salaryRank(bad), null);
+  assert.equal(Math.round(RANK_DIST.shares.reduce((a, b) => a + b, 0) * 10) / 10, 100);
 });

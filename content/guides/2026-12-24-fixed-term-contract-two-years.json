@@ -1,0 +1,41 @@
+{
+  "id": "fixedTerm",
+  "slug": "fixed-term-contract-two-years",
+  "date": "2026-12-24",
+  "sources": [
+    ["이지로(법제처): 기간제근로자의 근로기간 제한", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1347/2-1-2-2/parsed/content.view.html"],
+    ["한국법제연구원 영문법령: Act on the Protection, etc. of Fixed-term and Part-time Employees", "https://elaw.klri.re.kr/eng_service/lawTwoView.do?hseq=57035"],
+    ["코리아리걸: 기간제근로자의 무기계약 간주 (55세 예외, 고용노동부 2025-07-23 회신)", "https://korea.legal/wiki/%EA%B8%B0%EA%B0%84%EC%A0%9C%EA%B7%BC%EB%A1%9C%EC%9E%90%EC%9D%98-%EB%AC%B4%EA%B8%B0%EA%B3%84%EC%95%BD-%EA%B0%84%EC%A3%BC/"],
+    ["코리아리걸: 차별적 처우 시정신청 (6개월, 대법원 2010두3237)", "https://korea.legal/wiki/%EC%B0%A8%EB%B3%84%EC%A0%81-%EC%B2%98%EC%9A%B0-%EC%8B%9C%EC%A0%95%EC%8B%A0%EC%B2%AD/"],
+    ["법률신문: 합리적 이유 없이 정규직 전환 거부하고 계약 종료하면 부당해고", "https://www.lawtimes.co.kr/news/articleView.html?idxno=105620"],
+    ["헤럴드경제: 결혼이민 외국인도 무기계약직 인정…노동부, 기간제 예외 해석 재검토 (2026-06-27)", "https://www.heraldk.com/article/2026062713342281019"],
+    ["서울신문: '2년 제한' 기간제법 재설계 논의 (2026-04-19)", "https://m.seoul.co.kr/news/2026/04/19/20260419500093"],
+    ["삼쩜삼: 계약만료와 실업급여", "https://blog.3o3.co.kr/unemployment_benefits_faq/"]
+  ],
+  "ko": {
+    "nav": "계약직 2년과 무기계약 전환",
+    "title": "계약직 2년 넘으면 무기계약직? 전환 조건과 예외 정리",
+    "desc": "같은 회사에서 계약직으로 2년을 넘게 일하면 신청하지 않아도 무기계약직으로 봅니다. 55세 이상, 휴직자 대체 같은 예외와 4인 이하 사업장, 2년 전에 계약이 끝날 때 챙길 권리를 정리했습니다.",
+    "h1": "계약직 2년 제한과 무기계약 전환",
+    "lead": "같은 회사에서 기간제(계약직)로 2년을 넘게 일하면, 따로 신청하지 않아도 기간의 정함이 없는 근로자, 즉 무기계약직으로 봅니다(기간제법 제4조). 계약을 여러 번 갱신했어도 계속 일한 기간을 합쳐 셉니다. 다만 55세 이상과 계약한 경우, 휴직자 대체, 사업 완료까지로 기간을 정한 경우 같은 예외가 있고, 상시 4명 이하 사업장에는 2년 제한이 적용되지 않습니다.",
+    "body": "<h2>2년이 지나면 무엇이 바뀌나요</h2><p>2년을 넘겨 계속 일하면 계약기간이 없는 근로자로 봅니다. 그 뒤로는 '계약기간 만료'를 이유로 내보낼 수 없고, 해고하려면 근로기준법상 정당한 이유가 있어야 합니다. 1년 계약을 두 번 맺어 딱 2년에서 끝나면 전환되지 않습니다. 법은 2년을 '초과'해 사용할 때 무기계약으로 봅니다.</p><h2>2년 제한의 예외</h2><div class=\"table-scroll\"><table><thead><tr><th>예외</th><th>예</th></tr></thead><tbody><tr><td>사업 완료나 특정 업무 완성에 필요한 기간을 정한 경우</td><td>3년짜리 프로젝트 전담</td></tr><tr><td>휴직·파견 등으로 빈 자리를 복귀 때까지 대신하는 경우</td><td>육아휴직자 대체</td></tr><tr><td>학업·직업훈련 이수에 필요한 기간을 정한 경우</td><td>훈련 과정과 연계된 계약</td></tr><tr><td>55세 이상 고령자와 계약하는 경우</td><td>정년 후 재고용</td></tr><tr><td>전문 지식·기술이 필요한 경우</td><td>박사학위 소지자, 전문자격사가 해당 분야에서 일할 때</td></tr></tbody></table></div><p>이 밖에도 법과 시행령이 정한 예외가 있습니다. 55세 예외는 계약을 맺거나 갱신하는 시점의 나이로 판단합니다.</p><h2>2년 전에 계약이 끝나면</h2><ul><li><strong>갱신 거절</strong>: 계약서나 취업규칙에 갱신 조건이 있거나 관행처럼 갱신돼 왔다면, 합리적 이유 없는 갱신 거절은 부당해고가 될 수 있습니다. 5인 이상 사업장이면 3개월 안에 노동위원회에 구제신청을 할 수 있습니다.</li><li><strong>퇴직금</strong>: 1년 이상, 주 15시간 이상 일했다면 받습니다. <a href=\"{{severance}}\">퇴직금 계산기</a></li><li><strong>실업급여</strong>: 계약기간이 끝나 그만두면 비자발적 이직으로 보아 받을 수 있습니다(이직 전 18개월 중 피보험기간 180일 이상). 다만 회사가 재계약을 제안했는데 거절하면 제한될 수 있습니다. <a href=\"{{unemployment}}\">실업급여 계산기</a></li></ul><h2>계약직이 알아둘 다른 권리</h2><ul><li><strong>근로조건 서면 명시</strong>: 계약기간, 근로시간, 임금, 휴일·휴가 등을 서면으로 받아야 합니다. 어기면 500만 원 이하 과태료입니다.</li><li><strong>차별 시정</strong>: 같은 일을 하는 정규직보다 임금 등에서 불리하게 대우받았다면, 차별을 받은 날(계속된 경우 끝난 날)부터 6개월 안에 노동위원회에 시정을 신청할 수 있습니다. 상시 4명 이하 사업장은 제외됩니다.</li></ul><p>정부가 2년 제한 개편을 논의 중이라는 보도가 있지만, 현재 법은 2년입니다.</p>",
+    "faq": [
+      ["무기계약직이 되려면 회사에 신청해야 하나요?", "아니요. 2년을 넘겨 계속 일하면 법에 따라 자동으로 무기계약직으로 봅니다. 회사가 새 계약서를 쓰지 않아도 마찬가지입니다."],
+      ["직원이 4명인 가게에서 계약직으로 3년째 일하고 있어요.", "상시 4명 이하 사업장에는 2년 제한이 적용되지 않아 무기계약으로 보지 않습니다. 근로조건 서면 명시 같은 일부 규정만 적용됩니다."],
+      ["2년 직전에 계약 만료 통보를 받았어요.", "갱신 조건이 있었거나 계속 갱신돼 왔다면 부당해고 구제신청(3개월 이내)을 검토하세요. 1년 이상 일했다면 퇴직금, 고용보험 180일 이상이면 실업급여를 받을 수 있습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Fixed-term contracts and the 2-year rule",
+    "title": "Fixed-Term Contracts in Korea: The 2-Year Rule, Exceptions and Foreign Workers",
+    "desc": "Work on fixed-term contracts at one employer for over two years and Korean law treats you as permanent. Exceptions, small workplaces, and what a 2026 court ruling means for foreign workers.",
+    "h1": "Fixed-term contracts and the 2-year rule",
+    "lead": "If you work on fixed-term contracts for the same employer for more than two years in total, Korean law treats you as an employee with an open-ended (indefinite) contract, with no application needed (Fixed-term Act, Article 4). Renewals are added together. Exceptions include contracts signed at age 55 or older, PhD or licensed-professional roles, replacing staff on leave and project-based contracts, and the rule does not apply at workplaces with four or fewer employees. For foreign workers, a 2026 court ruling has changed the picture.",
+    "body": "<h2>What changes after two years</h2><p>Once you pass two years, your contract no longer has an end date. The employer can't let you go just because a contract term ended; dismissal needs a justifiable reason under the Labor Standards Act. Exactly two years (for example, two 1-year contracts) is not enough: the law applies when employment goes beyond two years.</p><h2>Exceptions</h2><ul><li>A contract for the time needed to finish a project or specific task</li><li>Replacing an employee on leave or dispatch until they return</li><li>A period tied to completing study or vocational training</li><li>Workers aged 55 or older when the contract is signed or renewed</li><li>Roles that need expert knowledge, such as PhD holders or licensed professionals working in their field</li></ul><p>The law and its decree list a few more.</p><h2>Foreign workers</h2><p>For years the Ministry of Employment and Labor said the 2-year rule did not apply to foreigners without permanent residency, because their stay is limited by visa. In April 2026 the Seoul High Court ruled that a limited period of stay alone can't exclude workers from the rule. That case involved F-2 and F-6 holders, and the ruling is final. The ministry is reviewing its interpretation but says it does not automatically extend to E-9 or E-7 workers, whose visas exist for employment. If you hold an E visa, treat the question as unsettled and ask the ministry (call 1350) or a labor attorney about your case.</p><h2>If your contract ends before two years</h2><ul><li><strong>Non-renewal</strong>: if your contract or company rules set renewal conditions, or contracts have routinely been renewed, refusing renewal without a reasonable reason can count as unfair dismissal. At workplaces with 5+ employees you can file with the Labor Relations Commission within 3 months.</li><li><strong>Severance pay</strong>: due after 1+ year at 15+ hours a week. <a href=\"{{severance}}\">Severance pay calculator</a></li><li><strong>Unemployment benefits</strong>: a contract ending counts as involuntary if you had 180 insured days in the last 18 months; turning down an offered renewal can disqualify you. <a href=\"{{unemployment}}\">Unemployment benefit calculator</a></li></ul><h2>Other rights on a fixed-term contract</h2><ul><li>Your employer must give you the contract term, hours, pay and leave in writing (fine up to ₩5 million).</li><li>If you are paid or treated worse than permanent staff doing the same work, you can ask the Labor Relations Commission for correction within 6 months (not at workplaces with four or fewer employees).</li></ul>",
+    "faq": [
+      ["My employer keeps renewing my contract every year. Will I become permanent?", "At a workplace with 5+ employees, yes: once your total time goes past two years, you are treated as an indefinite-term employee unless an exception applies."],
+      ["I'm on an E-7 visa. Does the 2-year rule apply to me?", "It's unsettled. A 2026 ruling covered F-2 and F-6 holders, and the ministry says E-7 and E-9 are different and is reviewing its position. Ask the ministry or a labor attorney."],
+      ["My contract ended and wasn't renewed. Can I get unemployment benefits?", "Usually, if you had 180 insured days in the last 18 months and the employer didn't offer a renewal. Turning down an offered renewal can count as quitting."]
+    ]
+  }
+}

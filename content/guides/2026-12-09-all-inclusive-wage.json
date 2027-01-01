@@ -1,0 +1,40 @@
+{
+  "id": "allInclusiveWage",
+  "slug": "all-inclusive-wage",
+  "date": "2026-12-09",
+  "sources": [
+    ["고용노동부 보도자료: 포괄임금 오남용 방지 지도 지침 시행", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19208"],
+    ["머니투데이: 포괄임금이어도 일한 만큼 돈 줘야…노동부, 원칙적 금지 시행 (2026-04-08)", "https://www.mt.co.kr/economy/2026/04/08/2026040811401662061"],
+    ["법률신문: 포괄임금 오남용 방지 지도 지침의 내용과 향후 대응", "https://www.lawtimes.co.kr/news/articleView.html?idxno=220164"],
+    ["법률신문: 포괄임금제 관련 입법 동향 및 고용노동부 규제 동향 안내", "https://www.lawtimes.co.kr/news/articleView.html?idxno=220697"],
+    ["대법원 2010. 5. 13. 선고 2008다6052 판결", "https://korea.legal/wiki/2008%eb%8b%a46052/"],
+    ["국가법령정보센터 판례", "https://www.law.go.kr/LSW//precInfoP.do?precSeq=212971"],
+    ["잡플래닛: 포괄임금제인데 야근수당 받을 방법이 있다", "https://www.jobplanet.co.kr/contents/news-4187/포괄임금제인데-야근수당-받을-방법이-있다"]
+  ],
+  "ko": {
+    "nav": "포괄임금제",
+    "title": "포괄임금제 유효한 경우와 무효인 경우 – 판례 기준과 2026년 고용노동부 지침",
+    "desc": "포괄임금제는 근로시간 산정이 어려운 경우에만 유효하고, 실제 일한 시간의 법정수당보다 적게 주면 차액을 받을 수 있습니다. 2026년 4월 시행된 고용노동부 지침과 확인 방법을 정리했습니다.",
+    "h1": "포괄임금제 유효한 경우와 무효인 경우",
+    "lead": "포괄임금제는 연장·야간·휴일수당을 실제 근로시간과 관계없이 월급에 미리 포함해 주는 방식입니다. 대법원은 근로시간 산정이 어려운 경우가 아니라면 이런 약정이 법정수당에 미달하는 만큼 무효라고 봅니다. 고용노동부는 2026년 4월 9일부터 포괄임금 오남용 방지 지도 지침을 시행해, 실제 근로시간에 따른 수당이 약정액보다 많으면 차액을 주지 않을 경우 임금체불로 처리합니다.",
+    "body": "<h2>판례 기준: 언제 유효한가</h2><ul><li><strong>근로시간 산정이 어려운 경우:</strong> 감시·단속적 근로처럼 실제 근로시간을 따지기 어려운 경우에는 포괄임금 약정이 유효할 수 있습니다. 대법원은 시외버스 운전기사 사건에서 실제 근로시간 산정이 어렵다고 보고 약정을 유효로 본 원심을 받아들였습니다.</li><li><strong>근로시간 산정이 가능한 경우:</strong> 사무직처럼 출퇴근 기록으로 근로시간을 알 수 있다면, 포괄임금에 포함된 수당이 실제 근로시간으로 계산한 법정수당보다 적은 만큼 무효입니다(대법원 2008다6052). 회사는 모자란 차액을 지급해야 합니다.</li><li><strong>최저임금:</strong> 포괄임금으로 받은 금액이 최저임금에 못 미치면 그 미달액도 받아야 합니다.</li></ul><h2>2026년 고용노동부 지침</h2><p>고용노동부의 '공짜노동 근절을 위한 포괄임금 오남용 방지 지도 지침'은 2026년 4월 9일부터 시행 중입니다.</p><ul><li>임금대장과 임금명세서에 기본급과 연장·야간·휴일근로수당을 나눠 적어야 합니다.</li><li>기본급과 수당을 구분하지 않는 정액급제, 수당을 항목별로 나누지 않고 묶어 주는 정액수당제는 허용되지 않습니다.</li><li>고정OT(고정 연장근로수당) 약정이 있어도 실제 근로시간에 따른 법정수당이 더 많으면 차액을 줘야 하고, 주지 않으면 임금체불로 처리합니다.</li><li>근로시간 관리가 어려운 사업장에는 사업장 밖 간주근로시간제나 재량근로시간제를 쓰도록 권고합니다.</li></ul><p>지침은 행정 지침이고, 포괄임금을 법으로 금지하는 근로기준법 개정안은 국회에 계류 중입니다. 이 글을 쓰는 시점에 통과는 확인되지 않았습니다.</p><h2>내 계약이 문제인지 확인하는 법</h2><ol><li>근로계약서와 임금명세서에 기본급과 연장수당이 따로 적혀 있는지, 고정OT가 몇 시간분인지 확인하세요.</li><li>출퇴근 기록, 메신저, 업무 메일 등으로 실제 연장근로 시간을 남겨 두세요.</li><li>통상시급 × 1.5 × 실제 연장근로 시간을 계산해 받은 고정OT와 비교하세요. 시급은 <a href=\"{{weekly}}\">주휴수당·시급 계산기</a>로, 월 실수령액은 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>로 확인할 수 있습니다.</li><li>차액이 있으면 회사에 요구하고, 받지 못하면 관할 고용노동지청에 진정할 수 있습니다. 임금 청구권의 소멸시효는 3년입니다.</li></ol><p>상시 5인 미만 사업장에는 연장·야간·휴일 가산수당(50%)이 적용되지 않으므로 계산이 달라집니다.</p>",
+    "faq": [
+      ["포괄임금제 계약서에 서명했으면 야근수당을 못 받나요?", "근로시간 산정이 가능한 직무라면, 실제 근로시간으로 계산한 법정수당이 포괄임금에 포함된 금액보다 많을 때 차액을 받을 수 있습니다. 서명만으로 권리가 없어지지 않습니다."],
+      ["고정OT 20시간이면 20시간 넘게 일해도 그 금액만 받나요?", "아닙니다. 2026년 4월 고용노동부 지침에 따르면 실제 근로시간에 따른 수당이 약정액보다 많으면 회사가 차액을 지급해야 하고, 지급하지 않으면 임금체불입니다."],
+      ["포괄임금제는 법으로 금지됐나요?", "이 글을 쓰는 시점에 포괄임금 금지 법안은 국회 계류 중이고 통과가 확인되지 않았습니다. 다만 판례와 고용노동부 지침으로 차액 지급 의무는 이미 인정됩니다."]
+    ]
+  },
+  "en": {
+    "nav": "All-inclusive pay",
+    "title": "All-Inclusive Wage Contracts in Korea: When They Are Valid and When You Can Claim More",
+    "desc": "An all-inclusive wage contract folds overtime into your salary. If your hours can be counted and you were paid less than legal overtime, you can claim the gap. The April 2026 guidance explained.",
+    "h1": "All-inclusive wage contracts in Korea",
+    "lead": "An all-inclusive wage (포괄임금) contract pays overtime, night and holiday premiums as a fixed amount built into your salary, whatever hours you actually work. Korea's Supreme Court holds that, unless your hours are genuinely hard to count, such a deal is void to the extent it pays less than the legal premiums. Since 9 April 2026, Ministry of Employment and Labor guidance treats any unpaid gap as wage arrears. This applies to foreign workers as well.",
+    "body": "<h2>When courts accept it</h2><ul><li><strong>Hours hard to count:</strong> for jobs such as surveillance or intermittent work, where actual hours are hard to measure, an all-inclusive deal can be valid. In one case the Supreme Court upheld it for intercity bus drivers.</li><li><strong>Hours can be counted:</strong> if your hours can be tracked, as with most office work, the deal is void to the extent the overtime it includes falls short of legal overtime on your actual hours (Supreme Court 2008Da6052). Your employer must pay the difference.</li><li><strong>Minimum wage:</strong> if the total falls below minimum wage, the shortfall must be paid too.</li></ul><h2>The April 2026 Ministry guidance</h2><p>The Ministry's guidance against misuse of all-inclusive wages has applied since 9 April 2026.</p><ul><li>The wage ledger and payslip must list base pay separately from overtime, night and holiday pay.</li><li>A single lump sum with no split between base pay and allowances, or allowances bundled without separating overtime, night and holiday pay, is not allowed.</li><li>With a fixed-overtime (고정OT) arrangement, if overtime on your actual hours comes to more, the employer must pay the difference. Not paying it is treated as wage arrears.</li><li>Workplaces where hours are hard to manage are told to use the deemed-hours system for work outside the workplace, or the discretionary working hours system.</li></ul><p>This is administrative guidance. Bills to ban all-inclusive wage contracts by law are pending in the National Assembly, and we could not confirm that any had passed when this was written.</p><h2>Checking your own contract</h2><ol><li>See whether your contract and payslip show base pay and overtime separately, and how many hours of fixed overtime are included.</li><li>Keep records of your real overtime: clock-in data, messages, work emails.</li><li>Compare ordinary hourly wage × 1.5 × actual overtime hours with the fixed overtime you got. Find your hourly rate with the <a href=\"{{weekly}}\">hourly and weekly holiday pay calculator</a> and your take-home pay with the <a href=\"{{salary}}\">net salary calculator</a>.</li><li>If there is a gap, ask your employer, and if they do not pay, file a petition with the local labor office. Wage claims expire after 3 years.</li></ol><p>At workplaces with fewer than 5 regular employees the 50% overtime premium does not apply, so the numbers differ.</p>",
+    "faq": [
+      ["I signed an all-inclusive contract. Have I given up overtime pay?", "No. If your hours can be counted and legal overtime on your actual hours comes to more than the amount built into your pay, you can claim the difference."],
+      ["My contract includes 20 hours of fixed overtime. What if I work more?", "Under the April 2026 Ministry guidance, if overtime on your actual hours is more than the fixed amount, your employer must pay the difference. Not paying is wage arrears."],
+      ["Are all-inclusive wage contracts now banned by law?", "Not as far as we could confirm when this was written: the bills are still pending. Court rulings and the Ministry guidance already require the gap to be paid."]
+    ]
+  }
+}

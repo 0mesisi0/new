@@ -136,6 +136,8 @@ function init(root) {
     },
   };
 
+  defs.rank = rankDef(C, t, won, nf, lang);
+
   const def = defs[root.dataset.calc];
   if (!def) return;
   const form = document.createElement('form');
@@ -219,11 +221,125 @@ function init(root) {
       p.textContent = res.note;
       out.append(p);
     }
+    if (res.node) out.append(res.node);
   };
+
+  if (def.prefill) {
+    const pre = def.prefill(new URLSearchParams(location.search));
+    for (const f of def.fields) {
+      if (pre[f.k] == null) continue;
+      inputs[f.k].value = f.type === 'money' ? nf.format(pre[f.k]) : pre[f.k];
+    }
+  }
 
   form.addEventListener('input', render);
   form.addEventListener('submit', (e) => e.preventDefault());
   root.textContent = '';
   root.append(form, out);
   render();
+}
+
+// "Where does my pay rank?" Only this calculator reads the URL (?m=<monthly won>).
+function rankDef(C, t, won, nf, lang) {
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const man = (v) => (lang === 0 ? `${nf.format(v)}만` : `₩${nf.format(v / 100)}m`);
+  const vsRow = (label, diff) => [label, (diff >= 0 ? '+' : '−') + won(Math.abs(diff))];
+
+  function dots(rank) {
+    const grid = el('div', 'rank-dots');
+    grid.setAttribute('role', 'img');
+    grid.setAttribute('aria-label', t([`100명 중 ${rank}번째`, `Number ${rank} of 100`]));
+    for (let i = 1; i <= 100; i++) grid.append(el('span', i < rank ? 'above' : i === rank ? 'you' : ''));
+    const legend = el('p', 'rank-legend');
+    legend.append(el('span', 'key above'), t([' 나보다 많이 버는 사람 ', ' earn more than you ']), el('span', 'key you'), t([' 나', ' you']));
+    return [grid, legend];
+  }
+
+  function bars(bracket) {
+    const { edges, shares } = C.RANK_DIST;
+    const max = Math.max(...shares);
+    const list = el('ul', 'rank-bars');
+    shares.forEach((share, i) => {
+      const lo = edges[i];
+      const hi = edges[i + 1];
+      const label = hi ? `${lo ? man(lo) : '0'}~${man(hi)}` : t([`${man(lo)} 이상`, `${man(lo)}+`]);
+      const li = el('li', i === bracket ? 'mine' : '');
+      const bar = el('span', 'bar');
+      const fill = el('span', 'fill');
+      fill.style.width = `${(share / max) * 100}%`;
+      bar.append(fill);
+      li.append(el('span', 'range', label), bar, el('span', 'pct', `${share}%`));
+      list.append(li);
+    });
+    return list;
+  }
+
+  function share(monthly, top, capped) {
+    const btn = el('button', 'rank-share', t(['결과 공유하기', 'Share my result']));
+    btn.type = 'button';
+    const status = el('span', 'rank-status');
+    status.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}?m=${Math.round(monthly)}`;
+      const pct = capped ? t([`상위 ${top}% 이내`, `top ${top}%`]) : t([`상위 ${top}%`, `top ${top}%`]);
+      const text = t([`내 월급은 대한민국 ${pct}. 너는?`, `My pay is in the ${pct} in Korea. Where are you?`]);
+      try {
+        if (navigator.share) { await navigator.share({ title: document.title, text, url }); return; }
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        status.textContent = t(['링크를 복사했어요', 'Link copied']);
+      } catch (e) {
+        if (e && e.name !== 'AbortError') status.textContent = url;
+      }
+    });
+    const wrap = el('p', 'rank-actions');
+    wrap.append(btn, status);
+    return wrap;
+  }
+
+  function next() {
+    const p = el('p', 'rank-next');
+    const a1 = el('a', '', t(['이 월급의 실수령액은? →', 'Take-home pay on this salary →']));
+    a1.href = '../salary-calculator/';
+    const a2 = el('a', '', t(['퇴직금은 얼마? →', 'How much severance? →']));
+    a2.href = '../severance-pay-calculator/';
+    p.append(a1, a2);
+    return p;
+  }
+
+  return {
+    fields: [
+      { k: 'amount', label: ['세전 금액', 'Pay before tax'], type: 'money', def: 3000000 },
+      { k: 'unit', label: ['금액 기준', 'This amount is'], type: 'select', def: 0, options: [[0, ['월급 (세전)', 'Monthly pay (before tax)']], [1, ['연봉 (세전)', 'Annual salary (before tax)']]] },
+    ],
+    prefill(params) {
+      const raw = params.get('m');
+      if (!raw || !/^\d{1,10}$/.test(raw)) return {};
+      const m = Number(raw);
+      return m >= 1 && m <= 1e9 ? { amount: m, unit: 0 } : {};
+    },
+    run(v) {
+      const monthly = v.unit ? v.amount / 12 : v.amount;
+      const r = C.salaryRank(monthly);
+      if (!r) return { note: t(['세전 금액을 입력하세요.', 'Enter your pay before tax.']) };
+      const headline = r.topCapped ? t([`상위 ${r.top}% 이내`, `Top ${r.top}%`]) : t([`상위 ${r.top}%`, `Top ${r.top}%`]);
+      const rows = [
+        [['대한민국 임금근로자 중', 'Among wage workers in Korea'], headline, 'total'],
+        [['100명으로 줄 세우면', 'In a line of 100 people'], t([`${r.rankOf100}번째`, `number ${r.rankOf100}`])],
+        [['월 세전 급여', 'Monthly gross pay'], won(monthly)],
+        vsRow(['평균 375만 원과 차이', 'vs. average ₩3.75m'], monthly - C.RANK_DIST.mean * 10000),
+        vsRow(['중위 288만 원과 차이', 'vs. median ₩2.88m'], monthly - C.RANK_DIST.median * 10000),
+      ];
+      const notes = [];
+      if (r.topCapped) notes.push(t(['월 1,000만 원 이상은 세부 자료가 없어 "상위 4.3% 이내"로만 표시합니다.', 'Above ₩10 million a month there is no finer data, so it shows as "top 4.3%".']));
+      if (monthly * 12 >= 100000000) notes.push(t(['연봉 1억 원 초과는 연말정산 신고자의 약 7.3%입니다(국세청 2024년 귀속).', 'About 7.3% of year-end tax filers earned over ₩100 million a year (NTS, 2024).']));
+      const node = document.createDocumentFragment();
+      node.append(...dots(r.rankOf100), bars(r.bracket), share(monthly, r.top, r.topCapped), next());
+      return { rows, note: notes.join(' '), node };
+    },
+  };
 }

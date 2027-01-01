@@ -1,0 +1,42 @@
+{
+  "id": "commutingAccident",
+  "slug": "commuting-accident-workers-comp",
+  "date": "2026-12-25",
+  "sources": [
+    ["코리아리걸: 출퇴근 재해 (산재보험법 제37조, 시행령 제35조)", "https://korea.legal/wiki/%EC%B6%9C%ED%87%B4%EA%B7%BC-%EC%9E%AC%ED%95%B4/"],
+    ["로톡: 출퇴근 산재 인정 기준, 경로 이탈하면 보상 못 받을까", "https://www.lawtalk.co.kr/posts/165044"],
+    ["뉴시스: 통상적 경로 출퇴근 시 발생한 사고면 산재 인정 (2022-10-07)", "https://mobile.newsis.com/view/NISX20221007_0002041609"],
+    ["로톡: 출퇴근 사고 시 교통법규 위반, 산업재해 인정 가능한가", "https://www.lawtalk.co.kr/posts/103083"],
+    ["이지로(법제처): 휴업급여의 의의 (평균임금 70%, 3일 이내 미지급)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/575/3-1-1-16/parsed/content.view.html"],
+    ["노동OK: 교통사고 산재와 자동차보험", "https://www.nodong.kr/sanjae/406569"],
+    ["Korea Times: K-COMWEL president on coverage regardless of immigration status (2026-05-04)", "https://www.koreatimes.co.kr/southkorea/globalcommunity/20260504/new-korean-initiative-honors-foreign-workers-killed-on-job"],
+    ["Korea JoongAng Daily: Injured on the job? You're covered", "https://www.koreajoongangdaily.com/korea/injured-on-the-job-youre-covered/11466303"],
+    ["KLRI: Industrial Accident Compensation Insurance Act (English)", "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=41243"]
+  ],
+  "ko": {
+    "nav": "출퇴근 재해 산재 인정",
+    "title": "출퇴근 사고 산재 인정 기준 – 경로 이탈, 자동차보험과의 관계",
+    "desc": "출퇴근길에 다쳤다면 통상적인 경로와 방법으로 이동 중이었는지가 기준입니다. 2018년부터 대중교통·자가용·자전거 모두 산재로 인정되고, 장보기·병원 같은 일상 용무도 예외로 인정됩니다. 휴업급여와 자동차보험 처리까지 정리했습니다.",
+    "h1": "출퇴근 재해 산재 인정",
+    "lead": "출근하거나 퇴근하다 다쳤다면, 통상적인 경로와 방법으로 이동하던 중이었을 때 산재(출퇴근 재해)로 인정됩니다. 2018년 1월 1일부터는 회사 통근버스뿐 아니라 걷기, 버스·지하철, 자가용, 자전거, 오토바이 등 사회통념상 인정되는 교통수단이면 모두 해당합니다. 개인 용무로 경로를 벗어나거나 멈춘 경우는 원칙적으로 제외되지만, 장보기·병원 진료·자녀 등하원처럼 일상생활에 필요한 용무라면 인정될 수 있습니다.",
+    "body": "<h2>인정되는 경우와 안 되는 경우</h2><div class=\"table-scroll\"><table><thead><tr><th>상황</th><th>판단</th></tr></thead><tbody><tr><td>평소 다니는 길로 출퇴근 (최단 거리가 아니어도 됨)</td><td>인정</td></tr><tr><td>버스·지하철·자가용·자전거·오토바이·도보</td><td>인정</td></tr><tr><td>경로를 아주 조금 벗어난 정도</td><td>이탈로 보지 않음</td></tr><tr><td>일상생활에 필요한 용무로 들른 경우</td><td>인정될 수 있음</td></tr><tr><td>사적 용무로 경로를 벗어나거나 멈춘 동안과 그 뒤</td><td>원칙적으로 제외</td></tr><tr><td>음주운전 등 범죄행위가 원인인 사고</td><td>불승인되는 경우가 많음</td></tr></tbody></table></div><p>시행령 제35조 제2항이 정한 일상생활 용무는 다음과 같습니다.</p><ul><li>일상생활에 필요한 용품 구입</li><li>고등교육기관 수업이나 직업교육훈련 참여</li><li>선거권 행사</li><li>보호하는 아동이나 장애인을 어린이집·학교 등에 데려다주거나 데려오기</li><li>병원 진료</li><li>요양 중인 가족 돌봄</li></ul><h2>받을 수 있는 보상</h2><ul><li><strong>요양급여</strong>: 치료비</li><li><strong>휴업급여</strong>: 치료 때문에 일하지 못한 기간에 하루 평균임금의 70%. 일하지 못한 기간이 3일 이내면 지급하지 않습니다.</li></ul><p>평균임금은 사고 전 3개월 임금 총액을 그 기간의 일수로 나눈 금액으로, <a href=\"{{severance}}\">퇴직금 계산기</a>의 1일 평균임금과 같은 방식입니다.</p><h2>교통사고라면: 자동차보험과의 관계</h2><ul><li>산재와 자동차보험을 함께 이용할 수 있지만, 휴업급여와 휴업손해처럼 같은 성격의 항목은 중복으로 받지 못합니다.</li><li>자동차보험금을 받은 뒤에도 산재를 신청할 수 있습니다. 이미 받은 배상금만큼은 산재급여에서 빠질 수 있습니다.</li><li>자동차보험에서 보상받지 못한 부분(통원치료 기간의 휴업급여 등)은 산재로 청구할 수 있습니다.</li><li>자동차보험 합의서에 '향후 청구 포기' 조항이 있는지 먼저 확인하세요.</li></ul><h2>신청 방법</h2><p>근로복지공단에 요양급여를 신청합니다(고객센터 1588-0075). 사고 시각과 이동 경로를 보여줄 자료(교통카드 내역, 블랙박스 영상 등)를 챙겨 두세요.</p>",
+    "faq": [
+      ["퇴근길에 마트에 들렀다가 다쳤어요. 산재가 되나요?", "일상생활에 필요한 용품 구입은 시행령이 정한 예외 사유라 출퇴근 재해로 인정될 수 있습니다. 친구를 만나러 가는 등 사적 용무로 경로를 벗어난 경우는 원칙적으로 제외됩니다."],
+      ["자동차보험으로 이미 처리했는데 산재도 신청할 수 있나요?", "네. 다만 같은 성격의 보상은 중복으로 받지 못하고, 이미 받은 배상금만큼 산재급여에서 빠질 수 있습니다. 합의서의 청구 포기 조항을 확인하세요."],
+      ["휴업급여는 얼마나 받나요?", "치료 때문에 일하지 못한 날마다 하루 평균임금의 70%를 받습니다. 일하지 못한 기간이 3일 이내면 지급되지 않습니다."]
+    ]
+  },
+  "en": {
+    "nav": "Commuting accidents and workers' comp",
+    "title": "Injured on Your Commute in Korea? When Workers' Compensation Covers It",
+    "desc": "Since 2018, injuries on your usual route to or from work in Korea are covered by workers' compensation, whatever transport you use. Detours, benefits, car insurance and claims for foreign workers.",
+    "h1": "Commuting accidents and workers' compensation",
+    "lead": "If you are injured on your usual way to or from work in Korea, it counts as a work accident under industrial accident compensation insurance (산재), whatever transport you use: walking, bus, subway, your own car, a bicycle or a motorcycle. This has applied since 1 January 2018. Private detours are generally excluded, but stops needed for daily life, such as buying necessities, a hospital visit or picking up a child from daycare, can still be covered. Foreign workers are covered on the same terms, whatever their immigration status.",
+    "body": "<h2>What is covered</h2><ul><li>Your usual route between home and work (it doesn't have to be the shortest)</li><li>Any normal means of transport</li><li>Very small deviations, which don't count as leaving the route</li><li>Stops for daily needs listed in the decree: buying necessities, attending university classes or vocational training, voting, taking a child or a person with a disability you care for to daycare or school and back, a hospital visit, caring for a family member who is being treated</li></ul><h2>What usually isn't</h2><ul><li>Leaving the route or stopping for private reasons (meeting friends, a night out), and the trip after that</li><li>Accidents caused by a crime such as drunk driving, which are often rejected</li></ul><h2>Benefits</h2><ul><li><strong>Medical care benefit</strong>: your treatment costs</li><li><strong>Temporary disability benefit</strong>: 70% of your average daily wage for each day you can't work. Nothing is paid if you are off work for 3 days or less.</li></ul><p>Your average daily wage is your pay for the 3 months before the accident divided by the number of days, the same method as the <a href=\"{{severance}}\">severance pay calculator</a>.</p><h2>If it was a car accident</h2><p>You can use both car insurance and workers' compensation, but you can't be paid twice for the same loss (for example, lost earnings). You can still claim workers' compensation after a car insurance payout; what you already received may be deducted. Before signing a car insurance settlement, check whether it waives further claims.</p><h2>How to claim</h2><p>Apply to the Korea Workers' Compensation &amp; Welfare Service (근로복지공단, COMWEL); its help line is 1588-0075. Keep anything that shows the time and route of your trip, such as transit card records or dashcam footage.</p>",
+    "faq": [
+      ["I'm an undocumented worker. Can I still claim?", "Yes. COMWEL says its coverage applies to all workers regardless of immigration status, and foreign workers are assessed on the same criteria as Korean workers."],
+      ["I stopped at a supermarket on the way home and got hurt. Is that covered?", "It can be. Buying daily necessities is one of the listed reasons for a stop. A detour for private reasons, such as meeting friends, is generally not covered."],
+      ["Car insurance already paid me. Can I also claim workers' compensation?", "Yes, but the same loss isn't paid twice, and what you already received may be deducted. Check your settlement for a clause waiving further claims."]
+    ]
+  }
+}

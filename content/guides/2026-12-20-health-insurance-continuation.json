@@ -1,0 +1,41 @@
+{
+  "id": "healthContinuation",
+  "slug": "health-insurance-continuation",
+  "date": "2026-12-20",
+  "sources": [
+    ["국민건강보험공단 소식지: 퇴직 후 임의계속가입 (2022년 12월호)", "https://www.nhis.or.kr/static/alim/paper/oldpaper/202212/sub/18.html"],
+    ["국민건강보험공단 소식지: 임의계속가입 신청 안내 (2022년 11월호)", "https://www.nhis.or.kr/static/alim/paper/oldpaper/202211/sub/23.html"],
+    ["찾기쉬운 생활법령정보: 임의계속가입자 (국민건강보험법 제110조)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/1063/2-1-3-5/parsed/content.view.html"],
+    ["토스인컴: 임의계속가입, 퇴사 후 건강보험료를 재직 때 수준으로 최대 36개월", "https://tossincome.com/articles/54229"],
+    ["계산머니: 퇴사 후 건강보험 임의계속가입 조건·신청 기한·보험료 (경감고시 제9조 50% 경감)", "https://calcmoney.kr/blog/health-insurance-continuation-after-quit"],
+    ["위키독스: 퇴직하니 건강보험료가 두 배? 임의계속가입으로 최대 3년 아끼는 법 (2026)", "https://wikidocs.net/blog/@Insight_Lab/23213/"],
+    ["Korea Times: Long-term foreign residents must subscribe to national health insurance (2019-07-09)", "https://www.koreatimes.co.kr/southkorea/globalcommunity/20190709/long-term-foreign-residents-must-subscribe-to-national-health-insurance-from-july-16"],
+    ["NHIS (English): Acquisition of eligibility", "https://www.nhis.or.kr/english/wbheaa02900m01.do"]
+  ],
+  "ko": {
+    "nav": "건강보험 임의계속가입",
+    "title": "퇴사 후 건강보험 임의계속가입 – 조건, 신청 기한 2개월, 최대 36개월",
+    "desc": "퇴직 전 18개월 중 직장가입자 기간이 1년 이상이면 퇴사 후에도 최대 36개월 동안 재직 때 수준의 건강보험료를 낼 수 있습니다. 첫 지역보험료 고지서 납부기한부터 2개월 안에 신청해야 합니다.",
+    "h1": "퇴사 후 건강보험 임의계속가입",
+    "lead": "퇴사하면 지역가입자로 바뀌어 집·자동차 같은 재산까지 반영된 보험료가 나오는데, 퇴직 전 18개월 동안 직장가입자였던 기간이 합쳐서 1년 이상이면 임의계속가입을 신청해 최대 36개월 동안 재직 때와 비슷한 보험료를 낼 수 있습니다. 신청 기한은 퇴사 후 처음 받은 지역보험료 고지서의 납부기한부터 2개월입니다. 다만 가족의 피부양자가 될 수 있다면 보험료가 없으니 그쪽을 먼저 확인하세요.",
+    "body": "<h2>조건과 기간</h2><div class=\"table-scroll\"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>가입 조건</td><td>퇴직 전 18개월 동안 직장가입자 자격 기간이 통산 1년 이상</td></tr><tr><td>신청 기한</td><td>퇴사 후 처음 받은 지역보험료 고지서의 납부기한부터 2개월 이내</td></tr><tr><td>유지 기간</td><td>퇴사 다음 날부터 최대 36개월</td></tr><tr><td>신청 방법</td><td>공단 지사 방문, 팩스, 우편, 전화(1577-1000)</td></tr></tbody></table></div><p>기한을 넘기면 신청할 수 없습니다. 지역보험료 고지서를 받으면 임의계속 보험료와 비교한 뒤 바로 결정하세요.</p><h2>보험료는 얼마인가요</h2><p>퇴직 전 최근 12개월 보수월액의 평균으로 보수월액보험료를 매깁니다. 회사가 내던 몫까지 본인이 전액 내는 구조지만, 보험료 경감고시에 따라 50%가 깎여서 실제로는 재직 때 월급에서 빠지던 건강보험료와 비슷합니다. 여기에 장기요양보험료가 붙습니다.</p><p>재직 때 본인 부담 건강보험료는 <a href=\"{{salary}}\">연봉 실수령액 계산기</a>의 건강보험 항목으로, 요율은 <a href=\"{{insurance}}\">2027년 4대보험 요율</a>에서 확인할 수 있습니다.</p><h2>무엇을 먼저 확인할까요</h2><ol><li><strong>가족의 피부양자가 될 수 있나</strong>: 소득 연 2,000만 원 이하, 재산 과세표준 5억 4천만 원 이하 등 요건을 갖추면 보험료를 내지 않습니다.</li><li><strong>지역보험료와 비교</strong>: 지역보험료는 소득과 재산으로 계산합니다. 집이나 차가 있으면 임의계속이 유리한 경우가 많고, 소득과 재산이 적으면 지역보험료가 더 쌀 수도 있습니다.</li><li><strong>더 싼 쪽을 고릅니다</strong>: 임의계속 보험료가 지역보험료보다 적을 때 쓰는 제도입니다.</li></ol><h2>가족은 어떻게 되나요</h2><p>임의계속가입자는 직장가입자 자격을 이어 가므로 배우자·부모·자녀가 요건을 갖추면 피부양자로 계속 둘 수 있습니다.</p><p>36개월 안에 재취업하면 새 회사의 직장가입자로 바뀝니다.</p>",
+    "faq": [
+      ["퇴사하자마자 신청해야 하나요?", "아니요. 퇴사 후 처음 받은 지역보험료 고지서의 납부기한부터 2개월 안에 신청하면 됩니다. 고지서를 받고 보험료를 비교한 뒤 결정하세요."],
+      ["임의계속가입하면 보험료가 두 배가 되나요?", "회사 몫까지 본인이 내는 구조지만 50% 경감을 받아 실제로는 재직 때 본인 부담분과 비슷합니다. 장기요양보험료도 함께 냅니다."],
+      ["1년을 못 채우고 퇴사했어요.", "퇴직 전 18개월 동안 직장가입자 기간이 합쳐서 1년 이상이어야 해서, 그보다 짧으면 신청할 수 없습니다. 이전 회사 기간도 18개월 안이면 합산됩니다."]
+    ]
+  },
+  "en": {
+    "nav": "Health insurance after quitting",
+    "title": "Health Insurance After Leaving a Job in Korea: Keep Your Employee Rate for 3 Years",
+    "desc": "Insured through work for at least 1 of the last 18 months before leaving? Keep paying about your employee premium for up to 36 months. Apply within 2 months of your first regional bill's due date.",
+    "h1": "Health insurance after leaving a job in Korea",
+    "lead": "When you leave a job in Korea and stay in the country, the National Health Insurance Service (NHIS) moves you to regional coverage, where the premium is based on your income and assets such as a home or car. If you were covered through an employer for a total of at least 12 of the 18 months before you left, you can apply for voluntary continued coverage (임의계속가입) and pay roughly what you paid as an employee for up to 36 months. Apply within 2 months of the due date on your first regional premium bill.",
+    "body": "<h2>The rules</h2><div class=\"table-scroll\"><table><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody><tr><td>Who qualifies</td><td>At least 12 months in total as an employee subscriber in the 18 months before leaving</td></tr><tr><td>Deadline</td><td>Within 2 months of the due date on your first regional premium bill</td></tr><tr><td>How long</td><td>Up to 36 months from the day after you left</td></tr><tr><td>How to apply</td><td>NHIS branch office, fax, post or phone (1577-1000)</td></tr></tbody></table></div><p>Miss the deadline and you cannot apply. When the first regional bill arrives, compare it with the continuation premium and decide quickly.</p><h2>What you pay</h2><p>The premium is based on your average monthly pay over your last 12 months of work. You pay both the employee and employer shares, but a 50% reduction applies, so in practice it is about what was deducted from your payslip while employed, plus long-term care insurance. See your old deduction in the <a href=\"{{salary}}\">net salary calculator</a> and current rates on the <a href=\"{{insurance}}\">2027 insurance rates</a> page.</p><h2>Check these first</h2><ol><li><strong>Can you be a family member's dependent?</strong> With income up to ₩20 million a year and property tax base up to ₩540 million, among other conditions, you pay nothing.</li><li><strong>Compare with the regional premium.</strong> If you own a home or car, continuation is often cheaper; with low income and few assets, regional coverage can cost less.</li><li><strong>Pick the cheaper option.</strong> Continuation is only for when it costs less than the regional premium.</li></ol><h2>Notes for foreign residents</h2><ul><li>Since July 2019, foreigners who have lived in Korea for 6 months or more must be in national health insurance, so leaving a job usually means regional coverage rather than no coverage.</li><li>The continuation rules are written for anyone who was an employee subscriber. The sources we checked do not address foreign residents separately, so confirm your eligibility with NHIS before the deadline.</li><li>Your dependents can stay on your coverage while you are on continuation, if they still meet the dependent conditions.</li></ul><p>If you start a new job within the 36 months, you switch to your new employer's coverage.</p>",
+    "faq": [
+      ["Do I need to apply the day I quit?", "No. You have until 2 months after the due date on your first regional premium bill. Compare the two premiums when that bill arrives."],
+      ["Will my premium double because the employer no longer pays half?", "You pay both shares, but a 50% reduction applies, so it ends up close to your old employee deduction, plus long-term care insurance."],
+      ["I worked for only 10 months. Can I apply?", "Not on that job alone. You need at least 12 months in total as an employee subscriber within the 18 months before leaving; an earlier job within that window counts."]
+    ]
+  }
+}
