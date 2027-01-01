@@ -1,0 +1,39 @@
+{
+  "id": "pensionWithdrawal",
+  "slug": "retirement-pension-early-withdrawal",
+  "date": "2027-01-02",
+  "sources": [
+    ["이지로(법제처): 퇴직연금의 담보대출 및 중도인출 (시행령 제14조 사유, 재난·담보대출 연체)", "https://www.easylaw.go.kr/CSA/template/hwp/csm/999/2-1-2-7/parsed/content.view.html"],
+    ["노동OK: 전세금 중도인출은 한 사업장에서 퇴직금·DC·IRP 통틀어 1회 (퇴직연금복지과-3503, 2018)", "https://www.nodong.kr/interpretation/2282280"],
+    ["코리아리걸: 퇴직연금 중도인출 신청", "https://korea.legal/wiki/%ED%87%B4%EC%A7%81%EC%97%B0%EA%B8%88-%EC%A4%91%EB%8F%84%EC%9D%B8%EC%B6%9C-%EC%8B%A0%EC%B2%AD/"],
+    ["미래에셋투자와연금센터: IRP 계좌 중도 인출 시 주의할 점", "https://investpension.miraeasset.com/contents/view.do?idx=15504"],
+    ["SBS Biz: 퇴직연금 깨면 16.5% 세금…부득이한 사유는 연금소득세", "https://biz.sbs.co.kr/amp/article/20000340923"],
+    ["KB Think: 퇴직연금 중도인출(DC형·IRP) 사유 및 방법", "https://kbthink.com/retirement-pension/early-withdrawal.html"]
+  ],
+  "ko": {
+    "nav": "퇴직연금 중도인출",
+    "title": "퇴직연금 중도인출 사유 – DC형·IRP 가능 조건과 세금",
+    "desc": "DC형과 IRP는 무주택자 주택 구입·전세금, 6개월 이상 요양 의료비, 5년 내 파산·회생, 재난 등 법정 사유가 있을 때만 중도인출할 수 있고 DB형은 안 됩니다. 사유에 따라 세금이 16.5%와 3.3~5.5%로 갈립니다.",
+    "h1": "퇴직연금 중도인출 사유",
+    "lead": "DC형 퇴직연금과 IRP는 법에 정한 사유가 있을 때만 중도인출할 수 있고, DB형은 중도인출이 안 됩니다. 사유는 무주택자의 본인 명의 주택 구입, 무주택자의 전세금·보증금(한 사업장에서 1회), 6개월 이상 요양 의료비가 연간 임금총액의 12.5% 초과, 최근 5년 안의 파산선고·개인회생 개시, 재난 피해, 퇴직연금 담보대출 3개월 이상 연체입니다. 세액공제 받은 돈과 수익을 찾으면 주택 사유는 16.5%, 의료비·파산·회생·재난 같은 부득이한 사유는 3.3~5.5%의 세금이 붙습니다.",
+    "body": "<h2>중도인출 사유</h2><div class=\"table-scroll\"><table><thead><tr><th>사유</th><th>조건</th><th>세금(세액공제분·수익)</th></tr></thead><tbody><tr><td>주택 구입</td><td>무주택자가 본인 명의로 구입</td><td>기타소득세 16.5%</td></tr><tr><td>전세금·보증금</td><td>무주택자가 주거 목적으로 부담. 한 사업장에서 퇴직금·DC·IRP를 통틀어 1회</td><td>기타소득세 16.5%</td></tr><tr><td>의료비</td><td>본인·배우자·부양가족 6개월 이상 요양, 의료비가 연간 임금총액의 12.5% 초과</td><td>연금소득세 3.3~5.5%</td></tr><tr><td>파산·회생</td><td>신청일부터 거꾸로 5년 안에 파산선고 또는 개인회생 개시 결정</td><td>연금소득세 3.3~5.5%</td></tr><tr><td>재난</td><td>고용노동부 장관 고시 요건, 피해 발생일부터 3개월 안에 서류 제출</td><td>연금소득세 3.3~5.5%</td></tr><tr><td>담보대출 연체</td><td>휴업으로 임금이 줄거나 재난 피해로 퇴직연금 담보대출 원리금을 3개월 이상 연체. 상환에 필요한 금액까지만</td><td>사유별로 확인</td></tr></tbody></table></div><p>회사가 넣어 준 퇴직급여 부분을 찾으면 퇴직소득세가 붙습니다. 세액공제를 받지 않고 넣은 돈은 찾아도 세금이 없습니다.</p><h2>퇴직금 중간정산과 다른 점</h2><ul><li>임금피크제나 근로시간 단축은 퇴직금 중간정산 사유지만 DC형 중도인출 사유는 아닙니다.</li><li>DB형은 중도인출할 수 없고 수급권 담보대출만 가능합니다.</li><li>IRP는 사유가 없으면 일부만 찾을 수 없고 계좌를 해지해야 합니다. 해지하면 세액공제분과 수익에 16.5%가 붙습니다.</li></ul><h2>신청 방법</h2><p>가입한 퇴직연금사업자(은행·증권사·보험사)에 중도인출을 신청하고 사유를 증명하는 서류(매매·전세계약서, 진단서와 영수증, 법원 결정문, 피해사실확인서 등)를 냅니다. 내 퇴직금 규모는 <a href=\"{{severance}}\">퇴직금 계산기</a>로 가늠할 수 있습니다.</p>",
+    "faq": [
+      ["결혼 자금이나 대학 등록금으로 중도인출할 수 있나요?", "아니요. 혼례비나 등록금은 중도인출 사유가 아닙니다. 법정 사유는 주택 구입·전세, 요양 의료비, 파산·회생, 재난, 담보대출 연체뿐입니다."],
+      ["전세 계약을 갱신할 때마다 인출할 수 있나요?", "아니요. 전세금 사유는 한 사업장에서 근무하는 동안 퇴직금 중간정산·DC·IRP를 통틀어 1회만 인정됩니다."],
+      ["DB형인데 급하게 돈이 필요해요.", "DB형은 중도인출이 안 됩니다. 수급권을 담보로 한 대출은 가능하니 회사와 퇴직연금사업자에 문의하세요."]
+    ]
+  },
+  "en": {
+    "nav": "Pension early withdrawal",
+    "title": "Withdrawing Your Korean Retirement Pension Early (DC and IRP)",
+    "desc": "Korean DC pensions and IRPs allow early withdrawal only for listed reasons: a first home, a jeonse deposit, big medical bills, bankruptcy or a disaster. DB plans don't. Reasons and tax.",
+    "h1": "Withdrawing your retirement pension early",
+    "lead": "You can take money out of a defined contribution (DC) pension or an individual retirement pension (IRP) in Korea only for the reasons set by law, and not at all from a defined benefit (DB) plan. The reasons are buying a home in your name when you own none, paying a jeonse or rent deposit when you own no home (once per employer), medical costs above 12.5% of your annual wages for 6+ months of treatment, bankruptcy or personal rehabilitation in the last 5 years, a disaster, and 3+ months of arrears on a loan secured on the pension. The tax depends on the reason: 16.5% for housing, 3.3–5.5% for the hardship reasons.",
+    "body": "<h2>Reasons and tax</h2><div class=\"table-scroll\"><table><thead><tr><th>Reason</th><th>Condition</th><th>Tax on tax-credited money and returns</th></tr></thead><tbody><tr><td>Buying a home</td><td>In your name; you own no home</td><td>16.5%</td></tr><tr><td>Jeonse or rent deposit</td><td>You own no home; once per employer across severance, DC and IRP</td><td>16.5%</td></tr><tr><td>Medical costs</td><td>You, your spouse or a dependant need 6+ months of treatment; costs over 12.5% of your annual wages</td><td>3.3–5.5%</td></tr><tr><td>Bankruptcy or rehabilitation</td><td>Declared or opened within 5 years before you apply</td><td>3.3–5.5%</td></tr><tr><td>Disaster</td><td>As defined by the labor ministry; documents within 3 months</td><td>3.3–5.5%</td></tr></tbody></table></div><p>The employer-funded part is taxed as retirement income. Money you paid in without claiming a tax credit comes out tax-free.</p><h2>Things to know</h2><ul><li><strong>DB plans</strong>: no early withdrawal; only a loan secured on the pension.</li><li><strong>IRP</strong>: without a listed reason you can't take out part of it; you can only close the account, and then 16.5% applies to tax-credited money and returns.</li><li><strong>Not reasons</strong>: weddings, tuition, living costs, or moving abroad.</li><li><strong>How to apply</strong>: through your pension provider (bank, securities firm or insurer), with proof such as the contract, medical certificates and receipts, or the court decision.</li></ul><p>These rules apply to foreign employees the same way. Estimate your severance with the <a href=\"{{severance}}\">severance pay calculator</a>.</p>",
+    "faq": [
+      ["My company has a DB plan. Can I withdraw early?", "No. DB plans don't allow early withdrawals. A loan secured on your pension rights may be possible; ask your employer and the provider."],
+      ["Can I withdraw to pay for a wedding or tuition?", "No. Neither is a legal reason for an early withdrawal."],
+      ["Why is the tax lower for medical costs?", "Medical costs, bankruptcy, rehabilitation and disasters count as unavoidable reasons, so pension income tax (3.3–5.5%) applies instead of the 16.5% other income tax."]
+    ]
+  }
+}
